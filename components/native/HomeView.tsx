@@ -1,32 +1,12 @@
-import type { ReactNode } from "react";
 import type { PageContent, PageSection, PageTable } from "@/lib/content";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { SrvTool } from "../site/SrvTool";
 import { uiStringsEn } from "@/lib/ui-strings";
+import { mdNodes } from "../site/md";
 import type { NativeRouteProps } from "./registry";
 import { SpeedFigure, FormatsFigure } from "./Figures";
 
 const s = uiStringsEn;
-
-// Render [label](href) markdown links from the approved copy.
-function mdNodes(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-  let last = 0;
-  let k = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(
-      <a key={`md-${k++}`} href={m[2]}>
-        {m[1]}
-      </a>,
-    );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
-}
 
 function TableBlock({ table }: { table: PageTable }) {
   const cols = table.columns ?? [];

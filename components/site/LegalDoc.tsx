@@ -1,6 +1,7 @@
 import type { PageContent, SiteConfig } from "@/lib/content";
 import { uiStringsEn } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
+import { mdNodes } from "@/components/site/md";
 
 const MONTHS = [
   "January",
@@ -46,7 +47,7 @@ export function LegalDoc({
         <div className="container">
           <article className="doc">
             <h1>{content.h1}</h1>
-            <p className="doc-lead">{content.heroText}</p>
+            <p className="doc-lead">{mdNodes(content.heroText)}</p>
             {dateModified ? (
               <p className="doc-meta">
                 {s.lastUpdated}{" "}
@@ -58,13 +59,13 @@ export function LegalDoc({
                 <h2>{sec.title}</h2>
                 {sec.body
                   ? sec.body.split(/\n\n+/).map((para, i) => (
-                      <p key={i}>{para}</p>
+                      <p key={i}>{mdNodes(para)}</p>
                     ))
                   : null}
                 {sec.items?.map((it) => (
                   <div key={it.title} className="doc-item">
                     <h3>{it.title}</h3>
-                    <p>{it.body}</p>
+                    <p>{mdNodes(it.body)}</p>
                   </div>
                 ))}
               </section>

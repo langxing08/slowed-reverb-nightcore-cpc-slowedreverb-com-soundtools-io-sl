@@ -2,6 +2,7 @@ import type { PageContent, Route, SiteConfig } from "@/lib/content";
 import { uiStringsEn } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { ContactForm } from "@/components/site/ContactForm";
+import { mdNodes } from "@/components/site/md";
 
 // Contact: the working form is the first thing the eye lands on, the desk
 // photograph keeps it human, then what to include and what cannot be helped.
@@ -23,7 +24,7 @@ export default function ContactPage({
         <div className="container">
           <header className="hero hero-compact">
             <h1>{content.h1}</h1>
-            <p className="hero-lede">{content.heroText}</p>
+            <p className="hero-lede">{mdNodes(content.heroText)}</p>
           </header>
           <div className="contact-grid">
             <div className="contact-card">
@@ -43,14 +44,14 @@ export default function ContactPage({
             <section key={sec.id} id={sec.id} className="section">
               <div className="section-head">
                 <h2 className="section-h2">{sec.title}</h2>
-                {sec.body ? <p className="section-lede">{sec.body}</p> : null}
+                {sec.body ? <p className="section-lede">{mdNodes(sec.body)}</p> : null}
               </div>
               {i === 0 ? (
                 <div className="cards-grid">
                   {sec.items?.map((it) => (
                     <article key={it.title} className="card">
                       <h3>{it.title}</h3>
-                      <p>{it.body}</p>
+                      <p>{mdNodes(it.body)}</p>
                     </article>
                   ))}
                 </div>
@@ -59,7 +60,7 @@ export default function ContactPage({
                   {sec.items?.map((it) => (
                     <div key={it.title} className="plain-item">
                       <h3>{it.title}</h3>
-                      <p>{it.body}</p>
+                      <p>{mdNodes(it.body)}</p>
                     </div>
                   ))}
                 </div>

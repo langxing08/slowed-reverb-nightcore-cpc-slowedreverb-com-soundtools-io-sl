@@ -2,6 +2,7 @@ import type { PageContent, PageTable, Route, SiteConfig } from "@/lib/content";
 import { uiStringsEn, type UiStrings } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import plans from "@/lib/plans.json";
+import { mdNodes } from "@/components/site/md";
 
 // Pricing: the two plans side by side with today's price as the big figure,
 // the Free/Pro comparison as one table, billing questions below. Sales are
@@ -25,7 +26,7 @@ function PriceCard({
         <span className="price-figure">${tier.monthlyPrice}</span>
         <span className="price-sub">{s.perMonth}</span>
       </p>
-      <p className="price-body">{item.body}</p>
+      <p className="price-body">{mdNodes(item.body)}</p>
       {pro ? (
         <p className="price-note">{s.salesPausedNote}</p>
       ) : (
@@ -59,7 +60,7 @@ function ComparisonTable({ table }: { table: PageTable }) {
             <tr key={r.cells[0]}>
               {r.cells.map((cell, j) => (
                 <td key={j} data-label={cols[j]}>
-                  {j === 0 ? <strong>{cell}</strong> : cell}
+                  {j === 0 ? <strong>{cell}</strong> : mdNodes(cell)}
                 </td>
               ))}
             </tr>
@@ -88,7 +89,7 @@ export default function PricingPage({
         <div className="container">
           <header className="hero hero-compact">
             <h1>{content.h1}</h1>
-            <p className="hero-lede">{content.heroText}</p>
+            <p className="hero-lede">{mdNodes(content.heroText)}</p>
             <div className="hero-ctas">
               {content.ctas.map((c, i) =>
                 c.action === "coming-soon" || (c.action === "checkout" && !config.publicSalesAllowed) ? (
@@ -113,7 +114,7 @@ export default function PricingPage({
                 <section key={sec.id} id={sec.id} className="section section-band">
                   <div className="section-head">
                     <h2 className="section-h2">{sec.title}</h2>
-                    {sec.body ? <p className="section-lede">{sec.body}</p> : null}
+                    {sec.body ? <p className="section-lede">{mdNodes(sec.body)}</p> : null}
                   </div>
                   <ComparisonTable table={sec.table} />
                 </section>
@@ -124,7 +125,7 @@ export default function PricingPage({
                 <section key={sec.id} className="section" id="plans">
                   <div className="section-head">
                     <h2 className="section-h2">{sec.title}</h2>
-                    {sec.body ? <p className="section-lede">{sec.body}</p> : null}
+                    {sec.body ? <p className="section-lede">{mdNodes(sec.body)}</p> : null}
                   </div>
                   <div className="price-cards">
                     {sec.items.map((it) => (
@@ -138,13 +139,13 @@ export default function PricingPage({
               <section key={sec.id} id={sec.id} className="section">
                 <div className="section-head">
                   <h2 className="section-h2">{sec.title}</h2>
-                  {sec.body ? <p className="section-lede">{sec.body}</p> : null}
+                  {sec.body ? <p className="section-lede">{mdNodes(sec.body)}</p> : null}
                 </div>
                 <div className="faq-list">
                   {(content.faq ?? []).map((f) => (
                     <details className="faq" key={f.question}>
                       <summary>{f.question}</summary>
-                      <p>{f.answer}</p>
+                      <p>{mdNodes(f.answer)}</p>
                     </details>
                   ))}
                 </div>
