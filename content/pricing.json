@@ -10,12 +10,10 @@
       "primary": true
     },
     {
-      "label": "Get Pro — $3/month",
+      "label": "Pro is coming soon — not on sale yet",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "action": "coming-soon"
     }
   ],
   "sections": [
@@ -41,6 +39,7 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "",
           "Free",
           "Pro"
         ],
@@ -48,7 +47,8 @@
           {
             "cells": [
               "Monthly price",
-              "$0"
+              "$0",
+              "$3"
             ],
             "status": "working",
             "recordKey": "row-price",
@@ -57,7 +57,8 @@
           {
             "cells": [
               "Render quality",
-              "MP3 192 kbps"
+              "MP3 192 kbps",
+              "MP3 320 kbps or WAV"
             ],
             "status": "working",
             "recordKey": "row-quality",
@@ -66,7 +67,8 @@
           {
             "cells": [
               "Batch size",
-              "1 file at a time"
+              "1 file at a time",
+              "Up to 10 files"
             ],
             "status": "working",
             "recordKey": "row-batch",
@@ -75,7 +77,8 @@
           {
             "cells": [
               "Maximum file size",
-              "Standard browser limits"
+              "50 MB",
+              "200 MB"
             ],
             "status": "working",
             "recordKey": "row-size",
@@ -84,7 +87,8 @@
           {
             "cells": [
               "Monthly render counter",
-              "None — single files run in your browser"
+              "20 exports, counted in your browser",
+              "100 exports"
             ],
             "status": "working",
             "recordKey": "row-renders",

@@ -1,0 +1,26 @@
+{
+  "currency": "USD",
+  "updated": "2026-11-29",
+  "tiers": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyPrice": 0,
+      "exportsPerMonth": 20,
+      "maxFileMb": 50,
+      "batchSize": 1,
+      "formats": ["mp3-192"],
+      "savePresets": false
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "monthlyPrice": 3,
+      "exportsPerMonth": 100,
+      "maxFileMb": 200,
+      "batchSize": 10,
+      "formats": ["mp3-192", "mp3-320", "wav-16", "wav-24"],
+      "savePresets": true
+    }
+  ]
+}

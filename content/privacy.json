@@ -1,49 +1,45 @@
 {
   "title": "Privacy Policy — Slowed and Reverb",
-  "description": "Your audio never leaves your browser. What this site stores, what payment processing sees, and how to ask for deletion.",
+  "description": "Privacy Policy for Slowed and Reverb: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "Slowed and Reverb works locally: your audio is decoded and rendered in your own browser, and no byte of it is uploaded to a server. This page covers the small amount of data the site itself does handle.",
+  "heroText": "This page states the privacy policy for Slowed and Reverb. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Your audio",
-      "body": "Files stay on your device.",
-      "items": [
-        {
-          "title": "No uploads",
-          "body": "MP3, WAV, OGG, M4A and FLAC files are decoded with your browser's own audio engine. Processing, preview and export all happen on your device; we never receive a copy of your track or the rendered result."
-        }
-      ]
+      "id": "data-categories-aggregate-only-no-uploads",
+      "title": "Data Categories (Aggregate Only, No Uploads)",
+      "body": "This site processes the following categories of data: usage (source: browser; purpose: aggregate cookieless page/interaction counts, no identifiers; retention: provider default short window; processor: first party; legal basis: legitimate interest); none (source: browser; purpose: audio files are processed entirely client-side and never leave the visitor's device; retention: not_applicable; processor: first party; legal basis: not_applicable); log (source: contact email; purpose: answering visitor messages; retention: until resolved; processor: first party; legal basis: legitimate interest). No personal data beyond what is listed here is collected."
     },
     {
-      "id": "data",
-      "title": "What we do keep",
-      "body": "Two small things.",
-      "items": [
-        {
-          "title": "Contact messages",
-          "body": "Messages sent through the contact form are kept so they can be answered, and deleted on request."
-        },
-        {
-          "title": "Payment data",
-          "body": "Pro subscriptions are processed by Stripe. The site never sees or stores your card number; Stripe holds the payment record needed for billing."
-        }
-      ]
+      "id": "no-cookies-statement",
+      "title": "No Cookies Statement",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "requests",
-      "title": "Deletion requests",
-      "body": "Write through the contact form with the email your message or payment is tied to, and it is removed."
+      "id": "processors-first-party",
+      "title": "Processors: First Party",
+      "body": "Who processes this data: first party handles usage, none, log. No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: usage: provider default short window; none: not_applicable; log: until resolved. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact-email",
+      "title": "Rights/Contact Email",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-11-29"
   }
 }

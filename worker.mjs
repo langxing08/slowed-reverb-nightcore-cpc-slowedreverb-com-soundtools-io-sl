@@ -110,10 +110,54 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The site's own /api routes: Google sign-in, Waffo checkout/webhook, the
+// contact form and the platform's event sink — handled before the asset
+// layer, which serves no routes of its own.
+import { handleAuth } from "./backend/auth.mjs";
+import { handlePay } from "./backend/pay.mjs";
+import { handleSiteApi } from "./backend/site.mjs";
+import { json } from "./backend/util.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    const url = new URL(request.url);
+    // Production answers its workers.dev address with a 301 to the site's
+    // own origin, so connecting a domain later moves visitors and ranking
+    // with it. The preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      try {
+        const siteHost = new URL(env.NEXT_PUBLIC_SITE_URL).hostname.toLowerCase();
+        const host = url.hostname.toLowerCase();
+        if (siteHost !== host && (host === "workers.dev" || host.endsWith(".workers.dev"))) {
+          return new Response(null, { status: 301, headers: { Location: new URL(url.pathname + url.search, env.NEXT_PUBLIC_SITE_URL).toString(), "Cache-Control": "public, max-age=3600" } });
+        }
+      } catch {}
+    }
+    if (url.pathname.startsWith("/api/")) {
+      let api;
+      try {
+        if (url.pathname.startsWith("/api/auth/")) api = await handleAuth(request, env, url);
+        else if (url.pathname.startsWith("/api/pay/")) api = await handlePay(request, env, url);
+        else if (url.pathname.startsWith("/api/_site/")) api = await handleSiteApi(request, env, url);
+        else api = json({ error: "not_found" }, 404);
+      } catch (error) {
+        console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);
+        api = json({ error: "server_error" }, 500);
+      }
+      // A preview keeps every route out of search too, same as its pages.
+      if (env.SHIPSITE_ENVIRONMENT === "preview") {
+        const noindexHeaders = new Headers(api.headers);
+        noindexHeaders.set("X-Robots-Tag", "noindex, nofollow");
+        api = new Response(api.body, { status: api.status, headers: noindexHeaders });
+      }
+      return api;
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -127,6 +171,8 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // A preview never answers search engines — every page, no exceptions.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

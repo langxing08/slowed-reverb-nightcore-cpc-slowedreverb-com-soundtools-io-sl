@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-11-29 · QA tool-sample probe contract: terminal state = capability panel's data-state, exactly success/error; result text = first [data-tool-output] (success) or [data-tool-error]/[role=alert] (error); runAction presses the firs — why: Turns 8–10 spent three rounds on tool-sample failures misread as state bugs; verified against tool-sample-probe.generated.mjs and empirical Playwright tests. (from run_8105134e-f65)
 - 2026-11-29 · 暗色工具站控件边界 #3A4A44 在 surface #182823 上只有 1.6:1，会被 controls:contrast 判阻断；本站统一改用 #6E857C。hover/pressed 需文字或底色明显变化（pill 单改 1px 边被 controls:answer 判发丝线）。 — why: 首页 draft-render 实测两个 controls 阻断项，均为暗色深底上低对比边界与 hover 无答复的通病。 (from run_e816705e-5e2-design)

@@ -95,7 +95,7 @@
               "Sped up",
               "1.2x",
               "1 semitone up",
-              "Low",
+              "None",
               "Neutral"
             ],
             "status": "unconfirmed",
@@ -106,8 +106,8 @@
             "cells": [
               "Nightcore",
               "1.25x",
-              "2 semitones up",
-              "Low",
+              "3 semitones up",
+              "None",
               "Neutral"
             ],
             "status": "unconfirmed",
@@ -229,7 +229,7 @@
     {
       "id": "privacy-note",
       "title": "Your song stays yours",
-      "body": "Everything here is local processing: the audio is decoded, changed and rendered inside your browser, and not one byte of it is sent to a server. There is no queue, no account to make and no copy of your file stored anywhere, which is why the tool needs no sign-up and works even on a slow connection once the page has loaded. The details are in the [privacy policy](/privacy/) and the [terms of service](/terms/), which includes the one thing we ask: use the tool only for audio you have the right to process. If a result looks wrong or a format you need is missing, [write to us](/contact/).",
+      "body": "Everything here is local processing: the audio is decoded, changed and rendered inside your browser, and not one byte of it is sent to a server. There is no account to make and no queue to wait in. The only thing this site keeps is a count of your own exports, and that count lives in your own browser.",
       "items": [
         {
           "title": "Independent and run by its owner",

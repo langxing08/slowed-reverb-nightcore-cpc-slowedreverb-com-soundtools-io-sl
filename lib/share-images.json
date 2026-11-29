@@ -1,1 +1,8 @@
-{}
+{
+  "/images/night-listener.png": {
+    "src": "/images/derived/share/night-listener.bd9dd349.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "bd9dd349c3799c3d86c69174ffa35440e58d29f4c3da7f39381eee2292ac7a4a"
+  }
+}
