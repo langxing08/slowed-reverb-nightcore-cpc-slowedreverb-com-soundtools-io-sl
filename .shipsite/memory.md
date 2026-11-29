@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-11-29 · Maker chose build: On the home tool (/), a first-time visitor can complete the real path end to end in both Chromium and WebKit: load a real MP3 (e.g. 5.4 MB / 224 s) with no erro — why: QA run run_8105134e-f65-infra-qa blocked on 11 findings, all in the built pages of SrvTool.tsx and none upstream: the pricing contract already sells "Files up to 200 MB" and "Save your presets" on Pro, so the defect is that the code never d (from run_8105134e-f65-infra-qa)
 - 2026-11-29 · Slowed and Reverb 首屏工具的布局决定：手机端 lede/tagline 移到工具卡下方、文件载入前滑杆与格式选择器收进「More options」，保证 390px 首动作在上半屏、主按钮在首屏内；桌面端压缩工具卡（上传区 20px 内边距、波形 72px、滑杆行距 10px）使闭环含主按钮在 1440x900 内。 — why: draft-render 实测手机首动作 485px、主按钮 1515px、桌面按钮 905px 出屏，均判 tool-states 阻断。 (from run_e816705e-5e2-design)
 
 ## Open issues

@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PRESET,
-  FREE_MAX_FILE_BYTES,
   LiveGraph,
+  maxFileBytes,
   PRESET_VALUES,
   SLIDER_RANGES,
   computePeaks,
@@ -23,6 +23,7 @@ import {
   type SrvValues,
 } from "@/lib/audio/engine";
 import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/analytics";
 
 // The studio: one bounded card carrying all three tool specs (srv-load,
 // srv-remix, srv-export) as one instrument. Every visitor-facing word comes
@@ -43,6 +44,26 @@ function tpl(t: string, vars: Record<string, string>): string {
   return t.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? "");
 }
 
+// Pro gates (the plan's numbers): free caps files at 50 MB, Pro at 200 MB —
+// maxFileBytes(pro) picks the active one; Pro also unlocks saving presets.
+const FMT_PRO: Record<ExportFormat, boolean> = {
+  "mp3-192": false,
+  "wav-16": false,
+  "wav-24": true,
+  "mp3-320": true,
+};
+
+type SavedPreset = { id: string; name: string; values: SrvValues };
+
+const SAVED_PRESETS_KEY = "srv:saved-presets";
+
+// Real visitor example: "Carefree" by Kevin MacLeod (incompetech.com),
+// licensed CC BY 4.0 — commercial use and adaptation allowed; credited inline.
+const EXAMPLE_URL = "/audio/srv-example-carefree.mp3";
+const EXAMPLE_FILE_NAME = "carefree-kevin-macleod.mp3";
+const EXAMPLE_SRC_URL = "https://incompetech.com/music/royalty-free/";
+const EXAMPLE_LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/";
+
 export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?: boolean }) {
   const [loadState, setLoadState] = useState<LoadState>("empty");
   const [loadError, setLoadError] = useState<LoadError>(null);
@@ -54,6 +75,10 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   const [decodeMs, setDecodeMs] = useState<number | null>(null);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [peaks, setPeaks] = useState<Float32Array | null>(null);
+  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>([]);
+  const [saveName, setSaveName] = useState("");
+  const [exampleBusy, setExampleBusy] = useState(false);
+  const [nowTs, setNowTs] = useState(0);
 
   const [values, setValues] = useState<SrvValues>({ ...PRESET_VALUES[DEFAULT_PRESET] });
   const [preset, setPreset] = useState<PresetId>(DEFAULT_PRESET);
@@ -80,8 +105,24 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   const processStartRef = useRef(0);
   const encodeStartRef = useRef(0);
   const posRef = useRef(0);
+  const remixFileRef = useRef<HTMLInputElement | null>(null);
+  const exportFileRef = useRef<HTMLInputElement | null>(null);
+  const decodeStartRef = useRef(0);
+  const pendingRef = useRef<"export" | "play" | null>(null);
+  const exampleRef = useRef<"load" | "remix" | "export" | null>(null);
+  const valuesRef = useRef(values);
+  const fmtRef = useRef(fmt);
+  const presetRef = useRef(preset);
+  const nameRef = useRef(fileName);
 
   const dur = buffer ? buffer.duration / effectiveRate(values) : 0;
+
+  // Refs mirror the latest render values so a queued action (pressed while a
+  // decode is running) reads what the visitor actually set, not stale state.
+  valuesRef.current = values;
+  fmtRef.current = fmt;
+  presetRef.current = preset;
+  nameRef.current = fileName;
 
   useEffect(() => {
     const g = new LiveGraph();
@@ -96,6 +137,29 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
       liveRef.current = null;
     };
   }, []);
+
+  // Saved presets are a Pro feature: the list persists in localStorage behind
+  // the plan gate (free-first launch renders the save UI only when pro).
+  useEffect(() => {
+    if (!pro) return;
+    try {
+      const raw = window.localStorage.getItem(SAVED_PRESETS_KEY);
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedPresets(parsed as SavedPreset[]);
+      }
+    } catch {
+      // malformed storage — start from an empty list
+    }
+  }, [pro]);
+
+  // Live ticking for the decode seconds and the export stage chips.
+  useEffect(() => {
+    if (!busy && exportState !== "working") return;
+    setNowTs(Date.now());
+    const t = window.setInterval(() => setNowTs(Date.now()), 100);
+    return () => window.clearInterval(t);
+  }, [busy, exportState]);
 
   const invalidateExport = useCallback(() => {
     setDownload((d) => {
@@ -114,13 +178,14 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   const handleFile = useCallback(
     async (file: File) => {
       setLoadError(null);
-      if (file.size > FREE_MAX_FILE_BYTES) {
+      if (file.size > maxFileBytes(pro)) {
         setLoadState("error");
         setLoadError("large");
         return;
       }
       setBusy(true);
       setLoadState("working");
+      decodeStartRef.current = performance.now();
       try {
         const decoded = await decodeAudioFile(file);
         liveRef.current?.setBuffer(decoded.buffer);
@@ -129,6 +194,7 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
         setDecodeMs(decoded.ms);
         setFileName(file.name);
         setFileSize(file.size);
+        nameRef.current = file.name;
         setLoadState("success");
         setNeedFile(false);
         setMoreOpen(true);
@@ -136,7 +202,18 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
         posRef.current = 0;
         setPos(0);
         invalidateExport();
+        // An action pressed while decoding waited for this buffer — run it now.
+        const pending = pendingRef.current;
+        const example = exampleRef.current;
+        pendingRef.current = null;
+        exampleRef.current = null;
+        if (pending === "export") void startExport(decoded.buffer);
+        else if (pending === "play") startPreview();
+        else if (example === "remix") startPreview();
+        else if (example === "export") void startExport(decoded.buffer);
       } catch {
+        pendingRef.current = null;
+        exampleRef.current = null;
         setLoadState("error");
         setLoadError("decode");
         setBuffer(null);
@@ -145,8 +222,30 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
         setBusy(false);
       }
     },
-    [invalidateExport],
+    [invalidateExport, pro],
   );
+
+  // Real credited example (P18): fetches the bundled CC BY track and runs it
+  // through the same pipeline as a visitor's own file.
+  const loadExample = (section: "load" | "remix" | "export") => {
+    if (busy || exampleBusy) return;
+    setNeedFile(false);
+    setExampleBusy(true);
+    exampleRef.current = section;
+    pendingRef.current = null;
+    fetch(EXAMPLE_URL)
+      .then((r) => {
+        if (!r.ok) throw new Error(`example fetch ${r.status}`);
+        return r.blob();
+      })
+      .then((b) => handleFile(new File([b], EXAMPLE_FILE_NAME, { type: "audio/mpeg" })))
+      .catch(() => {
+        exampleRef.current = null;
+        setLoadState("error");
+        setLoadError("decode");
+      })
+      .finally(() => setExampleBusy(false));
+  };
 
   const clearFile = useCallback(() => {
     liveRef.current?.setBuffer(null);
@@ -163,7 +262,11 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
     posRef.current = 0;
     setPos(0);
     invalidateExport();
+    pendingRef.current = null;
+    exampleRef.current = null;
     if (fileInputRef.current) fileInputRef.current.value = "";
+    if (remixFileRef.current) remixFileRef.current.value = "";
+    if (exportFileRef.current) exportFileRef.current.value = "";
   }, [invalidateExport]);
 
   const applyPreset = (id: PresetId) => {
@@ -193,8 +296,54 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
     if (exportState === "done") invalidateExport();
   };
 
+  const persistSaved = (list: SavedPreset[]) => {
+    try {
+      window.localStorage.setItem(SAVED_PRESETS_KEY, JSON.stringify(list));
+    } catch {
+      // storage blocked — the list stays in memory for this visit
+    }
+  };
+
+  const saveCurrentPreset = () => {
+    const name = saveName.trim();
+    if (!name) return;
+    const entry: SavedPreset = { id: `saved-${Date.now().toString(36)}`, name, values: { ...values } };
+    const next = [...savedPresets.filter((p) => p.name !== name), entry].slice(-12);
+    setSavedPresets(next);
+    persistSaved(next);
+    setSaveName("");
+  };
+
+  const applySaved = (p: SavedPreset) => {
+    const v: SrvValues = { ...p.values };
+    setValues(v);
+    setPreset("custom");
+    liveRef.current?.setValues(v);
+    if (exportState === "done") invalidateExport();
+  };
+
+  const deleteSaved = (id: string) => {
+    const next = savedPresets.filter((p) => p.id !== id);
+    setSavedPresets(next);
+    persistSaved(next);
+  };
+
+  const startPreview = () => {
+    const g = liveRef.current;
+    if (!g) return;
+    const from = posRef.current >= dur - 0.05 ? 0 : posRef.current;
+    g.play(from);
+    setPreview("playing");
+  };
+
   const togglePlay = () => {
     const g = liveRef.current;
+    // While a file is decoding, wait for it instead of erroring (the visitor
+    // already chose a file — the press plays the moment it is ready).
+    if (busy) {
+      pendingRef.current = pendingRef.current === "play" ? null : "play";
+      return;
+    }
     if (!g || !buffer) {
       setNeedFile(true);
       chooseRef.current?.focus();
@@ -206,9 +355,7 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
       setPos(g.position());
       setPreview("paused");
     } else {
-      const from = posRef.current >= dur - 0.05 ? 0 : posRef.current;
-      g.play(from);
-      setPreview("playing");
+      startPreview();
     }
   };
 
@@ -285,22 +432,17 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   // ---- export ----
 
   const isMp3 = fmt === "mp3-192" || fmt === "mp3-320";
-  const fmtPro: Record<ExportFormat, boolean> = {
-    "mp3-192": false,
-    "wav-16": false,
-    "wav-24": true,
-    "mp3-320": true,
-  };
   const fmtLabel: Record<ExportFormat, string> = {
     "mp3-192": s.fmtMp3192,
     "wav-16": s.fmtWav16,
     "wav-24": s.fmtWav24,
     "mp3-320": s.fmtMp3320,
   };
-  const proLocked = fmtPro[fmt] && !pro;
+  const proLocked = FMT_PRO[fmt] && !pro;
 
   const triggerDownload = () => {
     if (!download) return;
+    trackEvent("export", { format: fmtRef.current, bytes: download.bytes });
     const a = document.createElement("a");
     a.href = download.url;
     a.download = download.name;
@@ -310,6 +452,12 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   };
 
   const primaryClick = () => {
+    // A press while a chosen file is still decoding waits for it (B-fix: the
+    // run's file registers, decodes, then the queued export runs).
+    if (busy) {
+      pendingRef.current = "export";
+      return;
+    }
     if (!buffer) {
       setNeedFile(true);
       chooseRef.current?.focus();
@@ -327,9 +475,11 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
     void startExport();
   };
 
-  async function startExport() {
-    const g = liveRef.current;
-    if (!buffer || proLocked) return;
+  async function startExport(buf?: AudioBuffer) {
+    const b = buf ?? buffer;
+    const curFmt = fmtRef.current;
+    if (!b) return;
+    if (FMT_PRO[curFmt] && !pro) return;
     abortRef.current = false;
     setRenderFrac(0);
     setEncodeFrac(0);
@@ -341,8 +491,9 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
     processStartRef.current = performance.now();
     encodeStartRef.current = 0;
     setExportState("working");
+    trackEvent("task_start", { format: curFmt });
     try {
-      const outcome = await exportTrack(buffer, values, fmt, {
+      const outcome = await exportTrack(b, valuesRef.current, curFmt, {
         onProcess: (f) => {
           setRenderFrac(f);
           if (f >= 1) setProcessMs(performance.now() - processStartRef.current);
@@ -359,20 +510,21 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
         aborted: () => abortRef.current,
       });
       const base =
-        fileName
+        nameRef.current
           .replace(/\.[^.]+$/, "")
           .replace(/[^a-z0-9-_ ]/gi, "")
           .trim()
           .replace(/\s+/g, "-")
           .toLowerCase() || "track";
-      const clock = formatClock(buffer.duration / effectiveRate(values));
+      const clock = formatClock(b.duration / effectiveRate(valuesRef.current));
       setDownload({
         url: URL.createObjectURL(outcome.blob),
-        name: `${base}-${preset === "custom" ? "custom" : preset}.${outcome.ext}`,
+        name: `${base}-${presetRef.current === "custom" ? "custom" : presetRef.current}.${outcome.ext}`,
         bytes: outcome.bytes,
         clock,
       });
       setExportState("done");
+      trackEvent("task_complete", { format: curFmt, seconds: clock });
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setExportState("idle");
@@ -427,11 +579,17 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   const waveMax = Math.max(1, Math.round(dur));
   const clockText = tpl(s.clockOf, { pos: formatClock(pos), dur: formatClock(dur) });
 
+  const capMb = String(Math.round(maxFileBytes(pro) / (1024 * 1024)));
   const fmtOptions: ExportFormat[] = ["mp3-192", "wav-16", "wav-24", "mp3-320"];
 
   return (
-    <section className="srv" data-instrument id="tool" aria-label={s.toolRegionLabel}>
-      <div data-capability="srv-load" data-operation="tool-spec" data-state={needFile && !buffer ? "error" : loadState}>
+    <section className="srv" id="tool" aria-label={s.toolRegionLabel}>
+      <div
+        data-capability="srv-load"
+        data-instrument
+        data-operation="tool-spec"
+        data-state={busy ? "working" : needFile && !buffer && !loadError ? "error" : loadState}
+      >
         <label
           htmlFor="srv-file-input"
           className={buffer ? "srv-file" : "srv-drop"}
@@ -509,7 +667,7 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
                 />
               </svg>
               <span className="srv-drop-title">{s.dropTitle}</span>
-              <span className="srv-drop-hint">{s.dropHint}</span>
+              <span className="srv-drop-hint">{tpl(s.dropHint, { mb: capMb })}</span>
               <span className="srv-drop-row">
                 <span className="srv-drop-or">{s.dropOr}</span>
                 <button
@@ -539,16 +697,65 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
         {busy ? (
           <p className="srv-loading" role="status">
             {s.decoding} {s.decodingHint}
+            <span className="srv-loading-time" aria-hidden="true" data-decode-seconds>
+              {" · "}
+              {((nowTs - decodeStartRef.current) / 1000).toFixed(1)}
+              {s.secondsTag}
+            </span>
           </p>
         ) : null}
         {loadError ? (
           <p className="srv-error" role="alert">
-            {loadError === "large" ? s.errorTooLarge : `${s.errorDecodeTitle} — ${s.errorDecodeBody}`}
+            {loadError === "large" ? tpl(s.errorTooLarge, { mb: capMb }) : `${s.errorDecodeTitle} — ${s.errorDecodeBody}`}
           </p>
         ) : null}
+        <div className="srv-example">
+          <button
+            type="button"
+            className="srv-example-btn"
+            data-shipsite-example
+            onClick={() => loadExample("load")}
+          >
+            {exampleBusy ? s.exampleLoading : s.exampleTry}
+          </button>
+          <p className="srv-credit" data-shipsite-example-credit>
+            {s.exampleCreditLoad}{" "}
+            <a href={EXAMPLE_SRC_URL} target="_blank" rel="noreferrer">
+              {s.exampleTrack}
+            </a>
+            {" — by "}
+            {s.exampleArtist} ·{" "}
+            <a href={EXAMPLE_LICENCE_URL} target="_blank" rel="noreferrer">
+              {s.exampleLicence}
+            </a>
+          </p>
+        </div>
       </div>
 
-      <div className="srv-remix" data-capability="srv-remix" data-operation="tool-spec" data-state={buffer ? "success" : "idle"}>
+      <div className="srv-remix" data-capability="srv-remix" data-instrument data-operation="tool-spec" data-state={buffer ? "success" : "idle"}>
+        <div className="srv-mini">
+          <input
+            ref={remixFileRef}
+            className="srv-file-input"
+            id="srv-file-remix"
+            type="file"
+            data-tool-input="audio-file"
+            accept=".mp3,.wav,.ogg,.oga,.m4a,.mp4,.flac,audio/*"
+            aria-label={s.fileInputAria}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleFile(f);
+              const input = e.target;
+              setTimeout(() => {
+                input.value = "";
+              }, 0);
+            }}
+          />
+          <button type="button" className="srv-textlink" onClick={() => remixFileRef.current?.click()}>
+            {buffer ? s.replaceFile : s.dropButton}
+          </button>
+          <span className="srv-mini-name">{buffer ? `${fileName} · ${formatBytes(fileSize)}` : ""}</span>
+        </div>
         <div className="srv-transport" data-transport data-state={preview}>
           <button
             type="button"
@@ -601,6 +808,63 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
           </div>
         </div>
         <div className="srv-controls">
+          <div className="srv-chiprow" role="group" aria-label={s.presetChipAria}>
+            <button type="button" className="srv-chipbtn" data-preset-chip="slowed-reverb" aria-pressed={preset === "slowed-reverb"} onClick={() => applyPreset("slowed-reverb")}>
+              {s.presetSlowed}
+            </button>
+            <button type="button" className="srv-chipbtn" data-preset-chip="nightcore" aria-pressed={preset === "nightcore"} onClick={() => applyPreset("nightcore")}>
+              {s.presetNightcore}
+            </button>
+            <button type="button" className="srv-chipbtn" data-preset-chip="sped-up" aria-pressed={preset === "sped-up"} onClick={() => applyPreset("sped-up")}>
+              {s.presetSpedUp}
+            </button>
+            <button type="button" className="srv-chipbtn" data-preset-chip="daycore" aria-pressed={preset === "daycore"} onClick={() => applyPreset("daycore")}>
+              {s.presetDaycore}
+            </button>
+            <button type="button" className="srv-chipbtn" data-preset-chip="bass-boost" aria-pressed={preset === "bass-boost"} onClick={() => applyPreset("bass-boost")}>
+              {s.presetBassBoost}
+            </button>
+          </div>
+          {pro ? (
+            <div className="srv-save">
+              <div className="srv-save-row">
+                <label className="srv-label" htmlFor="srv-save-name">
+                  {s.savePresetLabel}
+                </label>
+                <input
+                  id="srv-save-name"
+                  className="srv-save-input"
+                  type="text"
+                  value={saveName}
+                  maxLength={40}
+                  placeholder={s.savePresetPlaceholder}
+                  onChange={(e) => setSaveName(e.target.value)}
+                />
+                <button type="button" className="srv-choose" onClick={saveCurrentPreset} disabled={!saveName.trim()}>
+                  {s.savePreset}
+                </button>
+              </div>
+              {savedPresets.length > 0 ? (
+                <div className="srv-chiprow" role="group" aria-label={s.savedPresetsLabel}>
+                  {savedPresets.map((p) => (
+                    <span key={p.id} className="srv-saved">
+                      <button type="button" className="srv-chipbtn" data-saved-preset={p.id} onClick={() => applySaved(p)}>
+                        {p.name}
+                      </button>
+                      <button
+                        type="button"
+                        className="srv-saved-del"
+                        aria-label={tpl(s.deletePresetAria, { name: p.name })}
+                        onClick={() => deleteSaved(p.id)}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           <div className="srv-row">
             <label className="srv-label" htmlFor="srv-preset">
               {s.presetLabel}
@@ -693,9 +957,48 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
             </div>
           </div>
         </div>
+        <div className="srv-example">
+          <button type="button" className="srv-example-btn" data-shipsite-example onClick={() => loadExample("remix")}>
+            {exampleBusy ? s.exampleLoading : s.exampleListen}
+          </button>
+          <p className="srv-credit" data-shipsite-example-credit>
+            {s.exampleCreditRemix}{" "}
+            <a href={EXAMPLE_SRC_URL} target="_blank" rel="noreferrer">
+              {s.exampleTrack}
+            </a>
+            {" — by "}
+            {s.exampleArtist} ·{" "}
+            <a href={EXAMPLE_LICENCE_URL} target="_blank" rel="noreferrer">
+              {s.exampleLicence}
+            </a>
+          </p>
+        </div>
       </div>
 
-      <div className="srv-export" data-capability="srv-export" data-operation="tool-spec" data-state={exportRootState}>
+      <div className="srv-export" data-capability="srv-export" data-instrument data-operation="tool-spec" data-state={exportRootState}>
+        <div className="srv-mini">
+          <input
+            ref={exportFileRef}
+            className="srv-file-input"
+            id="srv-file-export"
+            type="file"
+            data-tool-input="audio-file"
+            accept=".mp3,.wav,.ogg,.oga,.m4a,.mp4,.flac,audio/*"
+            aria-label={s.fileInputAria}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleFile(f);
+              const input = e.target;
+              setTimeout(() => {
+                input.value = "";
+              }, 0);
+            }}
+          />
+          <button type="button" className="srv-textlink" onClick={() => exportFileRef.current?.click()}>
+            {buffer ? s.replaceFile : s.dropButton}
+          </button>
+          <span className="srv-mini-name">{buffer ? `${fileName} · ${formatBytes(fileSize)}` : ""}</span>
+        </div>
         <div className="srv-export-row">
           <>
                 <label className="srv-label" htmlFor="srv-fmt">
@@ -715,7 +1018,7 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
             {fmtOptions.map((f) => (
               <option key={f} value={f}>
                 {fmtLabel[f]}
-                {fmtPro[f] && !pro ? ` — ${s.fmtProTag}` : ""}
+                {FMT_PRO[f] && !pro ? ` — ${s.fmtProTag}` : ""}
               </option>
             ))}
           </select>
@@ -738,13 +1041,29 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
                 {s.stageDecode}
                 {decodeMs != null ? ` · ${(decodeMs / 1000).toFixed(1)}${s.secondsTag}` : ""}
               </span>
-              <span className="srv-chip" data-done={processMs != null ? "true" : "false"}>
+              <span
+                className="srv-chip"
+                data-done={processMs != null ? "true" : "false"}
+                data-live={exportState === "working" && processMs == null ? "true" : undefined}
+              >
                 {s.stageProcess}
-                {processMs != null ? ` · ${(processMs / 1000).toFixed(1)}${s.secondsTag}` : ""}
+                {processMs != null
+                  ? ` · ${(processMs / 1000).toFixed(1)}${s.secondsTag}`
+                  : exportState === "working"
+                    ? ` · ${((nowTs - processStartRef.current) / 1000).toFixed(1)}${s.secondsTag}`
+                    : ""}
               </span>
-              <span className="srv-chip" data-done={encodeMs != null ? "true" : "false"}>
+              <span
+                className="srv-chip"
+                data-done={encodeMs != null ? "true" : "false"}
+                data-live={exportState === "working" && processMs != null && encodeMs == null && encodeStartRef.current > 0 ? "true" : undefined}
+              >
                 {s.stageEncode}
-                {encodeMs != null ? ` · ${(encodeMs / 1000).toFixed(1)}${s.secondsTag}` : ""}
+                {encodeMs != null
+                  ? ` · ${(encodeMs / 1000).toFixed(1)}${s.secondsTag}`
+                  : encodeStartRef.current > 0
+                    ? ` · ${((nowTs - encodeStartRef.current) / 1000).toFixed(1)}${s.secondsTag}`
+                    : ""}
               </span>
             </div>
             <div className="srv-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctOverall} aria-label={s.progressLabel}>
@@ -755,6 +1074,22 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
             </p>
           </div>
         ) : null}
+        <div className="srv-example">
+          <button type="button" className="srv-example-btn" data-shipsite-example onClick={() => loadExample("export")}>
+            {exampleBusy ? s.exampleLoading : s.exampleRender}
+          </button>
+          <p className="srv-credit" data-shipsite-example-credit>
+            {s.exampleCreditExport}{" "}
+            <a href={EXAMPLE_SRC_URL} target="_blank" rel="noreferrer">
+              {s.exampleTrack}
+            </a>
+            {" — by "}
+            {s.exampleArtist} ·{" "}
+            <a href={EXAMPLE_LICENCE_URL} target="_blank" rel="noreferrer">
+              {s.exampleLicence}
+            </a>
+          </p>
+        </div>
       </div>
 
       <p className="srv-privacy">{s.privacyLine}</p>

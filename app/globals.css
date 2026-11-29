@@ -179,19 +179,92 @@ p, li, figcaption {
   background: #e0a83a;
 }
 
+.nav-toggle {
+  display: none;
+}
+
+.site-nav-drawer {
+  display: none;
+}
+
 @media (max-width: 720px) {
+  .site-header {
+    position: relative;
+  }
+
   .header-left {
     gap: 10px;
   }
 
   .site-nav {
-    order: 3;
-    width: 100%;
-    gap: 0;
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    margin-left: auto;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--type-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-toggle:hover {
+    background: var(--surface);
+  }
+
+  .site-nav-drawer {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    flex-direction: column;
+    padding: 8px 20px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-drawer-link {
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--type-body);
+    font-weight: 600;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-drawer-link:last-child {
+    border-bottom: none;
+  }
+
+  .nav-drawer-link[aria-current="page"] {
+    color: var(--accent);
   }
 
   .header-cta {
-    margin-left: auto;
+    margin-left: 0;
+    padding: 10px 14px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -456,9 +529,9 @@ p, li, figcaption {
 
 .faq-list {
   display: grid;
-  gap: 10px;
-  max-width: 780px;
-  margin-inline: auto;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  align-items: start;
 }
 
 .faq {
@@ -1204,3 +1277,62 @@ p, li, figcaption {
 
 .srv-primary { cursor: pointer; }
 .srv-primary[data-notready] { cursor: pointer; }
+
+/* Preset chips: one tap moves the sliders (beside the full Preset select) */
+.srv-chiprow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.srv-chipbtn {
+  appearance: none; background: var(--surface); color: var(--text);
+  border: 1px solid #6e857c; border-radius: 999px; padding: 8px 14px;
+  min-height: 40px; font: inherit; font-size: var(--type-small); font-weight: 600;
+  cursor: pointer; transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
+}
+.srv-chipbtn:hover { border-color: var(--accent); color: var(--accent); background: rgba(242, 184, 75, 0.08); }
+.srv-chipbtn:active { transform: translateY(1px); }
+.srv-chipbtn[aria-pressed="true"] { background: rgba(242, 184, 75, 0.14); border-color: var(--accent); color: var(--accent); }
+.srv-chipbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Saved presets (Pro): name + save + the stored list */
+.srv-save { display: grid; gap: 8px; }
+.srv-save-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.srv-save-input {
+  flex: 1; min-width: 160px; background: var(--surface-2); color: var(--text);
+  border: 1px solid #6e857c; border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px;
+}
+.srv-save-input::placeholder { color: var(--text-quiet); opacity: 1; }
+.srv-save-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.srv-saved { display: inline-flex; align-items: center; gap: 4px; }
+.srv-saved-del {
+  appearance: none; background: var(--surface); color: var(--text-quiet);
+  border: 1px solid #6e857c; border-radius: 999px; min-width: 32px; min-height: 32px;
+  font: inherit; line-height: 1; cursor: pointer;
+}
+.srv-saved-del:hover { color: var(--bad); border-color: var(--bad); }
+.srv-saved-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Compact file rows in the remix/export sections (same shared engine) */
+.srv-mini { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 28px; }
+.srv-mini-name { color: var(--text-quiet); font-size: var(--type-fine); overflow-wrap: anywhere; }
+
+/* Real example row: credited CC BY track */
+.srv-example { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.srv-example-btn {
+  appearance: none; background: var(--surface-2); color: var(--text);
+  border: 1px solid #6e857c; border-radius: 999px; padding: 10px 16px;
+  min-height: 44px; font: inherit; font-size: var(--type-small); font-weight: 600; cursor: pointer;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+}
+.srv-example-btn:hover { border-color: var(--accent); background: rgba(242, 184, 75, 0.08); }
+.srv-example-btn:active { transform: translateY(1px); }
+.srv-example-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.srv-credit { margin: 0; color: var(--text-quiet); font-size: var(--type-fine); }
+.srv-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Live ticking stage chip while the render runs */
+.srv-chip[data-live] { color: var(--text); border: 1px solid var(--accent-line); }
+.srv-loading-time { font-variant-numeric: tabular-nums; color: var(--text-quiet); }
+
+@media (max-width: 640px) {
+  .srv-chipbtn { padding: 6px 12px; min-height: 36px; font-size: var(--type-fine); }
+  .srv-example { gap: 8px; }
+  .srv-example-btn { min-height: 40px; padding: 8px 14px; }
+}

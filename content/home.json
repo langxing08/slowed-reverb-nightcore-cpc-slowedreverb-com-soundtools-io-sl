@@ -187,7 +187,7 @@
     {
       "id": "free-vs-pro",
       "title": "Free covers the whole job",
-      "body": "Nothing on the free result is held back: every preset, live preview and a real MP3 download. You only meet Pro where the free limit actually stops you: a second file, a bigger file, a WAV export.",
+      "body": "Nothing on the free result is held back: every preset, live preview and a real MP3 download. You only meet Pro where the free limit actually stops you: a second file, a bigger file, a 24-bit WAV export.",
       "items": [
         {
           "title": "Free",
@@ -195,7 +195,7 @@
         },
         {
           "title": "Pro, $3 a month",
-          "body": "For creators working through several songs at once: batches of 10, WAV and 320 kbps MP3 export, files up to 200 MB, 100 exports a month, saved presets."
+          "body": "For creators working through several songs at once: batches of 10, 24-bit WAV and 320 kbps MP3 export, files up to 200 MB, 100 exports a month, saved presets."
         },
         {
           "title": "See the full plan comparison",
@@ -245,7 +245,7 @@
     },
     {
       "question": "What does kbps mean?",
-      "answer": "Kilobits per second: the amount of audio data kept each second when a track is compressed to MP3. A higher figure keeps more detail, and the paid plan adds a lossless WAV export for production work."
+      "answer": "Kilobits per second: the amount of audio data kept each second when a track is compressed to MP3. A higher figure keeps more detail, and the paid plan adds 320 kbps MP3 and 24-bit WAV exports for production work."
     },
     {
       "question": "How long does an export take?",

@@ -28,7 +28,7 @@
         },
         {
           "title": "Pro",
-          "body": "$3 a month. Everything in Free, plus MP3 at 320 kbps or WAV export, batch jobs of up to 10 files, files up to 200 MB, and 100 renders a month. For creators who publish slowed edits regularly."
+          "body": "$3 a month. Everything in Free, plus MP3 at 320 kbps or 24-bit WAV export, batch jobs of up to 10 files, files up to 200 MB, and 100 renders a month. For creators who publish slowed edits regularly."
         }
       ]
     },
@@ -58,7 +58,7 @@
             "cells": [
               "Render quality",
               "MP3 192 kbps",
-              "MP3 320 kbps or WAV"
+              "MP3 320 kbps or WAV 24-bit"
             ],
             "status": "working",
             "recordKey": "row-quality",
@@ -132,7 +132,7 @@
       {
         "@type": "Product",
         "name": "Slowed and Reverb Pro",
-        "description": "Batch slowed + reverb and nightcore rendering with 320 kbps MP3 or WAV export.",
+        "description": "Batch slowed + reverb and nightcore rendering with 320 kbps MP3 or 24-bit WAV export.",
         "offers": {
           "@type": "Offer",
           "price": "3.00",

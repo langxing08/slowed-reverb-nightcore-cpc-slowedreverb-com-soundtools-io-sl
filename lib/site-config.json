@@ -966,13 +966,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1352,5 +1345,12 @@
       ]
     }
   ],
-  "footerNote": "Independent and run by its owner. Not affiliated with any streaming service, label or artist — only process audio you own or have the rights to."
+  "footerNote": "Independent and run by its owner. Not affiliated with any streaming service, label or artist — only process audio you own or have the rights to.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

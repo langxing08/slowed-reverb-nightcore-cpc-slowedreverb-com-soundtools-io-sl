@@ -42,6 +42,11 @@ export const SLIDER_RANGES = {
 } as const;
 
 export const FREE_MAX_FILE_BYTES = 50 * 1024 * 1024;
+// Pro raises the per-file cap (pricing contract: "Files up to 200 MB").
+export const PRO_MAX_FILE_BYTES = 200 * 1024 * 1024;
+export function maxFileBytes(pro: boolean): number {
+  return pro ? PRO_MAX_FILE_BYTES : FREE_MAX_FILE_BYTES;
+}
 
 export type ExportFormat = "mp3-192" | "wav-16" | "wav-24" | "mp3-320";
 

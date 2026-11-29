@@ -7,6 +7,7 @@ export type UiStrings = {
   // Chrome
   skipToContent: string;
   navLabel: string;
+  menuLabel: string;
   openStudio: string;
   // Tool: load (srv-load)
   toolRegionLabel: string;
@@ -32,6 +33,22 @@ export type UiStrings = {
   presetDaycore: string;
   presetBassBoost: string;
   presetCustom: string;
+  presetChipAria: string;
+  exampleTry: string;
+  exampleListen: string;
+  exampleRender: string;
+  exampleLoading: string;
+  exampleTrack: string;
+  exampleArtist: string;
+  exampleLicence: string;
+  exampleCreditLoad: string;
+  exampleCreditRemix: string;
+  exampleCreditExport: string;
+  savePresetLabel: string;
+  savePresetPlaceholder: string;
+  savePreset: string;
+  savedPresetsLabel: string;
+  deletePresetAria: string; // "{name}" token
   reset: string;
   moreOptions: string;
   hideOptions: string;
@@ -100,6 +117,7 @@ export type UiStrings = {
 export const uiStringsEn: UiStrings = {
   skipToContent: "Skip to content",
   navLabel: "Main",
+  menuLabel: "Menu",
   openStudio: "Open the studio",
 
   toolRegionLabel: "Slowed + reverb studio",
@@ -108,7 +126,7 @@ export const uiStringsEn: UiStrings = {
   dropButton: "Choose file",
   replaceFile: "Choose a different file",
   removeFile: "Remove",
-  dropHint: "MP3, WAV, OGG, M4A or FLAC · nothing is uploaded",
+  dropHint: "MP3, WAV, OGG, M4A or FLAC · up to {mb} MB · nothing is uploaded",
   dropAria: "Choose an audio file to slow down or speed up",
   decoding: "Decoding your song…",
   decodingHint: "Reading the file on your device — no upload happens.",
@@ -116,7 +134,7 @@ export const uiStringsEn: UiStrings = {
   fileInputAria: "Choose an audio file",
   errorDecodeTitle: "This file could not be decoded",
   errorDecodeBody: "The browser could not read it as audio. Try an MP3 or WAV copy, or re-export the file and drop it here again.",
-  errorTooLarge: "This file is over the free 50 MB limit. Trim it or save a smaller MP3 copy first.",
+  errorTooLarge: "This file is over the {mb} MB upload limit. Trim it or save a smaller MP3 copy first.",
 
   presetLabel: "Preset",
   presetSlowed: "Slowed + reverb",
@@ -125,6 +143,22 @@ export const uiStringsEn: UiStrings = {
   presetDaycore: "Daycore",
   presetBassBoost: "Bass boost",
   presetCustom: "Custom",
+  presetChipAria: "Preset styles",
+  exampleTry: "Try the example track",
+  exampleListen: "Load example & listen",
+  exampleRender: "Load example & render",
+  exampleLoading: "Loading example…",
+  exampleTrack: "“Carefree”",
+  exampleArtist: "Kevin MacLeod",
+  exampleLicence: "CC BY 4.0",
+  exampleCreditLoad: "Example track:",
+  exampleCreditRemix: "Hear it on:",
+  exampleCreditExport: "Render the example:",
+  savePresetLabel: "Preset name",
+  savePresetPlaceholder: "e.g. Late night drive",
+  savePreset: "Save preset",
+  savedPresetsLabel: "Your presets",
+  deletePresetAria: "Delete preset {name}",
   reset: "Reset",
   moreOptions: "More options",
   hideOptions: "Hide options",
