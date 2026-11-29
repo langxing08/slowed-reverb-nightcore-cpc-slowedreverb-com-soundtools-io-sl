@@ -253,8 +253,7 @@ p, li, figcaption {
   }
 
   .header-cta {
-    margin-left: 0;
-    padding: 10px 14px;
+    display: none;
   }
 
   .brand {
@@ -530,7 +529,7 @@ p, li, figcaption {
 .faq-list {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(500px, 100%), 1fr));
   align-items: start;
 }
 
@@ -714,7 +713,8 @@ p, li, figcaption {
 --------------------------------------------------------------------------- */
 
 .srv {
-  background: var(--surface);
+  background: var(--surface-2);
+  border: 1px solid var(--edge);
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -1255,13 +1255,13 @@ p, li, figcaption {
 .srv-drop-row { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:10px; }
 .srv-drop-or { color: var(--text-quiet); font-size: var(--type-fine); }
 .srv-choose {
-  pointer-events:auto; appearance:none; background:transparent;
-  border:1.5px solid var(--edge); color:var(--text); font-family:inherit;
+  pointer-events:auto; appearance:none; background:var(--accent);
+  border:1.5px solid var(--accent); color:var(--accent-ink); font-family:inherit;
   font-weight:600; font-size:var(--type-small); border-radius:999px; padding:6px 16px;
   min-height:40px; display:inline-flex; align-items:center; cursor:pointer;
 }
-.srv-choose:hover { background:#2e413a; }
-.srv-choose:active { background:#3a4f46; transform:translateY(1px); }
+.srv-choose:hover { background:#EDAF3D; }
+.srv-choose:active { background:#DFA83C; transform:translateY(1px); }
 .srv-choose:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .srv-file .srv-textlink { flex:none; margin-left:10px; min-height:24px; pointer-events:auto; }
 .srv-file .srv-textlink:hover { color:#F6C266; }

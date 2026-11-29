@@ -57,6 +57,46 @@ type SavedPreset = { id: string; name: string; values: SrvValues };
 
 const SAVED_PRESETS_KEY = "srv:saved-presets";
 
+// Free export quota (mon-impl-1 / D16): the pricing contract's 20 exports a
+// month are counted only in this browser — localStorage, reset when the
+// calendar month changes. A render past the cap shows the honest upgrade
+// prompt (quotaDone) instead of silently rendering.
+const FREE_EXPORT_LIMIT = 20;
+const QUOTA_KEY = "srv:free-export-count";
+
+function quotaMonthKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()}`;
+}
+
+function readQuota(): number {
+  try {
+    const raw = window.localStorage.getItem(QUOTA_KEY);
+    if (!raw) return 0;
+    const saved = JSON.parse(raw) as { ym?: string; n?: number };
+    if (saved.ym !== quotaMonthKey()) return 0;
+    return typeof saved.n === "number" && Number.isFinite(saved.n) && saved.n > 0 ? Math.floor(saved.n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeQuota(n: number): void {
+  try {
+    window.localStorage.setItem(QUOTA_KEY, JSON.stringify({ ym: quotaMonthKey(), n }));
+  } catch {
+    // Storage unavailable (private mode): the count lives in state only.
+  }
+}
+
+function quotaResetLabel(): string {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth() + 1, 1).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 // Real visitor example: "Carefree" by Kevin MacLeod (incompetech.com),
 // licensed CC BY 4.0 — commercial use and adaptation allowed; credited inline.
 const EXAMPLE_URL = "/audio/srv-example-carefree.mp3";
@@ -96,6 +136,13 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
   const [processMs, setProcessMs] = useState<number | null>(null);
   const [encodeMs, setEncodeMs] = useState<number | null>(null);
   const [download, setDownload] = useState<{ url: string; name: string; bytes: number; clock: string } | null>(null);
+  const [quotaN, setQuotaN] = useState<number | null>(null);
+  const [quotaBlocked, setQuotaBlocked] = useState(false);
+
+  // The month's count reads from this browser after mount (SSR-safe).
+  useEffect(() => {
+    setQuotaN(readQuota());
+  }, []);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const chooseRef = useRef<HTMLButtonElement | null>(null);
@@ -480,6 +527,14 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
     const curFmt = fmtRef.current;
     if (!b) return;
     if (FMT_PRO[curFmt] && !pro) return;
+    // Free cap: a render past 20 this month shows the upgrade prompt instead
+    // of silently rendering (mon-accept-1). Covers the button and the
+    // queued/example render paths alike.
+    if (!pro && readQuota() >= FREE_EXPORT_LIMIT) {
+      setQuotaN(readQuota());
+      setQuotaBlocked(true);
+      return;
+    }
     abortRef.current = false;
     setRenderFrac(0);
     setEncodeFrac(0);
@@ -525,6 +580,12 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
       });
       setExportState("done");
       trackEvent("task_complete", { format: curFmt, seconds: clock });
+      // Count the month's free exports locally (D16): one per finished render.
+      if (!pro) {
+        const used = readQuota() + 1;
+        writeQuota(used);
+        setQuotaN(used);
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setExportState("idle");
@@ -549,7 +610,7 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
             ? s.renderReadyMp3
             : s.renderReadyWav;
 
-  const exportRootState = proLocked
+  const exportRootState = proLocked || (quotaBlocked && !pro)
     ? "error"
     : exportState === "done"
       ? "success"
@@ -1033,7 +1094,15 @@ export function SrvTool({ strings: s, pro = false }: { strings: UiStrings; pro?:
             {primaryLabel}
           </button>
         </div>
+        {!pro && quotaN != null ? (
+          <p className="srv-quota">
+            {tpl(s.quotaUsed, { n: String(quotaN) })} · {tpl(s.quotaResets, { date: quotaResetLabel() })}
+          </p>
+        ) : null}
         {proLocked ? <p className="srv-pro-note" data-tool-error>{s.proNote}</p> : null}
+        {!proLocked && quotaBlocked && !pro ? (
+          <p className="srv-pro-note" data-tool-error>{s.quotaDone}</p>
+        ) : null}
         {exportState !== "idle" ? (
           <div className="srv-progress" data-export data-state={exportState === "done" ? "done" : exportState === "working" ? "working" : "error"}>
             <div className="srv-chips">

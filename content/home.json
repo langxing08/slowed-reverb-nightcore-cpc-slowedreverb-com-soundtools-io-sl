@@ -194,7 +194,7 @@
           "body": "Single-song processing with every preset, live preview, MP3 192 kbps download, up to 20 exports a month and files up to 50 MB. No sign-up."
         },
         {
-          "title": "Pro, $3 a month",
+          "title": "Pro, coming soon",
           "body": "For creators working through several songs at once: batches of 10, 24-bit WAV and 320 kbps MP3 export, files up to 200 MB, 100 exports a month, saved presets."
         },
         {
@@ -229,7 +229,7 @@
     {
       "id": "privacy-note",
       "title": "Your song stays yours",
-      "body": "Everything here is local processing: the audio is decoded, changed and rendered inside your browser, and not one byte of it is sent to a server. There is no account to make and no queue to wait in. The only thing this site keeps is a count of your own exports, and that count lives in your own browser.",
+      "body": "Everything here is local processing: the audio is decoded, changed and rendered inside your browser, and not one byte of it is sent to a server. There is no account to make and no queue to wait in. Your export count lives in your own browser, and it never leaves your device.",
       "items": [
         {
           "title": "Independent and run by its owner",
