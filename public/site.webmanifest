@@ -1,0 +1,16 @@
+{
+  "name": "Slowed and Reverb",
+  "short_name": "Slowed and Reverb",
+  "description": "Turn any song into a slowed + reverb, nightcore, sped up or daycore version right in your browser. Free, no upload, no sign-up — your file never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f1b18",
+  "theme_color": "#0f1b18",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

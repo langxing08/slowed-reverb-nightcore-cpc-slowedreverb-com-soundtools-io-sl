@@ -1,0 +1,56 @@
+{
+  "title": "Contact Slowed and Reverb",
+  "description": "Reach the people behind Slowed and Reverb: a result that looks wrong, a missing preset, a Pro billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "This site is run by one person, so every message is read by the same one. Use the form below — a reply usually comes within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message reach us here.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the input file's format and length, the preset or values you set (speed, pitch change, reverb, bass), and what you expected to hear instead."
+        },
+        {
+          "title": "A missing feature or preset",
+          "body": "Name the effect and describe the sound you want. Requests shape what gets built next; nightcore and daycore presets both began as visitor requests."
+        },
+        {
+          "title": "A Pro or billing question",
+          "body": "Include the email you paid with and the date of the charge, so your subscription can be found quickly."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email it is tied to. Audio you load is never uploaded, so there is nothing of yours to delete on our side."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "Two things are outside this site's reach.",
+      "items": [
+        {
+          "title": "Copyright disputes",
+          "body": "The tool processes only audio you have the right to use. We cannot settle rights questions or restore a track someone else claims."
+        },
+        {
+          "title": "Protected files",
+          "body": "We cannot bypass DRM or any access control on an audio file, and cannot recover a file you lost locally."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}

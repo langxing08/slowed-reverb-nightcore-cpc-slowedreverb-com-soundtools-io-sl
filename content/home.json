@@ -1,0 +1,282 @@
+{
+  "title": "Free Slowed and Reverb Maker Online – No Upload",
+  "description": "Make a slowed and reverb, sped up, nightcore or bass boost version of any song in your browser. Nothing is uploaded, no sign-up, free MP3 download.",
+  "h1": "Free Slowed and Reverb Maker",
+  "heroText": "Drop in a song and get your slowed and reverb version in about a minute. This tool changes the speed, pitch, reverb effect and bass boost of any MP3, WAV, OGG, M4A or FLAC file right in your browser, with nothing uploaded, and hands you a finished MP3 to download. No account, no upload wait, and the core tool is free.",
+  "ctas": [
+    {
+      "label": "Make my slowed + reverb version",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What slowed and reverb actually is",
+      "body": "A slowed and reverb song is the original track played a little slower, with a reverb effect laid over it so every word rings out a beat longer. Slowing also drops the pitch, which is why the vocals sound deeper and warmer than the version you know. The style took off in short-form video, where a familiar song slowed down feels like a different, more emotional track, and that is exactly why creators keep making their own instead of settling for someone else's edit. The same move in reverse gives you sped up and nightcore versions: faster, brighter, often better fitted to a short clip's length."
+    },
+    {
+      "id": "presets",
+      "title": "Five presets, one click each",
+      "body": "Pick the style you came for, then fine-tune it while you listen.",
+      "items": [
+        {
+          "title": "Slowed + reverb",
+          "body": "The classic late-night sound: the track slows down and a reverb effect spreads the vocals and the tail of each note."
+        },
+        {
+          "title": "Sped up",
+          "body": "The opposite move: the song plays faster and brighter, the version short-form video keeps reaching for."
+        },
+        {
+          "title": "Nightcore",
+          "body": "Speed and pitch go up together, so the voice stays natural while the whole track lifts."
+        },
+        {
+          "title": "Daycore",
+          "body": "Speed and pitch come down together for a soft, dreamy read of the original."
+        },
+        {
+          "title": "Bass boost",
+          "body": "Push the low end of the mix, on its own or together with any other preset."
+        },
+        {
+          "title": "Custom values",
+          "body": "Set your own speed, pitch, reverb and bass numbers instead of a preset, and hear every change as you make it."
+        }
+      ]
+    },
+    {
+      "id": "starting-values",
+      "title": "Starting points that work",
+      "body": "Presets are tuned from edits people actually publish. Start here, listen, then move one number at a time: small changes are easier to judge than big ones.",
+      "table": {
+        "caption": "Typical settings for each style",
+        "columns": [
+          "Style",
+          "Speed",
+          "Pitch",
+          "Reverb",
+          "Bass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slowed + reverb",
+              "0.8x",
+              "2 semitones down",
+              "Medium, wide",
+              "Slight lift"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "slowed-reverb",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          },
+          {
+            "cells": [
+              "Deep slow",
+              "0.7x",
+              "3 semitones down",
+              "High",
+              "Slight lift"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "deep-slow",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          },
+          {
+            "cells": [
+              "Sped up",
+              "1.2x",
+              "1 semitone up",
+              "Low",
+              "Neutral"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "sped-up",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          },
+          {
+            "cells": [
+              "Nightcore",
+              "1.25x",
+              "2 semitones up",
+              "Low",
+              "Neutral"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "nightcore",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          },
+          {
+            "cells": [
+              "Daycore",
+              "0.85x",
+              "2 semitones down",
+              "Medium",
+              "Neutral"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "daycore",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          },
+          {
+            "cells": [
+              "Bass boost",
+              "1.0x",
+              "No change",
+              "No change",
+              "Strong lift"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "bass-boost",
+            "observedAt": "2026-11-29T14:17:34.408Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-29T14:17:34.408Z"
+      }
+    },
+    {
+      "id": "tuning-tips",
+      "title": "Getting the edit to sit right",
+      "body": "Two or three passes beat one big adjustment. These are the habits behind edits that sound finished rather than filtered.",
+      "items": [
+        {
+          "title": "Slow before you add reverb",
+          "body": "Judge the speed first. Once reverb is on, a track that is too slow starts to sound muddy instead of dreamy."
+        },
+        {
+          "title": "Keep reverb under half",
+          "body": "Around a third of the mix as reverb keeps the vocals clear. Past half, words smear into each other and the edit stops being listenable on phone speakers."
+        },
+        {
+          "title": "Match the video, not your taste",
+          "body": "If the edit backs a clip, cut the clip's length first and pick a speed that fills it. A sped up version at 1.2x turns a 40-second hook into a 33-second one."
+        },
+        {
+          "title": "Check on small speakers",
+          "body": "Bass boost that sounds huge on headphones can drown everything on a phone. Play the preview back on the device your audience will use before you export."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, and every one of them happens on your device.",
+      "steps": [
+        {
+          "title": "Add your song",
+          "body": "Pick a file from your device. The tool decodes it locally and shows its waveform, so you can see what you are working with before you touch a single setting."
+        },
+        {
+          "title": "Pick a preset and listen",
+          "body": "Slowed + reverb, sped up, nightcore, daycore or bass boost applies instantly, and you hear the result in a live preview before you commit. Adjust the numbers until it sounds right to you."
+        },
+        {
+          "title": "Download the MP3",
+          "body": "The finished track renders offline on your device and saves as an MP3 at 192 kbps: a clean mp3 export you can drop straight into your editor or phone. Your original file stays untouched."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-pro",
+      "title": "Free covers the whole job",
+      "body": "Nothing on the free result is held back: every preset, live preview and a real MP3 download. You only meet Pro where the free limit actually stops you: a second file, a bigger file, a WAV export.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Single-song processing with every preset, live preview, MP3 192 kbps download, up to 20 exports a month and files up to 50 MB. No sign-up."
+        },
+        {
+          "title": "Pro, $3 a month",
+          "body": "For creators working through several songs at once: batches of 10, WAV and 320 kbps MP3 export, files up to 200 MB, 100 exports a month, saved presets."
+        },
+        {
+          "title": "See the full plan comparison",
+          "body": "Every limit and price sits on one page. [Read the pricing](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something sounds off",
+      "body": "Most problems have a quick fix, because the work happens on your machine, not in a distant queue.",
+      "items": [
+        {
+          "title": "The file will not load",
+          "body": "Check the format is one the tool accepts and, on the free plan, that the file is within the size limit. Re-encoding a rare format to MP3 in any free converter sorts it."
+        },
+        {
+          "title": "Preview crackles or stutters",
+          "body": "Your device is doing the decoding. Close heavy tabs or try a shorter file first; longer tracks simply take more memory."
+        },
+        {
+          "title": "The result is quieter than the original",
+          "body": "Slowing a track lowers its perceived volume. Nudge the speed back up, or use bass boost sparingly: pushing low frequencies eats headroom."
+        },
+        {
+          "title": "A long song takes a while to export",
+          "body": "That is normal: your device renders the whole track, and a five-minute song renders faster than a ten-minute one. The progress bar is the real render, not a placeholder."
+        }
+      ]
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your song stays yours",
+      "body": "Everything here is local processing: the audio is decoded, changed and rendered inside your browser, and not one byte of it is sent to a server. There is no queue, no account to make and no copy of your file stored anywhere, which is why the tool needs no sign-up and works even on a slow connection once the page has loaded. The details are in the [privacy policy](/privacy/) and the [terms of service](/terms/), which includes the one thing we ask: use the tool only for audio you have the right to process. If a result looks wrong or a format you need is missing, [write to us](/contact/).",
+      "items": [
+        {
+          "title": "Independent and run by its owner",
+          "body": "Slowed and Reverb is an independent site run by its owner. Questions about a result, the Pro plan or your data go through the form on the contact page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the downloaded file sound like the preview?",
+      "answer": "Yes. The preview and the download come from the same settings; the export is simply a full render of the finished track rather than the live stream you heard while adjusting."
+    },
+    {
+      "question": "What does kbps mean?",
+      "answer": "Kilobits per second: the amount of audio data kept each second when a track is compressed to MP3. A higher figure keeps more detail, and the paid plan adds a lossless WAV export for production work."
+    },
+    {
+      "question": "How long does an export take?",
+      "answer": "It depends on the song and your device, because the render happens on your machine. A typical track finishes in well under a minute; a ten-minute file takes longer than a three-minute one, and the progress bar tracks the real render."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Slowed and Reverb",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Slowed and Reverb",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "Free browser tool that makes slowed + reverb, sped up, nightcore, daycore and bass boost versions of a song and exports MP3, with no upload.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

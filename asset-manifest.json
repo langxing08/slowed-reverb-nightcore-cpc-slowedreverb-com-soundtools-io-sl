@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/bedroom-speaker.png",
+    "/images/cassette-deck.png",
+    "/images/contact-desk.png",
+    "/images/headphones-night.png",
+    "/images/night-listener.png",
+    "/images/pricing-night-window.png",
+    "/images/vision-manifest.json",
+    "/images/entities/slowed-reverb.svg",
+    "/images/entities/deep-slow.svg",
+    "/images/entities/sped-up.svg",
+    "/images/entities/nightcore.svg",
+    "/images/entities/daycore.svg",
+    "/images/entities/bass-boost.svg",
+    "/images/entities/row-price.svg",
+    "/images/entities/row-quality.svg",
+    "/images/entities/row-batch.svg",
+    "/images/entities/row-size.svg",
+    "/images/entities/row-renders.svg"
+  ],
+  "missing": []
+}

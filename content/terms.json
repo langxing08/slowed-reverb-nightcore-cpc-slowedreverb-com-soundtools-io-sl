@@ -1,0 +1,50 @@
+{
+  "title": "Terms of Service — Slowed and Reverb",
+  "description": "The rules for using Slowed and Reverb: your audio rights, fair use of the tool, subscriptions and liability.",
+  "h1": "Terms of Service",
+  "heroText": "Short terms for a simple tool. By using Slowed and Reverb you agree to the points below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-audio",
+      "title": "Your audio, your rights",
+      "body": "You may load only recordings you own or have permission to process.",
+      "items": [
+        {
+          "title": "Rights stay yours",
+          "body": "The tool changes the tempo, pitch and effects of a file in your browser. You remain responsible for holding the rights to the source recording and for how you use the result."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "Provided as it is, where it is.",
+      "items": [
+        {
+          "title": "As-is availability",
+          "body": "Processing runs in your browser, so results can vary with your device and browser version. The site is offered without warranties; the Pro plan's monthly entitlements (batch size, file size, render count, export quality) are as stated on the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Pro is a monthly plan at $3. It renews each month until cancelled, and cancellation takes effect at the end of the paid month, as described on the pricing page's billing answers. Refund terms live on the Refunds & Cancellation page."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site is not liable for lost files, lost edits or indirect damages. Keep your own copies of anything you value."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}

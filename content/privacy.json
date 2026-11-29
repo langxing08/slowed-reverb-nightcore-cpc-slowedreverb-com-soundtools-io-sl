@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy — Slowed and Reverb",
+  "description": "Your audio never leaves your browser. What this site stores, what payment processing sees, and how to ask for deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "Slowed and Reverb works locally: your audio is decoded and rendered in your own browser, and no byte of it is uploaded to a server. This page covers the small amount of data the site itself does handle.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Your audio",
+      "body": "Files stay on your device.",
+      "items": [
+        {
+          "title": "No uploads",
+          "body": "MP3, WAV, OGG, M4A and FLAC files are decoded with your browser's own audio engine. Processing, preview and export all happen on your device; we never receive a copy of your track or the rendered result."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "What we do keep",
+      "body": "Two small things.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "Messages sent through the contact form are kept so they can be answered, and deleted on request."
+        },
+        {
+          "title": "Payment data",
+          "body": "Pro subscriptions are processed by Stripe. The site never sees or stores your card number; Stripe holds the payment record needed for billing."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Deletion requests",
+      "body": "Write through the contact form with the email your message or payment is tied to, and it is removed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}
