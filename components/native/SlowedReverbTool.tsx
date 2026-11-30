@@ -1,13 +1,14 @@
 "use client";
 
-// The slowed + reverb maker — the site's product. Everything happens here, in
+// The engine panel all five tool pages share. Everything happens here, in
 // the visitor's browser: the file is decoded locally, the Preview button
 // plays the actual processed audio live through the Web Audio API, and the
 // export renders the whole take offline and encodes it to WAV or MP3. No
-// byte of the visitor's audio ever leaves the device. QA drives this panel
-// through its data-tool attributes (data-tool-root / data-state /
-// [data-tool-output] / [data-tool-error]); the acceptance contract is
-// tool-specs.json.
+// byte of the visitor's audio ever leaves the device. Each page locks its
+// own preset through a ToolVariant (the owner's one-page-one-tool rule).
+// QA drives this panel through its data-tool attributes (data-tool-root /
+// data-state / [data-tool-output] / [data-tool-error]); the acceptance
+// contract is tool-specs.json.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -24,10 +25,12 @@ import {
   peaksOf,
   renderSlowed,
 } from "@/lib/audio/engine";
+import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
 type Mode = "slowed" | "original";
-type ExportFormat = "wav" | "mp3-320" | "mp3-192";
+type ExportFormat = "wav" | "mp3" | "mp3-192";
+type DownloadItem = { url: string; name: string; label: string };
 
 const BUCKETS = 56;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
@@ -45,7 +48,16 @@ function trackEvent(name: string, props: Record<string, string | number | undefi
   }
 }
 
-export default function SlowedReverbTool({ strings: t }: { strings: UiStrings }) {
+export default function SlowedReverbTool({
+  strings,
+  variant = SLOWED_VARIANT,
+}: {
+  strings: UiStrings;
+  variant?: ToolVariant;
+}) {
+  // The variant locks the page's preset and renames the tool's own words
+  // (title, A/B label, result line); everything else stays the shared strings.
+  const t: UiStrings = { ...strings, ...variant.strings };
   const [phase, setPhase] = useState<Phase>("empty");
   const [fileName, setFileName] = useState("");
   const [fileDuration, setFileDuration] = useState(0);
@@ -53,18 +65,27 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
   const [mode, setMode] = useState<Mode>("slowed");
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [speed, setSpeed] = useState(0.8);
-  const [reverb, setReverb] = useState(40);
-  const [bass, setBass] = useState(0);
-  const [format, setFormat] = useState<ExportFormat>("wav");
+  const [speed, setSpeed] = useState(variant.defaults.speed);
+  const [reverb, setReverb] = useState(variant.defaults.reverb);
+  const [bass, setBass] = useState(variant.defaults.bass);
+  const [format, setFormat] = useState<ExportFormat>(variant.defaultFormat);
   const [stage, setStage] = useState<"render" | "encode" | null>(null);
   const [pct, setPct] = useState<number | null>(null);
   const [errorLine, setErrorLine] = useState("");
   const [resultLine, setResultLine] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  // The finished file is always offered as a real link in the success state:
+  // a programmatic click fired after the async render carries dead user
+  // activation in WebKit, so the code-fired download cannot be the only path.
+  const [download, setDownload] = useState<DownloadItem | null>(null);
+  // True when the loaded file's settings changed after the last render, so
+  // the primary becomes a render button again instead of re-serving the old
+  // file behind the download link.
+  const [stale, setStale] = useState(false);
 
   // Audio graph + mirrors of the values the graph needs right now.
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const downloadUrlRef = useRef<string | null>(null);
   const waveRef = useRef<SVGSVGElement>(null);
   const decodedRef = useRef<AudioBuffer | null>(null);
   const impulseRef = useRef<AudioBuffer | null>(null);
@@ -77,9 +98,9 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
   const startedAtRef = useRef(0);
   const posRef = useRef(0);
   const modeRef = useRef<Mode>("slowed");
-  const speedRef = useRef(0.8);
-  const reverbRef = useRef(40);
-  const bassRef = useRef(0);
+  const speedRef = useRef(variant.defaults.speed);
+  const reverbRef = useRef(variant.defaults.reverb);
+  const bassRef = useRef(variant.defaults.bass);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
 
@@ -253,6 +274,13 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
 
   // Leave nothing sounding behind when the page component goes away.
   useEffect(() => stopSource, [stopSource]);
+  // Nor a blob URL for a file already handed to the visitor.
+  useEffect(
+    () => () => {
+      if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    },
+    [],
+  );
 
   const loadFile = useCallback(
     async (file: File) => {
@@ -321,25 +349,33 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
         ext = "wav";
         fmtLabel = "WAV";
       } else {
-        const kbps = format === "mp3-320" ? 320 : 192;
+        const kbps = format === "mp3-192" ? 192 : 320;
         blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
         ext = "mp3";
         fmtLabel = `MP3 ${kbps} kbps`;
       }
-      const name = `${exportBaseName(fileName)}.${ext}`;
+      const name = `${exportBaseName(fileName, variant.suffix)}.${ext}`;
+      if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
       const url = URL.createObjectURL(blob);
+      downloadUrlRef.current = url;
+      setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+      setStale(false);
+      // Best effort: where the browser still honours a programmatic click
+      // after the async render, the file saves at once. Where it does not
+      // (WebKit drops the expired activation), the success state below
+      // offers the same file as a real link the visitor clicks.
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = name;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
       setResultLine(
         formatMessage(t.resultLine, {
           file: name,
           speed: speed.toFixed(2),
           reverb: String(reverb),
+          bass: `+${Math.round(bass)} dB`,
           duration: formatDuration(rendered.duration),
           format: fmtLabel,
         }),
@@ -349,7 +385,8 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       setPhase("success");
       trackEvent("sr-export", {
         format: ext,
-        kbps: format === "wav" ? undefined : format === "mp3-320" ? 320 : 192,
+        kbps: format === "wav" ? undefined : format === "mp3-192" ? 192 : 320,
+        tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
     } catch {
@@ -358,7 +395,7 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       setPhase("error");
       setErrorLine(t.errorExport);
     }
-  }, [bass, fileName, format, phase, reverb, speed, t]);
+  }, [bass, fileName, format, phase, reverb, speed, t, variant]);
 
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
@@ -430,9 +467,9 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
     <section
       className="card tool-card"
       id="tool"
-      data-capability="sr-slowed-reverb"
+      data-capability={variant.id}
       data-operation="render"
-      data-tool-root="sr-slowed-reverb"
+      data-tool-root={variant.id}
       data-state={phase}
       aria-label={t.toolCardAria}
     >
@@ -472,7 +509,8 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       <input
         ref={fileInputRef}
         type="file"
-              data-tool-input="srfile"
+        id={variant.fileInputId}
+        data-tool-input={variant.fileInputId}
         accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
         className="sr-file-input"
         aria-label={t.dropzoneAria}
@@ -561,58 +599,79 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
         <summary>{t.moreOptions}</summary>
         <div className="more-body">
           <div className="slider-row">
-            <label htmlFor="sr-speed">{t.speedLabel}</label>
+            <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
-              id="sr-speed"
+              id={`${variant.controlPrefix}-speed`}
               data-tool-input="speed"
               className="slider"
               type="range"
-              min={0.5}
-              max={1.6}
-              step={0.01}
+              min={variant.speedRange.min}
+              max={variant.speedRange.max}
+              step={variant.speedRange.step}
               value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
+              onChange={(e) => {
+                setSpeed(Number(e.target.value));
+                setStale(true);
+              }}
             />
-            <output htmlFor="sr-speed">{speed.toFixed(2)}x</output>
+            <output htmlFor={`${variant.controlPrefix}-speed`}>{speed.toFixed(2)}x</output>
           </div>
 
-          <div className="slider-row">
-            <label htmlFor="sr-reverb">{t.reverbLabel}</label>
-            <input
-              id="sr-reverb"
-              data-tool-input="reverb"
-              className="slider"
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={reverb}
-              onChange={(e) => setReverb(Number(e.target.value))}
-            />
-            <output htmlFor="sr-reverb">{reverb}%</output>
-          </div>
-
-          <div className="slider-row">
-            <label htmlFor="sr-bass">{t.bassLabel}</label>
+          {variant.reverbRange ? (
+            <div className="slider-row">
+              <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
-                id="sr-bass"
+                id={`${variant.controlPrefix}-reverb`}
+                data-tool-input="reverb"
+                className="slider"
+                type="range"
+                min={variant.reverbRange.min}
+                max={variant.reverbRange.max}
+                step={variant.reverbRange.step}
+                value={reverb}
+                onChange={(e) => {
+                  setReverb(Number(e.target.value));
+                  setStale(true);
+                }}
+              />
+              <output htmlFor={`${variant.controlPrefix}-reverb`}>{reverb}%</output>
+            </div>
+          ) : null}
+
+          {variant.bassRange ? (
+            <div className="slider-row">
+              <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
+              <input
+                id={`${variant.controlPrefix}-bass`}
                 data-tool-input="bass"
                 className="slider"
                 type="range"
-                min={0}
-                max={15}
-                step={1}
+                min={variant.bassRange.min}
+                max={variant.bassRange.max}
+                step={variant.bassRange.step}
                 value={bass}
-                onChange={(e) => setBass(Number(e.target.value))}
+                onChange={(e) => {
+                  setBass(Number(e.target.value));
+                  setStale(true);
+                }}
               />
-              <output htmlFor="sr-bass">+{bass} dB</output>
+              <output htmlFor={`${variant.controlPrefix}-bass`}>+{bass} dB</output>
             </div>
-            <label className="field">
-              <span className="field-label">{t.formatLabel}</span>
-              <select data-tool-input="format" value={format} onChange={(e) => setFormat(e.target.value as ExportFormat)}>
-                <option value="wav">{t.formatOptionWav}</option>
-                <option value="mp3-320">{t.formatOptionMp3_320}</option>
-                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+          ) : null}
+
+          <label className="field">
+            <span className="field-label">{t.formatLabel}</span>
+            <select
+              data-tool-input="format"
+              value={format}
+              onChange={(e) => {
+                setFormat(e.target.value as ExportFormat);
+                setStale(true);
+              }}
+            >
+              <option value="wav">{t.formatOptionWav}</option>
+              <option value="mp3">{t.formatOptionMp3_320}</option>
+              <option value="mp3-192">{t.formatOptionMp3_192}</option>
             </select>
           </label>
         </div>
@@ -655,25 +714,34 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
 
       <div className="foot">
         <span className="format-note">{t.freeNote}</span>
-        <button
-          type="button"
-          className="btn btn-primary"
-          data-tool-primary
-          data-jtbd-action
-          data-idle={!decodedRef.current ? "true" : undefined}
-          onClick={onPrimary}
-        >
-          {primaryLabel}
-        </button>
+        {phase === "success" && download && !stale ? (
+          // The finished file as a real link: a click here is a genuine user
+          // gesture, so the download also fires in browsers that drop a
+          // programmatic click after the async render (WebKit).
+          <a className="btn btn-primary" data-tool-primary data-jtbd-action href={download.url} download={download.name}>
+            {download.label}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-tool-primary
+            data-jtbd-action
+            data-idle={!decodedRef.current ? "true" : undefined}
+            onClick={onPrimary}
+          >
+            {primaryLabel}
+          </button>
+        )}
       </div>
     </section>
     <div className="tool-under">
       <p className="sample-line">
         {t.trySampleLead}{" "}
-        <button type="button" className="link-quiet" onClick={loadSample}>
+        <button type="button" className="link-quiet" data-shipsite-example="" onClick={loadSample}>
           {t.trySampleLink}
         </button>
-        <span className="sample-credit">{t.sampleCredit}</span>
+        <span className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</span>
       </p>
       <p className="tool-privacy">{t.dropzonePrivacy}</p>
     </div>

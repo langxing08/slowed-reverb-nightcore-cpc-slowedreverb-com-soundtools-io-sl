@@ -252,8 +252,8 @@ export function formatDuration(seconds: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** "Night Drive.mp3" -> "night-drive-slowed-reverb" */
-export function exportBaseName(fileName: string): string {
+/** "Night Drive.mp3" -> "night-drive<suffix>", "-slowed-reverb" by default. */
+export function exportBaseName(fileName: string, suffix = "-slowed-reverb"): string {
   const stem = fileName.replace(/\.[^.]+$/, "").toLowerCase();
   const clean =
     stem
@@ -261,5 +261,5 @@ export function exportBaseName(fileName: string): string {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 60) || "song";
-  return `${clean}-slowed-reverb`;
+  return `${clean}${suffix}`;
 }
