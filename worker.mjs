@@ -110,11 +110,9 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
-// The site's own /api routes: Google sign-in, Waffo checkout/webhook, the
+// The site's own /api routes: the contact inbox and the page event log (the
 // contact form and the platform's event sink — handled before the asset
 // layer, which serves no routes of its own.
-import { handleAuth } from "./backend/auth.mjs";
-import { handlePay } from "./backend/pay.mjs";
 import { handleSiteApi } from "./backend/site.mjs";
 import { json } from "./backend/util.mjs";
 
@@ -142,9 +140,7 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       let api;
       try {
-        if (url.pathname.startsWith("/api/auth/")) api = await handleAuth(request, env, url);
-        else if (url.pathname.startsWith("/api/pay/")) api = await handlePay(request, env, url);
-        else if (url.pathname.startsWith("/api/_site/")) api = await handleSiteApi(request, env, url);
+        if (url.pathname.startsWith("/api/_site/")) api = await handleSiteApi(request, env, url);
         else api = json({ error: "not_found" }, 404);
       } catch (error) {
         console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);

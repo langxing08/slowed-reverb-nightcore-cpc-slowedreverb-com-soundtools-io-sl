@@ -21,10 +21,16 @@ export async function handleSiteApi(request, env, url) {
       return json({ error: "invalid_input", message: "An email address for the reply and a message are both required." }, 400);
     }
     if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    // Documented inbox schema (owner-accounts.md): id msg_ + 16 hex chars,
+    // the page it was sent from, the form's fields as one JSON payload, and
+    // the stored time as an ISO string.
+    const fromPath =
+      typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 256) : null;
+    const payload = JSON.stringify({ name: name || null, email, message });
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)"
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
     )
-      .bind(name || null, email, message, await sha256Hex(key), Date.now())
+      .bind(`msg_${randomHex(8)}`, fromPath, payload, new Date().toISOString())
       .run();
     return json({ ok: true });
   }
@@ -40,8 +46,8 @@ export async function handleSiteApi(request, env, url) {
     const pathName = typeof body?.path === "string" ? body.path.slice(0, 256) : null;
     const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? JSON.stringify(body.props).slice(0, 4096) : null;
     if (!env.DB) return json({ error: "db_unavailable" }, 503);
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, visitor) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(`evt_${randomHex(8)}`, name, pathName, props, Date.now(), key.slice(0, 128))
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(`evt_${randomHex(8)}`, name, pathName, props, new Date().toISOString())
       .run();
     return json({ ok: true });
   }
