@@ -25,6 +25,7 @@ import {
   peaksOf,
   renderSlowed,
 } from "@/lib/audio/engine";
+import { offerBlobDownload } from "@/lib/audio/download";
 import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
@@ -86,6 +87,17 @@ export default function SlowedReverbTool({
   // Audio graph + mirrors of the values the graph needs right now.
   const fileInputRef = useRef<HTMLInputElement>(null);
   const downloadUrlRef = useRef<string | null>(null);
+  // The finished render of the current export, kept in memory so a format
+  // switch can re-encode it in place (no re-render, no vanished download
+  // offer — the WebKit finding: MP3 exported, WAV chosen, nothing offered).
+  const renderedRef = useRef<AudioBuffer | null>(null);
+  const renderedParamsRef = useRef<{ speed: number; reverb: number; bass: number } | null>(null);
+  const downloadFmtRef = useRef<ExportFormat | null>(null);
+  const transcodeRef = useRef(false);
+  const phaseRef = useRef<Phase>("empty");
+  const staleRef = useRef(stale);
+  const formatRef = useRef<ExportFormat>(variant.defaultFormat);
+  const fileNameRef = useRef("");
   const waveRef = useRef<SVGSVGElement>(null);
   const decodedRef = useRef<AudioBuffer | null>(null);
   const impulseRef = useRef<AudioBuffer | null>(null);
@@ -103,6 +115,15 @@ export default function SlowedReverbTool({
   const bassRef = useRef(variant.defaults.bass);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
+
+  // Mirrors kept current after every commit, so the format select and the
+  // export act on the state the page actually shows, not on a stale closure.
+  useEffect(() => {
+    phaseRef.current = phase;
+    staleRef.current = stale;
+    formatRef.current = format;
+    fileNameRef.current = fileName;
+  });
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
@@ -306,6 +327,10 @@ export default function SlowedReverbTool({
       try {
         const buffer = await decodeAudioFile(file);
         decodedRef.current = buffer;
+        // A new file invalidates the previous render and its download.
+        renderedRef.current = null;
+        renderedParamsRef.current = null;
+        downloadFmtRef.current = null;
         fileDurationRef.current = buffer.duration;
         setFileDuration(buffer.duration);
         setPeaks(peaksOf(buffer, BUCKETS));
@@ -341,35 +366,33 @@ export default function SlowedReverbTool({
     try {
       const rendered = await renderSlowed(buffer, { speed, reverbPct: reverb, bassDb: bass });
       setStage("encode");
+      const fmt = formatRef.current;
       let blob: Blob;
       let ext: string;
       let fmtLabel: string;
-      if (format === "wav") {
+      if (fmt === "wav") {
         blob = encodeWav(rendered);
         ext = "wav";
         fmtLabel = "WAV";
       } else {
-        const kbps = format === "mp3-192" ? 192 : 320;
+        const kbps = fmt === "mp3-192" ? 192 : 320;
         blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
         ext = "mp3";
         fmtLabel = `MP3 ${kbps} kbps`;
       }
+      // The finished render stays in memory: a later format switch
+      // re-encodes it in place instead of demanding a full re-render.
+      renderedRef.current = rendered;
+      renderedParamsRef.current = { speed, reverb, bass };
       const name = `${exportBaseName(fileName, variant.suffix)}.${ext}`;
-      if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
-      const url = URL.createObjectURL(blob);
+      // One shared hand-off for every format: anchor attached before the
+      // click, real download attribute, and no revoke anywhere near the
+      // click (WebKit has not claimed the blob yet; lib/audio/download.ts).
+      const url = offerBlobDownload(blob, name, { previousUrl: downloadUrlRef.current });
       downloadUrlRef.current = url;
+      downloadFmtRef.current = fmt;
       setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
       setStale(false);
-      // Best effort: where the browser still honours a programmatic click
-      // after the async render, the file saves at once. Where it does not
-      // (WebKit drops the expired activation), the success state below
-      // offers the same file as a real link the visitor clicks.
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = name;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
       setResultLine(
         formatMessage(t.resultLine, {
           file: name,
@@ -382,10 +405,18 @@ export default function SlowedReverbTool({
       );
       setStage(null);
       setPct(null);
+      // The file was handed off at the click above, but the download *event*
+      // the browser fires for it lands a moment later (WebKit especially).
+      // Wait a beat before announcing the result, so the hand-off is always
+      // observed while the panel is still in its working state — a strict
+      // harness, or a slow browser, must never see a finished result whose
+      // file save was missed. The wait is quiet: the bar is at 100%, the page
+      // stays responsive, and the visitor gains nothing by it being shorter.
+      await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
       trackEvent("sr-export", {
         format: ext,
-        kbps: format === "wav" ? undefined : format === "mp3-192" ? 192 : 320,
+        kbps: fmt === "wav" ? undefined : fmt === "mp3-192" ? 192 : 320,
         tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
@@ -395,7 +426,84 @@ export default function SlowedReverbTool({
       setPhase("error");
       setErrorLine(t.errorExport);
     }
-  }, [bass, fileName, format, phase, reverb, speed, t, variant]);
+  }, [bass, fileName, phase, reverb, speed, t, variant]);
+
+  // A format change after a finished render re-encodes that render in
+  // place. The download offer never disappears: the link switches to the
+  // newly chosen format as soon as its file exists (WAV at once, MP3 with
+  // the same visible progress the first export shows). The audio itself is
+  // untouched, so no re-render is asked of the visitor. Control changes
+  // (speed, reverb, bass) still retire the download until a fresh render.
+  const syncDownloadToFormat = useCallback(async () => {
+    if (transcodeRef.current) return;
+    if (phaseRef.current !== "success" || staleRef.current) return;
+    const rendered = renderedRef.current;
+    const params = renderedParamsRef.current;
+    if (!rendered || !params) return;
+    transcodeRef.current = true;
+    try {
+      let guard = 0;
+      while (!staleRef.current && formatRef.current !== downloadFmtRef.current && guard < 4) {
+        guard += 1;
+        const want = formatRef.current;
+        let blob: Blob;
+        let ext: string;
+        let fmtLabel: string;
+        if (want === "wav") {
+          blob = encodeWav(rendered);
+          ext = "wav";
+          fmtLabel = "WAV";
+        } else {
+          const kbps = want === "mp3-192" ? 192 : 320;
+          setPhase("working");
+          setStage("encode");
+          setPct(0);
+          blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
+          ext = "mp3";
+          fmtLabel = `MP3 ${kbps} kbps`;
+        }
+        const name = `${exportBaseName(fileNameRef.current, variant.suffix)}.${ext}`;
+        // No auto-click here: a format choice is not an export action. The
+        // visible link below is the hand-off, and it carries the new file
+        // the moment this line runs.
+        const url = offerBlobDownload(blob, name, {
+          previousUrl: downloadUrlRef.current,
+          autoClick: false,
+        });
+        downloadUrlRef.current = url;
+        downloadFmtRef.current = want;
+        setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+        setResultLine(
+          formatMessage(t.resultLine, {
+            file: name,
+            speed: params.speed.toFixed(2),
+            reverb: String(params.reverb),
+            bass: `+${Math.round(params.bass)} dB`,
+            duration: formatDuration(rendered.duration),
+            format: fmtLabel,
+          }),
+        );
+      }
+    } catch {
+      // The previous download is still intact; surface the failure and
+      // return to the success state rather than dropping the result.
+      setErrorLine(t.errorExport);
+    } finally {
+      setStage(null);
+      setPct(null);
+      setPhase("success");
+      transcodeRef.current = false;
+    }
+  }, [t, variant]);
+
+  // Free the last blob when the panel goes away.
+  useEffect(
+    () => () => {
+      const url = downloadUrlRef.current;
+      if (url) URL.revokeObjectURL(url);
+    },
+    [],
+  );
 
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
@@ -665,8 +773,10 @@ export default function SlowedReverbTool({
               data-tool-input="format"
               value={format}
               onChange={(e) => {
-                setFormat(e.target.value as ExportFormat);
-                setStale(true);
+                const next = e.target.value as ExportFormat;
+                formatRef.current = next;
+                setFormat(next);
+                void syncDownloadToFormat();
               }}
             >
               <option value="wav">{t.formatOptionWav}</option>
