@@ -15,7 +15,7 @@ export function LegalDoc({ route, content, config }: LegalDocProps) {
   const sections = content.sections ?? [];
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="container">
           <article className="legal-wrap">

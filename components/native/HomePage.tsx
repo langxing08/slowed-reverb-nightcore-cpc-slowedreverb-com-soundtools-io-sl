@@ -22,7 +22,7 @@ export default function HomePage({
   const path = route.path ?? "/";
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="main">
         <section className="home-first container">
           <div className="intro">

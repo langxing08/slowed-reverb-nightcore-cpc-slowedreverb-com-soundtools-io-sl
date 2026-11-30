@@ -4,11 +4,25 @@
 // from lib/ui-strings.ts; the nav, brand, footer groups and footer note come
 // from the site config passed by the page.
 
+"use client";
+
+import { usePathname } from "next/navigation";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+// aria-current comes from usePathname, so every page marks its own nav entry
+// correctly without passing its path; currentPath stays optional as a fallback
+// for renderers outside the router. trailingSlash routes compare with the
+// slashes normalized, whatever form usePathname reports.
+function normalizePath(p: string): string {
+  const trimmed = p.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
+  const pathname = usePathname();
+  const current = normalizePath(pathname ?? currentPath ?? "");
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -25,7 +39,7 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
         </a>
         <nav className="site-nav" aria-label={t.navAria}>
           {config.nav.map((link) => (
-            <a key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined}>
+            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
               {link.label}
             </a>
           ))}

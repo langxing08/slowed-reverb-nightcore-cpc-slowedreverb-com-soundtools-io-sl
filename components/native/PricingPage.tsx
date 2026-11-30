@@ -24,7 +24,7 @@ export default function PricingPage({
 
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="main">
         <section className="page-head container">
           <h1>{content.h1}</h1>

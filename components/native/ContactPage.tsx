@@ -27,7 +27,7 @@ export default function ContactPage({
 
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="main">
         <article>
           <section className="page-head container">
