@@ -7,10 +7,14 @@ export type UiStrings = {
   // chrome
   skipLabel: string;
   navAria: string;
+  navMenuLabel: string;
   brandAria: string;
   footerTagline: string;
   footerSmall: string;
   shipsiteCredit: string;
+  // home page: the anchor row under the hero that lists all five tools
+  toolsNavAria: string;
+  toolsNavLead: string;
   // tool: sr-slowed-reverb
   toolTitle: string;
   toolCardAria: string;
@@ -94,6 +98,7 @@ export type UiStrings = {
 const en: UiStrings = {
   skipLabel: "Skip to content",
   navAria: "Site",
+  navMenuLabel: "Menu",
   brandAria: "{name} — back to the start",
   footerTagline: "Free browser audio tools. Nothing uploads, nothing signs in.",
   footerSmall: "© {year} {name}. Made for late-night listening.",
@@ -173,8 +178,10 @@ const en: UiStrings = {
     "Everything runs in this browser tab. Nothing uploads, nothing asks you to sign in.",
   factFormats: "MP3 and WAV exports",
   factWatermark: "No watermark",
-  factFree: "Free, unlimited",
+  factFree: "Free, no cap",
   faqHeading: "Questions, answered",
+  toolsNavAria: "All five audio tools on this page",
+  toolsNavLead: "Five free tools on this page:",
   formatOptionWav: "WAV",
   formatOptionMp3_320: "MP3 320 kbps",
   formatOptionMp3_192: "MP3 192 kbps",

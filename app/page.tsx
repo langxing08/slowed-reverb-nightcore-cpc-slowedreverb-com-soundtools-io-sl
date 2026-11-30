@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { siteConfig, findRoute, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
+import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { PageView } from "@/components/site/PageView";
 
 const homeRoute = findRoute("/") ?? siteConfig.routes[0];
 
@@ -19,5 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const content = await loadPageContent(homeRoute.contentKey, homeRoute);
-  return <PageRenderer route={homeRoute} content={content} config={siteConfig} />;
+  return (
+    <>
+      <AnalyticsTags config={siteConfig} />
+      <PageView />
+      <PageRenderer route={homeRoute} content={content} config={siteConfig} />
+    </>
+  );
 }

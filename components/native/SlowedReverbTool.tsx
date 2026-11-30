@@ -52,9 +52,15 @@ function trackEvent(name: string, props: Record<string, string | number | undefi
 export default function SlowedReverbTool({
   strings,
   variant = SLOWED_VARIANT,
+  showPrivacyNote = true,
+  sectionId = "tool",
 }: {
   strings: UiStrings;
   variant?: ToolVariant;
+  sectionId?: string;
+  /** false hides the privacy caption under the card, so the home page's
+   *  four below-fold tools do not repeat the hero's line five times. */
+  showPrivacyNote?: boolean;
 }) {
   // The variant locks the page's preset and renames the tool's own words
   // (title, A/B label, result line); everything else stays the shared strings.
@@ -574,7 +580,7 @@ export default function SlowedReverbTool({
     <>
     <section
       className="card tool-card"
-      id="tool"
+      id={sectionId}
       data-capability={variant.id}
       data-operation="render"
       data-tool-root={variant.id}
@@ -844,8 +850,6 @@ export default function SlowedReverbTool({
           </button>
         )}
       </div>
-    </section>
-    <div className="tool-under">
       <p className="sample-line">
         {t.trySampleLead}{" "}
         <button type="button" className="link-quiet" data-shipsite-example="" onClick={loadSample}>
@@ -853,8 +857,12 @@ export default function SlowedReverbTool({
         </button>
         <span className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</span>
       </p>
-      <p className="tool-privacy">{t.dropzonePrivacy}</p>
-    </div>
+    </section>
+    {showPrivacyNote ? (
+      <div className="tool-under">
+        <p className="tool-privacy">{t.dropzonePrivacy}</p>
+      </div>
+    ) : null}
     </>
   );
 }

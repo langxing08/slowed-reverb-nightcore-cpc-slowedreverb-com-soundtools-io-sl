@@ -1,6 +1,6 @@
 {
   "title": "Daycore Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-  "description": "Make a daycore version of any song in your browser. The 0.75x daycore preset is set, the pitch settles lower with the slower pace, preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
+  "description": "Make a daycore of any song in your browser. The 0.75x daycore preset is set and the pitch settles lower; export a clean MP3 or WAV. Free, no upload.",
   "h1": "Free Daycore Maker Online",
   "heroText": "Daycore is daydream material: a song played slower than it was recorded, the tempo drifting, the vocal settling into a lower, softer register. It is the cousin of [slowed and reverb](/) that leans further in. This maker opens at 0.75x with the pitch following the pace down, previews the real result on your own file, and saves a watermark-free MP3 or WAV — all inside this tab, with nothing uploaded and nothing asking you to sign in.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to make a daycore",
-      "body": "Three moves stand between your file and a finished daycore edit, and every one of them happens on this page.",
+      "body": "Four moves stand between your file and a finished daycore edit, and every one of them happens on this page.",
       "steps": [
         {
           "title": "Pick your track",

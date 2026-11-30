@@ -7,6 +7,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -23,6 +24,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const t = uiStringsFor(config.language ?? "en");
   const pathname = usePathname();
   const current = normalizePath(pathname ?? currentPath ?? "");
+  // Phone widths fold the nav behind a Menu toggle: the header links cannot
+  // fit one row at 375px, and a wrapped second header row pushed every page's
+  // first screen down. Desktop keeps the plain row of links.
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -37,9 +42,23 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
           <span>{config.brandName}</span>
         </a>
-        <nav className="site-nav" aria-label={t.navAria}>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={navOpen}
+          aria-controls="site-nav"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          {t.navMenuLabel}
+        </button>
+        <nav id="site-nav" className={navOpen ? "site-nav open" : "site-nav"} aria-label={t.navAria}>
           {config.nav.map((link) => (
-            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={normalizePath(link.href) === current ? "page" : undefined}
+              onClick={() => setNavOpen(false)}
+            >
               {link.label}
             </a>
           ))}
@@ -57,7 +76,9 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="container footer-grid">
         <div className="footer-brand">
           <p className="footer-name">
-            {config.brandLogo ? <img src={config.brandLogo} alt="" width={26} height={26} /> : null}
+            {config.brandLogo ? (
+              <img src={config.brandLogo} alt={`${config.brandName} logo`} width={26} height={26} />
+            ) : null}
             <span>{config.brandName}</span>
           </p>
           <p className="footer-tagline">{t.footerTagline}</p>

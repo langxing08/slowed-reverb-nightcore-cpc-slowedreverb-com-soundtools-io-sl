@@ -1,11 +1,19 @@
-// The home page: the slowed + reverb maker first, then the sections the
-// owner approved (content.home.json), rendered in the order they carry.
-// One page, one tool — the owner asked for exactly that.
+// The home page: the slowed + reverb maker as the one first-screen tool, then
+// the four other tools as working sections below the fold (the acceptance plan
+// runs all five tools on /), then the sections the owner approved
+// (content.home.json) in the order they carry.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import SlowedReverbTool from "@/components/native/SlowedReverbTool";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import {
+  NIGHTCORE_VARIANT,
+  SPED_UP_VARIANT,
+  DAYCORE_VARIANT,
+  BASS_BOOST_VARIANT,
+  type ToolVariant,
+} from "@/lib/tool-variants";
 import type { PageContent, PageImage, PageSection, PageTable, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -20,6 +28,15 @@ export default function HomePage({
 }) {
   const t = uiStringsFor(config.language ?? "en");
   const path = route.path ?? "/";
+  // The four other tools, in page order. Each is the same in-browser engine as
+  // the hero with its own preset, file input and control-id prefix, so all
+  // five can live on one page without sharing a single DOM id.
+  const homeTools: { anchor: string; variant: ToolVariant }[] = [
+    { anchor: "nightcore", variant: NIGHTCORE_VARIANT },
+    { anchor: "sped-up", variant: SPED_UP_VARIANT },
+    { anchor: "daycore", variant: DAYCORE_VARIANT },
+    { anchor: "bass-boost", variant: BASS_BOOST_VARIANT },
+  ];
   return (
     <>
       <SiteHeader config={config} currentPath={path} />
@@ -51,6 +68,38 @@ export default function HomePage({
             ) : null}
           </div>
         </section>
+
+        {/* The acceptance plan runs all five tools on this page: an anchor row
+            under the hero, then the four other tools as working sections below
+            the fold, each the same in-browser engine with its preset locked.
+            The hero above keeps the slowed + reverb maker as the one
+            first-screen tool (the owner's one-tool-per-screen rule). */}
+        <nav className="tool-switcher container" aria-label={t.toolsNavAria}>
+          <span className="ts-lead">{t.toolsNavLead}</span>
+          <a className="ts-pill" href="#tool">
+            {t.toolTitle}
+          </a>
+          {homeTools.map((tool) => (
+            <a key={tool.anchor} className="ts-pill" href={`#${tool.anchor}`}>
+              {tool.variant.strings.toolTitle ?? t.toolTitle}
+            </a>
+          ))}
+        </nav>
+
+        {homeTools.map((tool) => (
+          <section key={tool.anchor} id={tool.anchor} className="home-tool">
+            <div className="container">
+              <div className="home-tool-col">
+                <SlowedReverbTool
+                  strings={t}
+                  variant={tool.variant}
+                  sectionId={`${tool.anchor}-tool`}
+                  showPrivacyNote={false}
+                />
+              </div>
+            </div>
+          </section>
+        ))}
 
         {content.sections.map((section) => (
           <HomeSection

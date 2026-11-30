@@ -61,8 +61,8 @@
           },
           {
             "cells": [
-              "Sign-in required",
-              "No"
+              "Sign-in",
+              "Not required — the tools work with no account"
             ],
             "status": "working",
             "recordKey": "free-signin",

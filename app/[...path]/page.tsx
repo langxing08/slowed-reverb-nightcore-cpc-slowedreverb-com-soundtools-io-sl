@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { siteConfig, resolveRoute, normalizeRoutePath, localePublicPath, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
+import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { PageView } from "@/components/site/PageView";
 
 type Params = { path: string[] };
 
@@ -40,5 +42,13 @@ export default async function CatchAllPage({ params }: { params: Promise<Params>
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
   if (!resolved) return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
-  return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;
+  // The owner's analytics tags render on the production build only; the
+  // page_view sender records every page with its entrance flag (QA's data check).
+  return (
+    <>
+      <AnalyticsTags config={siteConfig} />
+      <PageView />
+      <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />
+    </>
+  );
 }

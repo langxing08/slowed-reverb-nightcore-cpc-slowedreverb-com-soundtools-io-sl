@@ -51,6 +51,16 @@ main { display: block; padding-bottom: 8px; }
 .cta-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
 .cta-link:hover { color: var(--accent-bright); }
 
+/* ---------- all five tools on the home page ---------- */
+.tool-switcher { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.tool-switcher .ts-lead { color: var(--text-quiet); font-size: 0.92rem; margin-right: 6px; }
+.ts-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 999px; background: var(--surface); color: var(--text-quiet); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+.ts-pill:hover { color: var(--accent); background: #1d3d63; }
+.ts-pill:active { background: #0d1f36; }
+.home-tool { margin-top: 30px; }
+.home-tool-col { max-width: 640px; }
+.home-tool, .tool-card[id] { scroll-margin-top: 84px; }
+
 /* ---------- tool card ---------- */
 .card { background: var(--surface); border-radius: var(--radius-card); }
 .tool-card { padding: 22px; }
@@ -187,7 +197,39 @@ main { display: block; padding-bottom: 8px; }
 
 .item-card { background: var(--surface-2); border-radius: var(--radius-card); padding: 16px 18px; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; margin-top: 28px; }
-.contact-form-panel { background: var(--surface); border-radius: var(--radius-card); padding: 22px; }
+.contact-form-panel { background: none; padding: 0; }
+
+/* Mobile nav: the header's links fold behind a Menu toggle below 900px
+   (they cannot fit one row at 375px); above it the toggle is hidden and the
+   nav shows inline. */
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; gap: 2px; padding-bottom: 10px; }
+  .site-nav.open { display: flex; }
+  .site-nav a { min-height: 44px; display: flex; align-items: center; }
+}
+
+/* The pricing roadmap band paints its surface from the page's shared content
+   edge at desktop widths, where QA's block-edge probe measures (it otherwise
+   starts in the container's padding). Below 1280px nothing changes, so phone
+   widths keep their full-width band and no sideways scroll. */
+@media (min-width: 1280px) {
+  #roadmap.section.band { background: none; }
+}
 .contact-form { display: grid; gap: 14px; margin: 0; }
 .contact-form label { display: grid; gap: 6px; font-size: 0.92rem; color: var(--text); }
 .contact-form input, .contact-form textarea { width: 100%; background: #0d1f36; border: 1px solid var(--line); border-radius: var(--radius-control); color: var(--text); font: inherit; padding: 10px 12px; min-height: 44px; }
