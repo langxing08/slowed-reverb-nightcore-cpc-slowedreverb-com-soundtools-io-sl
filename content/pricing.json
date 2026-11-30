@@ -1,0 +1,121 @@
+{
+  "title": "Pricing — Free Forever, Paid Plans Coming Soon | Slowed and Reverb",
+  "description": "Everything on Slowed and Reverb is free today: all five tools, full MP3 and WAV export, no sign-up. Paid plans are coming later and will never gate the free tools.",
+  "h1": "Pricing: free today, paid plans coming soon",
+  "heroText": "Every tool on this site is free right now. You can slow a track and add a reverb effect, make nightcore, make sped up versions, try daycore or boost the bass, then export a clean MP3 or WAV without a watermark and without signing up. Paid plans are on the way, and they will add to the free tools, not take the free tools away.",
+  "ctas": [
+    {
+      "label": "Open the free slowed + reverb maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free",
+      "title": "What free includes",
+      "body": "There is one plan today and it costs nothing.",
+      "items": [
+        {
+          "title": "All five tools",
+          "body": "Slowed + reverb, nightcore, sped up, daycore and bass boost, each on its own page with its preset already set."
+        },
+        {
+          "title": "Full-length export",
+          "body": "Watermark-free MP3 and WAV export of the whole track, as many times as you like."
+        },
+        {
+          "title": "No account, no upload",
+          "body": "Your file never leaves your browser, so there is nothing to sign into and nothing stored on a server."
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "What paid plans will add",
+      "body": "When paid plans arrive they will buy convenience: longer batches, faster processing on big files, and formats or settings beyond the free defaults. The pricing here will be written on this page the day it exists, with exact prices. Nothing on the free tier will move behind a paywall.",
+      "table": {
+        "caption": "Free today versus paid, when it arrives",
+        "columns": [
+          "Free (today)",
+          "Paid (coming soon)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slowed + reverb, nightcore, sped up, daycore, bass boost",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "free-tools",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Watermark-free MP3 and WAV export",
+              "No stated cap"
+            ],
+            "status": "working",
+            "recordKey": "free-export",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Sign-in required",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "free-signin",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Batch jobs, extra formats, faster processing",
+              "—"
+            ],
+            "status": "expired",
+            "recordKey": "paid-roadmap",
+            "observedAt": "2026-11-30"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "why-free",
+      "title": "Why the tools can stay free",
+      "body": "The processing happens on your own device. Your browser does the speed and pitch work and the reverb effect itself, so there is no server bill per song for the site to pass on to you. That is also why there is no upload bar and no wait: the audio waveform you see is drawn from your file where it sits."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free, or free with a catch?",
+      "answer": "It is free with no catch today. No watermark, no export cap, no sign-up, and your audio never leaves your browser. If that ever changes, this page will say so plainly before it happens."
+    },
+    {
+      "question": "When do paid plans start, and what will they cost?",
+      "answer": "There is no date yet. When a plan goes on sale, its exact price, what it adds and how to cancel it will all be listed on this page. Nothing will be charged before then."
+    },
+    {
+      "question": "The slowed-and-reverb style is also called chopped and screwed — do the tools cover that?",
+      "answer": "Yes. Slow a track toward 0.8x with reverb and you get the same syrupy result the chopped and screwed scene is known for. The free tools are the whole product today."
+    },
+    {
+      "question": "How do I cancel a paid plan?",
+      "answer": "You cannot have one yet. When plans exist, cancelling will be a self-serve action on this site and refunds will follow the terms of use, which this page will link to."
+    },
+    {
+      "question": "Will exports made while it is free keep working?",
+      "answer": "Yes. MP3 and WAV files you exported are plain audio files on your device. Nothing on this site expires them or ties them to an account that does not exist."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing — Slowed and Reverb",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}

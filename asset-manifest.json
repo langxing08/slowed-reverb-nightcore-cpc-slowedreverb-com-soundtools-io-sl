@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/bedroom-speaker.png",
+    "/images/cassette-deck.png",
+    "/images/contact-desk.png",
+    "/images/headphones-night.png",
+    "/images/night-listener.png",
+    "/images/pricing-night-window.png",
+    "/images/vision-manifest.json",
+    "/images/entities/free-tools.svg",
+    "/images/entities/free-export.svg",
+    "/images/entities/free-signin.svg",
+    "/images/entities/paid-roadmap.svg"
+  ],
+  "missing": []
+}

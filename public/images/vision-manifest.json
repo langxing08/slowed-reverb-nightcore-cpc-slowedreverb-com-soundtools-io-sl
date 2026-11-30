@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T15:42:51.779Z",
+  "assets": {
+    "/images/bedroom-speaker.png": {
+      "path": "/images/bedroom-speaker.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#161814",
+        "#55544b",
+        "#595b54",
+        "#030404",
+        "#4b4c45"
+      ],
+      "contentDescription": "A silver compact stereo system with buttons, dials, and speakers on a shelf, photographed close up in low light.",
+      "subjectTags": [
+        "speaker",
+        "stereo",
+        "audio",
+        "shelf",
+        "hardware"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "3d4ee5ac2631f00f11f655360144b430"
+    },
+    "/images/cassette-deck.png": {
+      "path": "/images/cassette-deck.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#89846a",
+        "#797762",
+        "#544a39",
+        "#898976",
+        "#6a5a38"
+      ],
+      "contentDescription": "Several labeled cassette tapes scattered over a vintage tape deck with wood casing and mechanical keys, shot from above in warm tones.",
+      "subjectTags": [
+        "cassette",
+        "tape-deck",
+        "vintage",
+        "audio",
+        "retro"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "7284776d3db3d6c452ea9ac73a6555a4"
+    },
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e4e0dc",
+        "#d5c6b9",
+        "#c6bab2",
+        "#c8b7ac",
+        "#cac2b9"
+      ],
+      "contentDescription": "A hand holding a gold pen writes in a spiral notepad on a white desk beside a cream tumbler, with a blurred lamp in the background.",
+      "subjectTags": [
+        "hand",
+        "writing",
+        "notepad",
+        "desk",
+        "lamp",
+        "notebook"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "bb55c3f9d4cf42f70541ed61deee38c8"
+    },
+    "/images/headphones-night.png": {
+      "path": "/images/headphones-night.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#081d31",
+        "#162836",
+        "#0d2235",
+        "#27333b",
+        "#071b2f"
+      ],
+      "contentDescription": "A dark desk at night with headphones, a laptop showing 1:00 AM, a lamp, speakers, a plant, and a mug under low warm light.",
+      "subjectTags": [
+        "headphones",
+        "desk",
+        "night",
+        "laptop",
+        "lamp",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "4f511c17a853b36ad136c3f4586b36ed"
+    },
+    "/images/night-listener.png": {
+      "path": "/images/night-listener.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0f0c04",
+        "#181528",
+        "#16141a",
+        "#100c08",
+        "#191637"
+      ],
+      "contentDescription": "A bearded man in a plaid shirt wears over-ear headphones and looks upward in a dim room lit with blue and purple light.",
+      "subjectTags": [
+        "headphones",
+        "listener",
+        "night",
+        "portrait",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "4c2e2632575dd63ac71dc9fa2be1b37b"
+    },
+    "/images/pricing-night-window.png": {
+      "path": "/images/pricing-night-window.png",
+      "width": 1128,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0a1612",
+        "#182417",
+        "#121d14",
+        "#484a25",
+        "#29341d"
+      ],
+      "contentDescription": "Night view of a building facade with several windows lit by warm yellow interior light; dark, grainy, low-light film-style photo.",
+      "subjectTags": [
+        "window",
+        "night",
+        "building",
+        "city",
+        "warm light",
+        "grainy"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 68,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:42:51.779Z",
+      "sourceEtag": "cf5a12b34956b59da1f05ae066c72982"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T15:42:51.779Z"
+  }
+}

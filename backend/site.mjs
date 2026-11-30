@@ -1,0 +1,52 @@
+// First-party API: the contact form and the event log every page reports to.
+import { json, readJson, sha256Hex, validEmail, rateLimit, visitorKey } from "./util.mjs";
+
+const EMAIL_RE = validEmail;
+
+export async function handleSiteApi(request, env, url) {
+  const path = url.pathname;
+
+  if (path === "/api/_site/contact" && request.method === "POST") {
+    // 5 messages per visitor per hour. Keyed on QA's visit id when present,
+    // never on the preview's shared egress IP alone.
+    const key = visitorKey(request);
+    if (!rateLimit("contact:" + key, 5, 60 * 60 * 1000)) {
+      return json({ error: "rate_limited", message: "You have sent several messages recently. Please try again later." }, 429);
+    }
+    const body = await readJson(request);
+    const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim().slice(0, 5000) : "";
+    if (!EMAIL_RE(email) || message.length < 1) {
+      return json({ error: "invalid_input", message: "An email address for the reply and a message are both required." }, 400);
+    }
+    if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)"
+    )
+      .bind(name || null, email, message, await sha256Hex(key), Date.now())
+      .run();
+    return json({ ok: true });
+  }
+
+  if (path === "/api/_site/events" && request.method === "POST") {
+    const key = visitorKey(request);
+    if (!rateLimit("events:" + key, 120, 60000)) return json({ error: "rate_limited" }, 429);
+    const body = await readJson(request);
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    if (!name || name.length > 100 || !/^[\w.-]+$/.test(name)) {
+      return json({ error: "invalid_input", message: "An event name is required." }, 400);
+    }
+    const pathName = typeof body?.path === "string" ? body.path.slice(0, 256) : null;
+    const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? JSON.stringify(body.props).slice(0, 4096) : null;
+    if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, visitor) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(`evt_${randomHex(8)}`, name, pathName, props, Date.now(), key.slice(0, 128))
+      .run();
+    return json({ ok: true });
+  }
+
+  return json({ error: "not_found" }, 404);
+}
+
+import { randomHex } from "./util.mjs";

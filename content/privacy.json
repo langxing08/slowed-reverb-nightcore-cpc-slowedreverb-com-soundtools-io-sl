@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy | Slowed and Reverb",
+  "description": "Slowed and Reverb processes your audio in your browser. Files are never uploaded, no account is required, and this policy explains what little data the site touches.",
+  "h1": "Privacy policy",
+  "heroText": "Short version: your audio never leaves your device. The site processes files locally in your browser, keeps no copies on a server, and asks for no account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files",
+      "title": "Your files",
+      "body": "When you open an audio or video file in one of the tools, it is read by your browser and processed on your device. It is not uploaded, and no copy is stored on our servers, because none of the processing runs there. Closing or refreshing the page is enough to leave nothing behind on our side."
+    },
+    {
+      "id": "data",
+      "title": "Data we collect",
+      "body": "There are no accounts and no sign-in, so there is no profile to keep. Like most websites, the hosting may keep standard, anonymous server logs such as page requests. We do not sell data and we run no cross-site ad tracking on these pages."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "If this policy ever needs to change, for example when paid plans introduce accounts, the new version will appear on this page with its date. Questions go through the form on the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Slowed and Reverb",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    }
+  }
+}
