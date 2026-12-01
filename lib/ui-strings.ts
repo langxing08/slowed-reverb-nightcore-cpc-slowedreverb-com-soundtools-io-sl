@@ -148,7 +148,8 @@ const en: UiStrings = {
     "The export failed — your file is still loaded, so you can try again.",
   resultLine:
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
-  resultHint: "The file is in your downloads folder.",
+  resultHint:
+    "If the download did not start on its own, the button above saves the file.",
 
   contactFormAria: "Contact form",
   contactNameLabel: "Your name",

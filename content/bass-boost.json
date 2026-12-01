@@ -1,0 +1,103 @@
+{
+  "title": "Bass Booster — Free, No Upload, Watermark-Free MP3 & WAV",
+  "description": "Boost the low end of any song in your browser. The +6 dB bass preset is set and the speed stays untouched; preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
+  "h1": "Free Bass Booster Online",
+  "heroText": "Bass boost is the one edit that leaves a song's speed and melody alone and only fattens the floor: the low shelf comes up, the kick and the 808s hit harder, and everything above stays exactly where the artist put it. This maker opens at the classic +6 dB, previews the real boosted audio on your own file, and saves a watermark-free MP3 or WAV — the same in-browser way as [the slowed + reverb maker](/), with nothing uploaded and nothing asking you to sign in.",
+  "ctas": [
+    {
+      "label": "Boost a song's bass",
+      "href": "/bass-boost/#tool",
+      "primary": true
+    },
+    {
+      "label": "Want the speed changed too? Slowed + reverb",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to boost a song's bass",
+      "body": "Three moves stand between your file and a heavier low end, and every one of them happens on this page.",
+      "steps": [
+        {
+          "title": "Pick your track",
+          "body": "Choose a song from your device — an MP3, WAV, M4A or FLAC file, or the sound track of a video. The audio is read right here in the browser, so nothing uploads first."
+        },
+        {
+          "title": "Set the boost",
+          "body": "The maker opens at +6 dB, the amount most bass boosts use. The slider runs from 0 to +15 dB and the readout shows the exact gain, so you can push a thin laptop mix just as easily as you can hold a well-mastered track back."
+        },
+        {
+          "title": "Preview the real result",
+          "body": "The preview plays the actual boosted audio, and the A/B switch puts the original beside it. Judge the low end on your own song and your own headphones, not on a described ideal."
+        },
+        {
+          "title": "Export the file",
+          "body": "Save the finished track as a watermark-free MP3 or WAV. The download lands in your device's normal downloads folder, ready for the gym, the car or the edit."
+        }
+      ]
+    },
+    {
+      "id": "preset-notes",
+      "title": "What the bass boost preset does",
+      "body": "The page arrives pre-set so you can hear the effect in one click, and every part of it stays adjustable.",
+      "items": [
+        {
+          "title": "+6 dB to start",
+          "body": "+6 dB is enough to hear the floor move without mud, so it is the preset — not a limit. The slider covers 0 to +15 dB for everything from a gentle lift to a proper low-end weight."
+        },
+        {
+          "title": "Speed untouched",
+          "body": "The bass boost preset keeps the song at its original 1.0x speed and pitch: this is a tone edit, not a tempo edit. The speed control sits at 1.0x unless you move it yourself."
+        },
+        {
+          "title": "A low shelf, not a gimmick",
+          "body": "The boost is a clean low shelf sitting under the vocals, the same move a mastering engineer reaches for. It lifts the floor evenly instead of rattling one resonant frequency."
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "title": "Your song never leaves your device",
+      "body": "The boosting, the preview and the export all run inside this browser tab. No server holds a copy of your music and no account watches you work, which is why an unreleased track is as safe here as a finished one. The [privacy policy](/privacy/) records exactly what the site does and does not collect."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much bass boost is enough?",
+      "answer": "Around +6 dB is the usual answer, which is why the maker opens there. Small speakers hide a lot of boost, so judge on headphones if you can; past about +10 dB most well-mastered tracks start to muddy, and the preview will show you exactly where yours gives way."
+    },
+    {
+      "question": "Does bass boost change the speed or pitch?",
+      "answer": "No. The preset holds the song at its original 1.0x speed and original pitch and only lifts the low shelf. If you want the tempo changed as well, the slowed + reverb maker and the sped up maker are the tools for that."
+    },
+    {
+      "question": "Why does heavy boost sound muddy?",
+      "answer": "Every note has a low end, so pushing the shelf far enough lifts vocals and guitars along with the kick. The fix is a smaller amount: a +4 to +6 dB shelf usually hits harder in practice than a +12 dB one, because the rest of the mix keeps its shape."
+    },
+    {
+      "question": "Is the bass booster free?",
+      "answer": "Yes: no sign-up and no watermark, and the export is an ordinary audio file with nothing attached to it. The pricing page records the current state honestly — the tools are free now, with paid plans marked as coming later rather than hidden behind a paywall."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bass Booster",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://site.example/bass-boost/",
+        "description": "Browser-based bass booster: lifts a song's low shelf by an adjustable amount around +6 dB without changing speed, previews the result live, and exports a watermark-free MP3 or WAV. Processing stays on the visitor's device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}
