@@ -34,6 +34,12 @@ export type UiStrings = {
   speedLabel: string;
   reverbLabel: string;
   bassLabel: string;
+  pitchLabel: string;
+  fadeInLabel: string;
+  fadeOutLabel: string;
+  trimStartLabel: string;
+  trimEndLabel: string;
+  fineTuneLabel: string;
   formatLabel: string;
   moreOptions: string;
   freeNote: string;
@@ -122,6 +128,12 @@ const en: UiStrings = {
   speedLabel: "Speed",
   reverbLabel: "Reverb mix",
   bassLabel: "Bass boost",
+  pitchLabel: "Pitch",
+  fadeInLabel: "Fade in",
+  fadeOutLabel: "Fade out",
+  trimStartLabel: "Trim start",
+  trimEndLabel: "Trim end",
+  fineTuneLabel: "Pitch, fade & trim",
   formatLabel: "Export format",
   moreOptions: "More options",
   freeNote: "Free, no sign-up.",

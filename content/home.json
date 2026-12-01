@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Pitch follows speed",
-          "body": "Slow a song the way tape slows and the pitch drops with it, which is where the deep, sleepy vocal comes from. There is no separate pitch dial to fight with: the drop is the style."
+          "body": "Slow a song the way tape slows and the pitch drops with it, which is where the deep, sleepy vocal comes from — the drop is the style, so speed stays coupled like a tape deck. When you would rather the voice sit higher or lower while the tempo holds, the pitch control moves it in semitones on its own."
         },
         {
           "title": "Reverb is the seasoning",
@@ -128,7 +128,7 @@
     },
     {
       "question": "Why does the pitch drop when I slow a song down?",
-      "answer": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you want a change of tempo with the pitch held still, that is a different kind of edit, and this tool does not claim to make it."
+      "answer": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you would rather the key sit higher or lower while the tempo stays put, that is what the pitch control is for: it shifts semitones on its own and leaves the speed where it is."
     }
   ],
   "schema": {
@@ -206,7 +206,7 @@
             "name": "Why does the pitch drop when I slow a song down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you want a change of tempo with the pitch held still, that is a different kind of edit, and this tool does not claim to make it."
+              "text": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you would rather the key sit higher or lower while the tempo stays put, that is what the pitch control is for: it shifts semitones on its own and leaves the speed where it is."
             }
           }
         ]

@@ -74,6 +74,8 @@ main { display: block; padding-bottom: 8px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.has-file .dropzone { padding: 10px 18px; gap: 6px; }
+.has-file .dz-note { display: none; }
 .sample-line { margin: 0 0 8px; font-size: 0.9rem; color: var(--text-quiet); line-height: 1.5; }
 .link-quiet { background: none; border: 0; padding: 8px 2px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .link-quiet:hover { color: var(--accent-bright); }
@@ -96,6 +98,13 @@ main { display: block; padding-bottom: 8px; }
 .slider-row label { font-size: 0.92rem; color: var(--text); }
 .slider-row output { font-variant-numeric: tabular-nums; text-align: right; color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 .tool-card input[type="range"] { margin: 0; }
+/* Fine-tune pairs (fade in/out, trim start/end) share one row so the opened
+   options fold stays short; they stack to one column on phones. */
+.duo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.slider-row.compact { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; }
+.slider-row.compact label, .slider-row.compact output { white-space: nowrap; }
+.slider-row.compact output { font-size: 0.88rem; }
+.more.sub { margin-top: 8px; }
 
 .more { background: var(--surface-2); border-radius: var(--radius-control); padding: 4px 14px; margin-top: 12px; }
 .more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; font-size: 0.92rem; color: var(--text); cursor: pointer; list-style: none; }
@@ -226,7 +235,9 @@ main { display: block; padding-bottom: 8px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .tool-card { padding: 18px 16px; }
   .tool-card .dropzone { padding: 16px 14px; }
+.has-file .dropzone { padding: 10px 14px; }
   .slider-row { grid-template-columns: 74px minmax(0, 1fr) 58px; gap: 8px; }
+  .duo-row { grid-template-columns: minmax(0, 1fr); }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
   .display { font-size: 2.05rem; }
   .site-nav { margin-left: 0; }

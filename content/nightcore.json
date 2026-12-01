@@ -50,7 +50,7 @@
         },
         {
           "title": "Pitch that follows",
-          "body": "Nightcore raises pitch and tempo together, like a record at 45 instead of 33. There is no separate pitch dial because the coupled rise is what makes the sound."
+          "body": "Nightcore raises pitch and tempo together, like a record at 45 instead of 33 — the coupled rise is what makes the sound, so it is the preset. The pitch control is there when you want the key nudged on its own, in semitones, with the speed left where it is."
         },
         {
           "title": "Reverb when you want it",
@@ -71,7 +71,7 @@
     },
     {
       "question": "Does the pitch really change with the speed?",
-      "answer": "Yes, and that is the point. Nightcore speeds the recording up the way a player would, so tempo and pitch rise together. If you want a song faster with the pitch held still, that is a different kind of edit and this tool does not claim to make it."
+      "answer": "Yes, and that is the point. Nightcore speeds the recording up the way a player would, so tempo and pitch rise together. If you want the speed kept but the key moved, the pitch control does that separately, in semitones."
     },
     {
       "question": "Can I use a music video instead of an audio file?",

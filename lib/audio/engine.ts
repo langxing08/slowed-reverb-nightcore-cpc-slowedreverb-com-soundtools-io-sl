@@ -6,6 +6,11 @@ export type SlowedSettings = {
   speed: number; // 0.5 – 1.6, 1 = original
   reverbPct: number; // 0 – 100
   bassDb: number; // 0 – 15
+  pitchSemitones: number; // -6 – 6, 0 = original pitch
+  fadeIn: number; // seconds, 0 = none
+  fadeOut: number; // seconds, 0 = none
+  trimStart: number; // seconds into the take, 0 = from the top
+  trimEnd: number; // seconds into the take, 0 = to the end
 };
 
 export const MIN_EXPORT_SECONDS = 1;
@@ -87,19 +92,169 @@ function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));
 }
 
+/** Cubic Hermite (Catmull-Rom) read at a fractional position; ends are held. */
+function sampleAt(data: Float32Array, pos: number, len: number): number {
+  const p = Math.min(Math.max(pos, 0), len - 1);
+  const i = Math.floor(p);
+  const t = p - i;
+  const xm1 = data[i > 0 ? i - 1 : 0];
+  const x0 = data[i];
+  const x1 = data[i + 1 < len ? i + 1 : len - 1];
+  const x2 = data[i + 2 < len ? i + 2 : len - 1];
+  return (
+    x0 +
+    0.5 *
+      t *
+      (x1 - xm1 + t * (2 * xm1 - 5 * x0 + 4 * x1 - x2 + t * (3 * (x0 - x1) + x2 - xm1)))
+  );
+}
+
+/**
+ * Duration-preserving pitch shift, the same pass the export and the preview
+ * both run: overlap-add granular resampling. Each output grain (4096 samples,
+ * Hann window, 50% overlap — adjacent windows sum to exactly 1, so loudness
+ * holds) reads ratio× its own length from the input with cubic interpolation,
+ * which moves the pitch by ratio, while both timelines advance one hop per
+ * frame, so the take keeps its length. ratio = 2^(semitones/12); at ~0
+ * semitones the input comes back untouched.
+ */
+export function pitchShiftChannels(
+  channels: Float32Array[],
+  semitones: number,
+  onProgress?: (fraction: number) => void,
+): Float32Array[] {
+  const st = clamp(semitones, -12, 12);
+  if (Math.abs(st) < 0.01 || channels.length === 0) return channels;
+  const ratio = Math.pow(2, st / 12);
+  const grain = 4096;
+  const hop = grain / 2;
+  const len = channels[0].length;
+  const out = channels.map((c) => new Float32Array(c.length));
+  const win = new Float32Array(grain);
+  for (let m = 0; m < grain; m++) win[m] = 0.5 - 0.5 * Math.cos((2 * Math.PI * m) / grain);
+  const frames = Math.max(1, Math.ceil(len / hop));
+  const progressStride = Math.max(1, Math.floor(frames / 60));
+  let frame = 0;
+  for (let start = 0; start < len; start += hop, frame++) {
+    for (let m = 1; m < grain; m++) {
+      const o = start + m;
+      if (o >= len) break;
+      const w = win[m];
+      const pos = start + m * ratio;
+      for (let ch = 0; ch < channels.length; ch++) {
+        out[ch][o] += w * sampleAt(channels[ch], pos, len);
+      }
+    }
+    if (onProgress && frame % progressStride === 0) {
+      onProgress(Math.min(0.99, frame / frames));
+    }
+  }
+  onProgress?.(1);
+  return out;
+}
+
+function bufferFromChannels(channels: Float32Array[], sampleRate: number): AudioBuffer {
+  const ctx = getAudioContext();
+  const buffer = ctx.createBuffer(channels.length, Math.max(1, channels[0].length), sampleRate);
+  for (let ch = 0; ch < channels.length; ch++) buffer.getChannelData(ch).set(channels[ch]);
+  return buffer;
+}
+
+/** A standalone copy of a buffer (so fades can run in place on it). */
+export function copyBuffer(input: AudioBuffer): AudioBuffer {
+  const channels: Float32Array[] = [];
+  for (let ch = 0; ch < input.numberOfChannels; ch++) channels.push(input.getChannelData(ch));
+  return bufferFromChannels(channels, input.sampleRate);
+}
+
+/** Pitch shift a whole AudioBuffer; ~0 semitones returns it untouched. */
+export function pitchShiftBuffer(
+  input: AudioBuffer,
+  semitones: number,
+  onProgress?: (fraction: number) => void,
+): AudioBuffer {
+  if (Math.abs(clamp(semitones, -12, 12)) < 0.01) return input;
+  const channels: Float32Array[] = [];
+  for (let ch = 0; ch < input.numberOfChannels; ch++) channels.push(input.getChannelData(ch));
+  return bufferFromChannels(
+    pitchShiftChannels(channels, semitones, onProgress),
+    input.sampleRate,
+  );
+}
+
+/** Cut a take to [startSec, endSec); endSec 0 means "to the end". */
+export function trimBuffer(input: AudioBuffer, startSec: number, endSec: number): AudioBuffer {
+  const sr = input.sampleRate;
+  const start = Math.max(0, Math.min(Math.floor(startSec * sr), input.length - 1));
+  const end =
+    endSec > 0
+      ? Math.max(start + 1, Math.min(Math.floor(endSec * sr), input.length))
+      : input.length;
+  if (start <= 0 && end >= input.length) return input;
+  const ctx = getAudioContext();
+  const out = ctx.createBuffer(input.numberOfChannels, Math.max(1, end - start), sr);
+  for (let ch = 0; ch < input.numberOfChannels; ch++) {
+    out.getChannelData(ch).set(input.getChannelData(ch).subarray(start, end));
+  }
+  return out;
+}
+
+/** Linear fade in/out on plain channels, in place. */
+export function fadeChannels(
+  channels: Float32Array[],
+  sampleRate: number,
+  fadeInSec: number,
+  fadeOutSec: number,
+): void {
+  const len = channels[0]?.length ?? 0;
+  const nIn = Math.min(len, Math.max(0, Math.floor(fadeInSec * sampleRate)));
+  const nOut = Math.min(len - nIn, Math.max(0, Math.floor(fadeOutSec * sampleRate)));
+  if (nIn === 0 && nOut === 0) return;
+  for (const data of channels) {
+    for (let i = 0; i < nIn; i++) data[i] *= i / nIn;
+    for (let i = 0; i < nOut; i++) data[len - 1 - i] *= i / nOut;
+  }
+}
+
+/** Fade the start and end of a rendered take, in place. */
+export function applyFades(buffer: AudioBuffer, fadeInSec: number, fadeOutSec: number): void {
+  const channels: Float32Array[] = [];
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) channels.push(buffer.getChannelData(ch));
+  fadeChannels(channels, buffer.sampleRate, fadeInSec, fadeOutSec);
+}
+
 /**
  * The export render: the same graph as the live preview (speed, low-shelf
  * bass boost, convolution reverb) rendered offline, whole-take, so the
- * downloaded file is exactly what the preview approved. Exports are never
- * shorter than one second; a shorter input is padded with silence.
+ * downloaded file is exactly what the preview approved. The fine-tune pass —
+ * trim and pitch shift before the graph, fades on the rendered take — is part
+ * of the same render, so the file carries exactly the settings the visitor
+ * set. Exports are never shorter than one second; a shorter input is padded
+ * with silence.
  */
 export async function renderSlowed(
   input: AudioBuffer,
   settings: SlowedSettings,
+  onProgress?: (fraction: number) => void,
 ): Promise<AudioBuffer> {
   const speed = clamp(settings.speed, 0.25, 2.5);
   const sampleRate = input.sampleRate;
-  const outDuration = input.duration / speed;
+
+  // Fine-tune pass on plain channels before the graph: trim, then pitch.
+  // Pitch keeps the take's length and trim shortens it; the graph below
+  // stays exactly the preview's.
+  let work = input;
+  const trimStart = Math.max(0, settings.trimStart || 0);
+  const trimEnd = Math.max(0, settings.trimEnd || 0);
+  if (trimStart > 0.01 || trimEnd > 0.01) work = trimBuffer(work, trimStart, trimEnd);
+  const pitch = clamp(settings.pitchSemitones || 0, -12, 12);
+  if (Math.abs(pitch) >= 0.01) {
+    // The granular pass is the slow part of a render — report it, so the
+    // progress bar moves while a long take is prepared.
+    work = pitchShiftBuffer(work, pitch, (fraction) => onProgress?.(fraction * 0.9));
+  }
+
+  const outDuration = work.duration / speed;
   const tailSeconds =
     settings.reverbPct > 0
       ? clamp(outDuration * 0.1, 1.2, IMPULSE_SECONDS)
@@ -115,7 +270,7 @@ export async function renderSlowed(
   });
 
   const source = ctx.createBufferSource();
-  source.buffer = input;
+  source.buffer = work;
   source.playbackRate.value = speed;
 
   // Bass shelf sits before both paths so it also colours the reverb tail.
@@ -146,7 +301,15 @@ export async function renderSlowed(
 
   out.connect(ctx.destination);
   source.start(0);
-  return await ctx.startRendering();
+  const rendered = await ctx.startRendering();
+  onProgress?.(1);
+
+  // Fades run last, on the rendered take, so they land exactly at the file's
+  // own start and end — the reverb tail included.
+  const fadeIn = Math.max(0, settings.fadeIn || 0);
+  const fadeOut = Math.max(0, settings.fadeOut || 0);
+  if (fadeIn > 0.01 || fadeOut > 0.01) applyFades(rendered, fadeIn, fadeOut);
+  return rendered;
 }
 
 /** 16-bit PCM WAV encoder (RIFF header + interleaved samples). */
