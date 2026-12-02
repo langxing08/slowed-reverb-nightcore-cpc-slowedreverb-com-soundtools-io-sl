@@ -10,7 +10,14 @@
 // data-state / [data-tool-output] / [data-tool-error]); the acceptance
 // contract is tool-specs.json.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import {
@@ -51,6 +58,95 @@ function trackEvent(name: string, props: Record<string, string | number | undefi
   } catch {
     // Telemetry must never break the tool.
   }
+}
+
+/**
+ * A press that lands on a slider row's dead zones (the grid gaps around the
+ * track, the value readout or the row's label) must still operate that
+ * slider: native range inputs only answer presses on their own box, and a
+ * thumb parked at the track's right edge (trim end at full length, for
+ * instance) is unreachable because the box edge itself is right-exclusive in
+ * hit testing. Pressing the row maps the press over the track's box and
+ * drags exactly like the track; pressing the readout starts a drag without
+ * jumping the value. The mapped value is written straight through the same
+ * state path the input's onChange uses — a synthetic input event can be
+ * swallowed by React's value tracker, which would move the thumb while the
+ * readout keeps the old number. The pointer handler covers every modern
+ * engine; a mouse-event twin covers engines that never dispatch pointer
+ * events, and an in-flight guard keeps the two from doubling.
+ */
+
+const activeRowDrags = new WeakSet<HTMLInputElement>();
+
+function startRowDrag(
+  input: HTMLInputElement,
+  apply: (v: number) => void,
+  jump: boolean,
+  clientX: number
+) {
+  if (activeRowDrags.has(input)) return;
+  activeRowDrags.add(input);
+  const min = Number(input.min) || 0;
+  const max = Number(input.max) || 100;
+  const step = Number(input.step) > 0 ? Number(input.step) : 1;
+  const setFrom = (x: number) => {
+    const r = input.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (x - r.left) / Math.max(1, r.width)));
+    apply(Number((Math.round((min + frac * (max - min)) / step) * step).toFixed(6)));
+  };
+  if (jump) setFrom(clientX);
+  input.focus({ preventScroll: true });
+  let done = false;
+  const onMove = (ev: MouseEvent) => setFrom(ev.clientX);
+  const onUp = () => {
+    if (done) return;
+    done = true;
+    activeRowDrags.delete(input);
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("mousemove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("mouseup", onUp);
+  };
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("mouseup", onUp);
+}
+
+function rowGrabber(
+  inputId: string,
+  apply: (v: number) => void
+): (e: ReactPointerEvent<HTMLDivElement>) => void {
+  return (e) => {
+    const row = e.currentTarget;
+    const target = e.target as HTMLElement;
+    const input = row.querySelector<HTMLInputElement>(`#${CSS.escape(inputId)}`);
+    if (!input || input.disabled) return;
+    if (target === input) return; // the track answers its own presses
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    // Canceling a mouse pointerdown suppresses the compatibility mouse
+    // events, so the mouse twin below stays idle on engines that dispatch
+    // pointer events for real input.
+    if (e.pointerType === "mouse") e.preventDefault();
+    startRowDrag(input, apply, target.tagName !== "OUTPUT", e.clientX);
+  };
+}
+
+function rowMouseGrabber(
+  inputId: string,
+  apply: (v: number) => void
+): (e: ReactMouseEvent<HTMLDivElement>) => void {
+  return (e) => {
+    const row = e.currentTarget;
+    const target = e.target as HTMLElement;
+    const input = row.querySelector<HTMLInputElement>(`#${CSS.escape(inputId)}`);
+    if (!input || input.disabled) return;
+    if (target === input) return; // the track answers its own presses
+    if (e.button !== 0) return;
+    // Reached only when the engine never dispatched a pointerdown for this
+    // press (a canceled pointerdown suppresses mousedown).
+    startRowDrag(input, apply, target.tagName !== "OUTPUT", e.clientX);
+  };
 }
 
 export default function SlowedReverbTool({
@@ -853,7 +949,7 @@ export default function SlowedReverbTool({
       <details className="more" open={hasFile || undefined}>
         <summary>{t.moreOptions}</summary>
         <div className="more-body">
-          <div className="slider-row">
+          <div className="slider-row" onPointerDown={rowGrabber(`${variant.controlPrefix}-speed`, (v) => { setSpeed(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-speed`, (v) => { setSpeed(v); setStale(true); })}>
             <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
               id={`${variant.controlPrefix}-speed`}
@@ -873,7 +969,7 @@ export default function SlowedReverbTool({
           </div>
 
           {variant.reverbRange ? (
-            <div className="slider-row">
+            <div className="slider-row" onPointerDown={rowGrabber(`${variant.controlPrefix}-reverb`, (v) => { setReverb(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-reverb`, (v) => { setReverb(v); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
                 id={`${variant.controlPrefix}-reverb`}
@@ -894,7 +990,7 @@ export default function SlowedReverbTool({
           ) : null}
 
           {variant.bassRange ? (
-            <div className="slider-row">
+            <div className="slider-row" onPointerDown={rowGrabber(`${variant.controlPrefix}-bass`, (v) => { setBass(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-bass`, (v) => { setBass(v); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
               <input
                 id={`${variant.controlPrefix}-bass`}
@@ -934,11 +1030,11 @@ export default function SlowedReverbTool({
         </div>
       </details>
 
-      <details className="more sub">
+      <details className="more sub" open={hasFile || undefined}>
         <summary>{t.fineTuneLabel}</summary>
         <div className="more-body">
           {variant.pitchRange ? (
-            <div className="slider-row">
+            <div className="slider-row" onPointerDown={rowGrabber(`${variant.controlPrefix}-pitch`, (v) => { setPitch(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-pitch`, (v) => { setPitch(v); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchLabel}</label>
               <input
                 id={`${variant.controlPrefix}-pitch`}
@@ -961,7 +1057,7 @@ export default function SlowedReverbTool({
           ) : null}
 
           <div className="duo-row">
-            <div className="slider-row compact">
+            <div className="slider-row compact" onPointerDown={rowGrabber(`${variant.controlPrefix}-fade-in`, (v) => { setFadeIn(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-fade-in`, (v) => { setFadeIn(v); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-fade-in`}>{t.fadeInLabel}</label>
               <input
                 id={`${variant.controlPrefix}-fade-in`}
@@ -981,7 +1077,7 @@ export default function SlowedReverbTool({
                 {fadeIn > 0 ? `${fadeIn} s` : "off"}
               </output>
             </div>
-            <div className="slider-row compact">
+            <div className="slider-row compact" onPointerDown={rowGrabber(`${variant.controlPrefix}-fade-out`, (v) => { setFadeOut(v); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-fade-out`, (v) => { setFadeOut(v); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-fade-out`}>{t.fadeOutLabel}</label>
               <input
                 id={`${variant.controlPrefix}-fade-out`}
@@ -1004,7 +1100,7 @@ export default function SlowedReverbTool({
           </div>
 
           <div className="duo-row">
-            <div className="slider-row compact">
+            <div className="slider-row compact" onPointerDown={rowGrabber(`${variant.controlPrefix}-trim-start`, (v) => { setTrimStart(Math.min(v, trimStartMax)); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-trim-start`, (v) => { setTrimStart(Math.min(v, trimStartMax)); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-trim-start`}>{t.trimStartLabel}</label>
               <input
                 id={`${variant.controlPrefix}-trim-start`}
@@ -1024,7 +1120,7 @@ export default function SlowedReverbTool({
                 {trimStart > 0 ? `${trimStart.toFixed(1)} s` : "Start"}
               </output>
             </div>
-            <div className="slider-row compact">
+            <div className="slider-row compact" onPointerDown={rowGrabber(`${variant.controlPrefix}-trim-end`, (v) => { setTrimEnd(v <= 0.05 ? 0 : Math.max(v, trimStart + 1)); setStale(true); })} onMouseDown={rowMouseGrabber(`${variant.controlPrefix}-trim-end`, (v) => { setTrimEnd(v <= 0.05 ? 0 : Math.max(v, trimStart + 1)); setStale(true); })}>
               <label htmlFor={`${variant.controlPrefix}-trim-end`}>{t.trimEndLabel}</label>
               <input
                 id={`${variant.controlPrefix}-trim-end`}
@@ -1114,7 +1210,6 @@ export default function SlowedReverbTool({
           control living in a sibling div outside the section. */}
       <div className="tool-under">
         <p className="sample-line">
-          {t.trySampleLead}{" "}
           <button type="button" className="link-quiet" data-shipsite-example="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
