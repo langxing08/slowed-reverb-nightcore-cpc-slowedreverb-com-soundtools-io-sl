@@ -245,4 +245,16 @@ main { display: block; padding-bottom: 8px; }
 .legal-toc a:hover { text-decoration: underline; }
 .legal-return { margin-top: 36px; }
 
+
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: -6px 0 14px; padding: 0; }
+  .preset-pills li { margin: 0; }
+  .preset-pills .pill { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #0d1f36; border: 1px solid #23405f; color: var(--text-quiet); }
+  .controls-free { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-quiet); }
+  .switch-note { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+  .switch-note .bar { flex: 1; min-width: 90px; }
+  .result-ab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .result-num { font-size: 0.85rem; color: var(--text-quiet); font-variant-numeric: tabular-nums; }
+  .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .error-row .error-line { margin: 0; }
+  .btn-retry { flex: none; }
 `;

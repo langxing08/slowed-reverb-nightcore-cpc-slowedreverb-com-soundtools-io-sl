@@ -149,14 +149,25 @@ export async function renderSlowed(
   return await ctx.startRendering();
 }
 
-/** 16-bit PCM WAV encoder (RIFF header + interleaved samples). */
-export function encodeWav(buffer: AudioBuffer): Blob {
+/**
+ * 16-bit PCM WAV encoder (RIFF header + interleaved samples). Chunked and
+ * async with progress: each slice of frames yields to the event loop, so a
+ * real-length song never blocks the page and the named "Encoding WAV…"
+ * progress state can actually paint. (This answers the finding the old
+ * synchronous encoder caused: it held the main thread for the whole encode
+ * — no repaint, no progress, no error — on ~3-minute inputs.)
+ */
+export async function encodeWav(
+  buffer: AudioBuffer,
+  onProgress?: (fraction: number) => void,
+): Promise<Blob> {
   const channels = Math.min(2, buffer.numberOfChannels);
   const frames = buffer.length;
   const bytesPerSample = 2;
   const blockAlign = channels * bytesPerSample;
   const dataSize = frames * blockAlign;
-  const view = new DataView(new ArrayBuffer(44 + dataSize));
+  const arrayBuffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(arrayBuffer);
 
   const writeAscii = (offset: number, text: string) => {
     for (let i = 0; i < text.length; i++) {
@@ -179,15 +190,27 @@ export function encodeWav(buffer: AudioBuffer): Blob {
 
   const chData: Float32Array[] = [];
   for (let ch = 0; ch < channels; ch++) chData.push(buffer.getChannelData(ch));
-  let offset = 44;
-  for (let i = 0; i < frames; i++) {
-    for (let ch = 0; ch < channels; ch++) {
-      const s = Math.max(-1, Math.min(1, chData[ch][i]));
-      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-      offset += 2;
+  // Typed-array writes instead of per-sample DataView calls — the same
+  // bytes, much faster, so even a busy machine finishes well inside the
+  // bounded wait. Int16Array wraps instead of clamping, so clamp by hand.
+  const pcm = new Int16Array(arrayBuffer, 44, frames * channels);
+  let offset = 0;
+  const SLICE = 1 << 19; // ~524k frames (~12 s stereo) per slice
+  for (let start = 0; start < frames; start += SLICE) {
+    const end = Math.min(frames, start + SLICE);
+    for (let i = start; i < end; i++) {
+      for (let ch = 0; ch < channels; ch++) {
+        const s = Math.max(-1, Math.min(1, chData[ch][i]));
+        pcm[offset++] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      }
     }
+    onProgress?.(end / frames);
+    // Yield between slices so React can paint the progress bar and the page
+    // stays alive. A 5-minute song encodes in well under a second of CPU;
+    // the yield exists for the visible progress state, not for speed.
+    if (end < frames) await new Promise((resolve) => setTimeout(resolve, 0));
   }
-  return new Blob([view.buffer], { type: "audio/wav" });
+  return new Blob([arrayBuffer], { type: "audio/wav" });
 }
 
 function toInt16(samples: Float32Array): Int16Array {
