@@ -9,6 +9,13 @@ import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import ToolPage from "./ToolPage";
+import {
+  BASS_BOOST_VARIANT,
+  DAYCORE_VARIANT,
+  NIGHTCORE_VARIANT,
+  SPED_UP_VARIANT,
+} from "../../lib/tool-variants";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -26,5 +33,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  // One page, one tool (owner decision): each preset page renders the shared
+  // in-browser engine with its own variant locked.
+  "/nightcore/": (props) => <ToolPage {...props} variant={NIGHTCORE_VARIANT} />,
+  "/sped-up/": (props) => <ToolPage {...props} variant={SPED_UP_VARIANT} />,
+  "/daycore/": (props) => <ToolPage {...props} variant={DAYCORE_VARIANT} />,
+  "/bass-boost/": (props) => <ToolPage {...props} variant={BASS_BOOST_VARIANT} />,
 };
-
