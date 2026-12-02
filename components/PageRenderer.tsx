@@ -30,6 +30,13 @@ function rewritePlaceholderJsonLd(value: unknown, origin: string): unknown {
   return value;
 }
 
+// The strategy commits every page to showing when it was last updated
+// (content-freshness). Content that names a date — a table's lastCheckedAt,
+// a dated row — is the best source; a page whose copy carries none still
+// gets this build's date, so its structured data always renders a
+// dateModified (the marker /pricing/ already renders from dated content).
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
 function isRedundantWebPageSchema(schema: unknown): boolean {
   if (!schema || typeof schema !== "object") return false;
   const record = schema as Record<string, unknown>;
@@ -214,7 +221,10 @@ function completeJsonLd(
   if (types.includes("WebPage") && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }
-  if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
+  if (
+    (types.includes("WebPage") || types.includes("AboutPage") || types.includes("ContactPage"))
+    && !node.dateModified
+  ) node.dateModified = ctx.date ?? BUILD_DATE;
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);

@@ -55,6 +55,10 @@ export type UiStrings = {
   errorDecode: string;
   errorEmpty: string;
   errorExport: string;
+  switchFailed: string;
+  retry: string;
+  allControlsFree: string;
+  presetAria: string;
   resultLine: string;
   resultHint: string;
   // contact form
@@ -148,7 +152,13 @@ const en: UiStrings = {
     "The export failed — your file is still loaded, so you can try again.",
   resultLine:
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
-  resultHint: "The file is in your downloads folder.",
+  resultHint:
+    "If the download did not start on its own, the button above saves the file.",
+  switchFailed:
+    "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
+  retry: "Retry",
+  allControlsFree: "All controls are free — no account, no watermark, no export limit.",
+  presetAria: "This page's locked preset",
 
   contactFormAria: "Contact form",
   contactNameLabel: "Your name",

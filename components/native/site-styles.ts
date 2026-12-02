@@ -43,7 +43,21 @@ main { display: block; padding-bottom: 8px; }
 .intro { grid-column: 1; grid-row: 1; }
 .card-col { grid-column: 2; grid-row: 1; min-width: 0; }
 .follow { grid-column: 1 / -1; grid-row: 2; max-width: 72ch; }
-.tool-under { padding: 12px 22px 0; }
+.tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(107, 139, 176, 0.25); }
+.tool-card { scroll-margin-top: 16px; }
+
+/* Anchor row under the hero + the four companion tool sections it points
+   to. Pills wrap onto more rows on phones (never sideways scroll); each
+   companion tool keeps a readable measure centered in the container. */
+.tool-switcher { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
+.tool-switch-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.tool-switch-link:hover { border-color: var(--accent); color: var(--accent); }
+.tool-switch-link:active { background: #0d1f36; }
+.home-tools { display: grid; gap: 44px; margin-top: 28px; }
+.home-tools .tool-card { max-width: 720px; width: 100%; margin-inline: auto; }
+@media (max-width: 560px) {
+  .home-tools { gap: 34px; margin-top: 22px; }
+}
 .display { font-size: clamp(2.25rem, 4.3vw, 3.15rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; }
 .lede { font-size: 1.02rem; color: var(--text); max-width: 36em; margin: 0 0 14px; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--text-quiet); font-size: 0.95rem; margin: 0 0 12px; padding: 0; list-style: none; }
@@ -231,4 +245,16 @@ main { display: block; padding-bottom: 8px; }
 .legal-toc a:hover { text-decoration: underline; }
 .legal-return { margin-top: 36px; }
 
+
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: -6px 0 14px; padding: 0; }
+  .preset-pills li { margin: 0; }
+  .preset-pills .pill { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #0d1f36; border: 1px solid #23405f; color: var(--text-quiet); }
+  .controls-free { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-quiet); }
+  .switch-note { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+  .switch-note .bar { flex: 1; min-width: 90px; }
+  .result-ab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .result-num { font-size: 0.85rem; color: var(--text-quiet); font-variant-numeric: tabular-nums; }
+  .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .error-row .error-line { margin: 0; }
+  .btn-retry { flex: none; }
 `;

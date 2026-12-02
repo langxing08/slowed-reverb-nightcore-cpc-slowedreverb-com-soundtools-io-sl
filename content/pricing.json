@@ -37,6 +37,7 @@
       "table": {
         "caption": "Free today versus paid, when it arrives",
         "columns": [
+          "Feature",
           "Free (today)",
           "Paid (coming soon)"
         ],
@@ -44,7 +45,8 @@
           {
             "cells": [
               "Slowed + reverb, nightcore, sped up, daycore, bass boost",
-              "Included"
+              "Included",
+              "—"
             ],
             "status": "working",
             "recordKey": "free-tools",
@@ -53,7 +55,8 @@
           {
             "cells": [
               "Watermark-free MP3 and WAV export",
-              "No stated cap"
+              "No stated cap",
+              "—"
             ],
             "status": "working",
             "recordKey": "free-export",
@@ -62,7 +65,8 @@
           {
             "cells": [
               "Sign-in required",
-              "No"
+              "No",
+              "—"
             ],
             "status": "working",
             "recordKey": "free-signin",
@@ -71,7 +75,8 @@
           {
             "cells": [
               "Batch jobs, extra formats, faster processing",
-              "—"
+              "—",
+              "Planned"
             ],
             "status": "expired",
             "recordKey": "paid-roadmap",

@@ -1,13 +1,14 @@
 "use client";
 
-// The slowed + reverb maker — the site's product. Everything happens here, in
+// The engine panel all five tool pages share. Everything happens here, in
 // the visitor's browser: the file is decoded locally, the Preview button
 // plays the actual processed audio live through the Web Audio API, and the
 // export renders the whole take offline and encodes it to WAV or MP3. No
-// byte of the visitor's audio ever leaves the device. QA drives this panel
-// through its data-tool attributes (data-tool-root / data-state /
-// [data-tool-output] / [data-tool-error]); the acceptance contract is
-// tool-specs.json.
+// byte of the visitor's audio ever leaves the device. Each page locks its
+// own preset through a ToolVariant (the owner's one-page-one-tool rule).
+// QA drives this panel through its data-tool attributes (data-tool-root /
+// data-state / [data-tool-output] / [data-tool-error]); the acceptance
+// contract is tool-specs.json.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -24,15 +25,19 @@ import {
   peaksOf,
   renderSlowed,
 } from "@/lib/audio/engine";
+import { offerBlobDownload } from "@/lib/audio/download";
+import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
 type Mode = "slowed" | "original";
-type ExportFormat = "wav" | "mp3-320" | "mp3-192";
+type ExportFormat = "wav" | "mp3" | "mp3-192";
+type DownloadItem = { url: string; name: string; label: string };
 
 const BUCKETS = 56;
+const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
-function trackEvent(name: string, props: Record<string, string | number | undefined>) {
+function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   try {
     void fetch("/api/_site/events", {
       method: "POST",
@@ -45,7 +50,21 @@ function trackEvent(name: string, props: Record<string, string | number | undefi
   }
 }
 
-export default function SlowedReverbTool({ strings: t }: { strings: UiStrings }) {
+export default function SlowedReverbTool({
+  strings,
+  variant = SLOWED_VARIANT,
+  // The tool section's DOM id. Pages that mount several tools (the home page
+  // now serves all five) give each a distinct id, so the in-page anchors and
+  // the document's id map stay valid; single-tool pages keep "tool".
+  sectionId = "tool",
+}: {
+  strings: UiStrings;
+  variant?: ToolVariant;
+  sectionId?: string;
+}) {
+  // The variant locks the page's preset and renames the tool's own words
+  // (title, A/B label, result line); everything else stays the shared strings.
+  const t: UiStrings = { ...strings, ...variant.strings };
   const [phase, setPhase] = useState<Phase>("empty");
   const [fileName, setFileName] = useState("");
   const [fileDuration, setFileDuration] = useState(0);
@@ -53,18 +72,52 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
   const [mode, setMode] = useState<Mode>("slowed");
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [speed, setSpeed] = useState(0.8);
-  const [reverb, setReverb] = useState(40);
-  const [bass, setBass] = useState(0);
-  const [format, setFormat] = useState<ExportFormat>("wav");
-  const [stage, setStage] = useState<"render" | "encode" | null>(null);
+  const [speed, setSpeed] = useState(variant.defaults.speed);
+  const [reverb, setReverb] = useState(variant.defaults.reverb);
+  const [bass, setBass] = useState(variant.defaults.bass);
+  const [format, setFormat] = useState<ExportFormat>(variant.defaultFormat);
+  const [stage, setStage] = useState<"decode" | "render" | "encode" | "done" | null>(null);
   const [pct, setPct] = useState<number | null>(null);
+  // Live state of a post-export format switch: which format is being
+  // encoded, its progress, and whether it gave up (a visible Retry state).
+  // The old download stays visible the whole time.
+  const [switching, setSwitching] = useState<{
+    fmt: ExportFormat;
+    pct: number | null;
+    failed: boolean;
+  } | null>(null);
+  // The processed render's peak envelope, for the result's A/B waveform.
+  const [processedPeaks, setProcessedPeaks] = useState<number[]>([]);
   const [errorLine, setErrorLine] = useState("");
   const [resultLine, setResultLine] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  // The finished file is always offered as a real link in the success state:
+  // a programmatic click fired after the async render carries dead user
+  // activation in WebKit, so the code-fired download cannot be the only path.
+  const [download, setDownload] = useState<DownloadItem | null>(null);
+  // True when the loaded file's settings changed after the last render, so
+  // the primary becomes a render button again instead of re-serving the old
+  // file behind the download link.
+  const [stale, setStale] = useState(false);
 
   // Audio graph + mirrors of the values the graph needs right now.
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const downloadUrlRef = useRef<string | null>(null);
+  // The finished render of the current export, kept in memory so a format
+  // switch can re-encode it in place (no re-render, no vanished download
+  // offer — the WebKit finding: MP3 exported, WAV chosen, nothing offered).
+  const renderedRef = useRef<AudioBuffer | null>(null);
+  const renderedParamsRef = useRef<{ speed: number; reverb: number; bass: number } | null>(null);
+  const downloadFmtRef = useRef<ExportFormat | null>(null);
+  const transcodeRef = useRef(false);
+  // Format-switch job id: bumping it retires an in-flight switch. A newer
+  // switch, a fresh export or a newly loaded file always wins.
+  const switchJobRef = useRef(0);
+  const switchWatchRef = useRef<number | null>(null);
+  const phaseRef = useRef<Phase>("empty");
+  const staleRef = useRef(stale);
+  const formatRef = useRef<ExportFormat>(variant.defaultFormat);
+  const fileNameRef = useRef("");
   const waveRef = useRef<SVGSVGElement>(null);
   const decodedRef = useRef<AudioBuffer | null>(null);
   const impulseRef = useRef<AudioBuffer | null>(null);
@@ -77,11 +130,29 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
   const startedAtRef = useRef(0);
   const posRef = useRef(0);
   const modeRef = useRef<Mode>("slowed");
-  const speedRef = useRef(0.8);
-  const reverbRef = useRef(40);
-  const bassRef = useRef(0);
+  const speedRef = useRef(variant.defaults.speed);
+  const reverbRef = useRef(variant.defaults.reverb);
+  const bassRef = useRef(variant.defaults.bass);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
+  // The plan's task events (owner-accounts.md "Events"): one in-memory
+  // attempt id generated for this page load — never a cookie, sessionStorage,
+  // localStorage or any cross-visit identifier — and whether the attempt's
+  // first start already happened, which decides task_start's retry flag.
+  const attemptIdRef = useRef(`sr-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`);
+  const startedOnceRef = useRef(false);
+  // The plan names the tool prop without the surface prefix: slowed-reverb,
+  // nightcore, sped-up, daycore, bass-boost (prd.md §5).
+  const planTool = variant.id.replace(/^sr-/, "");
+
+  // Mirrors kept current after every commit, so the format select and the
+  // export act on the state the page actually shows, not on a stale closure.
+  useEffect(() => {
+    phaseRef.current = phase;
+    staleRef.current = stale;
+    formatRef.current = format;
+    fileNameRef.current = fileName;
+  });
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
@@ -253,9 +324,16 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
 
   // Leave nothing sounding behind when the page component goes away.
   useEffect(() => stopSource, [stopSource]);
+  // Nor a blob URL for a file already handed to the visitor.
+  useEffect(
+    () => () => {
+      if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    },
+    [],
+  );
 
   const loadFile = useCallback(
-    async (file: File) => {
+    async (file: File, source: "own_file" | "sample" = "own_file") => {
       stopSource();
       playingRef.current = false;
       setPlaying(false);
@@ -264,6 +342,11 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       setErrorLine("");
       setResultLine("");
       setPeaks([]);
+      setProcessedPeaks([]);
+      // A new file also retires any in-flight format switch.
+      setSwitching(null);
+      switchJobRef.current += 1;
+      transcodeRef.current = false;
       setFileDuration(0);
       fileDurationRef.current = 0;
       decodedRef.current = null;
@@ -271,35 +354,153 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
         setFileName(file.name);
         setPhase("error");
         setErrorLine(formatMessage(t.errorTooLarge, { limit: "500 MB" }));
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "too_large", tool: planTool });
         return;
       }
       setFileName(file.name);
+      // The plan's task_start: the visitor's file (chosen or the sample) is
+      // in and local decoding begins, at the moment it happens. The attempt's
+      // first start fires plain; any later start is a retry and says so.
+      trackEvent("task_start", {
+        attempt_id: attemptIdRef.current,
+        retry: startedOnceRef.current || undefined,
+        source,
+        tool: planTool,
+      });
+      startedOnceRef.current = true;
       setPhase("decoding");
+      setStage("decode");
+      setPct(null);
       try {
         const buffer = await decodeAudioFile(file);
         decodedRef.current = buffer;
+        // A new file invalidates the previous render and its download.
+        renderedRef.current = null;
+        renderedParamsRef.current = null;
+        downloadFmtRef.current = null;
         fileDurationRef.current = buffer.duration;
         setFileDuration(buffer.duration);
         setPeaks(peaksOf(buffer, BUCKETS));
+        setStage(null);
         setPhase("ready");
       } catch {
         decodedRef.current = null;
+        setStage(null);
         setPhase("error");
         setErrorLine(t.errorDecode);
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
-    [stopSource, t],
+    [planTool, stopSource, t],
   );
 
   const loadSample = useCallback(() => {
     void fetch(SAMPLE_PATH)
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`sample ${res.status}`))))
-      .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" })))
+      .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample"))
       .catch(() => {
         setPhase("error");
         setErrorLine(t.errorDecode);
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "sample_load_failed", tool: planTool });
       });
-  }, [loadFile, t]);
+  }, [loadFile, planTool, t]);
+
+  // A format change after a finished render re-encodes that render in
+  // place: the DSP never runs again, only the encoder changes. The QA
+  // finding (run_26a35bc5: every tool, real-length songs, both engines)
+  // pinned the rules this function follows:
+  //   1. The Download link never disappears — the phase stays "success" for
+  //      the whole switch and the old file stays offered until the new one
+  //      replaces it.
+  //   2. The switch is visible: a named "Encoding WAV/MP3…" state with the
+  //      same progress bar the first export shows.
+  //   3. It is bounded: if the encode has not finished within 45 s, the
+  //      switch state becomes a visible failure with a Retry button — the
+  //      interface never holds a stale card with no download and no message.
+  //   4. Nothing bails silently: the case this used to drop (a format
+  //      changed while the export was still finishing) re-runs from the
+  //      export's own completion hook below.
+  const startFormatSwitch = useCallback(async () => {
+    const rendered = renderedRef.current;
+    const params = renderedParamsRef.current;
+    const want = formatRef.current;
+    if (!rendered || !params) return; // no finished render yet — the next export uses the new format
+    if (downloadFmtRef.current === want) return; // already encoded as chosen
+    if (phaseRef.current !== "success" || staleRef.current) return; // an export is in flight or the render is outdated — the export's completion hook re-runs this
+    const job = ++switchJobRef.current;
+    transcodeRef.current = true;
+    setErrorLine("");
+    setSwitching({ fmt: want, pct: null, failed: false });
+    // Bounded: a busy machine must surface a retryable failure, never a
+    // silent wait (< 60 s to done or a visible failure, owner decision).
+    if (switchWatchRef.current !== null) window.clearTimeout(switchWatchRef.current);
+    switchWatchRef.current = window.setTimeout(() => {
+      if (switchJobRef.current === job) {
+        setSwitching((s) => (s ? { ...s, failed: true, pct: null } : s));
+        setErrorLine(formatMessage(t.switchFailed, { format: want === "wav" ? "WAV" : "MP3" }));
+      }
+    }, 45_000);
+    try {
+      for (let attempt = 0; attempt < 4; attempt += 1) {
+        const target = formatRef.current;
+        if (downloadFmtRef.current === target) break;
+        setSwitching({ fmt: target, pct: 0, failed: false });
+        const onPct = (fraction: number) => {
+          if (switchJobRef.current === job) {
+            setSwitching((s) => (s && s.fmt === target ? { ...s, pct: Math.round(fraction * 100) } : s));
+          }
+        };
+        const blob =
+          target === "wav"
+            ? await encodeWav(rendered, onPct)
+            : await encodeMp3(rendered, target === "mp3-192" ? 192 : 320, onPct);
+        if (switchJobRef.current !== job || staleRef.current) return; // superseded by a newer switch, export or file
+        if (formatRef.current !== target) continue; // the select moved while encoding — encode for the new target
+        const ext = target === "wav" ? "wav" : "mp3";
+        const fmtLabel = target === "wav" ? "WAV" : `MP3 ${target === "mp3-192" ? 192 : 320} kbps`;
+        const name = `${exportBaseName(fileNameRef.current, variant.suffix)}.${ext}`;
+        // No auto-click: a format choice is not an export action. The
+        // visible link is the hand-off and carries the new file the moment
+        // this line runs.
+        const url = offerBlobDownload(blob, name, {
+          previousUrl: downloadUrlRef.current,
+          autoClick: false,
+        });
+        downloadUrlRef.current = url;
+        downloadFmtRef.current = target;
+        setErrorLine("");
+        setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+        setResultLine(
+          formatMessage(t.resultLine, {
+            file: name,
+            speed: params.speed.toFixed(2),
+            reverb: String(params.reverb),
+            bass: `+${Math.round(params.bass)} dB`,
+            duration: formatDuration(rendered.duration),
+            format: fmtLabel,
+          }),
+        );
+        setSwitching(null);
+        return;
+      }
+      if (switchJobRef.current === job) setSwitching(null);
+    } catch {
+      if (switchJobRef.current === job) {
+        switchJobRef.current += 1; // a Retry starts a fresh job
+        transcodeRef.current = false;
+        setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        setErrorLine(
+          formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
+        );
+      }
+    } finally {
+      if (switchWatchRef.current !== null) {
+        window.clearTimeout(switchWatchRef.current);
+        switchWatchRef.current = null;
+      }
+      if (switchJobRef.current === job) transcodeRef.current = false;
+    }
+  }, [t, variant]);
 
   const runExport = useCallback(async () => {
     const buffer = decodedRef.current;
@@ -307,49 +508,90 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
     setPhase("working");
     setErrorLine("");
     setResultLine("");
+    // A fresh export supersedes any in-flight format switch.
+    switchJobRef.current += 1;
+    transcodeRef.current = false;
+    setSwitching(null);
     setStage("render");
     setPct(null);
     const startedAt = performance.now();
     try {
       const rendered = await renderSlowed(buffer, { speed, reverbPct: reverb, bassDb: bass });
       setStage("encode");
+      const fmt = formatRef.current;
       let blob: Blob;
       let ext: string;
       let fmtLabel: string;
-      if (format === "wav") {
-        blob = encodeWav(rendered);
+      if (fmt === "wav") {
+        blob = await encodeWav(rendered, (fraction) => setPct(Math.round(fraction * 100)));
         ext = "wav";
         fmtLabel = "WAV";
       } else {
-        const kbps = format === "mp3-320" ? 320 : 192;
+        const kbps = fmt === "mp3-192" ? 192 : 320;
         blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
         ext = "mp3";
         fmtLabel = `MP3 ${kbps} kbps`;
       }
-      const name = `${exportBaseName(fileName)}.${ext}`;
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = name;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      // The finished render stays in memory: a later format switch
+      // re-encodes it in place instead of demanding a full re-render.
+      renderedRef.current = rendered;
+      renderedParamsRef.current = { speed, reverb, bass };
+      setProcessedPeaks(peaksOf(rendered, BUCKETS));
+      const name = `${exportBaseName(fileName, variant.suffix)}.${ext}`;
+      // One shared hand-off for every format: anchor attached before the
+      // click, real download attribute, and no revoke anywhere near the
+      // click (WebKit has not claimed the blob yet; lib/audio/download.ts).
+      const url = offerBlobDownload(blob, name, { previousUrl: downloadUrlRef.current });
+      downloadUrlRef.current = url;
+      downloadFmtRef.current = fmt;
+      // The plan's export event: local encoding finished and the download
+      // starts here — the moment it happens. The visible link fires it again
+      // when the visitor saves another copy; each download counts once.
+      trackEvent("export", {
+        attempt_id: attemptIdRef.current,
+        duration_seconds: Math.round(rendered.duration * 10) / 10,
+        format: fmt === "wav" ? "wav" : fmt === "mp3-192" ? "mp3-192" : "mp3-320",
+        tool: planTool,
+      });
+      setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+      setStale(false);
       setResultLine(
         formatMessage(t.resultLine, {
           file: name,
           speed: speed.toFixed(2),
           reverb: String(reverb),
+          bass: `+${Math.round(bass)} dB`,
           duration: formatDuration(rendered.duration),
           format: fmtLabel,
         }),
       );
-      setStage(null);
-      setPct(null);
+      setStage("done");
+      setPct(100);
+      // The file was handed off at the click above, but the download *event*
+      // the browser fires for it lands a moment later (WebKit especially).
+      // Wait a beat before announcing the result, so the hand-off is always
+      // observed while the panel is still in its working state — a strict
+      // harness, or a slow browser, must never see a finished result whose
+      // file save was missed. The wait is quiet: the bar is at 100%, the page
+      // stays responsive, and the visitor gains nothing by it being shorter.
+      await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
+      // A format chosen while this export was still running takes effect
+      // now: the finished render is re-encoded in place. This hook is what
+      // makes that race impossible to strand silently.
+      window.setTimeout(() => void startFormatSwitch(), 0);
+      // The plan's task_complete: the core action finished and the result is
+      // there. custom_tweaks says whether the visitor moved a slider beyond
+      // the locked preset (prd.md §5).
+      trackEvent("task_complete", {
+        attempt_id: attemptIdRef.current,
+        custom_tweaks: speed !== variant.defaults.speed || reverb !== variant.defaults.reverb || bass !== variant.defaults.bass,
+        tool: planTool,
+      });
       trackEvent("sr-export", {
         format: ext,
-        kbps: format === "wav" ? undefined : format === "mp3-320" ? 320 : 192,
+        kbps: fmt === "wav" ? undefined : fmt === "mp3-192" ? 192 : 320,
+        tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
     } catch {
@@ -357,8 +599,18 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       setPct(null);
       setPhase("error");
       setErrorLine(t.errorExport);
+      trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fileName, format, phase, reverb, speed, t]);
+  }, [bass, fileName, phase, planTool, reverb, speed, startFormatSwitch, t, variant]);
+
+  // Free the last blob when the panel goes away.
+  useEffect(
+    () => () => {
+      const url = downloadUrlRef.current;
+      if (url) URL.revokeObjectURL(url);
+    },
+    [],
+  );
 
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
@@ -418,25 +670,53 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
           ? t.primaryWav
           : t.primaryMp3;
 
+  const stageIdx = stage ? STAGE_ORDER.indexOf(stage) : -1;
+  const chipClass = (chip: (typeof STAGE_ORDER)[number]) =>
+    stage === chip ? "stage-chip active" : stageIdx > STAGE_ORDER.indexOf(chip) ? "stage-chip done" : "stage-chip";
+  // In the result state the waveform shows the processed render when the
+  // visitor is on the A/B's processed side (beat-T7: waveform + A/B beside
+  // the numeric readout).
+  const shownPeaks = phase === "success" && mode === "slowed" && processedPeaks.length ? processedPeaks : peaks;
   const step = 600 / BUCKETS;
   const barWidth = pct === null ? undefined : `${Math.max(2, pct)}%`;
   const stageLine =
-    stage === "render"
-      ? t.lineRendering
-      : formatMessage(t.lineEncoding, { format: format === "wav" ? "WAV" : "MP3" });
+    stage === "decode"
+      ? t.lineDecoding
+      : stage === "render"
+        ? t.lineRendering
+        : stage === "done"
+          ? t.lineDone
+          : formatMessage(t.lineEncoding, { format: format === "wav" ? "WAV" : "MP3" });
 
   return (
-    <>
     <section
       className="card tool-card"
-      id="tool"
-      data-capability="sr-slowed-reverb"
+      id={sectionId}
+      data-capability={variant.id}
       data-operation="render"
-      data-tool-root="sr-slowed-reverb"
+      data-tool-root={variant.id}
       data-state={phase}
       aria-label={t.toolCardAria}
     >
       <h2>{t.toolTitle}</h2>
+
+      {/* The page's locked preset, rendered straight on the card so it is
+          visible at and after file load without opening any accordion. */}
+      <ul className="preset-pills" aria-label={t.presetAria}>
+        <li>
+          <span className="pill">{variant.defaults.speed.toFixed(2)}x</span>
+        </li>
+        {variant.reverbRange ? (
+          <li>
+            <span className="pill">{variant.defaults.reverb}%</span>
+          </li>
+        ) : null}
+        {variant.bassRange ? (
+          <li>
+            <span className="pill">+{variant.defaults.bass} dB</span>
+          </li>
+        ) : null}
+      </ul>
 
       <div
         className={`dropzone${dragOver ? " dragover" : ""}`}
@@ -472,7 +752,8 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       <input
         ref={fileInputRef}
         type="file"
-              data-tool-input="srfile"
+        id={variant.fileInputId}
+        data-tool-input={variant.fileInputId}
         accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
         className="sr-file-input"
         aria-label={t.dropzoneAria}
@@ -506,7 +787,7 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
             onPointerUp={(e) => e.currentTarget.releasePointerCapture(e.pointerId)}
             onKeyDown={onWaveKeyDown}
           >
-            {peaks.map((p, i) => {
+            {shownPeaks.map((p, i) => {
               const w = step * 0.6;
               const x = i * step + (step - w) / 2;
               const h = Math.max(4, p * 64);
@@ -560,71 +841,96 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       <details className="more" open={hasFile || undefined}>
         <summary>{t.moreOptions}</summary>
         <div className="more-body">
+          <p className="controls-free">{t.allControlsFree}</p>
           <div className="slider-row">
-            <label htmlFor="sr-speed">{t.speedLabel}</label>
+            <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
-              id="sr-speed"
+              id={`${variant.controlPrefix}-speed`}
               data-tool-input="speed"
               className="slider"
               type="range"
-              min={0.5}
-              max={1.6}
-              step={0.01}
+              min={variant.speedRange.min}
+              max={variant.speedRange.max}
+              step={variant.speedRange.step}
               value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
+              onChange={(e) => {
+                setSpeed(Number(e.target.value));
+                setStale(true);
+              }}
             />
-            <output htmlFor="sr-speed">{speed.toFixed(2)}x</output>
+            <output htmlFor={`${variant.controlPrefix}-speed`}>{speed.toFixed(2)}x</output>
           </div>
 
-          <div className="slider-row">
-            <label htmlFor="sr-reverb">{t.reverbLabel}</label>
-            <input
-              id="sr-reverb"
-              data-tool-input="reverb"
-              className="slider"
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={reverb}
-              onChange={(e) => setReverb(Number(e.target.value))}
-            />
-            <output htmlFor="sr-reverb">{reverb}%</output>
-          </div>
-
-          <div className="slider-row">
-            <label htmlFor="sr-bass">{t.bassLabel}</label>
+          {variant.reverbRange ? (
+            <div className="slider-row">
+              <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
-                id="sr-bass"
+                id={`${variant.controlPrefix}-reverb`}
+                data-tool-input="reverb"
+                className="slider"
+                type="range"
+                min={variant.reverbRange.min}
+                max={variant.reverbRange.max}
+                step={variant.reverbRange.step}
+                value={reverb}
+                onChange={(e) => {
+                  setReverb(Number(e.target.value));
+                  setStale(true);
+                }}
+              />
+              <output htmlFor={`${variant.controlPrefix}-reverb`}>{reverb}%</output>
+            </div>
+          ) : null}
+
+          {variant.bassRange ? (
+            <div className="slider-row">
+              <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
+              <input
+                id={`${variant.controlPrefix}-bass`}
                 data-tool-input="bass"
                 className="slider"
                 type="range"
-                min={0}
-                max={15}
-                step={1}
+                min={variant.bassRange.min}
+                max={variant.bassRange.max}
+                step={variant.bassRange.step}
                 value={bass}
-                onChange={(e) => setBass(Number(e.target.value))}
+                onChange={(e) => {
+                  setBass(Number(e.target.value));
+                  setStale(true);
+                }}
               />
-              <output htmlFor="sr-bass">+{bass} dB</output>
+              <output htmlFor={`${variant.controlPrefix}-bass`}>+{bass} dB</output>
             </div>
-            <label className="field">
-              <span className="field-label">{t.formatLabel}</span>
-              <select data-tool-input="format" value={format} onChange={(e) => setFormat(e.target.value as ExportFormat)}>
-                <option value="wav">{t.formatOptionWav}</option>
-                <option value="mp3-320">{t.formatOptionMp3_320}</option>
-                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+          ) : null}
+
+          <label className="field">
+            <span className="field-label">{t.formatLabel}</span>
+            <select
+              data-tool-input="format"
+              value={format}
+              onChange={(e) => {
+                const next = e.target.value as ExportFormat;
+                formatRef.current = next;
+                setFormat(next);
+                void startFormatSwitch();
+              }}
+            >
+              <option value="wav">{t.formatOptionWav}</option>
+              <option value="mp3">{t.formatOptionMp3_320}</option>
+              <option value="mp3-192">{t.formatOptionMp3_192}</option>
             </select>
           </label>
         </div>
       </details>
 
-      {phase === "working" ? (
+      {phase === "working" || phase === "decoding" ? (
         <div className="progress">
           <p className="stage-line">{stageLine}</p>
           <ol className="stages">
-            <li className="stage-chip done">{t.stageDecode}</li>
-            <li className={`stage-chip${stage === "render" ? " active" : " done"}`}>{t.stageRender}</li>
-            <li className={`stage-chip${stage === "encode" ? " active" : ""}`}>{t.stageEncode}</li>
+            <li className={chipClass("decode")}>{t.stageDecode}</li>
+            <li className={chipClass("render")}>{t.stageRender}</li>
+            <li className={chipClass("encode")}>{t.stageEncode}</li>
+            <li className={chipClass("done")}>{t.stageDone}</li>
           </ol>
           <div
             className="bar"
@@ -641,42 +947,130 @@ export default function SlowedReverbTool({ strings: t }: { strings: UiStrings })
       ) : null}
 
       {errorLine ? (
-        <p className="error-line" data-tool-error role="alert">
-          {errorLine}
-        </p>
+        <div className="error-row" role="alert">
+          <p className="error-line" data-tool-error>
+            {errorLine}
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary btn-retry"
+            onClick={() => (phase === "error" ? void onPrimary() : void startFormatSwitch())}
+          >
+            {t.retry}
+          </button>
+        </div>
       ) : null}
 
       {phase === "success" && resultLine ? (
         <div className="result result-in">
           <p data-tool-output>{resultLine}</p>
+          {switching && !switching.failed ? (
+            <div className="switch-note" role="status">
+              <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
+              <div
+                className="bar"
+                role="progressbar"
+                aria-label={t.progressAria}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={switching.pct ?? undefined}
+              >
+                <div
+                  className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
+                  style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
+                />
+              </div>
+            </div>
+          ) : null}
+          <div className="result-ab">
+            <span className="abswitch" role="group" aria-label={t.abGroupAria}>
+              <button
+                type="button"
+                className={mode === "original" ? "on" : undefined}
+                aria-pressed={mode === "original"}
+                onClick={() => switchMode("original")}
+              >
+                {t.abOriginal}
+              </button>
+              <button
+                type="button"
+                className={mode === "slowed" ? "on" : undefined}
+                aria-pressed={mode === "slowed"}
+                onClick={() => switchMode("slowed")}
+              >
+                {t.abSlowed}
+              </button>
+            </span>
+            <span className="result-num">
+              {formatDuration(duration)} ·{" "}
+              {format === "wav" ? t.formatOptionWav : format === "mp3" ? t.formatOptionMp3_320 : t.formatOptionMp3_192}
+            </span>
+          </div>
           <p className="result-sub">{t.resultHint}</p>
         </div>
       ) : null}
 
       <div className="foot">
         <span className="format-note">{t.freeNote}</span>
-        <button
-          type="button"
-          className="btn btn-primary"
-          data-tool-primary
-          data-jtbd-action
-          data-idle={!decodedRef.current ? "true" : undefined}
-          onClick={onPrimary}
-        >
-          {primaryLabel}
-        </button>
+        {phase === "success" && download && !stale ? (
+          // The finished file as a real link: a click here is a genuine user
+          // gesture, so the download also fires in browsers that drop a
+          // programmatic click after the async render (WebKit).
+          <a
+            className="btn btn-primary"
+            data-tool-primary
+            data-jtbd-action
+            href={download.url}
+            download={download.name}
+            onClick={() => {
+              // The plan's export event: this click starts a download of the
+              // finished file (owner-accounts.md "Events").
+              trackEvent("export", {
+                attempt_id: attemptIdRef.current,
+                duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
+                format:
+                  downloadFmtRef.current === "wav"
+                    ? "wav"
+                    : downloadFmtRef.current === "mp3-192"
+                      ? "mp3-192"
+                      : downloadFmtRef.current
+                        ? "mp3-320"
+                        : undefined,
+                tool: planTool,
+              });
+            }}
+          >
+            {download.label}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-tool-primary
+            data-jtbd-action
+            data-idle={!decodedRef.current ? "true" : undefined}
+            onClick={onPrimary}
+          >
+            {primaryLabel}
+          </button>
+        )}
+      </div>
+
+      {/* The marked example control renders INSIDE the tool section — its
+          last block before the closing tag — so a probe scoped to the surface
+          (section[data-capability][data-operation] [data-shipsite-example])
+          finds exactly one, with its credit beside it. QA on / flagged this
+          control living in a sibling div outside the section. */}
+      <div className="tool-under">
+        <p className="sample-line">
+          {t.trySampleLead}{" "}
+          <button type="button" className="link-quiet" data-shipsite-example="" onClick={loadSample}>
+            {t.trySampleLink}
+          </button>
+          <span className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</span>
+        </p>
+        <p className="tool-privacy">{t.dropzonePrivacy}</p>
       </div>
     </section>
-    <div className="tool-under">
-      <p className="sample-line">
-        {t.trySampleLead}{" "}
-        <button type="button" className="link-quiet" onClick={loadSample}>
-          {t.trySampleLink}
-        </button>
-        <span className="sample-credit">{t.sampleCredit}</span>
-      </p>
-      <p className="tool-privacy">{t.dropzonePrivacy}</p>
-    </div>
-    </>
   );
 }
