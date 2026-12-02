@@ -36,7 +36,7 @@ type DownloadItem = { url: string; name: string; label: string };
 const BUCKETS = 56;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
-function trackEvent(name: string, props: Record<string, string | number | undefined>) {
+function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   try {
     void fetch("/api/_site/events", {
       method: "POST",
@@ -120,6 +120,15 @@ export default function SlowedReverbTool({
   const bassRef = useRef(variant.defaults.bass);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
+  // The plan's task events (owner-accounts.md "Events"): one in-memory
+  // attempt id generated for this page load — never a cookie, sessionStorage,
+  // localStorage or any cross-visit identifier — and whether the attempt's
+  // first start already happened, which decides task_start's retry flag.
+  const attemptIdRef = useRef(`sr-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`);
+  const startedOnceRef = useRef(false);
+  // The plan names the tool prop without the surface prefix: slowed-reverb,
+  // nightcore, sped-up, daycore, bass-boost (prd.md §5).
+  const planTool = variant.id.replace(/^sr-/, "");
 
   // Mirrors kept current after every commit, so the format select and the
   // export act on the state the page actually shows, not on a stale closure.
@@ -309,7 +318,7 @@ export default function SlowedReverbTool({
   );
 
   const loadFile = useCallback(
-    async (file: File) => {
+    async (file: File, source: "own_file" | "sample" = "own_file") => {
       stopSource();
       playingRef.current = false;
       setPlaying(false);
@@ -325,9 +334,20 @@ export default function SlowedReverbTool({
         setFileName(file.name);
         setPhase("error");
         setErrorLine(formatMessage(t.errorTooLarge, { limit: "500 MB" }));
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "too_large", tool: planTool });
         return;
       }
       setFileName(file.name);
+      // The plan's task_start: the visitor's file (chosen or the sample) is
+      // in and local decoding begins, at the moment it happens. The attempt's
+      // first start fires plain; any later start is a retry and says so.
+      trackEvent("task_start", {
+        attempt_id: attemptIdRef.current,
+        retry: startedOnceRef.current || undefined,
+        source,
+        tool: planTool,
+      });
+      startedOnceRef.current = true;
       setPhase("decoding");
       try {
         const buffer = await decodeAudioFile(file);
@@ -344,20 +364,22 @@ export default function SlowedReverbTool({
         decodedRef.current = null;
         setPhase("error");
         setErrorLine(t.errorDecode);
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
-    [stopSource, t],
+    [planTool, stopSource, t],
   );
 
   const loadSample = useCallback(() => {
     void fetch(SAMPLE_PATH)
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`sample ${res.status}`))))
-      .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" })))
+      .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample"))
       .catch(() => {
         setPhase("error");
         setErrorLine(t.errorDecode);
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "sample_load_failed", tool: planTool });
       });
-  }, [loadFile, t]);
+  }, [loadFile, planTool, t]);
 
   const runExport = useCallback(async () => {
     const buffer = decodedRef.current;
@@ -396,6 +418,15 @@ export default function SlowedReverbTool({
       const url = offerBlobDownload(blob, name, { previousUrl: downloadUrlRef.current });
       downloadUrlRef.current = url;
       downloadFmtRef.current = fmt;
+      // The plan's export event: local encoding finished and the download
+      // starts here — the moment it happens. The visible link fires it again
+      // when the visitor saves another copy; each download counts once.
+      trackEvent("export", {
+        attempt_id: attemptIdRef.current,
+        duration_seconds: Math.round(rendered.duration * 10) / 10,
+        format: fmt === "wav" ? "wav" : fmt === "mp3-192" ? "mp3-192" : "mp3-320",
+        tool: planTool,
+      });
       setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
       setStale(false);
       setResultLine(
@@ -419,6 +450,14 @@ export default function SlowedReverbTool({
       // stays responsive, and the visitor gains nothing by it being shorter.
       await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
+      // The plan's task_complete: the core action finished and the result is
+      // there. custom_tweaks says whether the visitor moved a slider beyond
+      // the locked preset (prd.md §5).
+      trackEvent("task_complete", {
+        attempt_id: attemptIdRef.current,
+        custom_tweaks: speed !== variant.defaults.speed || reverb !== variant.defaults.reverb || bass !== variant.defaults.bass,
+        tool: planTool,
+      });
       trackEvent("sr-export", {
         format: ext,
         kbps: fmt === "wav" ? undefined : fmt === "mp3-192" ? 192 : 320,
@@ -430,8 +469,9 @@ export default function SlowedReverbTool({
       setPct(null);
       setPhase("error");
       setErrorLine(t.errorExport);
+      trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fileName, phase, reverb, speed, t, variant]);
+  }, [bass, fileName, phase, planTool, reverb, speed, t, variant]);
 
   // A format change after a finished render re-encodes that render in
   // place. The download offer never disappears: the link switches to the
@@ -832,7 +872,30 @@ export default function SlowedReverbTool({
           // The finished file as a real link: a click here is a genuine user
           // gesture, so the download also fires in browsers that drop a
           // programmatic click after the async render (WebKit).
-          <a className="btn btn-primary" data-tool-primary data-jtbd-action href={download.url} download={download.name}>
+          <a
+            className="btn btn-primary"
+            data-tool-primary
+            data-jtbd-action
+            href={download.url}
+            download={download.name}
+            onClick={() => {
+              // The plan's export event: this click starts a download of the
+              // finished file (owner-accounts.md "Events").
+              trackEvent("export", {
+                attempt_id: attemptIdRef.current,
+                duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
+                format:
+                  downloadFmtRef.current === "wav"
+                    ? "wav"
+                    : downloadFmtRef.current === "mp3-192"
+                      ? "mp3-192"
+                      : downloadFmtRef.current
+                        ? "mp3-320"
+                        : undefined,
+                tool: planTool,
+              });
+            }}
+          >
             {download.label}
           </a>
         ) : (
