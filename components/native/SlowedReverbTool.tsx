@@ -454,6 +454,7 @@ export default function SlowedReverbTool({
     if (!rendered || !params) return; // no finished render yet — the next export uses the new format
     if (downloadFmtRef.current === want) return; // already encoded as chosen
     if (phaseRef.current !== "success" || staleRef.current) return; // an export is in flight or the render is outdated — the export's completion hook re-runs this
+    if (transcodeRef.current) return; // an encode is already running — its pass loop re-reads the select and picks the new target up
     const job = ++switchJobRef.current;
     transcodeRef.current = true;
     setErrorLine("");
@@ -519,7 +520,15 @@ export default function SlowedReverbTool({
         setSwitching(null);
         return;
       }
-      if (switchJobRef.current === job) setSwitching(null);
+      if (switchJobRef.current === job) {
+        // Four passes still chasing a moving select: give up visibly with a
+        // retry, never silently — the card keeps the old file's link and the
+        // error names the format that was last asked for.
+        setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        setErrorLine(
+          formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
+        );
+      }
     } catch {
       if (switchJobRef.current === job) {
         switchJobRef.current += 1; // a Retry starts a fresh job
@@ -559,19 +568,38 @@ export default function SlowedReverbTool({
     try {
       const rendered = await renderSlowed(buffer, { speed, reverbPct: reverb, bassDb: bass });
       setStage("encode");
-      const fmt = formatRef.current;
-      let blob: Blob;
-      let ext: string;
-      let fmtLabel: string;
-      if (fmt === "wav") {
-        blob = await encodeWav(rendered, (fraction) => setPct(Math.round(fraction * 100)));
-        ext = "wav";
-        fmtLabel = "WAV";
-      } else {
-        const kbps = fmt === "mp3-192" ? 192 : 320;
-        blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
-        ext = "mp3";
-        fmtLabel = `MP3 ${kbps} kbps`;
+      // The visitor's format choice wins: the encode follows the select
+      // until the two agree, so the one file handed off always matches the
+      // label the control is showing. A select moved mid-encode re-encodes
+      // (bounded) instead of delivering the old format under the new name.
+      let blob: Blob | null = null;
+      let fmt = formatRef.current;
+      let ext = "wav";
+      let fmtLabel = "WAV";
+      for (let pass = 0; pass < 4 && blob === null; pass += 1) {
+        fmt = formatRef.current;
+        if (fmt === "wav") {
+          blob = await encodeWav(rendered, (fraction) => setPct(Math.round(fraction * 100)));
+          ext = "wav";
+          fmtLabel = "WAV";
+        } else {
+          const kbps = fmt === "mp3-192" ? 192 : 320;
+          blob = await encodeMp3(rendered, kbps, (fraction) => setPct(Math.round(fraction * 100)));
+          ext = "mp3";
+          fmtLabel = `MP3 ${kbps} kbps`;
+        }
+        if (formatRef.current !== fmt) blob = null; // the select moved while encoding — encode for the new target
+      }
+      if (blob === null || formatRef.current !== fmt) {
+        // The select kept moving through four passes; fail visibly with a
+        // retry instead of delivering a format the control no longer names.
+        setStage(null);
+        setPct(null);
+        setPendingFmt(null);
+        setPhase("error");
+        setErrorLine(formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }));
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "format_moved", tool: planTool });
+        return;
       }
       // The finished render stays in memory: a later format switch
       // re-encodes it in place instead of demanding a full re-render.
