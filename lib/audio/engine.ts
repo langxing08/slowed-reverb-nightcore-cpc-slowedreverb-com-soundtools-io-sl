@@ -6,6 +6,12 @@ export type SlowedSettings = {
   speed: number; // 0.5 – 1.6, 1 = original
   reverbPct: number; // 0 – 100
   bassDb: number; // 0 – 15
+  /** Kept region of the source, in source seconds. Default: the whole take. */
+  trimStart?: number;
+  trimEnd?: number;
+  /** Fade in/out, in output (result) seconds. Default: none. */
+  fadeInS?: number;
+  fadeOutS?: number;
 };
 
 export const MIN_EXPORT_SECONDS = 1;
@@ -87,6 +93,21 @@ function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));
 }
 
+/** Envelope 0..1 at an output position for fade-in/out seconds — the one
+ * definition of the fade the live preview plays and the export renders. */
+export function fadeGainAt(
+  posOut: number,
+  durOut: number,
+  fadeInS: number,
+  fadeOutS: number,
+): number {
+  let g = 1;
+  if (fadeInS > 0.01 && posOut < fadeInS) g = Math.min(g, Math.max(0, posOut / fadeInS));
+  if (fadeOutS > 0.01 && durOut - posOut < fadeOutS)
+    g = Math.min(g, Math.max(0, (durOut - posOut) / fadeOutS));
+  return g;
+}
+
 /**
  * The export render: the same graph as the live preview (speed, low-shelf
  * bass boost, convolution reverb) rendered offline, whole-take, so the
@@ -99,7 +120,10 @@ export async function renderSlowed(
 ): Promise<AudioBuffer> {
   const speed = clamp(settings.speed, 0.25, 2.5);
   const sampleRate = input.sampleRate;
-  const outDuration = input.duration / speed;
+  const trimStart = clamp(settings.trimStart ?? 0, 0, input.duration);
+  const trimEnd = clamp(settings.trimEnd ?? input.duration, trimStart + 0.05, input.duration);
+  const region = Math.max(0.05, trimEnd - trimStart);
+  const outDuration = region / speed;
   const tailSeconds =
     settings.reverbPct > 0
       ? clamp(outDuration * 0.1, 1.2, IMPULSE_SECONDS)
@@ -145,7 +169,20 @@ export async function renderSlowed(
   }
 
   out.connect(ctx.destination);
-  source.start(0);
+  source.start(0, trimStart, region);
+
+  // Fade in/out on the render's master gain, in output seconds — the same
+  // envelope fadeGainAt gives the live preview.
+  const fi = Math.min(settings.fadeInS ?? 0, outDuration * 0.5);
+  const fo = Math.min(settings.fadeOutS ?? 0, outDuration * 0.5);
+  if (fi > 0.01) {
+    out.gain.setValueAtTime(0, 0);
+    out.gain.linearRampToValueAtTime(1, fi);
+  }
+  if (fo > 0.01) {
+    out.gain.setValueAtTime(1, Math.max(0, outDuration - fo));
+    out.gain.linearRampToValueAtTime(0, Math.max(0.01, outDuration));
+  }
   return await ctx.startRendering();
 }
 

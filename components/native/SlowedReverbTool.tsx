@@ -22,6 +22,7 @@ import {
   formatDuration,
   getAudioContext,
   makeImpulse,
+  fadeGainAt,
   peaksOf,
   renderSlowed,
 } from "@/lib/audio/engine";
@@ -83,6 +84,14 @@ export default function SlowedReverbTool({
   const [speed, setSpeed] = useState(variant.defaults.speed);
   const [reverb, setReverb] = useState(variant.defaults.reverb);
   const [bass, setBass] = useState(variant.defaults.bass);
+  // The rest of the free deep-control set the plan promises (T2: pitch,
+  // fade, trim alongside speed/reverb/bass). Pitch is honest about the
+  // domain: it follows speed (12·log2 of the rate), so it reads as a
+  // live value on the speed row; fade and trim are their own controls.
+  const [fadeInS, setFadeInS] = useState(0);
+  const [fadeOutS, setFadeOutS] = useState(0);
+  const [trimA, setTrimA] = useState(0);
+  const [trimB, setTrimB] = useState(0);
   const [format, setFormat] = useState<ExportFormat>(variant.defaultFormat);
   const [stage, setStage] = useState<"decode" | "render" | "encode" | "done" | null>(null);
   const [pct, setPct] = useState<number | null>(null);
@@ -139,6 +148,7 @@ export default function SlowedReverbTool({
     src: AudioBufferSourceNode;
     shelf: BiquadFilterNode;
     wet: GainNode;
+    master: GainNode;
   } | null>(null);
   const startedAtRef = useRef(0);
   const posRef = useRef(0);
@@ -146,6 +156,10 @@ export default function SlowedReverbTool({
   const speedRef = useRef(variant.defaults.speed);
   const reverbRef = useRef(variant.defaults.reverb);
   const bassRef = useRef(variant.defaults.bass);
+  const fadeInRef = useRef(0);
+  const fadeOutRef = useRef(0);
+  const trimARef = useRef(0);
+  const trimBRef = useRef(0);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
   // The plan's task events (owner-accounts.md "Events"): one in-memory
@@ -167,6 +181,19 @@ export default function SlowedReverbTool({
     fileNameRef.current = fileName;
   });
 
+  // Desktop keeps the deep controls permanently open — that is the promise
+  // on the card ("all controls are free" and the competitors show their
+  // sliders openly). Phones keep them behind "More options" until a file
+  // is loaded, per the recorded first-screen decision.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 980px)");
+    const apply = () => setWide(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   // The paid funnel's first position: the tool's foot carries the standing
   // price note ("Free, no sign-up.") from the first paint, so the pricing
   // hint is recorded the moment the tool is on screen.
@@ -176,7 +203,11 @@ export default function SlowedReverbTool({
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
-    return modeRef.current === "slowed" ? fd / speedRef.current : fd;
+    if (fd <= 0) return 0;
+    const a = Math.min(trimARef.current, fd);
+    const b = Math.min(Math.max(trimBRef.current, a + 0.1), fd);
+    const span = b - a;
+    return modeRef.current === "slowed" ? span / speedRef.current : span;
   }, []);
 
   const stopSource = useCallback(() => {
@@ -229,8 +260,20 @@ export default function SlowedReverbTool({
       master.connect(ctx.destination);
       const dur = durationNow();
       const clamped = Math.max(0, Math.min(posOut, Math.max(0, dur - 0.05)));
-      const offset = Math.max(0, Math.min(buffer.duration - 0.01, clamped * rate));
-      src.start(0, offset);
+      const trimA = trimARef.current;
+      const trimB = trimBRef.current > trimA ? trimBRef.current : buffer.duration;
+      const offset = Math.max(0, Math.min(buffer.duration - 0.01, trimA + clamped * rate));
+      // The preview plays only the kept region; the region end stops it.
+      src.start(0, offset, Math.max(0.02, trimB - offset));
+      // The fade envelope, positioned for a mid-take start so a seek into
+      // a fade resumes at the right level — the same envelope the export
+      // renders.
+      const fi = Math.min(fadeInRef.current, dur);
+      const fo = Math.min(fadeOutRef.current, dur);
+      const mg = master.gain;
+      mg.setValueAtTime(fadeGainAt(clamped, dur, fi, fo), ctx.currentTime);
+      if (fi > 0.01 && clamped < fi) mg.linearRampToValueAtTime(1, ctx.currentTime + (fi - clamped));
+      if (fo > 0.01 && dur - clamped < fo) mg.linearRampToValueAtTime(0, ctx.currentTime + (dur - clamped));
       src.onended = () => {
         if (sourceRef.current !== src) return;
         playingRef.current = false;
@@ -239,7 +282,7 @@ export default function SlowedReverbTool({
         setPosition(posRef.current);
       };
       sourceRef.current = src;
-      nodesRef.current = { src, shelf, wet };
+      nodesRef.current = { src, shelf, wet, master };
       startedAtRef.current = ctx.currentTime;
       posRef.current = clamped;
       setPosition(clamped);
@@ -334,6 +377,34 @@ export default function SlowedReverbTool({
     }
   }, [speed, reverb, bass, durationNow]);
 
+  // Fades apply to a running preview immediately, from its current position.
+  useEffect(() => {
+    fadeInRef.current = fadeInS;
+    fadeOutRef.current = fadeOutS;
+    const nodes = nodesRef.current;
+    if (nodes && playingRef.current && modeRef.current === "slowed") {
+      const ctx = getAudioContext();
+      const dur = durationNow();
+      const g = nodes.master.gain;
+      const fi = Math.min(fadeInS, dur);
+      const fo = Math.min(fadeOutS, dur);
+      const pos = posRef.current;
+      g.cancelScheduledValues(ctx.currentTime);
+      g.setValueAtTime(Math.max(0, fadeGainAt(pos, dur, fi, fo)), ctx.currentTime);
+      if (fi > 0.01 && pos < fi) g.linearRampToValueAtTime(1, ctx.currentTime + (fi - pos));
+      if (fo > 0.01 && dur - pos < fo) g.linearRampToValueAtTime(0, ctx.currentTime + (dur - pos));
+    }
+  }, [fadeInS, fadeOutS, durationNow]);
+
+  // Trim moves the play window; a running preview restarts inside it.
+  useEffect(() => {
+    trimARef.current = trimA;
+    trimBRef.current = trimB;
+    if (playingRef.current && modeRef.current === "slowed" && decodedRef.current) {
+      startAt(Math.max(0, Math.min(posRef.current, durationNow() - 0.05)));
+    }
+  }, [trimA, trimB, durationNow, startAt]);
+
   // Playhead ticker while the preview runs.
   useEffect(() => {
     if (!playing) return;
@@ -373,6 +444,18 @@ export default function SlowedReverbTool({
       setSwitching(null);
       switchJobRef.current += 1;
       transcodeRef.current = false;
+      // And it retires the previous render's download offer entirely: the
+      // blob is revoked so the card can never hand the visitor the last
+      // song's file under the new song's name (P39/P33 — the stale card).
+      // A post-export format switch never passes through here, so the
+      // "the offer never disappears mid-switch" contract is untouched.
+      if (downloadUrlRef.current) {
+        URL.revokeObjectURL(downloadUrlRef.current);
+        downloadUrlRef.current = null;
+      }
+      setDownload(null);
+      setPendingFmt(null);
+      setStale(false);
       setFileDuration(0);
       fileDurationRef.current = 0;
       decodedRef.current = null;
@@ -406,6 +489,16 @@ export default function SlowedReverbTool({
         downloadFmtRef.current = null;
         fileDurationRef.current = buffer.duration;
         setFileDuration(buffer.duration);
+        // Fresh defaults for the deep controls on the new file: no fade,
+        // the whole take kept (trim = full range).
+        setFadeInS(0);
+        fadeInRef.current = 0;
+        setFadeOutS(0);
+        fadeOutRef.current = 0;
+        setTrimA(0);
+        trimARef.current = 0;
+        setTrimB(buffer.duration);
+        trimBRef.current = buffer.duration;
         setPeaks(peaksOf(buffer, BUCKETS));
         setStage(null);
         setPhase("ready");
@@ -612,7 +705,15 @@ export default function SlowedReverbTool({
     const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
     try {
-      const rendered = await renderSlowed(buffer, { speed, reverbPct: reverb, bassDb: bass });
+      const rendered = await renderSlowed(buffer, {
+        speed,
+        reverbPct: reverb,
+        bassDb: bass,
+        trimStart: trimA,
+        trimEnd: trimB > trimA ? trimB : buffer.duration,
+        fadeInS,
+        fadeOutS,
+      });
       setStage("encode");
       // The visitor's format choice wins: the encode follows the select
       // until the two agree, so the one file handed off always matches the
@@ -742,7 +843,7 @@ export default function SlowedReverbTool({
       };
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, variant]);
+  }, [bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
 
   // Free the last blob when the panel goes away.
   useEffect(
@@ -800,7 +901,12 @@ export default function SlowedReverbTool({
   };
 
   const hasFile = fileDurationRef.current > 0 || (phase === "ready" && fileDuration > 0);
-  const duration = fileDuration > 0 ? (mode === "slowed" ? fileDuration / speed : fileDuration) : 0;
+  // Pitch in semitones relative to the original, honest to the domain:
+  // it follows the speed slider (12·log2 of the effective rate).
+  const pitchSt = 12 * Math.log2(mode === "slowed" ? speed : 1);
+  const trimSpan =
+    fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
+  const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
   const primaryLabel =
     phase === "empty" || (!decodedRef.current && phase !== "working")
@@ -877,7 +983,7 @@ export default function SlowedReverbTool({
       </ul>
 
       <div
-        className={`dropzone${dragOver ? " dragover" : ""}`}
+        className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
         onClick={() => {
           if (fileInputRef.current) fileInputRef.current.value = "";
           fileInputRef.current?.click();
@@ -996,11 +1102,11 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <details className="more" open={hasFile || undefined}>
-        <summary>{t.moreOptions}</summary>
+      <details className="more" open={hasFile || wide || undefined}>
+        <summary className="more-summary">{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
-          <div className="slider-row">
+          <div className="slider-row span-2">
             <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
               id={`${variant.controlPrefix}-speed`}
@@ -1016,7 +1122,10 @@ export default function SlowedReverbTool({
                 setStale(true);
               }}
             />
-            <output htmlFor={`${variant.controlPrefix}-speed`}>{speed.toFixed(2)}x</output>
+            <output htmlFor={`${variant.controlPrefix}-speed`}>
+              {speed.toFixed(2)}x · pitch {pitchSt >= 0 ? "+" : ""}
+              {pitchSt.toFixed(1)} st
+            </output>
           </div>
 
           {variant.reverbRange ? (
@@ -1059,6 +1168,88 @@ export default function SlowedReverbTool({
               />
               <output htmlFor={`${variant.controlPrefix}-bass`}>+{bass} dB</output>
             </div>
+          ) : null}
+
+          <div className="slider-row">
+            <label htmlFor={`${variant.controlPrefix}-fade-in`}>{t.fadeInLabel}</label>
+            <input
+              id={`${variant.controlPrefix}-fade-in`}
+              data-tool-input="fade-in"
+              className="slider"
+              type="range"
+              min={0}
+              max={5}
+              step={0.1}
+              value={fadeInS}
+              onChange={(e) => {
+                setFadeInS(Number(e.target.value));
+                setStale(true);
+              }}
+            />
+            <output htmlFor={`${variant.controlPrefix}-fade-in`}>{fadeInS.toFixed(1)} s</output>
+          </div>
+
+          <div className="slider-row">
+            <label htmlFor={`${variant.controlPrefix}-fade-out`}>{t.fadeOutLabel}</label>
+            <input
+              id={`${variant.controlPrefix}-fade-out`}
+              data-tool-input="fade-out"
+              className="slider"
+              type="range"
+              min={0}
+              max={5}
+              step={0.1}
+              value={fadeOutS}
+              onChange={(e) => {
+                setFadeOutS(Number(e.target.value));
+                setStale(true);
+              }}
+            />
+            <output htmlFor={`${variant.controlPrefix}-fade-out`}>{fadeOutS.toFixed(1)} s</output>
+          </div>
+
+          {hasFile ? (
+            <>
+              <div className="slider-row">
+                <label htmlFor={`${variant.controlPrefix}-trim-a`}>{t.trimStartLabel}</label>
+                <input
+                  id={`${variant.controlPrefix}-trim-a`}
+                  data-tool-input="trim-start"
+                  className="slider"
+                  type="range"
+                  min={0}
+                  max={Math.max(0.5, fileDuration)}
+                  step={0.1}
+                  value={Math.min(trimA, Math.max(0.5, fileDuration))}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setTrimA(Math.max(0, Math.min(v, trimB - 0.5)));
+                    setStale(true);
+                  }}
+                />
+                <output htmlFor={`${variant.controlPrefix}-trim-a`}>{formatDuration(trimA)}</output>
+              </div>
+
+              <div className="slider-row">
+                <label htmlFor={`${variant.controlPrefix}-trim-b`}>{t.trimEndLabel}</label>
+                <input
+                  id={`${variant.controlPrefix}-trim-b`}
+                  data-tool-input="trim-end"
+                  className="slider"
+                  type="range"
+                  min={0}
+                  max={Math.max(0.5, fileDuration)}
+                  step={0.1}
+                  value={Math.min(Math.max(trimB, 0), Math.max(0.5, fileDuration))}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setTrimB(Math.min(fileDuration || v, Math.max(v, trimA + 0.5)));
+                    setStale(true);
+                  }}
+                />
+                <output htmlFor={`${variant.controlPrefix}-trim-b`}>{formatDuration(trimB)}</output>
+              </div>
+            </>
           ) : null}
 
           <label className="field">

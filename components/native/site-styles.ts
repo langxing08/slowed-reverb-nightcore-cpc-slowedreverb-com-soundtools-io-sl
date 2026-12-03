@@ -39,7 +39,7 @@ p, li, figcaption, dd { text-wrap: pretty; }
 main { display: block; padding-bottom: 8px; }
 
 /* ---------- home first screen ---------- */
-.home-first { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 22px var(--space-group); align-items: start; padding-top: 28px; }
+.home-first { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 22px var(--space-group); align-items: start; padding-top: 28px; }
 .intro { grid-column: 1; grid-row: 1; }
 .card-col { grid-column: 2; grid-row: 1; min-width: 0; }
 .follow { grid-column: 1 / -1; grid-row: 2; max-width: 72ch; }
@@ -71,11 +71,12 @@ main { display: block; padding-bottom: 8px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
 .tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
 .dz-note { margin: 0; color: var(--text-quiet); font-size: 0.92rem; max-width: 30em; }
+.tool-card .dropzone .btn-secondary { min-width: 200px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sample-line { margin: 0 0 8px; font-size: 0.9rem; color: var(--text-quiet); line-height: 1.5; }
-.link-quiet { background: none; border: 0; padding: 8px 2px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.link-quiet { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .link-quiet:hover { color: var(--accent-bright); }
 .sample-credit { display: block; font-size: 0.78rem; color: var(--text-quiet); margin-top: 2px; }
 
@@ -257,4 +258,38 @@ main { display: block; padding-bottom: 8px; }
   .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .error-row .error-line { margin: 0; }
   .btn-retry { flex: none; }
+
+/* ---------- desktop: the whole tool loop in one screen (P4/D01) ----------
+   From 980px up the deep controls stay open all the time — that is the
+   promise the card copy makes and what the top competitors do — so the
+   card pays for them with tighter spacing instead of pushing the export
+   row with the Download button below the fold at 1440x900. Phones keep
+   the "More options" drawer until a file is loaded (the recorded
+   first-screen decision for 390px). */
+@media (min-width: 980px) {
+  .tool-card { padding: 18px 20px 14px; }
+  .tool-card h2 { margin: 0 0 8px; }
+  .tool-card .preset-pills { margin: -2px 0 10px; }
+  .tool-card .dropzone { padding: 12px 16px; gap: 6px; }
+  .tool-card .dropzone.has-file .dz-note { display: none; }
+  .tool-card .player { margin-top: 10px; gap: 8px; }
+  .tool-card .waveform { height: 48px; }
+  .tool-card .more { margin-top: 10px; padding: 4px 12px; }
+  .tool-card .more > .more-summary { display: none; }
+  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; padding: 2px 0 10px; align-items: center; }
+  .tool-card .more-body > * { min-width: 0; }
+  .tool-card .more-body .controls-free,
+  .tool-card .more-body .slider-row.span-2,
+  .tool-card .more-body .field { grid-column: 1 / -1; }
+  .tool-card .more-body .controls-free { margin: 0; }
+  .tool-card .more-body .slider-row { grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 8px; }
+  .tool-card .more-body .slider-row.span-2 { grid-template-columns: 84px minmax(0, 1fr) auto; }
+  .tool-card .more-body input[type="range"] { height: 36px; }
+  .tool-card .more-body .field { gap: 4px; }
+  .tool-card .result { margin-top: 10px; padding: 10px 12px; }
+  .tool-card .result .result-ab { margin-top: 8px; }
+  .tool-card .progress { margin-top: 10px; }
+  .tool-card .foot { margin-top: 12px; }
+  .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
+}
 `;
