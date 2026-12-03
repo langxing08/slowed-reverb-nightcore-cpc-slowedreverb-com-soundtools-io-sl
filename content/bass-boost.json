@@ -1,6 +1,6 @@
 {
   "title": "Bass Booster — Free, No Upload, Watermark-Free MP3 & WAV",
-  "description": "Boost the low end of any song in your browser. The +6 dB bass preset is set and the speed stays untouched; preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
+  "description": "Boost the low end of any song in your browser. The +6 dB preset is set, the speed stays untouched; preview live, then export a watermark-free MP3 or WAV.",
   "h1": "Free Bass Booster Online",
   "heroText": "Bass boost is the one edit that leaves a song's speed and melody alone and only fattens the floor: the low shelf comes up, the kick and the 808s hit harder, and everything above stays exactly where the artist put it. This maker opens at the classic +6 dB, previews the real boosted audio on your own file, and saves a watermark-free MP3 or WAV — the same in-browser way as [the slowed + reverb maker](/), with nothing uploaded and nothing asking you to sign in.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to boost a song's bass",
-      "body": "Three moves stand between your file and a heavier low end, and every one of them happens on this page.",
+      "body": "Four moves stand between your file and a heavier low end, and every one of them happens on this page.",
       "steps": [
         {
           "title": "Pick your track",
