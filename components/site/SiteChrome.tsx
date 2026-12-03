@@ -57,7 +57,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="container footer-grid">
         <div className="footer-brand">
           <p className="footer-name">
-            {config.brandLogo ? <img src={config.brandLogo} alt="" width={26} height={26} /> : null}
+            {config.brandLogo ? <img src={config.brandLogo} alt={config.brandName} width={26} height={26} /> : null}
             <span>{config.brandName}</span>
           </p>
           <p className="footer-tagline">{t.footerTagline}</p>

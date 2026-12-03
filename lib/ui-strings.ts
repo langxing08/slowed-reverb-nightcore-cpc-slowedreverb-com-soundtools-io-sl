@@ -182,7 +182,7 @@ const en: UiStrings = {
     "Everything runs in this browser tab. Nothing uploads, nothing asks you to sign in.",
   factFormats: "MP3 and WAV exports",
   factWatermark: "No watermark",
-  factFree: "Free, unlimited",
+  factFree: "Free, no sign-up",
   faqHeading: "Questions, answered",
   formatOptionWav: "WAV",
   formatOptionMp3_320: "MP3 320 kbps",

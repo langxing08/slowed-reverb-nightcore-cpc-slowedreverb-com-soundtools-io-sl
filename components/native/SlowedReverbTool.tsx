@@ -52,17 +52,10 @@ const BUCKETS = 56;
 const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
+import { reportEvent } from "@/lib/measure";
+
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
-  try {
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, path: window.location.pathname, props }),
-      keepalive: true,
-    }).catch(() => undefined);
-  } catch {
-    // Telemetry must never break the tool.
-  }
+  reportEvent(name, props);
 }
 
 export default function SlowedReverbTool({
@@ -303,6 +296,9 @@ export default function SlowedReverbTool({
   const switchMode = useCallback(
     (next: Mode) => {
       if (next === modeRef.current) return;
+      // Playing the page's result is the visitor's first action on a pending
+      // job's outcome (tool_job next: "play"; no-op while no job is armed).
+      flushJob("play");
       const dur = durationNow();
       const frac = dur > 0 ? Math.min(1, posRef.current / dur) : 0;
       modeRef.current = next;
@@ -361,6 +357,9 @@ export default function SlowedReverbTool({
 
   const loadFile = useCallback(
     async (file: File, source: "own_file" | "sample" = "own_file") => {
+      // Another input while a job's report is still pending: the visitor
+      // moved on (tool_job next: "another").
+      flushJob("another");
       stopSource();
       playingRef.current = false;
       setPlaying(false);
@@ -447,6 +446,44 @@ export default function SlowedReverbTool({
   //   4. Nothing bails silently: the case this used to drop (a format
   //      changed while the export was still finishing) re-runs from the
   //      export's own completion hook below.
+  // tool_job (owner-accounts.md, "Events"): one report per export job, sent
+  // at the visitor's first action after the job's result or failure.
+  // Aggregate mode: counts only, no file name, no visitor id.
+  const jobRef = useRef<{
+    outcome: "ok" | "error";
+    reason?: string;
+    ms: number;
+    dur_s: number;
+    fmt: string;
+    speed: number;
+    reverb: number;
+    bass: number;
+  } | null>(null);
+  const flushJob = useCallback((next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
+    const job = jobRef.current;
+    if (!job) return;
+    jobRef.current = null;
+    trackEvent("tool_job", {
+      next,
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: job.ms,
+      lane: "device",
+      dur_s: Math.round(job.dur_s * 10) / 10,
+      fmt: job.fmt || undefined,
+      speed: job.speed,
+      reverb: job.reverb,
+      bass: job.bass,
+    });
+  }, []);
+  // The visitor hid or closed the page before acting: the pending job
+  // reports as "leave" over the Worker's sendBeacon path.
+  useEffect(() => {
+    const onHide = () => flushJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [flushJob]);
+
   const startFormatSwitch = useCallback(async () => {
     const rendered = renderedRef.current;
     const params = renderedParamsRef.current;
@@ -564,6 +601,15 @@ export default function SlowedReverbTool({
     setSwitching(null);
     setStage("render");
     setPct(null);
+    // A previous job's report is still pending: this run is the visitor's
+    // first action after it — retry (same input again) or adjust (a setting
+    // was changed and it rendered again).
+    if (jobRef.current) {
+      const prev = jobRef.current;
+      flushJob(prev.outcome === "error" || (prev.speed === speed && prev.reverb === reverb && prev.bass === bass) ? "retry" : "adjust");
+    }
+    const jobDur = buffer.duration;
+    const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
     try {
       const rendered = await renderSlowed(buffer, { speed, reverbPct: reverb, bassDb: bass });
@@ -653,6 +699,16 @@ export default function SlowedReverbTool({
       // The plan's task_complete: the core action finished and the result is
       // there. custom_tweaks says whether the visitor moved a slider beyond
       // the locked preset (prd.md §5).
+      // The job resolved ok: arm its report until the visitor's next action.
+      jobRef.current = {
+        outcome: "ok",
+        ms: Math.round(performance.now() - startedAt),
+        dur_s: jobDur,
+        fmt: jobFmt,
+        speed,
+        reverb,
+        bass,
+      };
       trackEvent("task_complete", {
         attempt_id: attemptIdRef.current,
         custom_tweaks: speed !== variant.defaults.speed || reverb !== variant.defaults.reverb || bass !== variant.defaults.bass,
@@ -674,9 +730,19 @@ export default function SlowedReverbTool({
       setPendingFmt(null);
       setPhase("error");
       setErrorLine(t.errorExport);
+      jobRef.current = {
+        outcome: "error",
+        reason: "render_failed",
+        ms: Math.round(performance.now() - startedAt),
+        dur_s: jobDur,
+        fmt: jobFmt,
+        speed,
+        reverb,
+        bass,
+      };
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fileName, phase, planTool, reverb, speed, startFormatSwitch, t, variant]);
+  }, [bass, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, variant]);
 
   // Free the last blob when the panel goes away.
   useEffect(
@@ -1004,6 +1070,9 @@ export default function SlowedReverbTool({
                 const next = e.target.value as ExportFormat;
                 formatRef.current = next;
                 setFormat(next);
+                // A format change after a finished job is the visitor's first
+                // action on it (tool_job next: "adjust").
+                flushJob("adjust");
                 // A format change re-encodes the finished render in place
                 // (startFormatSwitch). Once settings have moved after that
                 // export the render is outdated and the switch would bail
@@ -1152,7 +1221,9 @@ export default function SlowedReverbTool({
                 return;
               }
               // The plan's export event: this click starts a download of the
-              // finished file (owner-accounts.md "Events").
+              // finished file (owner-accounts.md "Events"). The pending
+              // job's report goes with it (tool_job next: "download").
+              flushJob("download");
               trackEvent("export", {
                 attempt_id: attemptIdRef.current,
                 duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
