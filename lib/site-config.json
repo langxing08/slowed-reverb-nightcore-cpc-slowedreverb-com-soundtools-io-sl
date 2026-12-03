@@ -701,6 +701,270 @@
         ]
       }
     },
+    "/nightcore/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "left-aligned display headline and one lede over the committed navy field",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
+                    "label": "Nightcore maker",
+                    "capability": "sr-nightcore"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps at text size, two-column wrap on desktop",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "two-column grid of short cards, no icon tiles",
+                "source": "preset-notes"
+              },
+              {
+                "type": "prose",
+                "source": "private"
+              },
+              {
+                "type": "faq",
+                "variant": "single-column question list, full-fluid width",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/sped-up/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "left-aligned display headline and one lede over the committed navy field",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
+                    "label": "Sped up song maker",
+                    "capability": "sr-sped-up"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps at text size, two-column wrap on desktop",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "two-column grid of short cards, no icon tiles",
+                "source": "preset-notes"
+              },
+              {
+                "type": "prose",
+                "source": "private"
+              },
+              {
+                "type": "faq",
+                "variant": "single-column question list, full-fluid width",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/daycore/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "left-aligned display headline and one lede over the committed navy field",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
+                    "label": "Daycore maker",
+                    "capability": "sr-daycore"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps at text size, two-column wrap on desktop",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "two-column grid of short cards, no icon tiles",
+                "source": "preset-notes"
+              },
+              {
+                "type": "prose",
+                "source": "private"
+              },
+              {
+                "type": "faq",
+                "variant": "single-column question list, full-fluid width",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/bass-boost/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "left-aligned display headline and one lede over the committed navy field",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
+                    "label": "Bass booster",
+                    "capability": "sr-bass-boost"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps at text size, two-column wrap on desktop",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "two-column grid of short cards, no icon tiles",
+                "source": "preset-notes"
+              },
+              {
+                "type": "prose",
+                "source": "private"
+              },
+              {
+                "type": "faq",
+                "variant": "single-column question list, full-fluid width",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/": {
       "root": {
         "type": "shell",
