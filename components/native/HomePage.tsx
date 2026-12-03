@@ -1,8 +1,8 @@
-// The home page: the slowed + reverb maker stays the first-screen hero, the
-// other four makers render as working sections below the fold behind an
-// anchor row, then the sections the owner approved (content.home.json) in
-// their order. The four companion tools reuse the exact engine the dedicated
-// routes serve, so a real-use run can drive every tool on this page.
+// The home page: one tool — the slowed + reverb maker as the first-screen
+// hero. The four companion makers each have their own route (the owner's
+// one-page-one-tool rule), so the row under the hero links straight to them
+// instead of embedding their tools here, and the sections the owner approved
+// (content.home.json) follow in their order.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
@@ -28,10 +28,9 @@ export default function HomePage({
 }) {
   const t = uiStringsFor(config.language ?? "en");
   const path = route.path ?? "/";
-  // The four companion makers below the fold, in the order the owner listed
-  // them. Each is the same verified engine as the hero tool with its preset
-  // locked; the anchor labels reuse each variant's own words so the row
-  // names every tool exactly as its card does.
+  // The four companion makers, in the order the owner listed them. Each
+  // lives on its own route; the row's labels reuse each variant's own words
+  // so the links name every tool exactly as its own page's card does.
   const homeTools = [
     { id: "nightcore", variant: NIGHTCORE_VARIANT },
     { id: "sped-up", variant: SPED_UP_VARIANT },
@@ -39,7 +38,7 @@ export default function HomePage({
     { id: "bass-boost", variant: BASS_BOOST_VARIANT },
   ].map(({ id, variant }) => ({
     id,
-    variant,
+    href: `/${id}/`,
     label: { ...t, ...variant.strings }.toolTitle,
   }));
   return (
@@ -74,29 +73,15 @@ export default function HomePage({
           </div>
         </section>
 
-        {/* Anchor row under the hero: the four companion makers below the
-            fold stay one click away without leaving the page. The slowed +
-            reverb hero above stays the first-screen tool. */}
+        {/* Anchor row under the hero: the four companion makers each live on
+            their own route (one page, one tool), where their depth belongs —
+            this row hands the visitor straight to them. The slowed + reverb
+            hero above stays this page's one tool. */}
         <div className="tool-switcher container">
           {homeTools.map((tool) => (
-            <a key={tool.id} className="tool-switch-link" href={`#${tool.id}`}>
+            <a key={tool.id} className="tool-switch-link" href={tool.href}>
               {tool.label}
             </a>
-          ))}
-        </div>
-
-        {/* The companion makers: each is the full, working tool surface the
-            dedicated routes serve — same verified engine, preset locked — so
-            a fresh real-use run can find and drive every tool here, end to
-            end, without leaving the home page. */}
-        <div className="home-tools container">
-          {homeTools.map((tool) => (
-            <SlowedReverbTool
-              key={tool.id}
-              strings={t}
-              variant={tool.variant}
-              sectionId={tool.id}
-            />
           ))}
         </div>
 
