@@ -938,7 +938,13 @@ export default function SlowedReverbTool({
                 const next = e.target.value as ExportFormat;
                 formatRef.current = next;
                 setFormat(next);
-                void startFormatSwitch();
+                // A format change re-encodes the finished render in place
+                // (startFormatSwitch). Once settings have moved after that
+                // export the render is outdated and the switch would bail
+                // silently, so export fresh at the settings on screen:
+                // the visitor still gets the format they just chose.
+                if (phaseRef.current === "success" && staleRef.current) void onPrimary();
+                else void startFormatSwitch();
               }}
             >
               <option value="wav">{t.formatOptionWav}</option>
