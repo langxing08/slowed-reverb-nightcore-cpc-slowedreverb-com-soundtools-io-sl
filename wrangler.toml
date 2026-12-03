@@ -59,7 +59,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-c8076862-926-slowed-reverb-n.shipsite-preview.dev"
+# slowrv.com serves this Worker directly (apex custom domain, live 2026-12-03);
+# workers.dev and www hosts 301 here.
+NEXT_PUBLIC_SITE_URL = "https://slowrv.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 # Contact inbox + page events, one database per environment so QA's rows

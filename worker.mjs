@@ -133,7 +133,11 @@ export default {
       try {
         const siteHost = new URL(env.NEXT_PUBLIC_SITE_URL).hostname.toLowerCase();
         const host = url.hostname.toLowerCase();
-        if (siteHost !== host && (host === "workers.dev" || host.endsWith(".workers.dev"))) {
+        const isWorkersDev = host === "workers.dev" || host.endsWith(".workers.dev");
+        // www.<siteHost> canonicalizes to the apex too: whichever host a
+        // visitor typed, one origin owns the content and the ranking.
+        const isWww = host === `www.${siteHost}`;
+        if (siteHost !== host && (isWorkersDev || isWww)) {
           return new Response(null, { status: 301, headers: { Location: new URL(url.pathname + url.search, env.NEXT_PUBLIC_SITE_URL).toString(), "Cache-Control": "public, max-age=3600" } });
         }
       } catch {}
