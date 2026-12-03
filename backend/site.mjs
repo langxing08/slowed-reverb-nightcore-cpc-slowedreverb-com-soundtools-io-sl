@@ -1,5 +1,13 @@
 // First-party API: the contact form and the event log every page reports to.
 import { json, readJson, sha256Hex, validEmail, rateLimit, visitorKey } from "./util.mjs";
+import { ensureSchema } from "./schema.mjs";
+
+// The four money events are the Worker's own knowledge (owner-accounts.md,
+// "Events"): a browser can send anything, and a payment the page reported is
+// no payment. They are written only by backend/pay.mjs — straight into
+// shipsite_events with "evs_" ids — so this public endpoint refuses them and
+// stores nothing.
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 
 const EMAIL_RE = validEmail;
 
@@ -21,6 +29,7 @@ export async function handleSiteApi(request, env, url) {
       return json({ error: "invalid_input", message: "An email address for the reply and a message are both required." }, 400);
     }
     if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    await ensureSchema(env.DB);
     // Documented inbox schema (owner-accounts.md): id msg_ + 16 hex chars,
     // the page it was sent from, the form's fields as one JSON payload, and
     // the stored time as an ISO string.
@@ -43,9 +52,13 @@ export async function handleSiteApi(request, env, url) {
     if (!name || name.length > 100 || !/^[\w.-]+$/.test(name)) {
       return json({ error: "invalid_input", message: "An event name is required." }, 400);
     }
+    if (SERVER_ONLY_EVENTS.has(name)) {
+      return json({ error: "server_only_event", message: "This event is recorded by the site's backend only." }, 400);
+    }
     const pathName = typeof body?.path === "string" ? body.path.slice(0, 256) : null;
     const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? JSON.stringify(body.props).slice(0, 4096) : null;
     if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    await ensureSchema(env.DB);
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
       .bind(`evt_${randomHex(8)}`, name, pathName, props, new Date().toISOString())
       .run();

@@ -114,6 +114,7 @@ export function cacheControlFor(pathname, status) {
 // contact form and the platform's event sink — handled before the asset
 // layer, which serves no routes of its own.
 import { handleSiteApi } from "./backend/site.mjs";
+import { handlePayApi } from "./backend/pay.mjs";
 import { json } from "./backend/util.mjs";
 
 export default {
@@ -141,6 +142,7 @@ export default {
       let api;
       try {
         if (url.pathname.startsWith("/api/_site/")) api = await handleSiteApi(request, env, url);
+        else if (url.pathname.startsWith("/api/pay/")) api = await handlePayApi(request, env, url);
         else api = json({ error: "not_found" }, 404);
       } catch (error) {
         console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);
