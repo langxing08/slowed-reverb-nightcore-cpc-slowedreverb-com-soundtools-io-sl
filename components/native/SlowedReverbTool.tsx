@@ -481,12 +481,12 @@ export default function SlowedReverbTool({
         const ext = target === "wav" ? "wav" : "mp3";
         const fmtLabel = target === "wav" ? "WAV" : `MP3 ${target === "mp3-192" ? 192 : 320} kbps`;
         const name = `${exportBaseName(fileNameRef.current, variant.suffix)}.${ext}`;
-        // No auto-click: a format choice is not an export action. The
-        // visible link is the hand-off and carries the new file the moment
-        // this line runs.
+        // Deliver the new file the moment it exists, exactly the way the
+        // first export is delivered: the visitor asked for this format, so
+        // the download starts on its own, and the visible link below keeps
+        // carrying the same file for anyone who prefers to click it.
         const url = offerBlobDownload(blob, name, {
           previousUrl: downloadUrlRef.current,
-          autoClick: false,
         });
         downloadUrlRef.current = url;
         downloadFmtRef.current = target;
