@@ -1,0 +1,9 @@
+{
+  "name": "slowrv-com-www-redirect",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-15",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.slowrv.com", "custom_domain": true }
+  ]
+}
