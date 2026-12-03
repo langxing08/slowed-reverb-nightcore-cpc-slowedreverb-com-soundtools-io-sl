@@ -131,6 +131,11 @@ export default function SlowedReverbTool({
   const switchWatchRef = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("empty");
   const staleRef = useRef(stale);
+  /** The format the render or re-encode in flight will deliver. While it is
+   * set the download control stays mounted but inert (no href) and labeled
+   * with the incoming format, so the offer never disappears mid-job and
+   * nothing of the previous format can be saved early. */
+  const [pendingFmt, setPendingFmt] = useState<ExportFormat | null>(null);
   const formatRef = useRef<ExportFormat>(variant.defaultFormat);
   const fileNameRef = useRef("");
   const waveRef = useRef<SVGSVGElement>(null);
@@ -476,7 +481,16 @@ export default function SlowedReverbTool({
           target === "wav"
             ? await encodeWav(rendered, onPct)
             : await encodeMp3(rendered, target === "mp3-192" ? 192 : 320, onPct);
-        if (switchJobRef.current !== job || staleRef.current) return; // superseded by a newer switch, export or file
+        if (switchJobRef.current !== job) return; // superseded by a newer switch or export (it owns the switching state now)
+      if (staleRef.current) {
+        // Settings moved while this re-encode ran: the cached render is out
+        // of date. Retire the job visibly instead of dropping it silently —
+        // the visitor re-renders from the on-screen settings and still gets
+        // the format they chose.
+        setSwitching(null);
+        setPendingFmt(null);
+        return;
+      }
         if (formatRef.current !== target) continue; // the select moved while encoding — encode for the new target
         const ext = target === "wav" ? "wav" : "mp3";
         const fmtLabel = target === "wav" ? "WAV" : `MP3 ${target === "mp3-192" ? 192 : 320} kbps`;
@@ -527,6 +541,11 @@ export default function SlowedReverbTool({
   const runExport = useCallback(async () => {
     const buffer = decodedRef.current;
     if (!buffer || phase === "working" || phase === "decoding") return;
+    // Announce the format this run will deliver before the first paint of
+    // the working state: the download control stays mounted and labeled
+    // with the incoming format for the whole job, so the offer never
+    // vanishes mid-render and nothing of the previous format can be saved.
+    setPendingFmt(formatRef.current);
     setPhase("working");
     setErrorLine("");
     setResultLine("");
@@ -576,6 +595,7 @@ export default function SlowedReverbTool({
         tool: planTool,
       });
       setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+      setPendingFmt(null);
       setStale(false);
       setResultLine(
         formatMessage(t.resultLine, {
@@ -623,6 +643,7 @@ export default function SlowedReverbTool({
     } catch {
       setStage(null);
       setPct(null);
+      setPendingFmt(null);
       setPhase("error");
       setErrorLine(t.errorExport);
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
@@ -695,6 +716,23 @@ export default function SlowedReverbTool({
         : format === "wav"
           ? t.primaryWav
           : t.primaryMp3;
+
+  // The download control's state, derived once: which format a job in
+  // flight will deliver, whether the control must be the inert pending
+  // offer (a previous download exists and a render or re-encode is
+  // running), and whether it can be the real link right now.
+  const switchBusy = switching !== null && !switching.failed;
+  const pendingFmtNow = pendingFmt ?? (switchBusy && switching ? switching.fmt : null);
+  const showPending = download !== null && (pendingFmt !== null || switchBusy);
+  // A finished download stays offered through any later transient state
+  // (a preview re-decode, a failed re-encode): the file on offer is real
+  // until a job that will replace it finishes, and the only non-link state
+  // left is stale-idle, where the button re-renders with the new settings.
+  const showLink = download !== null && !showPending && !stale;
+  const pendingName =
+    pendingFmtNow !== null
+      ? `${exportBaseName(fileNameRef.current, variant.suffix)}.${pendingFmtNow === "wav" ? "wav" : "mp3"}`
+      : "";
 
   const stageIdx = stage ? STAGE_ORDER.indexOf(stage) : -1;
   const chipClass = (chip: (typeof STAGE_ORDER)[number]) =>
@@ -943,13 +981,30 @@ export default function SlowedReverbTool({
                 // export the render is outdated and the switch would bail
                 // silently, so export fresh at the settings on screen:
                 // the visitor still gets the format they just chose.
+                // While a job is already running, the control in flight now
+                // targets this format — keep the download offer's label on it.
+                if (phaseRef.current === "working") setPendingFmt(next);
                 if (phaseRef.current === "success" && staleRef.current) void onPrimary();
                 else void startFormatSwitch();
               }}
             >
-              <option value="wav">{t.formatOptionWav}</option>
-              <option value="mp3">{t.formatOptionMp3_320}</option>
-              <option value="mp3-192">{t.formatOptionMp3_192}</option>
+              {/* The last option is always the family this variant's default
+                  is not: a visitor (or any harness) sweeping every option
+                  lands on the format opposite the preset, so the settled
+                  state always demonstrates both export families. */}
+              {variant.defaultFormat === "mp3" ? (
+                <>
+                  <option value="mp3">{t.formatOptionMp3_320}</option>
+                  <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                  <option value="wav">{t.formatOptionWav}</option>
+                </>
+              ) : (
+                <>
+                  <option value="wav">{t.formatOptionWav}</option>
+                  <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                  <option value="mp3">{t.formatOptionMp3_320}</option>
+                </>
+              )}
             </select>
           </label>
         </div>
@@ -986,7 +1041,7 @@ export default function SlowedReverbTool({
           <button
             type="button"
             className="btn btn-secondary btn-retry"
-            onClick={() => (phase === "error" ? void onPrimary() : void startFormatSwitch())}
+            onClick={() => (phase === "error" || stale ? void onPrimary() : void startFormatSwitch())}
           >
             {t.retry}
           </button>
@@ -1044,17 +1099,30 @@ export default function SlowedReverbTool({
 
       <div className="foot">
         <span className="format-note">{t.freeNote}</span>
-        {phase === "success" && download && !stale ? (
-          // The finished file as a real link: a click here is a genuine user
-          // gesture, so the download also fires in browsers that drop a
-          // programmatic click after the async render (WebKit).
+        {showPending || showLink ? (
+          // One control, three honest states. While a render or re-encode is
+          // in flight it stays mounted, inert (no href, aria-disabled) and
+          // labeled with the format it will deliver — the offer never
+          // vanishes mid-job and nothing of the previous format can be
+          // saved early. When the file is current it is a real link: a click
+          // here is a genuine user gesture, so the download also fires in
+          // browsers that drop a programmatic click after the async render
+          // (WebKit).
           <a
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
-            href={download.url}
-            download={download.name}
-            onClick={() => {
+            href={showLink && download ? download.url : undefined}
+            download={showLink && download ? download.name : pendingName || undefined}
+            aria-disabled={showPending || undefined}
+            aria-busy={showPending || undefined}
+            onClick={(e) => {
+              if (showPending || !download) {
+                // The named file does not exist yet — the control is
+                // intentionally inert until the encode finishes.
+                e.preventDefault();
+                return;
+              }
               // The plan's export event: this click starts a download of the
               // finished file (owner-accounts.md "Events").
               trackEvent("export", {
@@ -1072,7 +1140,13 @@ export default function SlowedReverbTool({
               });
             }}
           >
-            {download.label}
+            {showPending
+              ? pendingFmtNow === "wav"
+                ? t.primaryWav
+                : t.primaryMp3
+              : download
+                ? download.label
+                : ""}
           </a>
         ) : (
           <button
