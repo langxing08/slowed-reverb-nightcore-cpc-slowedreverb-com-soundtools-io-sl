@@ -38,10 +38,29 @@ import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 // document load — and a page view counts once, not once per mounted tool.
 // Position and reason only: never anything about the visitor.
 const paywallShownPositions = new Set<string>();
-function trackPaywallShown(where: string, reason: string, tool: string) {
+// moment is the selling funnel's name for the position (owner-accounts.md,
+// "Events": wait, limit, result, export, return, page) — the funnel breaks
+// paywall_shown down by it. The standing note on the tool card is page-level
+// pricing guidance read from the first paint; the note beside the finished
+// download offer is the export moment. offer_id and variant belong to the
+// funnel shape too, but name nothing yet: the site sells no plans, so no
+// offer is on the surface — they stay unset until one exists.
+function trackPaywallShown(where: string, moment: string, reason: string, tool: string) {
   if (paywallShownPositions.has(where)) return;
   paywallShownPositions.add(where);
-  trackEvent("paywall_shown", { where, reason, tool });
+  trackEvent("paywall_shown", { where, reason, moment, tool });
+}
+
+// The selling funnel's tool_start (owner-accounts.md, "Events"): a real
+// session on this surface — a file is chosen or the built-in sample is in.
+// Once per page view per surface: the home page mounts all five tool
+// surfaces, so the registry lives at module scope — one per document load —
+// and however many files the visitor loads, a surface starts once.
+const toolStarts = new Set<string>();
+function trackToolStart(tool: string) {
+  if (toolStarts.has(tool)) return;
+  toolStarts.add(tool);
+  trackEvent("tool_start", { tool });
 }
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
@@ -53,7 +72,7 @@ const BUCKETS = 56;
 const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
-import { reportEvent } from "@/lib/measure";
+import { maybeReportFirstPaidUse, reportEvent } from "@/lib/measure";
 
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   reportEvent(name, props);
@@ -171,6 +190,11 @@ export default function SlowedReverbTool({
   // The plan names the tool prop without the surface prefix: slowed-reverb,
   // nightcore, sped-up, daycore, bass-boost (prd.md §5).
   const planTool = variant.id.replace(/^sr-/, "");
+  // The selling funnel names the same surfaces with its short ids — slowed,
+  // nightcore, sped-up, bass-boost, daycore (owner-accounts.md,
+  // selling-funnel.v1) — so tool_start and result carry this one, while the
+  // task_* events keep the PRD's id above.
+  const funnelTool = variant.id === "sr-slowed-reverb" ? "slowed" : planTool;
 
   // Mirrors kept current after every commit, so the format select and the
   // export act on the state the page actually shows, not on a stale closure.
@@ -198,7 +222,7 @@ export default function SlowedReverbTool({
   // price note ("Free, no sign-up.") from the first paint, so the pricing
   // hint is recorded the moment the tool is on screen.
   useEffect(() => {
-    trackPaywallShown("first_paint", "free_plan_note", planTool);
+    trackPaywallShown("first_paint", "page", "free_plan_note", planTool);
   }, [planTool]);
 
   const durationNow = useCallback(() => {
@@ -477,6 +501,9 @@ export default function SlowedReverbTool({
         tool: planTool,
       });
       startedOnceRef.current = true;
+      // The selling funnel's tool_start: the same session's beginning, once
+      // per page view per surface (see toolStarts above).
+      trackToolStart(funnelTool);
       setPhase("decoding");
       setStage("decode");
       setPct(null);
@@ -510,7 +537,7 @@ export default function SlowedReverbTool({
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
-    [planTool, stopSource, t],
+    [funnelTool, planTool, stopSource, t],
   );
 
   const loadSample = useCallback(() => {
@@ -815,6 +842,13 @@ export default function SlowedReverbTool({
         custom_tweaks: speed !== variant.defaults.speed || reverb !== variant.defaults.reverb || bass !== variant.defaults.bass,
         tool: planTool,
       });
+      // The selling funnel's result step (owner-accounts.md, "Events"): the
+      // same finish, read as the funnel's result — once per finished export,
+      // with the funnel's short tool id. A buyer's first use of a paid plan
+      // would be first_paid_use; the hook below asks about it (it stays
+      // silent while the site sells nothing).
+      trackEvent("result", { tool: funnelTool });
+      void maybeReportFirstPaidUse();
       trackEvent("sr-export", {
         format: ext,
         kbps: fmt === "wav" ? undefined : fmt === "mp3-192" ? 192 : 320,
@@ -824,7 +858,7 @@ export default function SlowedReverbTool({
       // The paid funnel's after-export position: the finished file's row
       // shows the price note beside the download, so the pricing hint the
       // visitor meets at the result is recorded the moment it appears.
-      trackPaywallShown("after_export", "download_free_note", planTool);
+      trackPaywallShown("after_export", "export", "download_free_note", planTool);
     } catch {
       setStage(null);
       setPct(null);
@@ -843,7 +877,7 @@ export default function SlowedReverbTool({
       };
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
+  }, [bass, fadeInS, fadeOutS, fileName, flushJob, funnelTool, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
 
   // Free the last blob when the panel goes away.
   useEffect(

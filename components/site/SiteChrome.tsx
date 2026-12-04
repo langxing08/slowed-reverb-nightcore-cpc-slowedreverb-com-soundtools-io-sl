@@ -19,6 +19,18 @@ function normalizePath(p: string): string {
   return trimmed === "" ? "/" : trimmed;
 }
 
+// The selling funnel's CTA mark (owner-accounts.md, "Events"):
+// selling-funnel.v1. The pricing link is the page's pricing/upgrade call to
+// action, so the funnel delegate in lib/measure.ts reports cta_click with
+// its moment ("page") when a visitor clicks it and carries the funnel query
+// (?sfr=&offer=&variant=&moment=) to the pricing page for the checkout route
+// to read. Marks only: the link's words, address and place stay as they are.
+function funnelCtaMarks(href: string): Record<string, string> {
+  return href === "/pricing/" || href.startsWith("/pricing/?") || href.startsWith("/pricing/#")
+    ? { "data-shipsite-cta": "", "data-shipsite-moment": "page" }
+    : {};
+}
+
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
   const pathname = usePathname();
@@ -39,7 +51,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </a>
         <nav className="site-nav" aria-label={t.navAria}>
           {config.nav.map((link) => (
-            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={normalizePath(link.href) === current ? "page" : undefined}
+              {...funnelCtaMarks(link.href)}
+            >
               {link.label}
             </a>
           ))}
@@ -66,7 +83,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <nav key={group.title} className="footer-group" aria-label={group.title}>
             <h3>{group.title}</h3>
             {group.links.map((link) => (
-              <a key={link.href} href={link.href}>
+              <a key={link.href} href={link.href} {...funnelCtaMarks(link.href)}>
                 {link.label}
               </a>
             ))}

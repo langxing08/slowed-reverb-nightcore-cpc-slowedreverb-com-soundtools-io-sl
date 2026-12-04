@@ -156,3 +156,74 @@ function readMetadata(value) {
   }
   return value && typeof value === "object" ? value : null;
 }
+
+// --- The checkout funnel step (owner-accounts.md, "Events",
+// selling-funnel.v1) ---------------------------------------------------------
+// The checkout route (/api/pay/checkout) does not exist yet: the pricing
+// contract holds sales and the site sells nothing, so there is no charge
+// path to add. The step is landed on this path so the day checkout ships, it
+// writes checkout_started — the route reads the funnel query the page's
+// delegate put on the clicked CTA link (readCheckoutFunnelQuery below),
+// opens the provider's checkout with the metadata the contract names
+// (shipsite_plan, shipsite_offer, shipsite_variant, shipsite_moment,
+// shipsite_ref — the webhook reads the same keys back into purchase), and
+// calls recordCheckoutStarted once the checkout exists. Like
+// checkout_completed above, the row carries an "evs_" id derived from the
+// checkout id, so a retry cannot write it twice; and POST
+// /api/_site/events refuses the money names, so checkout_started can only
+// ever be written here, from a route a real checkout passes through.
+const FUNNEL_MOMENTS = new Set(["wait", "limit", "result", "export", "return", "page"]);
+const FUNNEL_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+const FUNNEL_REF = /^[0-9a-f]{16}$/i;
+
+// The funnel query on every data-shipsite-cta link:
+// ?sfr=<ref>&offer=<offer>&variant=<variant>&moment=<moment>. Each value is
+// kept only when it is short and plain (owner-accounts.md): sfr exactly 16
+// hex characters, tags matching the contract's pattern, moment one of the
+// funnel's list. Anything else is dropped.
+export function readCheckoutFunnelQuery(searchParams) {
+  const keep = (name, test) => {
+    const value = searchParams.get(name);
+    return value && test.test(value) ? value : null;
+  };
+  return {
+    ref: keep("sfr", FUNNEL_REF),
+    offerId: keep("offer", FUNNEL_TAG),
+    variantId: keep("variant", FUNNEL_TAG),
+    moment: keep("moment", (value) => FUNNEL_MOMENTS.has(value.toLowerCase())),
+  };
+}
+
+// checkout_started: written by the checkout route the day a checkout opens —
+// once per checkout (the id is derived from the checkout id), with props
+// {plan_id, offer_id, variant, moment, ref}, plus test: true when the
+// checkout runs in the provider's test mode. Returns {ok: false, skipped}
+// when the caller brings no plan id or no database, so the route can still
+// open the checkout without pretending the step was recorded.
+export async function recordCheckoutStarted(env, checkout) {
+  const planId = firstString(checkout?.planId);
+  if (!planId) return { ok: false, skipped: "missing_plan" };
+  if (!env?.DB) return { ok: false, skipped: "db_unavailable" };
+  const props = { plan_id: planId };
+  const offer = firstString(checkout?.offerId);
+  const variant = firstString(checkout?.variantId);
+  const momentRaw = firstString(checkout?.moment);
+  const ref = firstString(checkout?.ref);
+  const moment = momentRaw && FUNNEL_MOMENTS.has(momentRaw.toLowerCase()) ? momentRaw.toLowerCase() : null;
+  if (offer && FUNNEL_TAG.test(offer)) props.offer_id = offer;
+  if (variant && FUNNEL_TAG.test(variant)) props.variant = variant;
+  if (moment) props.moment = moment;
+  if (ref && FUNNEL_REF.test(ref)) props.ref = ref;
+  if (checkout?.mode === "test") props.test = true;
+  const checkoutId = firstString(checkout?.checkoutId) || `pending_${randomHex(8)}`;
+  await ensureSchema(env.DB);
+  const eventId = `evs_${(await sha256Hex(`checkout_started:${checkoutId}`)).slice(0, 16)}`;
+  await env.DB.prepare(
+    `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
+     VALUES (?1, 'checkout_started', NULL, ?2, ?3)
+     ON CONFLICT (id) DO NOTHING`,
+  )
+    .bind(eventId, JSON.stringify(props), new Date().toISOString())
+    .run();
+  return { ok: true, id: eventId };
+}
