@@ -1386,7 +1386,6 @@ export default function SlowedReverbTool({
       ) : null}
 
       <div className="foot">
-        <span className="format-note">{t.freeNote}</span>
         {showPending || showLink ? (
           // One control, three honest states. While a render or re-encode is
           // in flight it stays mounted, inert (no href, aria-disabled) and
@@ -1456,15 +1455,18 @@ export default function SlowedReverbTool({
           last block before the closing tag — so a probe scoped to the surface
           (section[data-capability][data-operation] [data-shipsite-example])
           finds exactly one, with its credit beside it. QA on / flagged this
-          control living in a sibling div outside the section. */}
+          control living in a sibling div outside the section. The panel is
+          built around the sample button: lead left, the action right at a
+          third of the panel's width, credit and the one privacy line under
+          both. */}
       <div className="tool-under">
-        <p className="sample-line">
-          {t.trySampleLead}{" "}
-          <button type="button" className="link-quiet" data-shipsite-example="" onClick={loadSample}>
+        <div className="sample-row">
+          <p className="sample-lead">{t.trySampleLead}</p>
+          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
-          <span className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</span>
-        </p>
+        </div>
+        <p className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</p>
         <p className="tool-privacy">{t.dropzonePrivacy}</p>
       </div>
     </section>
