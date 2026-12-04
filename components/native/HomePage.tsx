@@ -48,19 +48,19 @@ export default function HomePage({
         <section className="home-first container">
           <div className="intro">
             <h1 className="display">{content.h1}</h1>
-            <ul className="facts">
-              <li>{t.factFormats}</li>
-              <li>{t.factWatermark}</li>
-              <li>{t.factFree}</li>
-            </ul>
+            <p className="lede">
+              <Rich text={content.heroText} />
+            </p>
           </div>
           <div className="card-col">
             <SlowedReverbTool strings={t} />
           </div>
           <div className="follow">
-            <p className="lede">
-              <Rich text={content.heroText} />
-            </p>
+            <ul className="facts">
+              <li>{t.factFormats}</li>
+              <li>{t.factWatermark}</li>
+              <li>{t.factFree}</li>
+            </ul>
             {content.ctas && content.ctas.length > 0 ? (
               <div className="ctas">
                 {content.ctas.map((cta) => (

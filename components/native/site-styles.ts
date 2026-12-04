@@ -42,10 +42,10 @@ p, li, figcaption, dd { text-wrap: pretty; }
 main { display: block; padding-bottom: 8px; }
 
 /* ---------- home first screen ---------- */
-.home-first { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 22px var(--space-group); align-items: start; padding-top: 28px; }
+.home-first { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; padding-top: 24px; }
 .intro { grid-column: 1; grid-row: 1; }
-.card-col { grid-column: 2; grid-row: 1; min-width: 0; }
-.follow { grid-column: 1 / -1; grid-row: 2; max-width: 72ch; }
+.card-col { grid-column: 1; grid-row: 2; min-width: 0; }
+.follow { grid-column: 1; grid-row: 3; max-width: 62ch; }
 .tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(107, 139, 176, 0.25); }
 .tool-card { scroll-margin-top: 16px; }
 
@@ -148,18 +148,20 @@ main { display: block; padding-bottom: 8px; }
 
 /* ---------- sections ---------- */
 .section { margin-top: var(--space-section); }
-.section.band { background: var(--surface); padding-block: 44px; margin-top: 40px; }
+.section.band { background: var(--surface); padding-block: 32px; margin-top: calc(var(--space-section) - 32px); }
 /* A band that also carries .container paints exactly the content column, so
    its box starts on the same edge as the transparent sections around it
    instead of 32px left of them; the text inside stays where it was. */
-.container.band {
+/* Any section that carries its own container aligns to the page's shared
+   content edge, exactly as the banded sections do. */
+.section.container, .container.band {
   max-width: min(calc(var(--container) - 2*clamp(16px, 4vw, 32px)), calc(100% - 2*clamp(16px, 4vw, 32px)));
   padding-inline: 0;
 }
 .section > h2, .section .container > h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); margin: 0 0 12px; }
 .section-lede { color: var(--text-quiet); max-width: 62ch; margin: 0 0 8px; }
-.prose { max-width: 74ch; }
-.section-body { max-width: 74ch; }
+.prose { max-width: 62ch; }
+.section-body { max-width: 62ch; }
 .closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
 .closing-line { margin: 0; font-size: 1.05rem; max-width: 62ch; }
 .closing .btn { display: inline-flex; align-items: center; padding: 0 26px; }
@@ -312,29 +314,29 @@ main { display: block; padding-bottom: 8px; }
    the "More options" drawer until a file is loaded (the recorded
    first-screen decision for 390px). */
 @media (min-width: 980px) {
-  .tool-card { padding: 18px 20px 14px; }
+  .tool-card { padding: 16px 20px 12px; }
   .tool-card h2 { margin: 0 0 8px; }
   .tool-card .preset-pills { margin: -2px 0 10px; }
-  .tool-card .dropzone { padding: 12px 16px; gap: 6px; }
+  .tool-card .dropzone { padding: 8px 16px; gap: 4px; }
   .tool-card .dropzone.has-file .dz-note { display: none; }
-  .tool-card .player { margin-top: 10px; gap: 8px; }
-  .tool-card .waveform { height: 48px; }
-  .tool-card .more { margin-top: 10px; padding: 4px 12px; }
+  .tool-card .player { margin-top: 6px; gap: 4px; }
+  .tool-card .waveform { height: 36px; }
+  .tool-card .more { margin-top: 6px; padding: 2px 12px; }
   .tool-card .more > .more-summary { display: none; }
-  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; padding: 2px 0 10px; align-items: center; }
+  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 0 0 6px; align-items: center; }
   .tool-card .more-body > * { min-width: 0; }
   .tool-card .more-body .controls-free,
   .tool-card .more-body .slider-row.span-2,
   .tool-card .more-body .field { grid-column: 1 / -1; }
   .tool-card .more-body .controls-free { margin: 0; }
-  .tool-card .more-body .slider-row { grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 8px; }
-  .tool-card .more-body .slider-row.span-2 { grid-template-columns: 84px minmax(0, 1fr) auto; }
-  .tool-card .more-body input[type="range"] { height: 36px; }
+  .tool-card .more-body .slider-row { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px; gap: 6px; }
+  .tool-card .more-body .slider-row.span-2 { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto; }
+  .tool-card .more-body input[type="range"] { height: 20px; }
   .tool-card .more-body .field { gap: 4px; }
   .tool-card .result { margin-top: 10px; padding: 10px 12px; }
   .tool-card .result .result-ab { margin-top: 8px; }
   .tool-card .progress { margin-top: 10px; }
-  .tool-card .foot { margin-top: 12px; }
+  .tool-card .foot { margin-top: 8px; }
   .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
 }
 `;

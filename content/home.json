@@ -91,7 +91,15 @@
     {
       "id": "who",
       "title": "Built for late-night editors",
-      "body": "This page is for the person who heard a slowed and reverb edit at 1 a.m., wanted their own version of a song they love, and did not want to learn an audio editor to get it. That covers bedroom producers trying a demo at half speed, fans making a keepsake of a favourite track, and creators cutting a TikTok audio for tomorrow's post. It is not a DJ studio and does not pretend to be one: one job, done quickly, in the browser you already have open.",
+      "body": "This page is for the person who heard a slowed and reverb edit at 1 a.m., wanted their own version of a song they love, and did not want to learn an audio editor to get it. That covers bedroom producers trying a demo slowed to around 0.8x, fans making a keepsake of a favourite track, and creators cutting a TikTok audio for tomorrow's post. It is not a DJ studio and does not pretend to be one: one job, done quickly, in the browser you already have open.",
+      "table": {
+        "columns": ["You are", "What you make here", "What it costs"],
+        "rows": [
+          { "cells": ["A bedroom producer trying a demo", "The demo slowed to around 0.8x", "Nothing — free, no account"] },
+          { "cells": ["A fan of a favourite track", "A keepsake slowed edit of the song", "Nothing — the work runs in your browser"] },
+          { "cells": ["A creator cutting tomorrow's post", "A TikTok audio, exported clean", "Nothing — MP3 or WAV, no watermark"] }
+        ]
+      },
       "items": [
         {
           "title": "Tell the owner what is missing",
