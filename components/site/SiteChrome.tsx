@@ -44,6 +44,19 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             </a>
           ))}
         </nav>
+        {/* Phones carry the same links behind one Menu toggle: a native
+            <details>, so it opens and closes with no script. Desktop hides the
+            toggle and shows the inline row above. */}
+        <details className="mobile-nav">
+          <summary>{t.mobileMenuLabel}</summary>
+          <nav className="mobile-nav-panel" aria-label={t.navAria}>
+            {config.nav.map((link) => (
+              <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
   );

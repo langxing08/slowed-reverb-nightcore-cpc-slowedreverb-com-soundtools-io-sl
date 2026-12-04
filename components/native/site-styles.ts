@@ -23,6 +23,9 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .site-nav a:hover { color: var(--text); background: #1d3d63; }
 .site-nav a:active { background: #0d1f36; }
 .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+/* Phones: the same links behind one Menu toggle (a native <details>, no JS).
+   The toggle is hidden on desktop, where the inline row above shows. */
+.mobile-nav { display: none; }
 
 .site-footer { background: #0a2036; margin-top: var(--space-section); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); padding-block: 42px 26px; }
@@ -226,6 +229,16 @@ main { display: block; padding-bottom: 8px; }
 
 .item-card { background: var(--surface-2); border-radius: var(--radius-card); padding: 16px 18px; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; margin-top: 28px; }
+/* The grid paints the content column as one tray — the same inset tone the
+   home switcher uses — so its left edge is the page's shared content edge
+   (the form's raised card keeps its 22px inset inside it, as before). */
+.contact-grid.container {
+  max-width: min(calc(var(--container) - 2*clamp(16px, 4vw, 32px)), calc(100% - 2*clamp(16px, 4vw, 32px)));
+  padding-inline: 0;
+  padding-block: 22px;
+  background: #0d1f36;
+  border-radius: var(--radius-card);
+}
 .contact-form-panel { background: var(--surface); border-radius: var(--radius-card); padding: 22px; }
 .contact-form { display: grid; gap: 14px; margin: 0; }
 .contact-form label { display: grid; gap: 6px; font-size: 0.92rem; color: var(--text); }
@@ -254,7 +267,15 @@ main { display: block; padding-bottom: 8px; }
   .slider-row { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 58px; gap: 8px; }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
   .display { font-size: 2.05rem; }
-  .site-nav { margin-left: 0; }
+  .site-nav { display: none; }
+  .mobile-nav { display: block; margin-left: auto; position: relative; }
+  .mobile-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-quiet); font-size: 0.95rem; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav[open] summary, .mobile-nav summary:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; max-width: calc(100vw - 32px); display: grid; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
+  .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--text-quiet); text-decoration: none; font-size: 0.95rem; }
+  .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 }
 
 @media (prefers-reduced-motion: reduce) {
