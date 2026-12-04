@@ -2015,6 +2015,7 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-P59265LPP6",
+    "cloudflare": "5522352b923c429ba1b9d885cc715c39",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "slowrv.com"

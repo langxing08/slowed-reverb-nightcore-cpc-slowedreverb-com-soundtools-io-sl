@@ -32,19 +32,19 @@ export default function ToolPage({
         <section className="home-first container">
           <div className="intro">
             <h1 className="display">{content.h1}</h1>
-            <ul className="facts">
-              <li>{base.factFormats}</li>
-              <li>{base.factWatermark}</li>
-              <li>{base.factFree}</li>
-            </ul>
+            <p className="lede">
+              <Rich text={content.heroText} />
+            </p>
           </div>
           <div className="card-col">
             <SlowedReverbTool strings={base} variant={variant} />
           </div>
           <div className="follow">
-            <p className="lede">
-              <Rich text={content.heroText} />
-            </p>
+            <ul className="facts">
+              <li>{base.factFormats}</li>
+              <li>{base.factWatermark}</li>
+              <li>{base.factFree}</li>
+            </ul>
             {content.ctas.length > 0 ? (
               <div className="ctas">
                 {content.ctas.map((cta) => (
