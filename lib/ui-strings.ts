@@ -7,6 +7,7 @@ export type UiStrings = {
   // chrome
   skipLabel: string;
   navAria: string;
+  mobileMenuLabel: string;
   brandAria: string;
   footerTagline: string;
   footerSmall: string;
@@ -104,6 +105,7 @@ export type UiStrings = {
 const en: UiStrings = {
   skipLabel: "Skip to content",
   navAria: "Site",
+  mobileMenuLabel: "Menu",
   brandAria: "{name} — back to the start",
   footerTagline: "Free browser audio tools. Nothing uploads, nothing signs in.",
   footerSmall: "© {year} {name}. Made for late-night listening.",
