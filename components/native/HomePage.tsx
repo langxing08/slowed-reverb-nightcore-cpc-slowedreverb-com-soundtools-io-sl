@@ -100,6 +100,15 @@ export default function HomePage({
             <FaqList items={content.faq} />
           </section>
         ) : null}
+
+        {/* The page's last word (closing-entry rule): one line and one action
+            in the tool's own verb, linking back to the tool section above. */}
+        <section className="section container closing">
+          <p className="closing-line">{t.closingLine}</p>
+          <a className="btn btn-primary" href="#tool">
+            {t.closingCta}
+          </a>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

@@ -75,10 +75,14 @@ main { display: block; padding-bottom: 8px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-.sample-line { margin: 0 0 8px; font-size: 0.9rem; color: var(--text-quiet); line-height: 1.5; }
 .link-quiet { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .link-quiet:hover { color: var(--accent-bright); }
-.sample-credit { display: block; font-size: 0.78rem; color: var(--text-quiet); margin-top: 2px; }
+.sample-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+.sample-lead { margin: 0; font-size: 0.9rem; color: var(--text-quiet); }
+.btn-sample { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--radius-control); background: transparent; color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.btn-sample:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+.btn-sample:active { background: #0d1f36; }
+.sample-credit { display: block; font-size: 0.78rem; color: var(--text-quiet); margin: 6px 0 0; }
 
 .player { margin-top: 14px; display: grid; gap: 10px; }
 .fileline { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; font-size: 0.92rem; color: var(--text); }
@@ -136,6 +140,9 @@ main { display: block; padding-bottom: 8px; }
 .section-lede { color: var(--text-quiet); max-width: 62ch; margin: 0 0 8px; }
 .prose { max-width: 74ch; }
 .section-body { max-width: 74ch; }
+.closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.closing-line { margin: 0; font-size: 1.05rem; max-width: 62ch; }
+.closing .btn { display: inline-flex; align-items: center; padding: 0 26px; }
 .figure { margin: 0; min-width: 0; }
 .figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
 .figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-quiet); line-height: 1.5; }

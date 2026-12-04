@@ -41,6 +41,8 @@ export type UiStrings = {
   formatLabel: string;
   moreOptions: string;
   freeNote: string;
+  closingLine: string;
+  closingCta: string;
   progressAria: string;
   stageDecode: string;
   stageRender: string;
@@ -113,10 +115,12 @@ const en: UiStrings = {
   chooseFile: "Choose file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzonePrivacy: "Your audio never leaves your device.",
-  trySampleLead: "Want to hear it work before using your own song?",
+  trySampleLead: "Hear it first?",
   trySampleLink: "Load the sample song",
   sampleCredit:
-    "Sample: “Maple Leaf Rag” played by Vess L. Ossman’s Banjo Orchestra (1907). Public domain recording, via the Internet Archive.",
+    "Sample: “Maple Leaf Rag” (1907) by Vess L. Ossman’s Banjo Orchestra — public domain (Internet Archive).",
+  closingLine: "Ready to slow a song of your own? The maker is waiting up top.",
+  closingCta: "Choose an audio file",
   decodingLine: "Decoding your file…",
   fileReadyLine: "Ready to slow. Preview below, then download.",
   preview: "Preview",
