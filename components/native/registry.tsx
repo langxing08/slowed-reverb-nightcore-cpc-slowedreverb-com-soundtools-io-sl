@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
+import GuidePage from "./GuidePage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import ToolPage from "./ToolPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
+  "/what-is-slowed-and-reverb/": GuidePage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   // One page, one tool (owner decision): each preset page renders the shared

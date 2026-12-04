@@ -300,6 +300,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/what-is-slowed-and-reverb/",
+      "contentKey": "what-is-slowed-and-reverb",
+      "role": "guide",
+      "title": "What Is Slowed and Reverb? The Effect Explained",
+      "description": "What slowed and reverb means, where it came from, how to make one free in your browser, starting settings, and how it differs from nightcore and daycore.",
+      "index": true,
+      "navLabel": "What is slowed and reverb",
+      "lastModified": "2026-12-04",
+      "canonical": "/what-is-slowed-and-reverb/"
     }
   ],
   "nav": [
@@ -1995,6 +2006,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "What is slowed and reverb?",
+          "href": "/what-is-slowed-and-reverb/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"

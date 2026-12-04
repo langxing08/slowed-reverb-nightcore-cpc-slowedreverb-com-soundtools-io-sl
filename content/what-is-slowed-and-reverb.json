@@ -1,0 +1,114 @@
+{
+  "title": "What Is Slowed and Reverb? The Effect Explained | Slowed and Reverb",
+  "description": "What slowed and reverb means, where it came from, how to make one free in your browser, starting settings, and how it differs from nightcore and daycore.",
+  "h1": "What Is Slowed and Reverb?",
+  "heroText": "Slowed and reverb is a remix style where a song is slowed down until the pitch drops with it, then a soft reverb tail is added over the top — the track sounds like it is playing in a large, dreamy room at a lazier pace. This page explains where the style came from, what it does to the sound, and how to make your own version free in the browser.",
+  "ctas": [
+    {
+      "label": "Open the free slowed + reverb maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-effect",
+      "title": "The effect, defined plainly",
+      "body": "A slowed and reverb edit does two things to a song. First, it slows the tempo — most edits land around 0.8x, so the track stretches and every note hangs a little longer. Because slowing audio also lowers its pitch, the whole song drops into a deeper, warmer register. Then a reverb effect is layered on top: each sound gets a soft, decaying tail, as if the song were being played in an empty hall instead of a bedroom. Neither trick is new. Together they turn an ordinary track into something that feels slower, heavier and sadder than the original — which is exactly the point."
+    },
+    {
+      "id": "origins",
+      "title": "Where it came from",
+      "body": "The sound traces back to DJ Screw, who in the 1990s Houston rap scene pressed mixtapes with tracks slowed far below their normal speed, pitched down and stuttered — the style known as chopped and screwed. Two decades later the same idea resurfaced without the chopping: simple slowed + reverb edits spread across YouTube and then TikTok, where they became a standard way to post a song that feels more emotional than the original. The modern edit keeps Screw's core move — slow it down, add space — and drops the rest."
+    },
+    {
+      "id": "what-changes",
+      "title": "What actually changes in the audio",
+      "body": "Under the hood, a slowed and reverb edit is a handful of controls moved together:",
+      "items": [
+        {
+          "title": "Tempo",
+          "body": "The playback speed drops below 1x, stretching the track in time."
+        },
+        {
+          "title": "Pitch",
+          "body": "Lower speed drags the pitch down with it — vocals get deeper and the key shifts lower."
+        },
+        {
+          "title": "Reverb decay and mix",
+          "body": "A reverb effect is added: the mix sets how much of the wet, roomy sound you hear, and the decay sets how long each tail rings out."
+        },
+        {
+          "title": "Tone touches",
+          "body": "Many edits add a bass lift for weight and a low-cut to trim harshness, keeping the result warm rather than muddy."
+        }
+      ]
+    },
+    {
+      "id": "how-to-make-one",
+      "title": "How to make one in three steps",
+      "body": "You do not need software or an account — the free maker on the homepage does the whole job in your browser, and nothing is uploaded: the audio is processed on your own device and never leaves it.",
+      "items": [
+        {
+          "title": "1. Open the maker and drop in your file",
+          "body": "Head to the homepage and drag your audio (or a video) onto the tool. It loads instantly, right in the page."
+        },
+        {
+          "title": "2. Dial in speed and reverb",
+          "body": "Slow the speed toward 0.8x, raise the reverb mix until the track sits in a pleasing space, and add bass boost to taste. Preview as you go."
+        },
+        {
+          "title": "3. Export your file",
+          "body": "Download the finished track as a watermark-free MP3 or WAV, ready to post."
+        }
+      ]
+    },
+    {
+      "id": "starting-settings",
+      "title": "Good starting settings",
+      "body": "Set the speed to 0.8x first — it is the sweet spot most edits use. Then bring the reverb mix up to around 30–40%: enough to hear the room, not enough to bury the vocal. Add bass boost to taste, a little at a time. From there, trust your ears against the original. And note that the same two big controls point both ways: push the speed above 1x and you are making nightcore, push it well below and you are drifting toward daycore."
+    },
+    {
+      "id": "comparison",
+      "title": "Slowed and reverb vs the neighbouring styles",
+      "body": "[Nightcore](/nightcore/), [daycore](/daycore/) and [bass boost](/bass-boost/) are not different effects — they are the same controls at different settings. Each has its own page here with its preset already set:",
+      "items": [
+        {
+          "title": "Slowed and reverb",
+          "body": "Speed lowered, pitch down with it, reverb on top. The dreamy, emotional default."
+        },
+        {
+          "title": "Nightcore",
+          "body": "Speed raised and pitch up with it — fast, bright and energetic. The opposite direction on the same dial."
+        },
+        {
+          "title": "Daycore",
+          "body": "Even slower than a typical slowed edit, with a soft, hushed character — slowed and reverb's sleepier cousin."
+        },
+        {
+          "title": "Bass boost",
+          "body": "Speed and pitch left alone; only the low end is lifted for weight and punch."
+        }
+      ]
+    },
+    {
+      "id": "why-emotional",
+      "title": "Why slowed songs feel more emotional",
+      "body": "Three small changes add up to a big mood shift. Longer notes give the music more room to breathe, so melodies and vocal lines read as more deliberate, more mournful. The reverb wraps everything in a room sound — the acoustic signature of empty space, which listeners instinctively read as lonely or nostalgic. And the lower pitch sits closer to the range of a weary, low voice, dragging the song's energy downward. None of this changes the song itself; it changes the room it is played in and the pace at which you hear it, and your brain does the rest."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which genres work best slowed and reverb?",
+      "answer": "Anything with a strong melody and a clear vocal benefits most — pop, R&B, indie, emo and hip-hop are the usual picks. Fast, densely produced tracks can turn muddy when slowed, so start with a lighter reverb mix on those."
+    },
+    {
+      "question": "Can I upload my slowed edit to TikTok or YouTube?",
+      "answer": "Editing a song locally on your own device is fine. But the rights to the original song still belong to their owners, and TikTok, YouTube and other platforms apply their own rules to slowed and reverb uploads — a platform may mute, block or monetise a post. Check the platform's terms and the track's licensing before you publish."
+    },
+    {
+      "question": "Which file formats work?",
+      "answer": "You can load audio or video files into the maker, and export the result as an MP3 or a WAV. Both export formats are watermark-free and ready to post."
+    }
+  ]
+}
