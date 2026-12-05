@@ -146,7 +146,7 @@ export default {
       let api;
       try {
         if (url.pathname.startsWith("/api/_site/")) api = await handleSiteApi(request, env, url);
-        else if (url.pathname.startsWith("/api/pay/")) api = await handlePayApi(request, env, url);
+        else if (url.pathname.startsWith("/api/site/")) api = await handleSiteApi(request, env, url);
         else api = json({ error: "not_found" }, 404);
       } catch (error) {
         console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);

@@ -27,6 +27,11 @@
       "body": "The tools need no sign-in, so the site holds no user accounts, no passwords and no profile of your activity. This site does not sell data and does not build advertising profiles on visitors. The contact form asks only for the information needed to reply to you."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
       "id": "changes",
       "title": "Changes to this policy",
       "body": "If the way the site handles information ever changes, this page will be updated to say so before that change takes effect. Questions about anything here can go through the contact form and reach the owner directly."

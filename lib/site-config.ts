@@ -197,8 +197,16 @@ export type SiteConfig = {
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
-  /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
+  /** The site's own mailbox (hello@ + the site's host), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The owner's analytics vendor tags. Shipsite keeps the values current in
+   *  lib/site-config.json on every version it writes; AnalyticsTags reads them. */
+  analyticsTags?: {
+    ga4?: string | null;
+    clarity?: string | null;
+    cloudflare?: string | null;
+    plausible?: { src?: string | null; host?: string | null; domain?: string | null } | null;
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
