@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Choose a file and make nightcore",
-      "href": "/nightcore/",
+      "href": "#tool",
       "primary": true
     }
   ],
@@ -46,6 +46,10 @@
         {
           "title": "Formats you can export",
           "body": "MP3 for sharing and messaging apps, WAV when you want the full-quality file for further editing."
+        },
+        {
+          "title": "Shopping around?",
+          "body": "The [alternatives comparison](/alternatives/) is honest about where each competitor wins, from live-remix editors to sign-up walls."
         }
       ],
       "table": {

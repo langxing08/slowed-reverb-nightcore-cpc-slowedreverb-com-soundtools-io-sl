@@ -5,7 +5,10 @@
 // structure and classes, so the whole site keeps one layout system.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Fragment } from "react";
+
 import { Rich } from "@/components/site/Rich";
+import TableBlock from "@/components/site/TableBlock";
 import SlowedReverbTool from "@/components/native/SlowedReverbTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, Route } from "@/lib/content";
@@ -58,10 +61,26 @@ export default function ToolPage({
         </section>
 
         {content.sections.map((section) => (
-          <ToolSection key={section.id} section={section} />
+          <Fragment key={section.id}>
+            <ToolSection section={section} />
+            {section.id === "faq" && content.faq?.length ? (
+              <section className="section container">
+                <div className="faq-list">
+                  {content.faq.map((item) => (
+                    <details key={item.question} className="faq">
+                      <summary>{item.question}</summary>
+                      <div className="faq-a">
+                        <Rich text={item.answer} />
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </Fragment>
         ))}
 
-        {content.faq && content.faq.length > 0 ? (
+        {content.faq && content.faq.length > 0 && !content.sections.some((s) => s.id === "faq") ? (
           <section className="section container" id="faq">
             <h2>{base.faqHeading}</h2>
             <div className="faq-list">
@@ -126,6 +145,7 @@ function ToolSection({ section }: { section: PageSection }) {
             ))}
           </ul>
         ) : null}
+        {section.table ? <TableBlock table={section.table} /> : null}
       </div>
     </section>
   );

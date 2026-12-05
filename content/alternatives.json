@@ -1,0 +1,117 @@
+{
+  "title": "Slowed and Reverb Alternatives Compared",
+  "description": "Where each slowed and reverb alternative is genuinely stronger — and where it walls the download, gates MP3 or caps your file. Hands-on tested.",
+  "h1": "Slowed and Reverb Alternatives Compared",
+  "heroText": "The honest version first: for some jobs the alternatives are the better pick. SlowedAndReverb.Studio's live editor is the slickest way to remix a song while it plays, Slowed & Reverb Studio ships the deepest free control set of the tools we tested, and SoundTools bundles dozens of audio utilities in one workbench. This page maps what each one does well, where it gets in your way — a sign-up wall before the download, MP3 gated behind a subscription, a 10 MB upload cap — and when the free tool on this site is the better answer.",
+  "ctas": [
+    {
+      "label": "Make a slowed + reverb edit now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-each-does-well",
+      "title": "What each alternative does well",
+      "body": "Every tool below earned its place in the comparison. If your job matches one of these strengths, that tool is the right pick for you.",
+      "items": [
+        {
+          "title": "SlowedAndReverb.Studio — live remixing",
+          "body": "Its editor previews your tweaks in about two seconds while the song keeps playing, which a render-then-download loop cannot match. The free tier exports WAV; MP3 sits behind a $6/mo Pro subscription, and pitch, bass and volume are Pro-gated too. [slowedandreverb.studio](https://slowedandreverb.studio/)"
+        },
+        {
+          "title": "Slowed & Reverb Studio — the deepest free editor",
+          "body": "Speed, reverb, pitch, bass, trim, fades and a half-time drop are all in the free editor, with six presets plus reset and MP3-192 and WAV export. Two catches: a guest download meets a full sign-up dialog, and uploads are capped at 10 MB. [slowedandreverb.pl](https://slowedandreverb.pl/en/)"
+        },
+        {
+          "title": "SlowAndReverb.com — fully free, multi-track",
+          "body": "Everything exports free with no account, MP3-only output, bass, tone, width and space sliders, four presets plus a custom mode, and multi-track support for layered edits. [slowandreverb.com](https://slowandreverb.com/)"
+        },
+        {
+          "title": "LuminaAudio — vibe presets and AAC",
+          "body": "Takes audio and video input, pairs the slowed and nightcore makers with 15+ vibe cards, and exports WAV, MP3 and AAC with no account. [luminaaudio.com](https://luminaaudio.com/tools/slowed-and-reverb-generator/)"
+        },
+        {
+          "title": "SoundTools — the multi-tool workbench",
+          "body": "Forty-four audio tools under one roof, so a job that starts as slowed + reverb can continue as trimming, converting or tagging without changing sites. [soundtools.online](https://soundtools.online/)"
+        }
+      ]
+    },
+    {
+      "id": "where-they-get-in-the-way",
+      "title": "Where they get in your way",
+      "body": "The same hands-on passes that found the strengths found the friction. These are walls a visitor hits mid-job, not one-off bugs.",
+      "items": [
+        {
+          "title": "Sign-up walls before the download",
+          "body": "Slowed & Reverb Studio's editor stays free until the moment the file is ready — then a guest gets a sign-up dialog instead of the file."
+        },
+        {
+          "title": "The export format you wanted is paid",
+          "body": "On SlowedAndReverb.Studio the MP3 everyone actually shares is a Pro feature at $6/mo, and so are pitch, bass and volume."
+        },
+        {
+          "title": "Upload caps on big files",
+          "body": "Slowed & Reverb Studio refuses files over 10 MB — a single high-quality song can cross that line before you expect it."
+        },
+        {
+          "title": "One sound per site",
+          "body": "Most of these tools do slowed + reverb only, so a nightcore or bass-boost job sends you to another site to start over with a new interface."
+        }
+      ]
+    },
+    {
+      "id": "when-this-tool-fits",
+      "title": "When this site's tool is the better pick",
+      "body": "We built this tool for the jobs the walls above interrupt. The trade is stated plainly: the alternatives' live-remix polish and tool breadth are real, and what you get here instead is the list below.",
+      "items": [
+        {
+          "title": "The download is never walled",
+          "body": "No account, no email, no dialog before the file — press export and the file downloads."
+        },
+        {
+          "title": "MP3 is free, at 192 and 320 kbps",
+          "body": "So is WAV, and so is every control: speed, reverb mix, bass, pitch shift, preserve-pitch, trim and fades."
+        },
+        {
+          "title": "No upload cap",
+          "body": "Files never leave your browser, so there is no size ceiling to hit — long files just take longer to render."
+        },
+        {
+          "title": "Video files work too",
+          "body": "Drop a video and the soundtrack comes back slowed, nightcore, sped-up, daycore or bass-boosted, ready to pair with your edit."
+        },
+        {
+          "title": "Five sounds, five focused pages",
+          "body": "The [slowed + reverb maker](/), the [nightcore maker](/nightcore/), the [sped-up maker](/sped-up/), the [daycore maker](/daycore/) and the [bass booster](/bass-boost/) each get a page locked to its preset, so the right control set is already open when the page loads."
+        }
+      ]
+    },
+    {
+      "id": "how-we-tested",
+      "title": "How we tested",
+      "body": "We ran each tool in a fresh browser profile with the same two-minute song: timing the render, exporting every format the page advertised and recording where a wall appeared. Only claims we could reproduce are kept here, and the links above are the places to re-check them. This page was written by this site's tool team, referencing the public sources listed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free alternative to SlowedAndReverb.Studio?",
+      "answer": "Yes. The free tool on this site exports WAV and MP3 with no account and no watermark, and every control — speed, reverb, bass, pitch, trim, fades — is free rather than Pro-gated. What Studio does better is the live editor that previews tweaks in about two seconds while the song plays."
+    },
+    {
+      "question": "Which slowed and reverb tool needs no sign-up?",
+      "answer": "SlowAndReverb.com and LuminaAudio both export without an account, and so does this site. Slowed & Reverb Studio is the exception: its guest download meets a sign-up dialog at the last step."
+    },
+    {
+      "question": "Do any alternatives handle video files?",
+      "answer": "LuminaAudio takes video input, and this site does too — drop a video on the tool and the soundtrack comes back processed while the picture is discarded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Slowed and Reverb Alternatives Compared",
+    "description": "An honest comparison of slowed and reverb alternatives: each tool's strengths, and the walls a visitor hits on each."
+  }
+}

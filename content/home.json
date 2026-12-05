@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Choose your song",
-      "href": "/slowed-and-reverb/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -116,6 +116,10 @@
         {
           "title": "Bass boost",
           "body": "Raises the low frequencies with an adjustable bass boost while the speed stays untouched, for tracks that need more weight rather than a new tempo. It lives on the [bass boost page](/bass-boost/)."
+        },
+        {
+          "title": "Alternatives",
+          "body": "Comparing tools before you commit? The [slowed and reverb alternatives](/alternatives/) page is honest about where each competitor is the better pick."
         }
       ]
     },

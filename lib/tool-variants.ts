@@ -12,14 +12,16 @@ export type Range = { min: number; max: number; step: number };
 export type ToolVariant = {
   /** data-capability / data-tool-root — the id QA's acceptance replays against. */
   id: string;
-  /** The file input's id and data-tool-input ("ncfile" in tool-specs.json). */
+  /** The file input's DOM id (unique per page); its data-tool-input is the
+   *  spec name "source", which the acceptance samples address it by. */
   fileInputId: string;
   /** Prefix for this page's control ids, so pages never share DOM ids. */
   controlPrefix: string;
   /** Suffix for exported filenames ("song-nightcore.mp3"). */
   suffix: string;
   defaults: { speed: number; reverb: number; bass: number };
-  speedRange: Range;
+  /** null hides the speed control for this tool and locks speed at 1. */
+  speedRange: Range | null;
   /** null hides the control for this tool. */
   reverbRange: Range | null;
   bassRange: Range | null;
@@ -59,7 +61,7 @@ export const NIGHTCORE_VARIANT: ToolVariant = {
     fileReadyLine: "Ready to speed up. Preview below, then download.",
     lineRendering: "Rendering the nightcore audio…",
     resultLine:
-      "Saved {file} — {speed}x nightcore speed, {reverb}% reverb, {duration}, {format}.",
+      "Saved {file} ({size}) — {speed}x nightcore speed, {reverb}% reverb, {duration}, {format}.",
   },
 };
 
@@ -70,7 +72,7 @@ export const SPED_UP_VARIANT: ToolVariant = {
   suffix: "-sped-up",
   defaults: { speed: 1.2, reverb: 0, bass: 0 },
   speedRange: { min: 1, max: 1.5, step: 0.01 },
-  reverbRange: null,
+  reverbRange: { min: 0, max: 100, step: 1 },
   bassRange: null,
   defaultFormat: "mp3",
   strings: {
@@ -80,7 +82,7 @@ export const SPED_UP_VARIANT: ToolVariant = {
     abGroupAria: "Compare the original with the sped up version",
     fileReadyLine: "Ready to speed up. Preview below, then download.",
     lineRendering: "Rendering the sped up audio…",
-    resultLine: "Saved {file} — {speed}x speed, {duration}, {format}.",
+    resultLine: "Saved {file} ({size}) — {speed}x speed, {duration}, {format}.",
   },
 };
 
@@ -89,9 +91,9 @@ export const DAYCORE_VARIANT: ToolVariant = {
   fileInputId: "dcfile",
   controlPrefix: "dc",
   suffix: "-daycore",
-  defaults: { speed: 0.75, reverb: 0, bass: 0 },
+  defaults: { speed: 0.8, reverb: 20, bass: 0 },
   speedRange: { min: 0.5, max: 1, step: 0.01 },
-  reverbRange: null,
+  reverbRange: { min: 0, max: 100, step: 1 },
   bassRange: null,
   defaultFormat: "wav",
   strings: {
@@ -101,7 +103,7 @@ export const DAYCORE_VARIANT: ToolVariant = {
     abGroupAria: "Compare the original with the daycore version",
     fileReadyLine: "Ready to slow. Preview below, then download.",
     lineRendering: "Rendering the daycore audio…",
-    resultLine: "Saved {file} — {speed}x daycore speed, {duration}, {format}.",
+    resultLine: "Saved {file} ({size}) — {speed}x daycore speed, {duration}, {format}.",
   },
 };
 
@@ -122,6 +124,6 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
     abGroupAria: "Compare the original with the bass boost version",
     fileReadyLine: "Ready to boost. Preview below, then download.",
     lineRendering: "Rendering the bass boosted audio…",
-    resultLine: "Saved {file} — {bass}, {speed}x speed, {duration}, {format}.",
+    resultLine: "Saved {file} ({size}) — {bass}, {duration}, {format}.",
   },
 };

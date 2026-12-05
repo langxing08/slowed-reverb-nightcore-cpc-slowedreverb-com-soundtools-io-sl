@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Speed up a song now",
-      "href": "/sped-up/",
+      "href": "#tool",
       "primary": true
     }
   ],
@@ -22,7 +22,7 @@
         },
         {
           "title": "Choose the speed",
-          "body": "The preset sits in the 1.1x to 1.3x range that sped up edits usually use. Type the rate you want; the pitch follows the speed automatically, so the song rises in key as it quickens."
+          "body": "The preset sits in the 1.1x to 1.3x range that sped up edits usually use. Set the rate you want; the pitch follows the speed automatically, so the song rises in key as it quickens."
         },
         {
           "title": "Listen before you keep it",
@@ -46,6 +46,10 @@
         {
           "title": "Slower, not faster?",
           "body": "For a track that sits below normal speed with a softer tone, the [daycore maker](/daycore/) is the same tool set the other way."
+        },
+        {
+          "title": "Alternatives",
+          "body": "The [alternatives comparison](/alternatives/) names the other makers and where each one walls the download or gates MP3."
         }
       ],
       "table": {

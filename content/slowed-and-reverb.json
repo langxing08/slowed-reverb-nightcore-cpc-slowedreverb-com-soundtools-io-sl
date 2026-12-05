@@ -1,12 +1,12 @@
 {
-  "title": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+  "title": "Slowed and Reverb Maker — Free Online, No Watermark",
   "description": "Turn any song into a slowed and reverb version in your browser: set the speed near 0.8x, add reverb, preview, and export a clean MP3 or WAV with no watermark.",
   "h1": "Slowed and Reverb Generator",
   "heroText": "Drop in a song or a video file, set the speed around 0.8x, add as much reverb as you like, and listen to the result before you export it as a watermark-free MP3 or WAV. Everything runs in your browser, so nothing is uploaded and no sign-up is needed. The tool is the same generator you'll find on the site's home page; this page keeps the address working for visitors who arrive here directly.",
   "ctas": [
     {
       "label": "Choose a song or video file",
-      "href": "/slowed-and-reverb/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -79,6 +79,10 @@
         {
           "title": "Bass booster",
           "body": "Boosts the low frequencies with adjustable gain and leaves the speed untouched."
+        },
+        {
+          "title": "Alternatives",
+          "body": "Shopping around first? The [slowed and reverb alternatives](/alternatives/) page says plainly where each competitor is stronger."
         }
       ]
     }

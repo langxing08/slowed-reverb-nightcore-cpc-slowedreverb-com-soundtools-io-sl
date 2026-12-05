@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Boost my song's bass",
-      "href": "/bass-boost/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -59,6 +59,10 @@
         {
           "title": "Export: MP3 or WAV",
           "body": "Both formats export watermark-free. MP3 keeps the file small for sharing; WAV holds the full quality for editors and DJs."
+        },
+        {
+          "title": "Alternatives",
+          "body": "The [alternatives comparison](/alternatives/) covers the other makers, including which ones gate MP3 behind a subscription."
         }
       ]
     },

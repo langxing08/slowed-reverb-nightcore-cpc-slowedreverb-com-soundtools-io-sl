@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import BassBoostPage from "./BassBoostPage";
 import ContactPage from "./ContactPage";
 import DaycorePage from "./DaycorePage";
+import GuidePage from "./GuidePage";
 import NightcorePage from "./NightcorePage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -27,6 +28,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/alternatives/": GuidePage,
   "/bass-boost/": BassBoostPage,
   "/contact/": ContactPage,
   "/daycore/": DaycorePage,

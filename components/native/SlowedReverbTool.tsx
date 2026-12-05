@@ -25,6 +25,7 @@ import {
   fadeGainAt,
   peaksOf,
   renderSlowed,
+  stretchLinear,
 } from "@/lib/audio/engine";
 import { offerBlobDownload } from "@/lib/audio/download";
 import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
@@ -57,6 +58,25 @@ import { reportEvent } from "@/lib/measure";
 
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   reportEvent(name, props);
+}
+
+// One OLA-stretched copy per (buffer, factor), reused while the visitor
+// nudges the speed slider with preserve-pitch on — the preview hears the
+// same stretch the export renders.
+const stretchCache = new WeakMap<AudioBuffer, Map<string, AudioBuffer>>();
+function stretchFor(buffer: AudioBuffer, stretch: number): AudioBuffer {
+  let byKey = stretchCache.get(buffer);
+  if (!byKey) {
+    byKey = new Map();
+    stretchCache.set(buffer, byKey);
+  }
+  const key = stretch.toFixed(4);
+  let stretched = byKey.get(key);
+  if (!stretched) {
+    stretched = stretchLinear(buffer, stretch);
+    byKey.set(key, stretched);
+  }
+  return stretched;
 }
 
 export default function SlowedReverbTool({
@@ -92,6 +112,10 @@ export default function SlowedReverbTool({
   const [fadeOutS, setFadeOutS] = useState(0);
   const [trimA, setTrimA] = useState(0);
   const [trimB, setTrimB] = useState(0);
+  // The free pitch lane (T5): preserve-pitch keeps the original key across
+  // the speed change; the offset shifts it in semitones on top.
+  const [preservePitch, setPreservePitch] = useState(false);
+  const [pitchOffset, setPitchOffset] = useState(0);
   const [format, setFormat] = useState<ExportFormat>(variant.defaultFormat);
   const [stage, setStage] = useState<"decode" | "render" | "encode" | "done" | null>(null);
   const [pct, setPct] = useState<number | null>(null);
@@ -160,6 +184,8 @@ export default function SlowedReverbTool({
   const fadeOutRef = useRef(0);
   const trimARef = useRef(0);
   const trimBRef = useRef(0);
+  const preservePitchRef = useRef(false);
+  const pitchOffsetRef = useRef(0);
   const fileDurationRef = useRef(0);
   const playingRef = useRef(false);
   // The plan's task events (owner-accounts.md "Events"): one in-memory
@@ -179,20 +205,14 @@ export default function SlowedReverbTool({
     staleRef.current = stale;
     formatRef.current = format;
     fileNameRef.current = fileName;
+    preservePitchRef.current = preservePitch;
+    pitchOffsetRef.current = pitchOffset;
   });
 
-  // Desktop keeps the deep controls permanently open — that is the promise
-  // on the card ("all controls are free" and the competitors show their
-  // sliders openly). Phones keep them behind "More options" until a file
-  // is loaded, per the recorded first-screen decision.
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 980px)");
-    const apply = () => setWide(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+  // The deep controls stay open from the first paint on every screen: the
+  // card promises every slider free and visible ("all controls are free",
+  // and T10 wants every slider labelled even in the empty state). The "More
+  // options" summary remains a real toggle for anyone who wants them closed.
 
   // The paid funnel's first position: the tool's foot carries the standing
   // price note ("Free, no sign-up.") from the first paint, so the pricing
@@ -237,9 +257,17 @@ export default function SlowedReverbTool({
       void ctx.resume();
       stopSource();
       const rate = modeRef.current === "slowed" ? speedRef.current : 1;
+      // The pitch lane (preserve-pitch / offset) uses the same OLA stretch
+      // the export renders, so the preview hears what the download delivers.
+      // The original lane of the A/B stays the untouched source file.
+      const pitchFactor = modeRef.current === "slowed" ? Math.pow(2, pitchOffsetRef.current / 12) : 1;
+      const natural = modeRef.current === "slowed" && preservePitchRef.current ? 1 : rate;
+      const playRate = natural * pitchFactor;
+      const stretch = modeRef.current === "slowed" ? playRate / rate : 1;
+      const playBuffer = stretch === 1 ? buffer : stretchFor(buffer, stretch);
       const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      src.playbackRate.value = rate;
+      src.buffer = playBuffer;
+      src.playbackRate.value = playRate;
       const shelf = ctx.createBiquadFilter();
       shelf.type = "lowshelf";
       shelf.frequency.value = 90;
@@ -262,9 +290,10 @@ export default function SlowedReverbTool({
       const clamped = Math.max(0, Math.min(posOut, Math.max(0, dur - 0.05)));
       const trimA = trimARef.current;
       const trimB = trimBRef.current > trimA ? trimBRef.current : buffer.duration;
-      const offset = Math.max(0, Math.min(buffer.duration - 0.01, trimA + clamped * rate));
+      const inPos = Math.max(0, Math.min(buffer.duration - 0.01, trimA + clamped * rate));
+      const offset = Math.max(0, Math.min(playBuffer.duration - 0.01, inPos * stretch));
       // The preview plays only the kept region; the region end stops it.
-      src.start(0, offset, Math.max(0.02, trimB - offset));
+      src.start(0, offset, Math.max(0.02, (trimB - inPos) * stretch));
       // The fade envelope, positioned for a mid-take start so a seek into
       // a fade resumes at the right level — the same envelope the export
       // renders.
@@ -640,6 +669,7 @@ export default function SlowedReverbTool({
         setResultLine(
           formatMessage(t.resultLine, {
             file: name,
+            size: `${(blob.size / 1048576).toFixed(1)} MB`,
             speed: params.speed.toFixed(2),
             reverb: String(params.reverb),
             bass: `+${Math.round(params.bass)} dB`,
@@ -713,6 +743,8 @@ export default function SlowedReverbTool({
         trimEnd: trimB > trimA ? trimB : buffer.duration,
         fadeInS,
         fadeOutS,
+        preservePitch,
+        pitchSt: pitchOffset,
       });
       setStage("encode");
       // The visitor's format choice wins: the encode follows the select
@@ -775,6 +807,7 @@ export default function SlowedReverbTool({
       setResultLine(
         formatMessage(t.resultLine, {
           file: name,
+          size: `${(blob.size / 1048576).toFixed(1)} MB`,
           speed: speed.toFixed(2),
           reverb: String(reverb),
           bass: `+${Math.round(bass)} dB`,
@@ -1024,7 +1057,7 @@ export default function SlowedReverbTool({
         ref={fileInputRef}
         type="file"
         id={variant.fileInputId}
-        data-tool-input={variant.fileInputId}
+        data-tool-input="source"
         accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
         className="sr-file-input"
         aria-label={t.dropzoneAria}
@@ -1109,38 +1142,91 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <details className="more" open={hasFile || wide || undefined}>
+      <details className="more" open>
         <summary className="more-summary">{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
-          <div className="slider-row span-2">
-            <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
-            <input
-              id={`${variant.controlPrefix}-speed`}
-              data-tool-input="speed"
-              className="slider"
-              type="range"
-              min={variant.speedRange.min}
-              max={variant.speedRange.max}
-              step={variant.speedRange.step}
-              value={speed}
-              onChange={(e) => {
-                setSpeed(Number(e.target.value));
-                setStale(true);
-              }}
-            />
-            <output htmlFor={`${variant.controlPrefix}-speed`}>
-              {speed.toFixed(2)}x · pitch {pitchSt >= 0 ? "+" : ""}
-              {pitchSt.toFixed(1)} st
-            </output>
-          </div>
+          {variant.speedRange ? (
+            <div className="slider-row span-2">
+              <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
+              <input
+                id={`${variant.controlPrefix}-speed`}
+                data-tool-input="speed"
+                className="slider"
+                type="range"
+                min={variant.speedRange.min}
+                max={variant.speedRange.max}
+                step={variant.speedRange.step}
+                value={speed}
+                onChange={(e) => {
+                  setSpeed(Number(e.target.value));
+                  setStale(true);
+                }}
+              />
+              <output htmlFor={`${variant.controlPrefix}-speed`}>
+                {speed.toFixed(2)}x ·{" "}
+                {preservePitch
+                  ? "pitch kept"
+                  : `pitch ${pitchSt >= 0 ? "+" : ""}${pitchSt.toFixed(1)} st`}
+              </output>
+            </div>
+          ) : null}
+
+          {variant.speedRange ? (
+            <div className="half-row">
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => {
+                  const range = variant.speedRange; if (!range) return; const half = Math.max(range.min, Math.round((speed / 2) * 100) / 100); setSpeed(half); setStale(true);
+                }}
+              >
+                {t.halfTimeLabel}
+              </button>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  data-tool-input="preserve-pitch"
+                  checked={preservePitch}
+                  onChange={(e) => {
+                    setPreservePitch(e.target.checked);
+                    setStale(true);
+                  }}
+                />
+                <span>{t.preservePitchLabel}</span>
+              </label>
+            </div>
+          ) : null}
+
+          {variant.speedRange ? (
+            <div className="slider-row">
+              <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchLabel}</label>
+              <input
+                id={`${variant.controlPrefix}-pitch`}
+                data-tool-input="pitch-shift"
+                className="slider"
+                type="range"
+                min={-6}
+                max={6}
+                step={1}
+                value={pitchOffset}
+                onChange={(e) => {
+                  setPitchOffset(Number(e.target.value));
+                  setStale(true);
+                }}
+              />
+              <output htmlFor={`${variant.controlPrefix}-pitch`}>
+                {pitchOffset > 0 ? `+${pitchOffset}` : String(pitchOffset)} st
+              </output>
+            </div>
+          ) : null}
 
           {variant.reverbRange ? (
             <div className="slider-row">
               <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
                 id={`${variant.controlPrefix}-reverb`}
-                data-tool-input="reverb"
+                data-tool-input="reverb-mix"
                 className="slider"
                 type="range"
                 min={variant.reverbRange.min}
@@ -1161,7 +1247,7 @@ export default function SlowedReverbTool({
               <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
               <input
                 id={`${variant.controlPrefix}-bass`}
-                data-tool-input="bass"
+                data-tool-input="bass-gain"
                 className="slider"
                 type="range"
                 min={variant.bassRange.min}

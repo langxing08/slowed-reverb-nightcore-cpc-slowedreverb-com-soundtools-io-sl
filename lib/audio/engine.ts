@@ -12,6 +12,10 @@ export type SlowedSettings = {
   /** Fade in/out, in output (result) seconds. Default: none. */
   fadeInS?: number;
   fadeOutS?: number;
+  /** Keep the original pitch across the speed change (OLA time-stretch). */
+  preservePitch?: boolean;
+  /** Independent pitch shift in semitones, on top of the speed-coupled one. */
+  pitchSt?: number;
 };
 
 export const MIN_EXPORT_SECONDS = 1;
@@ -109,6 +113,43 @@ export function fadeGainAt(
 }
 
 /**
+ * OLA time-stretch (Hann window, 50% analysis overlap, COLA-exact): a factor
+ * above 1 makes the take longer without moving its pitch. Preserve-pitch and
+ * the pitch offset are built on it, and the live preview plays the same
+ * stretch the export renders, so what was approved is what downloads.
+ * A factor of 1 returns the input unchanged.
+ */
+export function stretchLinear(input: AudioBuffer, factor: number): AudioBuffer {
+  if (Math.abs(factor - 1) < 0.005) return input;
+  const n = 2048;
+  const hopIn = n >> 1;
+  const hopOut = Math.max(1, Math.round(hopIn * factor));
+  const outLength = Math.max(n, Math.ceil(input.length * factor) + n);
+  const out = (() => {
+    try {
+      return new AudioBuffer({
+        length: outLength,
+        numberOfChannels: input.numberOfChannels,
+        sampleRate: input.sampleRate,
+      });
+    } catch {
+      // Older Safari without the AudioBuffer constructor
+      return getAudioContext().createBuffer(input.numberOfChannels, outLength, input.sampleRate);
+    }
+  })();
+  const win = new Float32Array(n);
+  for (let i = 0; i < n; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n);
+  for (let ch = 0; ch < input.numberOfChannels; ch++) {
+    const src = input.getChannelData(ch);
+    const dst = out.getChannelData(ch);
+    for (let pos = 0, outPos = 0; pos + n <= input.length; pos += hopIn, outPos += hopOut) {
+      for (let i = 0; i < n; i++) dst[outPos + i] += src[pos + i] * win[i];
+    }
+  }
+  return out;
+}
+
+/**
  * The export render: the same graph as the live preview (speed, low-shelf
  * bass boost, convolution reverb) rendered offline, whole-take, so the
  * downloaded file is exactly what the preview approved. Exports are never
@@ -119,6 +160,15 @@ export async function renderSlowed(
   settings: SlowedSettings,
 ): Promise<AudioBuffer> {
   const speed = clamp(settings.speed, 0.25, 2.5);
+  // The pitch lane: preserve-pitch cancels the speed-coupled shift and the
+  // offset moves the key on top. Both come out of the same OLA stretch the
+  // preview plays, so the downloaded file matches what was approved. With
+  // both off this reduces to the plain playback-rate render (stretch === 1).
+  const pitchFactor = Math.pow(2, clamp(settings.pitchSt ?? 0, -12, 12) / 12);
+  const natural = settings.preservePitch ? 1 : speed;
+  const playRate = clamp(natural * pitchFactor, 0.25, 4);
+  const stretch = playRate / speed;
+  const sourceBuffer = stretch === 1 ? input : stretchLinear(input, stretch);
   const sampleRate = input.sampleRate;
   const trimStart = clamp(settings.trimStart ?? 0, 0, input.duration);
   const trimEnd = clamp(settings.trimEnd ?? input.duration, trimStart + 0.05, input.duration);
@@ -139,8 +189,8 @@ export async function renderSlowed(
   });
 
   const source = ctx.createBufferSource();
-  source.buffer = input;
-  source.playbackRate.value = speed;
+  source.buffer = sourceBuffer;
+  source.playbackRate.value = playRate;
 
   // Bass shelf sits before both paths so it also colours the reverb tail.
   const shelf = ctx.createBiquadFilter();
@@ -169,7 +219,7 @@ export async function renderSlowed(
   }
 
   out.connect(ctx.destination);
-  source.start(0, trimStart, region);
+  source.start(0, trimStart * stretch, region * stretch);
 
   // Fade in/out on the render's master gain, in output seconds — the same
   // envelope fadeGainAt gives the live preview.
@@ -250,55 +300,59 @@ export async function encodeWav(
   return new Blob([arrayBuffer], { type: "audio/wav" });
 }
 
-function toInt16(samples: Float32Array): Int16Array {
-  const out = new Int16Array(samples.length);
-  for (let i = 0; i < samples.length; i++) {
-    const s = Math.max(-1, Math.min(1, samples[i]));
-    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
-  }
-  return out;
-}
-
-/** MP3 encoder (lamejs), chunked with yields so the page stays responsive. */
+/** MP3 encoder: LAME 3.100 compiled to WebAssembly (@mediabunny/mp3-encoder —
+ *  SIMD, running in its own worker, ~55x realtime). The previous pure-JS
+ *  lamejs build encoded in about real time, so a full-length song blew the
+ *  bounded wait and the MP3 download never appeared. Samples are fed in
+ *  ~1 s chunks so the progress bar paints between them. */
 export async function encodeMp3(
   buffer: AudioBuffer,
   kbps: number,
   onProgress?: (fraction: number) => void,
 ): Promise<Blob> {
-  const lameModule = await import("@breezystack/lamejs");
-  const lame =
-    ((lameModule as unknown as { default?: typeof lameModule }).default ??
-      lameModule) as unknown as {
-      Mp3Encoder: new (
-        channels: number,
-        sampleRate: number,
-        kbps: number,
-      ) => {
-        encodeBuffer(left: Int16Array, right?: Int16Array): Int8Array;
-        flush(): Int8Array;
-      };
-    };
+  const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
+  const { AudioSample, AudioSampleSource, BufferTarget, Mp3OutputFormat, Output } =
+    await import("mediabunny");
+  registerMp3Encoder();
 
   const channels = Math.min(2, buffer.numberOfChannels);
-  const encoder = new lame.Mp3Encoder(channels, buffer.sampleRate, kbps);
+  const sampleRate = buffer.sampleRate;
+  const source = new AudioSampleSource({ codec: "mp3", bitrate: kbps * 1000 });
+  const target = new BufferTarget();
+  const output = new Output({ format: new Mp3OutputFormat(), target });
+  output.addAudioTrack(source);
+  await output.start();
+
   const left = buffer.getChannelData(0);
   const right = channels > 1 ? buffer.getChannelData(1) : null;
-  const blockSize = 1152 * 40; // ~46k frames of audio per yield
-  const parts: BlobPart[] = [];
-  for (let i = 0; i < left.length; i += blockSize) {
-    const l = toInt16(left.subarray(i, i + blockSize) as Float32Array);
-    const r = right
-      ? toInt16(right.subarray(i, i + blockSize) as Float32Array)
-      : undefined;
-    const chunk = channels > 1 ? encoder.encodeBuffer(l, r) : encoder.encodeBuffer(l);
-    if (chunk.length > 0) parts.push(new Uint8Array(chunk));
-    onProgress?.(Math.min(1, (i + blockSize) / left.length));
-    // yield to the event loop so the progress bar and page stay alive
-    if ((i / blockSize) % 2 === 0) await new Promise((r) => setTimeout(r, 0));
+  const CHUNK = 1152 * 40; // ~46k frames, about one second of audio per yield
+  let timestampUs = 0;
+  for (let i = 0; i < left.length; i += CHUNK) {
+    const end = Math.min(left.length, i + CHUNK);
+    const frames = end - i;
+    // f32-planar: the channel planes laid end to end.
+    const data = new Float32Array(frames * channels);
+    data.set(left.subarray(i, end), 0);
+    if (right) data.set(right.subarray(i, end), frames);
+    await source.add(
+      new AudioSample({
+        format: "f32-planar",
+        sampleRate,
+        numberOfFrames: frames,
+        numberOfChannels: channels,
+        timestamp: timestampUs,
+        data,
+      }),
+    );
+    timestampUs += Math.round((frames / sampleRate) * 1e6);
+    onProgress?.(Math.min(1, end / left.length));
+    // Encoding runs in the extension's worker; this yield only lets the
+    // progress bar repaint.
+    await new Promise((resolve) => setTimeout(resolve, 0));
   }
-  const end = encoder.flush();
-  if (end.length > 0) parts.push(new Uint8Array(end));
-  return new Blob(parts, { type: "audio/mpeg" });
+  source.close();
+  await output.finalize();
+  return new Blob([target.buffer as ArrayBuffer], { type: "audio/mpeg" });
 }
 
 /** mm:ss (or h:mm:ss past an hour) for readouts. */

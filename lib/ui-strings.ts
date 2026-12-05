@@ -39,6 +39,9 @@ export type UiStrings = {
   fadeOutLabel: string;
   trimStartLabel: string;
   trimEndLabel: string;
+  pitchLabel: string;
+  preservePitchLabel: string;
+  halfTimeLabel: string;
   formatLabel: string;
   moreOptions: string;
   freeNote: string;
@@ -115,14 +118,15 @@ const en: UiStrings = {
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
   chooseFile: "Choose file",
-  dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
+  dropzoneText:
+    "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video. No upload, so no size cap — big files just take longer to render.",
   dropzonePrivacy: "Your audio never leaves your device.",
   trySampleLead: "Hear it first?",
   trySampleLink: "Load the sample song",
   sampleCredit:
     "Sample: “Maple Leaf Rag” (1907) by Vess L. Ossman’s Banjo Orchestra — public domain (Internet Archive).",
   closingLine: "Ready to slow a song of your own? The maker is waiting up top.",
-  closingCta: "Choose an audio file",
+  closingCta: "Back to the maker",
   decodingLine: "Decoding your file…",
   fileReadyLine: "Ready to slow. Preview below, then download.",
   preview: "Preview",
@@ -140,6 +144,9 @@ const en: UiStrings = {
   fadeOutLabel: "Fade out",
   trimStartLabel: "Trim start",
   trimEndLabel: "Trim end",
+  pitchLabel: "Pitch shift",
+  preservePitchLabel: "Preserve pitch",
+  halfTimeLabel: "Half-time",
   formatLabel: "Export format",
   moreOptions: "More options",
   freeNote: "Free, no sign-up.",
@@ -152,7 +159,7 @@ const en: UiStrings = {
   lineRendering: "Rendering the slowed + reverb audio…",
   lineEncoding: "Encoding {format}…",
   lineDone: "Done — download started.",
-  primaryNotReady: "Choose an audio file",
+  primaryNotReady: "Choose a song or video file",
   primaryWav: "Download WAV",
   primaryMp3: "Download MP3",
   primaryWorking: "Rendering…",
@@ -165,7 +172,7 @@ const en: UiStrings = {
   errorExport:
     "The export failed — your file is still loaded, so you can try again.",
   resultLine:
-    "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
+    "Saved {file} ({size}) — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
   switchFailed:

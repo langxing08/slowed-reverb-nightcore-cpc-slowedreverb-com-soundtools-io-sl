@@ -185,6 +185,20 @@
       "lastModified": "2026-12-05"
     },
     {
+      "path": "/alternatives/",
+      "contentKey": "alternatives",
+      "title": "Slowed and Reverb Alternatives Compared",
+      "description": "Where each slowed and reverb alternative is genuinely stronger — and where it walls the download, gates MP3 or caps your file. Written from hands-on testing, with a link to every tool named.",
+      "index": true,
+      "canonical": "/alternatives/",
+      "navLabel": "Alternatives",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "lastModified": "2026-12-05"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Everything Is Free | Slowed and Reverb",
@@ -1426,7 +1440,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1819,6 +1832,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Alternatives",
+          "href": "/alternatives/"
         },
         {
           "label": "Contact",

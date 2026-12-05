@@ -53,7 +53,7 @@ export default function ContactPage({
                     <ul className="contact-help-list">
                       {section.items.map((item, i) => (
                         <li key={i}>
-                          <strong className="help-lead">{item.title}</strong>
+                          <strong className="help-lead" style={{ display: "block" }}>{item.title}</strong>
                           <span className="help-body">
                             <Rich text={item.body} />
                           </span>

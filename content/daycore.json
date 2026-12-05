@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Make my daycore version",
-      "href": "/daycore/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -27,7 +27,7 @@
         },
         {
           "title": "Set the speed",
-          "body": "The daycore preset starts around 0.85x. Slow it further toward 0.75x for a heavier drift, or keep it near 0.9x to stay close to the original feel."
+          "body": "The daycore preset starts at 0.8x with a soft reverb bed. Slow it further toward 0.75x for a heavier drift, or keep it near 0.9x to stay close to the original feel."
         },
         {
           "title": "Preview the result",
@@ -59,13 +59,17 @@
         {
           "title": "Export: MP3 or WAV",
           "body": "MP3 suits messaging apps and phones. WAV keeps the full quality for video edits or further mixing. Both come out watermark-free."
+        },
+        {
+          "title": "Alternatives",
+          "body": "The [alternatives comparison](/alternatives/) maps the other makers honestly, including the ones with deeper editors."
         }
       ]
     },
     {
       "id": "daycore-vs-slowed",
       "title": "Daycore vs slowed and reverb",
-      "body": "Both styles slow a song, but they are not the same sound: daycore lets the pitch drop, while slowed and reverb keeps the original key and adds an echo. If you want the pitch kept and reverb on top, use the [slowed and reverb generator](/slowed-and-reverb/) instead.",
+      "body": "Both styles slow a song and let the pitch drop with the speed — that shared drop is what gives the sound its weight. Daycore wraps the slowdown in a softer, roomier echo bed from the first press. If you would rather hold the pitch steady, the [slowed and reverb generator](/slowed-and-reverb/) has a preserve-pitch switch.",
       "table": {
         "caption": "How daycore compares with the site's other slowed style",
         "columns": [
@@ -86,7 +90,7 @@
           {
             "cells": [
               "Extra layer",
-              "None, the slowdown carries it"
+              "A soft reverb bed — the preset starts at 20%"
             ],
             "status": "working",
             "recordKey": "daycore-vs-slowed-reverb",

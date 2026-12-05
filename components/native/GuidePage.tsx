@@ -6,6 +6,7 @@
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { Rich } from "../site/Rich";
+import TableBlock from "../site/TableBlock";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -67,6 +68,7 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                       ))}
                     </ul>
                   ) : null}
+                  {s.table ? <TableBlock table={s.table} /> : null}
                 </section>
               ))}
               {content.ctas?.length ? (

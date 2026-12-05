@@ -15,6 +15,14 @@ a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 .btn-secondary:active{background:#21507f}
 .btn-sample{background:transparent;color:var(--quiet);border:1px solid var(--line);border-radius:var(--r-ctl);min-height:44px;padding:0 16px;font:600 15px 'Public Sans',sans-serif;cursor:pointer}
 .btn-sample:hover{color:var(--text);border-color:var(--accent)}
+/* Secondary quick action (Half-time): an underlined text link, not a second
+   button-shaped control on the first screen — the one-button rule keeps the
+   primary path obvious. Hit area stays at or over 24px. */
+.link-btn{background:none;border:0;padding:2px 0;min-height:24px;font:600 14px 'Public Sans',sans-serif;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link-btn:hover{color:var(--text)}
+/* Narrow screens: two-column setting tables stack to label-over-value so no
+   cell wraps one word per line (word-per-line at 390px on /daycore/). */
+@media (max-width:520px){.data-table-wrap.stackable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.data-table-wrap.stackable table,.data-table-wrap.stackable tbody,.data-table-wrap.stackable tr,.data-table-wrap.stackable td{display:block;width:100%;border:0;padding:2px 0}.data-table-wrap.stackable tr{border-bottom:1px solid var(--line);padding:10px 2px}.data-table-wrap.stackable tr:last-child{border-bottom:0}.data-table-wrap.stackable td:first-child{font-weight:700}}
 .btn-retry{min-height:44px}
 .dropzone{border:2px dashed var(--line);background:var(--surface-2);border-radius:var(--r-card);padding:28px 20px;text-align:center;cursor:pointer;transition:border-color .18s ease;display:block;width:100%}
 .dropzone:hover,.dropzone.dragover{border-color:var(--accent)}
@@ -31,11 +39,15 @@ input[type=range].slider{appearance:none;accent-color:var(--accent);width:100%;m
 input[type=range].slider::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid #081a2c}
 .slider-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center}
 .slider-row output{font-variant-numeric:tabular-nums;text-align:right;color:var(--text)}
-.more{display:none}
+.more{display:block}
 [data-state=loaded] .more,[data-state=playing] .more,[data-state=done] .more{display:block}
 .more summary{cursor:pointer;color:var(--quiet);min-height:44px;display:flex;align-items:center;font-size:15px}
 .more summary:hover{color:var(--text)}
 .more-body{padding-top:10px;display:grid;gap:14px}
+.half-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text);font-size:15px}
+.check input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+@media(max-width:700px){.dropzone .btn,.foot .btn{width:100%}}
 .result{opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .28s ease}
 [data-state=done] .result,[data-state=playing] .result{opacity:1;transform:none}
 .result-num{font-family:'Outfit',sans-serif;font-weight:600;font-size:26px;font-variant-numeric:tabular-nums}
@@ -206,4 +218,28 @@ tr:last-child td{border-bottom:0}
 .footer-smallprint{color:var(--quiet);font-size:13px;margin-block:8px 0}
 .footer-note{color:var(--quiet);font-size:13px;margin:4px 0 0}
 footer .footer-group a{display:inline-block}
+/* P4: the whole loop (input, preview, settings, export) fits the first screen
+   at 1440x900 with a file loaded — desktop-only compression; mobile keeps the
+   stacked single column. Every slider field also carries a visible 3:1 edge. */
+input[type=range].slider{border:1px solid #6d87a8;border-radius:10px;background:rgba(11,33,54,.45)}
+@media(min-width:920px){
+.tool-card{padding:16px 22px}
+.tool-card h2{margin:0 0 6px;font-size:19px}
+.preset-pills{margin:0 0 8px}
+.wave{height:44px}
+.more{margin-top:8px}
+.more-summary{min-height:34px;padding:4px 0}
+.more-body{padding-top:8px;grid-template-columns:repeat(3,1fr);gap:8px 20px}
+.more-body>.controls-free,.more-body>.slider-row.span-2,.more-body>.half-row{grid-column:1/-1}
+.dropzone.has-file{padding:10px 14px}
+.foot{margin-top:8px}
+.result{margin-top:8px}
+.result-sub{margin:4px 0 0;font-size:13px}
+.result-ab{margin-top:6px}
+.tool-under{margin-top:8px}
+.sample-row{gap:12px}
+.sample-credit{margin:4px 0 0}
+.tool-privacy{margin:4px 0 0}
+}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.progress.indeterminate .bar{animation:none}.result{opacity:1;transform:none}}
