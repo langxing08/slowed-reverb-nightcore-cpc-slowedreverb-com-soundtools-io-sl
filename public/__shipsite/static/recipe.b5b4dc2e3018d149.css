@@ -139,7 +139,7 @@ section.section{margin-top:var(--space-section)}
 .section-body p{margin:0 0 12px}
 .split{display:grid;grid-template-columns:minmax(0,76ch) minmax(240px,1fr);gap:clamp(24px,4vw,48px);align-items:start}
 @media(max-width:900px){.split{grid-template-columns:1fr}}
-.prose-side{color:var(--quiet);font-size:15px;border-left:3px solid var(--line);padding-left:16px}
+.prose-side{color:var(--quiet);font-size:15px}
 ol.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:14px}
 ol.steps li{counter-increment:step;position:relative;padding-left:44px}
 ol.steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--accent)}

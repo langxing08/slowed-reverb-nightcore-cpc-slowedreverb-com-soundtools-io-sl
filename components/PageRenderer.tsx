@@ -77,6 +77,21 @@ function sameName(a: unknown, b: string | null): boolean {
   return typeof a === "string" && Boolean(b) && a.trim().toLowerCase() === String(b).trim().toLowerCase();
 }
 
+function graphHasType(node: unknown, type: string): boolean {
+  const stack = [node];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (Array.isArray(cur)) { stack.push(...cur); continue; }
+    if (cur && typeof cur === "object") {
+      const obj = cur as Record<string, unknown>;
+      const t = obj["@type"];
+      if (t === type || (Array.isArray(t) && t.includes(type))) return true;
+      if ("@graph" in obj) stack.push(obj["@graph"]);
+    }
+  }
+  return false;
+}
+
 function latestCheckedAt(content: PageContent): string | null {
   const candidates: string[] = [];
   const add = (value: unknown) => {
@@ -336,7 +351,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  // Freshness: the copy's own lastCheckedAt when it carries one, else the
+  // build date, so every page's structured data carries a dateModified even
+  // when the copy has no observedAt/table date of its own.
+  const lastChecked = latestCheckedAt(content) ?? new Date().toISOString().slice(0, 10);
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,
@@ -369,7 +387,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
-  const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+  // The copy's own schema may be only an application/article node with no
+  // WebPage; without one the freshness stamp has nowhere to land.
+  const hasWebPage = graphHasType(ownSchema, "WebPage");
+  const pageGraph = mergeJsonLdGraph(ownSchema, ([
+    ...(hasWebPage ? [] : [{ "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, dateModified: lastChecked }]),
+    faqSchema, organizationSchema, websiteSchema, breadcrumbSchema,
+  ] as unknown[])
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
