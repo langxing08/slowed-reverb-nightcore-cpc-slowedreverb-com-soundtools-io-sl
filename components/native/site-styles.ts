@@ -265,8 +265,14 @@ main { display: block; padding-bottom: 8px; }
 }
 @media (max-width: 560px) {
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .tool-card { padding: 18px 16px; }
-  .tool-card .dropzone { padding: 16px 14px; }
+  .page-head { padding-top: 24px; }
+  .tool-card { padding: 14px 14px 12px; }
+  .tool-card h2 { margin: 0 0 10px; }
+  .tool-card .dropzone { padding: 13px 12px; gap: 8px; }
+  .preset-pills { margin: -4px 0 10px; }
+  .tool-card .foot { margin-top: 6px; }
+  .data-table th { min-width: 104px; }
+  .data-table th, .data-table td { padding: 8px; }
   .slider-row { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 58px; gap: 8px; }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
   .display { font-size: 2.05rem; }
@@ -340,4 +346,39 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .foot { margin-top: 8px; }
   .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
 }
+
+/* ---------- touch + phone browsers (owner request orq_rqb10e61o6) ---------- */
+/* The one file entry (owner requests orq_rqb10e61o6 + orq_rnpzntvuzr, P25):
+   with nothing loaded the pill inside the dropzone label is the control
+   that opens the picker, at every width — btn btn-primary gives it the
+   export button's amber face, and it sits in the upload area where the
+   visitor looks for it (QA's control-affordance line asks for a visible
+   "Choose file" button on desktop too). It disappears the moment a file is
+   loaded; the foot button never offers to choose a file. */
+.dz-choose {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 22px; margin-top: 2px;
+}
+/* A drag that starts on a slider or the waveform drags that control, never
+   scrolls the page (iOS Safari / Android Chrome / WeChat). */
+input[type="range"] { touch-action: none; }
+/* 44px touch targets where fingers are, without changing the desktop look. */
+@media (pointer: coarse) {
+  .abswitch button { min-height: 44px; padding: 10px 16px; }
+  .transport .btn { min-height: 44px; }
+  .footer-smallprint a { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 0; }
+  .footer-group a { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .slider-row label { min-height: 44px; display: flex; align-items: center; }
+  select { min-height: 44px; }
+  /* Inline text links: a taller hit area without moving the words. */
+  .section-body a, .prose-side a, .lede a, .faq-a a, .help-body a,
+  .legal a:not(.btn), .item-card a, .page-lede a, .figure figcaption a,
+  .sample-credit a {
+    padding: 6px 0; margin: -6px 0;
+  }
+}
+/* Hint shown when the browser blocks the blob download (WeChat's in-app
+   browser); the download anchor above stays the real way out. */
+.result-sub-warn { color: var(--accent); }
 `;

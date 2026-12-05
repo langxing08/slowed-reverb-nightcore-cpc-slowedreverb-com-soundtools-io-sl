@@ -58,7 +58,10 @@ export type UiStrings = {
   primaryWorking: string;
   errorTooLarge: string;
   errorDecode: string;
+  dropzoneChoose: string;
+  hintWeChat: string;
   errorEmpty: string;
+  noFileHint: string;
   errorExport: string;
   switchFailed: string;
   retry: string;
@@ -156,8 +159,13 @@ const en: UiStrings = {
   errorTooLarge:
     "This file is bigger than {limit} — more than most devices can hold in memory. Trim it first, then load it here.",
   errorDecode:
-    "That file could not be decoded. Try an MP3, WAV, M4A or FLAC file, or the audio track of a video.",
+    "That file could not be read as audio. Choose an audio file — MP3, WAV, M4A, FLAC or OGG — or a video, and try again.",
+  dropzoneChoose: "Choose file",
+  hintWeChat:
+    "WeChat's browser can block file saves. Open this page in Safari or Chrome (menu → Open in browser), or press and hold the download button above and pick Save.",
   errorEmpty: "That file contains no audio, so there is nothing to slow.",
+  noFileHint:
+    "Choose an audio file to start — drop a song or video on the upload area above, or press Choose file.",
   errorExport:
     "The export failed — your file is still loaded, so you can try again.",
   resultLine:

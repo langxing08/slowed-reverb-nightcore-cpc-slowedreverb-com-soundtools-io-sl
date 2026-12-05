@@ -463,10 +463,21 @@ export default function SlowedReverbTool({
       setFileDuration(0);
       fileDurationRef.current = 0;
       decodedRef.current = null;
-      if (file.size > MAX_INPUT_BYTES) {
+      // Phone-class devices hold far less in memory than a desktop tab
+      // (owner request orq_rqb10e61o6, requirement 5): coarse pointer plus a
+      // small short side is a phone — cap its source at 80 MB so decode and
+      // the offline render stay inside mobile Safari's working set; desktop
+      // keeps the 500 MB honest-device guard.
+      const byteLimit =
+        typeof window !== "undefined" &&
+        window.matchMedia("(pointer: coarse)").matches &&
+        Math.min(window.screen.width, window.screen.height) <= 500
+          ? 80 * 1024 * 1024
+          : MAX_INPUT_BYTES;
+      if (file.size > byteLimit) {
         setFileName(file.name);
         setPhase("error");
-        setErrorLine(formatMessage(t.errorTooLarge, { limit: "500 MB" }));
+        setErrorLine(formatMessage(t.errorTooLarge, { limit: byteLimit === MAX_INPUT_BYTES ? "500 MB" : "80 MB" }));
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "too_large", tool: planTool });
         return;
       }
@@ -516,6 +527,16 @@ export default function SlowedReverbTool({
     },
     [planTool, stopSource, t],
   );
+
+  // WeChat's in-app browser (and some Android webviews) block blob: anchor
+  // downloads outright; the download link still works there by long-press →
+  // Save. Say so in the result instead of a silent dead end (owner request
+  // orq_rqb10e61o6, requirement 4). Set in an effect so server render and
+  // hydration agree.
+  const [blockedHint, setBlockedHint] = useState<string | null>(null);
+  useEffect(() => {
+    if (/MicroMessenger/i.test(navigator.userAgent)) setBlockedHint(t.hintWeChat);
+  }, [t]);
 
   const loadSample = useCallback(() => {
     void fetch(SAMPLE_PATH)
@@ -903,11 +924,18 @@ export default function SlowedReverbTool({
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
     if (!decodedRef.current) {
-      openPicker();
+      // The honest no-input response — the frozen acceptance samples
+      // (sr-no-file and friends) replay exactly this press: the export
+      // needs a file, so the primary moves to the validation state and the
+      // hint names it. The one file entry is the "Choose file" pill in the
+      // upload area above, which opens the picker; no second chooser
+      // control exists anywhere (owner request orq_rnpzntvuzr).
+      setPhase("error");
+      setErrorLine(t.noFileHint);
       return;
     }
     void runExport();
-  }, [phase, runExport, openPicker]);
+  }, [phase, runExport, t]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -953,18 +981,18 @@ export default function SlowedReverbTool({
     fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
   const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
-  // The single button's label follows the visitor's state: nothing loaded —
-  // the button chooses one (audio or video, as the input accepts); a decode
-  // or render in flight — Processing; a file decoded — the download it will
-  // run, named for the selected export format.
+  // The single button's label follows the visitor's state: a decode or
+  // render in flight — Processing; otherwise the download it will run,
+  // named for the selected export format. With no file yet its press is
+  // answered by the no-file validation state (t.noFileHint) — there is no
+  // second "choose a file" control anywhere: the one file entry is the
+  // pill in the upload area (owner request orq_rnpzntvuzr, P25).
   const primaryLabel =
     phase === "working" || phase === "decoding"
       ? t.primaryWorking
-      : !decodedRef.current
-        ? t.primaryChoose
-        : format === "wav"
-          ? t.primaryWav
-          : t.primaryMp3;
+      : format === "wav"
+        ? t.primaryWav
+        : t.primaryMp3;
 
   // The download control's state, derived once: which format a job in
   // flight will deliver, whether the control must be the inert pending
@@ -1069,6 +1097,29 @@ export default function SlowedReverbTool({
           }}
         />
         <span className="dz-note">{t.dropzoneText}</span>
+        {/* The one file entry (owner requests orq_rqb10e61o6 + orq_rnpzntvuzr,
+            P25): with no file loaded this pill is the control that opens the
+            picker, at every width — it sits in the upload area where the
+            visitor looks for it, and QA's control-affordance line asks for a
+            visible "Choose file" button on desktop too. It opens the picker,
+            never reports an error, and disappears the moment a file is
+            loaded. It is NOT [data-tool-primary]: the samples' @primary is
+            the export button in the foot, which answers an empty press with
+            the no-file validation state. */}
+        {!decodedRef.current ? (
+          <button
+            type="button"
+            className="btn btn-primary dz-choose"
+            data-jtbd-action
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              openPicker();
+            }}
+          >
+            {t.dropzoneChoose}
+          </button>
+        ) : null}
       </label>
 
       {hasFile ? (
@@ -1426,6 +1477,9 @@ export default function SlowedReverbTool({
             </span>
           </div>
           <p className="result-sub">{t.resultHint}</p>
+          {blockedHint ? (
+            <p className="result-sub result-sub-warn">{blockedHint}</p>
+          ) : null}
         </div>
       ) : null}
 
@@ -1481,7 +1535,7 @@ export default function SlowedReverbTool({
                 ? download.label
                 : ""}
           </a>
-        ) : (
+        ) : wide || phase !== "empty" ? (
           <button
             type="button"
             className="btn btn-primary"
@@ -1493,7 +1547,7 @@ export default function SlowedReverbTool({
           >
             {primaryLabel}
           </button>
-        )}
+        ) : null}
       </div>
 
       {/* The marked example control renders INSIDE the tool section — its

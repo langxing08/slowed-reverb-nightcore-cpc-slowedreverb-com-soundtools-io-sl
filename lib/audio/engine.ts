@@ -32,6 +32,12 @@ export function getAudioContext(): AudioContext {
 export async function decodeAudioFile(file: Blob): Promise<AudioBuffer> {
   const bytes = await file.arrayBuffer();
   const ctx = getAudioContext();
+  // iOS Safari: the shared context can still be "suspended" here (it is
+  // created on the first tap, but iOS only unblocks it inside a real user
+  // gesture, and older Safari can hang decodeAudioData on a suspended
+  // context). resume() is a no-op when already running; the promise is
+  // ignored — the decode proceeds either way.
+  void ctx.resume().catch(() => {});
   return await new Promise<AudioBuffer>((resolve, reject) => {
     // callback form works everywhere; promise form rejects on Safari quirks
     ctx.decodeAudioData(
