@@ -1002,7 +1002,7 @@ export default function SlowedReverbTool({
       >
         <button
           type="button"
-          className="btn btn-secondary"
+          className={`btn${hasFile ? " btn-secondary" : " btn-primary"}`}
           onClick={(e) => {
             e.stopPropagation();
             if (fileInputRef.current) fileInputRef.current.value = "";
