@@ -10,6 +10,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import ToolPage from "./ToolPage";
+import GuidePage from "./GuidePage";
 import {
   BASS_BOOST_VARIANT,
   DAYCORE_VARIANT,
@@ -33,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/slowed-and-reverb/": GuidePage,
   // One page, one tool (owner decision): each preset page renders the shared
   // in-browser engine with its own variant locked.
   "/nightcore/": (props) => <ToolPage {...props} variant={NIGHTCORE_VARIANT} />,

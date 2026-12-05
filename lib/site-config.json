@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Slowed and Reverb Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-      "description": "Make a slowed and reverb version of any song right in your browser. Set the speed, add reverb, preview, and export a clean MP3 or WAV. Free, no upload, no sign-up.",
+      "title": "Slowed and Reverb Generator — Free, No Upload, Watermark-Free MP3 & WAV",
+      "description": "The free slowed and reverb generator turns any song into its late-night self right in your browser: set the speed, add reverb, preview, and export a clean MP3 or WAV. No upload, no sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Slowed + Reverb",
@@ -300,6 +300,34 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/slowed-and-reverb/",
+      "contentKey": "slowed-and-reverb",
+      "title": "What Is Slowed and Reverb? The Guide to the Style",
+      "description": "What slowed and reverb is, where the style came from, why the pitch drops when a song slows down, and how to make your own slowed and reverb edit free in your browser.",
+      "index": true,
+      "canonical": "/slowed-and-reverb/",
+      "navLabel": "What is slowed + reverb",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/slowed-and-reverb/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4b28e0c3166847999924f7dc5ca3403778a0d21b9c8b673888c0bfdcb3281381",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4b28e0c3166847999924f7dc5ca3403778a0d21b9c8b673888c0bfdcb3281381",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
     }
   ],
   "nav": [
@@ -322,6 +350,10 @@
     {
       "label": "Bass Boost",
       "href": "/bass-boost/"
+    },
+    {
+      "label": "Guide",
+      "href": "/slowed-and-reverb/"
     },
     {
       "label": "Pricing",

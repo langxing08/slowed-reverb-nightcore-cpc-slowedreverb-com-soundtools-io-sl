@@ -1,5 +1,5 @@
 // First-party API: the contact form and the event log every page reports to.
-import { json, readJson, sha256Hex, validEmail, rateLimit, visitorKey } from "./util.mjs";
+import { json, readJson, sha256Hex, validEmail, rateLimit, visitorKey, errorPage, safeEqualHex } from "./util.mjs";
 import { ensureSchema } from "./schema.mjs";
 
 // The four money events are the Worker's own knowledge (owner-accounts.md,
@@ -63,6 +63,46 @@ export async function handleSiteApi(request, env, url) {
       .bind(`evt_${randomHex(8)}`, name, pathName, props, new Date().toISOString())
       .run();
     return json({ ok: true });
+  }
+
+  if (path === "/api/_site/events" && request.method === "GET") {
+    // Owner-only read of the funnel, including the money events the browser
+    // may never write. The token lives only in the Workers' secrets; without
+    // it — or with the wrong one — this address is a plain 404 page, so a
+    // visitor never sees raw JSON or an error here.
+    const expected = env.EVENTS_READ_TOKEN;
+    const given = request.headers.get("x-events-token") || url.searchParams.get("token") || "";
+    const [givenHash, expectedHash] = await Promise.all([sha256Hex(given), sha256Hex(expected)]);
+    const ok =
+      typeof expected === "string" &&
+      expected.length >= 16 &&
+      typeof given === "string" &&
+      safeEqualHex(givenHash, expectedHash);
+    if (!ok) {
+      return errorPage(
+        request,
+        404,
+        "not_found",
+        "Page not found",
+        "The address you opened does not exist on this site."
+      );
+    }
+    if (!env.DB) return json({ error: "db_unavailable" }, 503);
+    await ensureSchema(env.DB);
+    const byName = await env.DB.prepare(
+      "SELECT name, COUNT(*) AS count FROM shipsite_events GROUP BY name ORDER BY count DESC"
+    ).all();
+    const money = await env.DB.prepare(
+      "SELECT id, name, path, props, occurred_at FROM shipsite_events " +
+        "WHERE name IN ('checkout_completed', 'paywall_shown') ORDER BY occurred_at DESC LIMIT 200"
+    ).all();
+    return json({
+      ok: true,
+      counts: byName.results || [],
+      funnel: (money.results || []).filter((row) => row.name === "checkout_completed"),
+      paywallShown: (money.results || []).filter((row) => row.name === "paywall_shown"),
+      generatedAt: new Date().toISOString()
+    });
   }
 
   return json({ error: "not_found" }, 404);
