@@ -586,7 +586,13 @@ export default function SlowedReverbTool({
     const params = renderedParamsRef.current;
     const want = formatRef.current;
     if (!rendered || !params) return; // no finished render yet — the next export uses the new format
-    if (downloadFmtRef.current === want) return; // already encoded as chosen
+    if (downloadFmtRef.current === want) {
+      // The encode already matches the select: any pending label left over
+      // from a switch begun before this could run is speculative — clear it
+      // so the control shows the real link, never an inert file that exists.
+      setPendingFmt(null);
+      return;
+    }
     if (phaseRef.current !== "success" || staleRef.current) return; // an export is in flight or the render is outdated — the export's completion hook re-runs this
     if (transcodeRef.current) return; // an encode is already running — its pass loop re-reads the select and picks the new target up
     const job = ++switchJobRef.current;
@@ -652,6 +658,7 @@ export default function SlowedReverbTool({
           }),
         );
         setSwitching(null);
+        setPendingFmt(null);
         return;
       }
       if (switchJobRef.current === job) {
@@ -659,6 +666,7 @@ export default function SlowedReverbTool({
         // retry, never silently — the card keeps the old file's link and the
         // error names the format that was last asked for.
         setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        setPendingFmt(null); // the control falls back to the real (old) link
         setErrorLine(
           formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
         );
@@ -668,6 +676,7 @@ export default function SlowedReverbTool({
         switchJobRef.current += 1; // a Retry starts a fresh job
         transcodeRef.current = false;
         setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        setPendingFmt(null); // the control falls back to the real (old) link
         setErrorLine(
           formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
         );
@@ -777,6 +786,11 @@ export default function SlowedReverbTool({
       });
       setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
       setPendingFmt(null);
+      // The completion hook below reads the mirrors directly, and its
+      // setTimeout(0) can beat React's commit of this state: keep the stale
+      // mirror in step here, so a switch chosen in the quiet window before
+      // this commit is acted on now instead of bailing silently at its guard.
+      staleRef.current = false;
       setStale(false);
       setResultLine(
         formatMessage(t.resultLine, {
@@ -790,29 +804,12 @@ export default function SlowedReverbTool({
       );
       setStage("done");
       setPct(100);
-      // The file was handed off at the click above, but the download *event*
-      // the browser fires for it lands a moment later (WebKit especially).
-      // Wait a beat before announcing the result, so the hand-off is always
-      // observed while the panel is still in its working state — a strict
-      // harness, or a slow browser, must never see a finished result whose
-      // file save was missed. The wait is quiet: the bar is at 100%, the page
-      // stays responsive, and the visitor gains nothing by it being shorter.
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      setPhase("success");
-      // The funnel's `result` step (P25): the finished job's processed result
-      // is now visible to the visitor, next to task_complete. Exactly one
-      // report per completed job.
-      if (!resultFiredRef.current) {
-        resultFiredRef.current = true;
-        trackEvent("result", { tool: planTool, moment: "result" });
-      }
-      // A format chosen while this export was still running takes effect
-      // now: the finished render is re-encoded in place. This hook is what
-      // makes that race impossible to strand silently.
-      window.setTimeout(() => void startFormatSwitch(), 0);
-      // The plan's task_complete: the core action finished and the result is
-      // there. custom_tweaks says whether the visitor moved a slider beyond
-      // the locked preset (prd.md §5).
+      // The plan's task_complete: the core action finished — the file is
+      // handed off and its download event is firing. It is recorded HERE,
+      // not after the quiet beat below: the visitor's journey ends at the
+      // finished download, and a completion recorded 600 ms later is a
+      // completion the records can miss entirely. custom_tweaks says whether
+      // the visitor moved a slider beyond the locked preset (prd.md §5).
       // The job resolved ok: arm its report until the visitor's next action.
       jobRef.current = {
         outcome: "ok",
@@ -834,6 +831,30 @@ export default function SlowedReverbTool({
         tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
+      // The file was handed off at the click above, but the download *event*
+      // the browser fires for it lands a moment later (WebKit especially).
+      // Wait a beat before announcing the result, so the hand-off is always
+      // observed while the panel is still in its working state — a strict
+      // harness, or a slow browser, must never see a finished result whose
+      // file save was missed. The wait is quiet: the bar is at 100%, the page
+      // stays responsive, and the visitor gains nothing by it being shorter.
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      // Mirror in step before the completion hook fires: the hook's guard
+      // runs on phaseRef, and a setTimeout(0) can beat React's commit — the
+      // ref must read "success" here, not only at the commit.
+      phaseRef.current = "success";
+      setPhase("success");
+      // The funnel's `result` step (P25): the finished job's processed result
+      // is now visible to the visitor, right after task_complete. Exactly
+      // one report per completed job.
+      if (!resultFiredRef.current) {
+        resultFiredRef.current = true;
+        trackEvent("result", { tool: planTool, moment: "result" });
+      }
+      // A format chosen while this export was still running takes effect
+      // now: the finished render is re-encoded in place. This hook is what
+      // makes that race impossible to strand silently.
+      window.setTimeout(() => void startFormatSwitch(), 0);
       // The paid funnel's after-export position: the finished file's row
       // shows the price note beside the download, so the pricing hint the
       // visitor meets at the result is recorded the moment it appears.
@@ -867,15 +888,26 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // The one file/action button (owner decision orq_rnpzntvuzr, P25): with
+  // nothing loaded its labeled job IS choosing the input, so it opens the
+  // same picker the dropzone opens — it never reports an error for doing
+  // what its label says. With a file decoded it runs the export; while a
+  // decode or render is in flight it is inert.
+  // One entry into the file picker: the primary button (empty state) and the
+  // dropzone — click, drop or keyboard — all open the same input.
+  const openPicker = useCallback(() => {
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    fileInputRef.current?.click();
+  }, []);
+
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
     if (!decodedRef.current) {
-      setPhase("error");
-      setErrorLine(t.errorNoFile);
+      openPicker();
       return;
     }
     void runExport();
-  }, [phase, runExport, t]);
+  }, [phase, runExport, openPicker]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -921,11 +953,15 @@ export default function SlowedReverbTool({
     fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
   const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
+  // The single button's label follows the visitor's state: nothing loaded —
+  // the button chooses one (audio or video, as the input accepts); a decode
+  // or render in flight — Processing; a file decoded — the download it will
+  // run, named for the selected export format.
   const primaryLabel =
-    phase === "empty" || (!decodedRef.current && phase !== "working")
-      ? t.primaryNotReady
-      : phase === "working" || phase === "decoding"
-        ? t.primaryWorking
+    phase === "working" || phase === "decoding"
+      ? t.primaryWorking
+      : !decodedRef.current
+        ? t.primaryChoose
         : format === "wav"
           ? t.primaryWav
           : t.primaryMp3;
@@ -995,11 +1031,17 @@ export default function SlowedReverbTool({
         ) : null}
       </ul>
 
-      <div
+      {/* The dropzone is the file input's own <label> (owner decision
+          orq_rnpzntvuzr, P5): no button inside it. Clicking, dropping, or
+          keyboard focus + Enter on the hidden input inside — all open the
+          same picker the one primary button in the foot opens. A real label
+          keeps the drop-and-click affordance without a second visible
+          control; its click clears the input so re-picking the same file
+          still fires onChange. */}
+      <label
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
         onClick={() => {
           if (fileInputRef.current) fileInputRef.current.value = "";
-          fileInputRef.current?.click();
         }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -1013,32 +1055,21 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       >
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (fileInputRef.current) fileInputRef.current.value = "";
-            fileInputRef.current?.click();
+        <input
+          ref={fileInputRef}
+          type="file"
+          id={variant.fileInputId}
+          data-tool-input={variant.fileInputId}
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
+          className="sr-file-input"
+          aria-label={t.dropzoneAria}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void loadFile(file);
           }}
-        >
-          {t.chooseFile}
-        </button>
-        <p className="dz-note">{t.dropzoneText}</p>
-      </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        id={variant.fileInputId}
-        data-tool-input={variant.fileInputId}
-        accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-        className="sr-file-input"
-        aria-label={t.dropzoneAria}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void loadFile(file);
-        }}
-      />
+        />
+        <span className="dz-note">{t.dropzoneText}</span>
+      </label>
 
       {hasFile ? (
         <div className="player">
@@ -1457,6 +1488,7 @@ export default function SlowedReverbTool({
             data-tool-primary
             data-jtbd-action
             data-idle={!decodedRef.current ? "true" : undefined}
+            aria-busy={phase === "working" || phase === "decoding" || undefined}
             onClick={onPrimary}
           >
             {primaryLabel}

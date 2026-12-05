@@ -16,7 +16,6 @@ export type UiStrings = {
   toolTitle: string;
   toolCardAria: string;
   dropzoneAria: string;
-  chooseFile: string;
   dropzoneText: string;
   dropzonePrivacy: string;
   trySampleLead: string;
@@ -53,11 +52,10 @@ export type UiStrings = {
   lineRendering: string;
   lineEncoding: string;
   lineDone: string;
-  primaryNotReady: string;
+  primaryChoose: string;
   primaryWav: string;
   primaryMp3: string;
   primaryWorking: string;
-  errorNoFile: string;
   errorTooLarge: string;
   errorDecode: string;
   errorEmpty: string;
@@ -114,7 +112,6 @@ const en: UiStrings = {
   toolTitle: "Slowed + reverb maker",
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
-  chooseFile: "Choose file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzonePrivacy: "Your audio never leaves your device.",
   trySampleLead: "Hear it first?",
@@ -152,11 +149,10 @@ const en: UiStrings = {
   lineRendering: "Rendering the slowed + reverb audio…",
   lineEncoding: "Encoding {format}…",
   lineDone: "Done — download started.",
-  primaryNotReady: "Choose an audio file",
+  primaryChoose: "Choose an audio or video file",
   primaryWav: "Download WAV",
   primaryMp3: "Download MP3",
-  primaryWorking: "Rendering…",
-  errorNoFile: "Choose an audio file to start — drop a song or video above.",
+  primaryWorking: "Processing…",
   errorTooLarge:
     "This file is bigger than {limit} — more than most devices can hold in memory. Trim it first, then load it here.",
   errorDecode:

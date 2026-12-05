@@ -84,10 +84,9 @@ main { display: block; padding-bottom: 8px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
 .tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
 .dz-note { margin: 0; color: var(--text-quiet); font-size: 0.92rem; max-width: 30em; }
-.tool-card .dropzone .btn-secondary { min-width: 200px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-.dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dropzone:focus-within, .dropzone:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
 .link-quiet { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .link-quiet:hover { color: var(--accent-bright); }
 .sample-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
