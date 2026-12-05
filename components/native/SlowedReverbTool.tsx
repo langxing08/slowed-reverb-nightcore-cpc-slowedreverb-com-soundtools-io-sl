@@ -41,7 +41,7 @@ const paywallShownPositions = new Set<string>();
 function trackPaywallShown(where: string, reason: string, tool: string) {
   if (paywallShownPositions.has(where)) return;
   paywallShownPositions.add(where);
-  trackEvent("paywall_shown", { where, reason, tool });
+  trackEvent("paywall_shown", { where, reason, tool, moment: where });
 }
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
@@ -132,6 +132,10 @@ export default function SlowedReverbTool({
   const switchJobRef = useRef(0);
   const switchWatchRef = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("empty");
+  // The funnel's `result` step (P25): fires once per completed export job,
+  // when the finished result becomes visible in the success phase. Reset at
+  // the start of each new export run, so a second finished job fires again.
+  const resultFiredRef = useRef(false);
   const staleRef = useRef(stale);
   /** The format the render or re-encode in flight will deliver. While it is
    * set the download control stays mounted but inert (no href) and labeled
@@ -704,6 +708,8 @@ export default function SlowedReverbTool({
     const jobDur = buffer.duration;
     const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
+    // A new export run begins: a completed one may report `result` again.
+    resultFiredRef.current = false;
     try {
       const rendered = await renderSlowed(buffer, {
         speed,
@@ -793,6 +799,13 @@ export default function SlowedReverbTool({
       // stays responsive, and the visitor gains nothing by it being shorter.
       await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
+      // The funnel's `result` step (P25): the finished job's processed result
+      // is now visible to the visitor, next to task_complete. Exactly one
+      // report per completed job.
+      if (!resultFiredRef.current) {
+        resultFiredRef.current = true;
+        trackEvent("result", { tool: planTool, moment: "result" });
+      }
       // A format chosen while this export was still running takes effect
       // now: the finished render is re-encoded in place. This hook is what
       // makes that race impossible to strand silently.
