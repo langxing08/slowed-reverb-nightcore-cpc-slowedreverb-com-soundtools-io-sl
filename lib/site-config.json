@@ -1300,7 +1300,10 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Decoding, the slowed+reverb render and the MP3/WAV encode all run in the visitor's browser via the Web Audio API; no byte is uploaded."
+      "privacyNote": "Decoding, the slowed+reverb render and the MP3/WAV encode all run in the visitor's browser via the Web Audio API; no byte is uploaded.",
+      "routes": [
+        "/"
+      ]
     },
     {
       "id": "sr-nightcore",
@@ -1416,7 +1419,10 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine as the home tool with the nightcore preset locked."
+      "privacyNote": "Same in-browser engine as the home tool with the nightcore preset locked.",
+      "routes": [
+        "/nightcore/"
+      ]
     },
     {
       "id": "sr-sped-up",
@@ -1526,7 +1532,10 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the sped-up preset locked."
+      "privacyNote": "Same in-browser engine with the sped-up preset locked.",
+      "routes": [
+        "/sped-up/"
+      ]
     },
     {
       "id": "sr-daycore",
@@ -1636,7 +1645,10 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the daycore preset locked."
+      "privacyNote": "Same in-browser engine with the daycore preset locked.",
+      "routes": [
+        "/daycore/"
+      ]
     },
     {
       "id": "sr-bass-boost",
@@ -1752,7 +1764,10 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the bass boost preset locked."
+      "privacyNote": "Same in-browser engine with the bass boost preset locked.",
+      "routes": [
+        "/bass-boost/"
+      ]
     }
   ],
   "runtimeRequirements": {
