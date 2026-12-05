@@ -57,20 +57,20 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                   ) : null}
                 </section>
               ))}
+              {content.ctas?.length ? (
+                <div className="ctas">
+                  {content.ctas.map((cta) => (
+                    <a
+                      key={cta.href}
+                      className={cta.primary ? "btn btn-primary" : "btn"}
+                      href={cta.href}
+                    >
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </div>
-            {content.ctas?.length ? (
-              <div className="ctas">
-                {content.ctas.map((cta) => (
-                  <a
-                    key={cta.href}
-                    className={cta.primary ? "btn btn-primary" : "btn"}
-                    href={cta.href}
-                  >
-                    {cta.label}
-                  </a>
-                ))}
-              </div>
-            ) : null}
             <p className="legal-return">
               <a className="link-quiet" href="/">
                 {t.legalBackToTool}

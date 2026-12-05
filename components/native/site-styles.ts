@@ -219,6 +219,7 @@ main { display: block; padding-bottom: 8px; }
 .legal p, .legal li { margin: 0 0 10px; }
 .legal ul, .legal ol { padding-left: 22px; margin: 0 0 12px; }
 .legal a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
+.legal a.btn, .legal a.btn:hover { color: var(--accent-ink, #241703); text-decoration: none; }
 .lede a, .section-body a, .prose a, .prose-side a, .item-card a, .step a, .faq-a a, .help-body a, .contact-help a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
 .legal a:hover { color: var(--accent); }
 
