@@ -97,7 +97,10 @@ async function playPause(page, tag) {
 }
 
 async function sliders(page, tag) {
-  const sliders = page.locator(".player input[type=range]");
+  // Sliders live in the tool card (details.more), never inside .player —
+  // .player only mounts after a file is decoded and carries transport/AB,
+  // so counting it reported "0 range inputs" on a working tool.
+  const sliders = page.locator("[data-tool-root] input[type=range]");
   const n = await sliders.count();
   ok(`${tag} sliders present`, n >= 3, `${n} range inputs`);
   const speed = page.locator(`input[id$="-speed"]`);
@@ -109,20 +112,19 @@ async function sliders(page, tag) {
     ok(`${tag} speed slider live`, out0 !== out1, `${out0}→${out1}`);
     await speed.press("ArrowLeft"); await speed.press("ArrowLeft");
   }
-  const rev = page.locator(`input[id$="-reverb"]`);
-  if (await rev.count()) {
-    const v0 = await page.locator(`output[for$="-reverb"]`).textContent();
-    await rev.focus(); await rev.press("ArrowRight");
-    const v1 = await page.locator(`output[for$="-reverb"]`).textContent();
-    ok(`${tag} reverb slider live`, v0 !== v1, `${v0}→${v1}`);
-    await rev.press("ArrowLeft");
-  }
-  const bass = page.locator(`input[id$="-bass"]`);
-  if (await bass.count()) {
-    const v0 = await page.locator(`output[for$="-bass"]`).textContent();
-    await bass.focus(); await bass.press("ArrowRight");
-    const v1 = await page.locator(`output[for$="-bass"]`).textContent();
-    ok(`${tag} bass slider live`, v0 !== v1, `${v0}→${v1}`);
+  // Key on the spec'd data-tool-input names (tool-specs.json), not on id
+  // suffixes: the input's id carries the control prefix and may differ
+  // from the spec name the acceptance replays address.
+  for (const name of ["reverb-mix", "bass-gain"]) {
+    const inp = page.locator(`[data-tool-root] input[data-tool-input="${name}"]`);
+    if (!(await inp.count())) continue;
+    const id = await inp.getAttribute("id");
+    const out = page.locator(`[data-tool-root] output[for="${id}"]`);
+    const v0 = await out.textContent();
+    await inp.focus(); await inp.press("ArrowRight");
+    const v1 = await out.textContent();
+    ok(`${tag} ${name} slider live`, v0 !== v1, `${v0}→${v1}`);
+    await inp.press("ArrowLeft");
   }
 }
 
@@ -142,7 +144,12 @@ async function exportFormat(page, tag, pageUrl, format) {
   await sel.selectOption(format);
   const link = page.locator("a[data-tool-primary]");
   await page.waitForTimeout(1200);
-  if ((await link.getAttribute("href")) == null) {
+  // Before the first export there is no anchor at all (the primary is a
+  // button until a job finishes), so count() first: getAttribute on an
+  // empty locator waits 30s for an element that never mounts and throws
+  // before the primary is ever pressed.
+  const href = (await link.count()) ? await link.getAttribute("href") : null;
+  if (href == null) {
     // needs a fresh render: press the primary until it becomes a real link
     const btn = page.locator("[data-tool-root] .foot [data-tool-primary]");
     const label = (await btn.textContent()) || "";

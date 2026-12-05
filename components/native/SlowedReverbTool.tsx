@@ -1002,19 +1002,22 @@ export default function SlowedReverbTool({
       <h2>{t.toolTitle}</h2>
 
       {/* The page's locked preset, rendered straight on the card so it is
-          visible at and after file load without opening any accordion. */}
+          visible at and after file load without opening any accordion — and
+          read straight from the live state, so the numbers on the card are
+          always the ones the sliders set and the export uses (B9: static
+          preset numbers contradicted the visitor's settings). */}
       <ul className="preset-pills" aria-label={t.presetAria}>
         <li>
-          <span className="pill">{variant.defaults.speed.toFixed(2)}x</span>
+          <span className="pill" data-pill="speed">{speed.toFixed(2)}x</span>
         </li>
         {variant.reverbRange ? (
           <li>
-            <span className="pill">{variant.defaults.reverb}%</span>
+            <span className="pill" data-pill="reverb">{reverb}%</span>
           </li>
         ) : null}
         {variant.bassRange ? (
           <li>
-            <span className="pill">+{variant.defaults.bass} dB</span>
+            <span className="pill" data-pill="bass">+{bass} dB</span>
           </li>
         ) : null}
       </ul>

@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy | Slowed and Reverb",
-  "description": "Privacy on Slowed and Reverb is simple: your audio and video files are processed in your browser and uploaded nowhere. The site collects only the messages you send.",
+  "description": "Privacy on Slowed and Reverb is simple: your audio and video files are processed in your browser and uploaded nowhere. The site collects only the messages you send and anonymous usage counts — no personal data.",
   "h1": "Privacy policy",
-  "heroText": "The short version: your files never leave your device. Every tool on this site processes audio in your own browser, so there is no upload, no server copy and no account tied to your work. The only personal information this site ever receives is a message you deliberately send through the contact form.",
+  "heroText": "The short version: your files never leave your device. Every tool on this site processes audio in your own browser, so there is no upload, no server copy and no account tied to your work. The only personal information this site ever receives is a message you deliberately send through the contact form. Alongside that, the site records anonymous usage counts — page views and whether a tool job succeeded — with no personal data attached.",
   "ctas": [
     {
       "label": "Read the details below",
@@ -14,7 +14,7 @@
     {
       "id": "files-you-process",
       "title": "Files you process",
-      "body": "When you choose an audio or video file, it is read by your browser and processed on your device. Nothing is transmitted to this site or to anyone else: there is no upload step, no server storage and no backup of your material anywhere. Closing or refreshing the page clears it from the browser's working memory, exactly like any local file you have open."
+      "body": "When you choose an audio or video file, it is read by your browser and processed on your device. Your file itself is never transmitted to this site or to anyone else: there is no upload step, no server storage and no backup of your material anywhere. Closing or refreshing the page clears it from the browser's working memory, exactly like any local file you have open. What does reach the site is only the anonymous usage summary described below — never your file or its sound."
     },
     {
       "id": "messages-you-send",
