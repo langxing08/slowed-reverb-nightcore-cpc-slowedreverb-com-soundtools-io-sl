@@ -1326,13 +1326,15 @@ export default function SlowedReverbTool({
           <p className="error-line" data-tool-error>
             {errorLine}
           </p>
-          <button
-            type="button"
-            className="btn btn-secondary btn-retry"
-            onClick={() => (phase === "error" || stale ? void onPrimary() : void startFormatSwitch())}
-          >
-            {t.retry}
-          </button>
+          {decodedRef.current || (switching && switching.failed) ? (
+            <button
+              type="button"
+              className="btn btn-secondary btn-retry"
+              onClick={() => (phase === "error" || stale ? void onPrimary() : void startFormatSwitch())}
+            >
+              {t.retry}
+            </button>
+          ) : null}
         </div>
       ) : null}
 
@@ -1385,6 +1387,7 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
+      {showPending || showLink || decodedRef.current ? (
       <div className="foot">
         {showPending || showLink ? (
           // One control, three honest states. While a render or re-encode is
@@ -1437,7 +1440,7 @@ export default function SlowedReverbTool({
                 ? download.label
                 : ""}
           </a>
-        ) : (
+        ) : decodedRef.current ? (
           <button
             type="button"
             className="btn btn-primary"
@@ -1448,8 +1451,9 @@ export default function SlowedReverbTool({
           >
             {primaryLabel}
           </button>
-        )}
+        ) : null}
       </div>
+      ) : null}
 
       {/* The marked example control renders INSIDE the tool section — its
           last block before the closing tag — so a probe scoped to the surface
