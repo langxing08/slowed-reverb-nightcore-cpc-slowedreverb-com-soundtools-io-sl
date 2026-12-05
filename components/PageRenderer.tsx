@@ -244,9 +244,19 @@ function completeJsonLd(
  * inputs and output; the work order and samples stay in lib/site-config.json.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
+  const { routeCompositions, runtimeCapabilityTruth, ...rest } = config;
   return {
-    ...config,
-    toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
+    ...rest,
+    // No component reads routeCompositions: pages render from their content
+    // file and the tool renders from its inputs. Leaving the other routes'
+    // trees on a page put every capability id (sr-nightcore included) into
+    // that page's HTML, which told QA's tool picker every tool ran there.
+    ...(config.routeCompositions ? { routeCompositions: {} } : {}),
+    // No client component reads toolSpecs (the tool renders from its own
+    // inputs) or runtimeCapabilityTruth (stripped above); shipping them
+    // serialized every capability id into every page's HTML, which told
+    // QA's tool picker every tool ran on every page.
+    toolSpecs: [],
     ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
   };
 }
