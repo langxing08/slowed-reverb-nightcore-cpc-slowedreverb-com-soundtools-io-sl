@@ -1,17 +1,17 @@
 {
-  "title": "Slowed and Reverb Generator — Free, No Upload MP3 & WAV",
-  "description": "The free slowed and reverb generator turns any song into its late-night self in your browser: set the speed, add reverb, and export a clean MP3 or WAV.",
-  "h1": "Free Slowed and Reverb Maker Online",
-  "heroText": "Turn a song into its late-night self: slowed down around 0.8x, washed in reverb, and saved as a clean audio file you can post or edit. That is exactly what [the slowed + reverb maker](/) at the top of this page does, and it does the whole job in your browser. Nothing is uploaded, nothing asks you to sign in, and the export carries no watermark.",
+  "title": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+  "description": "Turn any song or video into a slowed and reverb edit in your browser: about 0.8x with reverb, and a watermark-free MP3 or WAV download. Free, no sign-up.",
+  "h1": "Slowed and Reverb Generator",
+  "heroText": "Slowed and Reverb turns any song or video into the slowed and reverb edit you hear all over short-form feeds: the track slowed to around 0.8x, given a warm reverb, previewed the moment it loads, and downloaded as a watermark-free MP3 or WAV. Everything runs in your browser, so your file never leaves your device, and there is no sign-up. If you would rather speed a song up, the [nightcore maker](/nightcore/) and the [sped up maker](/sped-up/) sit one click away.",
   "ctas": [
     {
-      "label": "Make a slowed + reverb edit",
-      "href": "/#tool",
+      "label": "Choose your song",
+      "href": "/slowed-and-reverb/",
       "primary": true
     },
     {
-      "label": "See how it works",
-      "href": "/#how-it-works",
+      "label": "See what is free",
+      "href": "/pricing/",
       "primary": false
     }
   ],
@@ -19,173 +19,168 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three settings stand between your file and a finished slowed and reverb edit. The generator sets the speed, shapes the reverb, lets you listen to the result, and hands you the file. The whole thing happens on this page, nothing is sent anywhere, and most edits take under a minute once you know the speed you like.",
+      "body": "One button carries the whole job. It changes with what you have done, so nothing needs setting up before you hear a result.",
       "steps": [
         {
-          "title": "Pick your file",
-          "body": "Choose a song from your device, or a music video if the sound you want lives in one. The audio is read on the spot and the picture is left behind, so there is no separate extracting step before you start."
+          "title": "Choose your file",
+          "body": "Press the main button with no file picked and it opens your file picker straight away — no error screen, no detour. It accepts audio or video: MP3, WAV, M4A, MP4 and the other common formats. Starting from a video works too, because the tool takes the sound out of it, so a video to audio conversion is built in."
         },
         {
-          "title": "Set the speed",
-          "body": "The classic slowed and reverb sound sits near 0.8x, so that is where the speed starts. You set the exact rate you want, and the pitch drops along with it, the way a tape deck slows. Nudge in either direction until the vocal sits where you want it."
+          "title": "Hear the slowed + reverb sound",
+          "body": "The track plays back slowed to around 0.8x with reverb added as soon as it loads, so the first thing you hear is close to the finished edit. Nudge the speed and the reverb amount around that preset until it matches the version in your head."
         },
         {
-          "title": "Shape the reverb and preview",
-          "body": "Add as much or as little reverb as the track needs, then listen before you commit. The preview plays the actual processed audio, so what you approve there is exactly what the export contains. Judge it on the song you are editing, not on a generic example."
-        },
-        {
-          "title": "Export and post",
-          "body": "Download the finished track as a watermark-free MP3 or WAV and it is ready to post, sample or drop into a video edit. The file lands in your device's normal downloads folder like any other file, with no account attached to it."
+          "title": "Download your edit",
+          "body": "Export a watermark-free MP3 or WAV straight to your device. The slowing and the reverb were produced on your own machine, so the download is ready the moment the render finishes."
         }
       ]
     },
     {
       "id": "style-notes",
-      "title": "Where the style comes from",
-      "body": "Slowed and reverb grew out of chopped and screwed, the Houston style DJ Screw built in the 1990s by playing records at a slower speed. The 2010s YouTube wave kept the slow pace and added the wet reverb wash that now defines the sound, and the style is [documented on Wikipedia's slowed and reverb page](https://en.wikipedia.org/wiki/Slowed_and_reverb). What separates an edit people replay from one they skip is rarely the speed number alone.",
+      "title": "The sound, in plain terms",
+      "body": "What makes a slowed and reverb edit feel the way it does comes down to two moves working together, plus one detail people forget to mention.",
       "items": [
         {
+          "title": "Slower, but still musical",
+          "body": "Around 0.8x, every note stretches and the track sits a few steps lower, because the pitch drops along with the speed. Below roughly 0.7x words start to smear; the classic slowed and reverb sound keeps the song fully intelligible."
+        },
+        {
+          "title": "Reverb that fills the room",
+          "body": "The reverb adds the echo of a big space after each note, which is what turns a plain slowed track into the dreamy version people recognise. A little goes a long way: too much buries the words under wash."
+        },
+        {
           "title": "Pitch follows speed",
-          "body": "Slow a song the way tape slows and the pitch drops with it, which is where the deep, sleepy vocal comes from. There is no separate pitch dial to fight with: the drop is the style."
+          "body": "Slow a song down and its key drops with it; speed it up and the key rises. That is why slowed and reverb, nightcore and daycore sound like different songs rather than the same song at a different pace. If you want the slow, soft side without the extra darkness, the [daycore maker](/daycore/) lowers the tone gently around 0.75–0.9x."
         },
         {
-          "title": "Reverb is the seasoning",
-          "body": "Too much reverb buries the words; too little sounds like a plain speed edit. Start with less than feels right, preview on the real track, then add until the room sounds right."
-        },
-        {
-          "title": "Daycore is the slower cousin",
-          "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes daycore: even slower, pitched further down, closer to a dream than a song. It is a neighbouring style in the same scene."
-        },
-        {
-          "title": "Nightcore and bass boost face the other way",
-          "body": "The scene also produced the opposite moves: nightcore speeds a track up with the pitch rising, and bass boost fattens the low end without touching the speed at all. Useful to know when a slowed edit is not the sound you are after."
+          "title": "Where the style comes from",
+          "body": "The style grew out of chopped and screwed mixes, in which DJs played records at reduced speed over a heavy, echoing atmosphere. Short-form video carried that sound to a new audience, and today most slowed and reverb edits are made by listeners with a browser tool rather than a DJ setup."
         }
-      ],
+      ]
+    },
+    {
+      "id": "get-the-sound",
+      "title": "A worked example",
+      "body": "A first edit that lands, using the preset as the starting point and one adjustment at a time.",
+      "steps": [
+        {
+          "title": "Start at the preset",
+          "body": "Load the track and listen once at the default setting: about 0.8x with a moderate reverb. Most songs need no further slowing than this to read as slowed and reverb."
+        },
+        {
+          "title": "Tune the reverb to the vocal",
+          "body": "If the words get lost, pull the reverb down until every line stays clear. If the track sounds dry and close, push it up until the ending of each line trails off naturally."
+        },
+        {
+          "title": "Confirm the length you need",
+          "body": "Slowing to 0.8x makes a three-minute song about 45 seconds longer. Check the parts of the track you plan to post, then export once you are happy with both."
+        }
+      ]
+    },
+    {
+      "id": "files-and-formats",
+      "title": "Files, formats and exports",
+      "body": "What you can feed in and what you take out, in one place.",
+      "items": [
+        {
+          "title": "Audio or video in",
+          "body": "Common audio files work directly, and video files work too: the sound is taken from them on your device before processing, so an MP4 becomes an audio edit without a separate conversion step."
+        },
+        {
+          "title": "MP3 or WAV out",
+          "body": "Pick MP3 for a small file ready to post, or pick a wav export when you want the edit uncompressed for further work in an editor. Both leave without a watermark."
+        },
+        {
+          "title": "Your file stays yours",
+          "body": "Processing is local audio processing: the file is read in your browser and never uploaded, and closing the tab leaves nothing stored anywhere."
+        }
+      ]
+    },
+    {
+      "id": "related-tools",
+      "title": "Four more sounds, one button each",
+      "body": "The same single-button flow drives the site's other tools, each locked to its own preset on its own page.",
+      "items": [
+        {
+          "title": "Nightcore",
+          "body": "Speeds a song up to about 1.25x with the pitch raised — brighter, faster, higher. The [nightcore page](/nightcore/) holds that tool with the preset already set."
+        },
+        {
+          "title": "Sped up",
+          "body": "A gentler speed-up at a rate you set, typically 1.1–1.3x, with the pitch following. The [sped up page](/sped-up/) covers the versions popular on short-form video."
+        },
+        {
+          "title": "Daycore",
+          "body": "Slower and softer than nightcore's opposite number: around 0.75–0.9x with the tone lowered. Open the [daycore page](/daycore/) to make one."
+        },
+        {
+          "title": "Bass boost",
+          "body": "Raises the low frequencies with an adjustable bass boost while the speed stays untouched, for tracks that need more weight rather than a new tempo. It lives on the [bass boost page](/bass-boost/)."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "Free, and why",
+      "body": "Every tool here is free with no sign-up and no watermark on the export, because the whole job runs in your browser — there is no server cost per song to pass on. The [pricing page](/pricing/) states it plainly: everything on the site is free.",
       "image": {
-        "src": "/images/cassette-deck.png",
-        "alt": "Vintage cassette tapes on a retro player",
-        "credit": "Steph Quernemoen via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/"
+        "src": "/images/bedroom-speaker.png",
+        "alt": "A speaker on a shelf, the small setup most slowed edits are made on",
+        "credit": "Cương Vũ via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/vintage-stereo-system-with-speakers-28771661/"
       }
     },
     {
-      "id": "formats",
-      "title": "Clean MP3 and WAV export",
-      "body": "The export is the finished track, not a demo: a watermark-free audio file you can post, edit or drop into a project with no logo and no beep stamped across it. MP3 and WAV both come out of the same preview you approved, and the file saves straight to your device.",
-      "items": [
-        {
-          "title": "MP3 for posting",
-          "body": "Plays everywhere and uploads quickly to TikTok, Instagram or YouTube. Most slowed edits live as MP3, and the quality is well past what a phone speaker or ordinary headphones can show."
-        },
-        {
-          "title": "WAV for further editing",
-          "body": "An uncompressed file for the next step in a chain. If you will layer vocals over the sound, cut it into a video project or master it again, WAV arrives with no second compression pass in it."
-        }
-      ]
-    },
-    {
-      "id": "private",
-      "title": "Your song never leaves your device",
-      "body": "Every step runs as local audio processing: the slowing, the reverb and the export all happen inside your own browser, on your own machine. The file is not uploaded, because there is no server holding a copy of your music, no account database and no library to browse. Close the tab and the session is gone. That is also why an unreleased demo is safe to run through: nobody hears it but you, and the [privacy policy](/privacy/) states plainly what the site does and does not collect."
-    },
-    {
-      "id": "who",
-      "title": "Built for late-night editors",
-      "body": "This page is for the person who heard a slowed and reverb edit at 1 a.m., wanted their own version of a song they love, and did not want to learn an audio editor to get it. That covers bedroom producers trying a demo slowed to around 0.8x, fans making a keepsake of a favourite track, and creators cutting a TikTok audio for tomorrow's post. It is not a DJ studio and does not pretend to be one: one job, done quickly, in the browser you already have open. Curious about the sound itself? The guide, [What is slowed and reverb](/slowed-and-reverb/), explains where the style came from and why it works.",
-      "table": {
-        "columns": [
-          "You are",
-          "What you make here",
-          "What it costs"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A bedroom producer trying a demo",
-              "The demo slowed to around 0.8x",
-              "Nothing — free, no account"
-            ]
-          },
-          {
-            "cells": [
-              "A fan of a favourite track",
-              "A keepsake slowed edit of the song",
-              "Nothing — the work runs in your browser"
-            ]
-          },
-          {
-            "cells": [
-              "A creator cutting tomorrow's post",
-              "A TikTok audio, exported clean",
-              "Nothing — MP3 or WAV, no watermark"
-            ]
-          }
-        ]
-      },
-      "items": [
-        {
-          "title": "Tell the owner what is missing",
-          "body": "If a result sounds wrong, the reverb behaves oddly on your file, or something you need is absent, write through the form on the [contact page](/contact/). Say which file you used and what you expected to hear, so the problem can be reproduced and fixed."
-        }
-      ]
-    },
-    {
       "id": "faq",
-      "title": "Before your first export",
-      "body": "Questions people ask before their first export."
+      "title": "Questions people ask",
+      "body": "The details this page does not already cover."
     }
   ],
   "faq": [
     {
-      "question": "Will a long song take longer to process?",
-      "answer": "Yes, roughly in proportion to its length. The work happens on your device, so a three-minute song is quick on most laptops and phones, while a full mixtape takes correspondingly longer. Keep the tab open while it finishes: nothing times out and nothing queues behind other users, because there is no server doing the work."
+      "question": "What speed is a slowed and reverb edit?",
+      "answer": "About 0.8x is the standard: slow enough that every note stretches and the mood changes, fast enough that the lyrics stay clear. The speed here is adjustable around that preset, so you can sit at 0.85x for a subtle version or dip lower for a heavier one."
     },
     {
-      "question": "Do I need an account, and is it really free?",
-      "answer": "No account, no email, no sign-in: open the page and use the tool. The site is free to use without paying anything, and it is supported in ordinary ways rather than by locking the tool. The [pricing page](/pricing/) records the current state honestly: free, with paid plans marked as coming soon rather than hidden behind a paywall."
+      "question": "Should I export MP3 or WAV?",
+      "answer": "Export MP3 when the file is finished and you want to post it — it is small and plays everywhere. Export WAV when you plan to keep editing, since it is uncompressed and survives further changes without piling up loss. Both come out watermark-free."
     },
     {
-      "question": "Can I use a music video instead of an audio file?",
-      "answer": "Yes. Give the generator a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
+      "question": "Are my songs uploaded anywhere?",
+      "answer": "No. The slowing, the reverb and the export all happen inside your browser on your own device, so the file never leaves your computer or phone. There is no account to create and nothing is stored after you close the tab."
     },
     {
-      "question": "Can I post my slowed edit to TikTok or YouTube?",
-      "answer": "Technically nothing stops you: the export is an ordinary audio file, and slowed and reverb versions circulate as TikTok audio constantly. What the site cannot give you is permission. Only post songs you have the right to edit and share, and treat the platforms' own rules as the limit. The [terms of use](/terms/) put that responsibility where it belongs, with you."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The pages and the tool are built to work in modern mobile browsers, including Safari on iPhone and Chrome on Android, with the layout checked at phone width. A larger file takes longer to process on a phone, as it would on any device."
     },
     {
-      "question": "Will it work on my phone?",
-      "answer": "Yes. The tool runs in a modern mobile browser and the page is built for a phone screen first, since most visitors arrive on one. Processing speed depends on the device: recent phones handle a standard song quickly, while older hardware takes longer on long files. Headphones help you judge the reverb, but phone speakers work too."
+      "question": "Does this give me the rights to a song?",
+      "answer": "No. The tool processes audio you already have the right to edit; it does not license, clear or download music. What you do with the finished edit — posting it, monetising it — is your responsibility under the rights you hold. The terms page sets out the boundary."
     },
     {
-      "question": "Why does the pitch drop when I slow a song down?",
-      "answer": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you want a change of tempo with the pitch held still, that is a different kind of edit, and this tool does not claim to make it."
+      "question": "Can I fix a file the tool rejects?",
+      "answer": "Usually, yes. The tool reads the common audio and video formats, so a rejected file is most often one your device's browser cannot decode — a protected or unusual file type. Converting it to a plain MP3, WAV or MP4 first nearly always sorts it out. If it still fails, write to us through the contact page and say which format you tried."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Free Slowed and Reverb Maker Online",
-        "url": "https://site.example/",
-        "description": "Turn a song into a slowed and reverb version in your browser: set the speed near 0.8x, add reverb, preview, and export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Slowed and Reverb",
-          "url": "https://site.example/"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Slowed and Reverb",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "url": "https://site.example/",
-        "description": "Browser-based slowed and reverb maker: slows a song near 0.8x with the pitch following, adds adjustable reverb, previews the result, and exports a watermark-free MP3 or WAV. Processing stays on the visitor's device.",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://slowrv.com/",
+        "description": "Free browser tool that slows a song or video to around 0.8x, adds adjustable reverb, previews the result and exports a watermark-free MP3 or WAV without uploading the file.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
         }
       },
       {
@@ -193,54 +188,61 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Will a long song take longer to process?",
+            "name": "What speed is a slowed and reverb edit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, roughly in proportion to its length. The work happens on your device, so a three-minute song is quick on most laptops and phones, while a full mixtape takes correspondingly longer. Keep the tab open while it finishes: nothing times out and nothing queues behind other users, because there is no server doing the work."
+              "text": "About 0.8x is the standard: slow enough that every note stretches and the mood changes, fast enough that the lyrics stay clear. The speed here is adjustable around that preset, so you can sit at 0.85x for a subtle version or dip lower for a heavier one."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account, and is it really free?",
+            "name": "Should I export MP3 or WAV?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No account, no email, no sign-in: open the page and use the tool. The site is free to use without paying anything, and it is supported in ordinary ways rather than by locking the tool. The pricing page records the current state honestly: free, with paid plans marked as coming soon rather than hidden behind a paywall."
+              "text": "Export MP3 when the file is finished and you want to post it — it is small and plays everywhere. Export WAV when you plan to keep editing, since it is uncompressed and survives further changes without piling up loss. Both come out watermark-free."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use a music video instead of an audio file?",
+            "name": "Are my songs uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Give the generator a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
+              "text": "No. The slowing, the reverb and the export all happen inside your browser on your own device, so the file never leaves your computer or phone. There is no account to create and nothing is stored after you close the tab."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I post my slowed edit to TikTok or YouTube?",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Technically nothing stops you: the export is an ordinary audio file, and slowed and reverb versions circulate as TikTok audio constantly. What the site cannot give you is permission. Only post songs you have the right to edit and share, and treat the platforms' own rules as the limit. The terms of use put that responsibility where it belongs, with you."
+              "text": "Yes. The pages and the tool are built to work in modern mobile browsers, including Safari on iPhone and Chrome on Android, with the layout checked at phone width. A larger file takes longer to process on a phone, as it would on any device."
             }
           },
           {
             "@type": "Question",
-            "name": "Will it work on my phone?",
+            "name": "Does this give me the rights to a song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool runs in a modern mobile browser and the page is built for a phone screen first, since most visitors arrive on one. Processing speed depends on the device: recent phones handle a standard song quickly, while older hardware takes longer on long files. Headphones help you judge the reverb, but phone speakers work too."
+              "text": "No. The tool processes audio you already have the right to edit; it does not license, clear or download music. What you do with the finished edit — posting it, monetising it — is your responsibility under the rights you hold. The terms page sets out the boundary."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does the pitch drop when I slow a song down?",
+            "name": "Can I fix a file the tool rejects?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because slowing a recording the way a tape deck does lowers the pitch along with the speed. That drop is not a defect; it is where the style's sleepy, underwater vocal comes from. If you want a change of tempo with the pitch held still, that is a different kind of edit, and this tool does not claim to make it."
+              "text": "Usually, yes. The tool reads the common audio and video formats, so a rejected file is most often one your device's browser cannot decode — a protected or unusual file type. Converting it to a plain MP3, WAV or MP4 first nearly always sorts it out. If it still fails, write to us through the contact page and say which format you tried."
             }
           }
         ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/headphones-night.png",
+    "alt": "Headphones resting in dim light, the mood of a slowed and reverb session",
+    "caption": "Late-night listening is where most slowed edits get made.",
+    "credit": "Julien Bachelet via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/"
   }
 }

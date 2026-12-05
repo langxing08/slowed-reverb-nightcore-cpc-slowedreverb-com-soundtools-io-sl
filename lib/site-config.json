@@ -1,453 +1,512 @@
 {
   "title": "Slowed and Reverb",
-  "description": "Free browser audio tools: make a slowed + reverb, nightcore, sped up, daycore or bass boost version of any song. No upload, no sign-up, watermark-free MP3 or WAV export.",
+  "description": "Turn any song into a slowed + reverb, nightcore, sped-up, daycore or bass-boosted edit right in your browser. Free, no sign-up, nothing uploaded, no watermark.",
   "brandName": "Slowed and Reverb",
   "domain": "slowrv.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Slowed and Reverb Generator — Free, No Upload MP3 & WAV",
-      "description": "The free slowed and reverb generator turns any song into its late-night self in your browser: set the speed, add reverb, and export a clean MP3 or WAV.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Slowed + Reverb",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "21d35d2f8e7c4b9c7c0db162e618c2d9d9170042708260fb83ad69b6ca50263c",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:35f01b6ad7206417cdc9978f9781fbbaeb7897753a43545dbaa7ffbcbee67fa7",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — Free Forever, Paid Plans Coming Soon | Slowed and Reverb",
-      "description": "Everything on Slowed and Reverb is free today: all five tools, full MP3 and WAV export, no sign-up. Paid plans are coming later and will never gate the free tools.",
-      "index": false,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "d91344b5d34eb97441b720c5e22e714d5135b3bd7a2a02de8c5fa096b8bf1610",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:4519cef1124756bf2ecd29de4a80a08152916ee56f8266ebd76c9beb12f3085f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Slowed and Reverb Contact — Wrong Result, Preset, Privacy",
-      "description": "Slowed and Reverb contact page: report a wrong-sounding result, request a missing preset, ask about future paid plans, or send a privacy request.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4d97057b7938a77064cabdd7822205f8a995fda530c3189111ff12e018e13926",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:44a0a9751df3f44f5f79bda59939f73c6b00070d2a58f6fda80d014369797279",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy | Slowed and Reverb",
-      "description": "Slowed and Reverb processes your audio in your browser. Files are never uploaded, no account is required, and this policy explains what little data the site touches.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "25a880515e6b8fb8f57753a4382c17d9934b44034555656072085b749602331f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:ec263b7e1262cbab0ec9532ec88cc305191f65b9165bbfdddba62d4247af37c9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use | Slowed and Reverb",
-      "description": "Terms of use for Slowed and Reverb's free audio tools: your rights to the files you make, your responsibility for the material you process, and the limits.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "8497c2fa87a2a8c58136b9c482b74b242f3df1ed03af7026445788f320c5ac67",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2f49920bf3e62e4ebb0d0e2a73e23113be999ee79a4cb247d85a69b4192b1ed6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/nightcore/",
-      "contentKey": "nightcore",
-      "title": "Nightcore Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-      "description": "Make a nightcore version of any song in your browser. The 1.25x preset is set and the pitch rises with the speed; preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
-      "index": true,
-      "canonical": "/nightcore/",
-      "navLabel": "Nightcore",
-      "role": "tool",
-      "routeArchetype": "tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/nightcore/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/sped-up/",
-      "contentKey": "sped-up",
-      "title": "Sped Up Song Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-      "description": "Speed a song up in your browser. The 1.2x sped up preset is set, the pitch follows the speed, preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
-      "index": true,
-      "canonical": "/sped-up/",
-      "navLabel": "Sped Up",
-      "role": "tool",
-      "routeArchetype": "tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/sped-up/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/daycore/",
-      "contentKey": "daycore",
-      "title": "Daycore Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-      "description": "Make a daycore version of any song in your browser. The 0.75x daycore preset is set, the pitch settles lower with the slower pace, preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
-      "index": true,
-      "canonical": "/daycore/",
-      "navLabel": "Daycore",
-      "role": "tool",
-      "routeArchetype": "tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/daycore/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/bass-boost/",
-      "contentKey": "bass-boost",
-      "title": "Bass Booster — Free, No Upload, Watermark-Free MP3 & WAV",
-      "description": "Boost the low end of any song in your browser. The +6 dB bass preset is set and the speed stays untouched; preview it live, then export a watermark-free MP3 or WAV. Free, no upload, no sign-up.",
-      "index": true,
-      "canonical": "/bass-boost/",
-      "navLabel": "Bass Boost",
-      "role": "tool",
-      "routeArchetype": "tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/bass-boost/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-30"
-    },
-    {
-      "path": "/slowed-and-reverb/",
-      "contentKey": "slowed-and-reverb",
-      "title": "What Is Slowed and Reverb? The Guide to the Style",
-      "description": "What slowed and reverb is, where the style came from, why the pitch drops when a song slows down, and how to make your own slowed and reverb edit free in your browser.",
-      "index": true,
-      "canonical": "/slowed-and-reverb/",
-      "navLabel": "What is slowed + reverb",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/slowed-and-reverb/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4b28e0c3166847999924f7dc5ca3403778a0d21b9c8b673888c0bfdcb3281381",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4b28e0c3166847999924f7dc5ca3403778a0d21b9c8b673888c0bfdcb3281381",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+    "description": "Turn any song or video into a slowed and reverb edit in your browser: about 0.8x with reverb, and a watermark-free MP3 or WAV download. Free, no sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Slowed + Reverb",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "47a312d1ea90fc6488aabc1898fa6a09e22bd09dacee410f1fffbfdd22dfaa6c",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:5cadbcad2f2c616fd0f11d50cd3f2efc00d1267ccc4673b82e1aee4e68b9c139",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/nightcore/",
+    "contentKey": "nightcore",
+    "title": "Nightcore Maker — Make Nightcore Online Free | Slowed and Reverb",
+    "description": "Make nightcore online free: this nightcore maker speeds your song up with the pitch raised, previews it, and exports watermark-free MP3 or WAV in your browser.",
+    "index": true,
+    "canonical": "/nightcore/",
+    "navLabel": "Nightcore",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/nightcore/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9ca05082d5e35cc7c697673516d8b7e3844ae64be79193127e8f91434aa10774",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8e7ced3afe306cc690ea0635652b8dca6f772aa669ebdcc47048d60dd77408ea",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/sped-up/",
+    "contentKey": "sped-up",
+    "title": "Sped Up Songs Maker — Speed Up a Song Online Free | Slowed and Reverb",
+    "description": "Turn any track into a sped up version. Set a speed above normal with the pitch raised, preview it, and export a clean MP3 or WAV — free, no sign-up, no watermark.",
+    "index": true,
+    "canonical": "/sped-up/",
+    "navLabel": "Sped Up",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/sped-up/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0765dbe84b7beb48c70d41955ac8817cfddf61921df269ef43b2d2635267219b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:07a54283b2fa2b8f7004f2c9eeb7e69a7dea43bdb4be831b50587b6a85468ba0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/daycore/",
+    "contentKey": "daycore",
+    "title": "Daycore Maker — Make Daycore Online Free | Slowed and Reverb",
+    "description": "Make daycore online free. Slow any song below normal speed with a softer, lowered tone, preview it, and export a clean MP3 or WAV. No sign-up, no watermark.",
+    "index": true,
+    "canonical": "/daycore/",
+    "navLabel": "Daycore",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/daycore/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "44ec1aa790e980a759ba74e8a52c089ea952f5b5d67e00662dce54872fbf81e3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f0e71a7e1b9811fd09fc4599e33d70057fa2ed86ee08c5e6fe8e9c7a5410aa8c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/bass-boost/",
+    "contentKey": "bass-boost",
+    "title": "Bass Booster — Boost Bass in a Song Online Free | Slowed and Reverb",
+    "description": "Boost the bass in any song online, free. Raise the low end with an adjustable gain, keep the speed untouched, preview it, and export MP3 or WAV without a watermark.",
+    "index": true,
+    "canonical": "/bass-boost/",
+    "navLabel": "Bass Boost",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-boost/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2fba09bc27652af6a56d1546edae99150f33f2d55449f9bd7a37f46954d311cf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b3f8462b541b1b42aee5736a9a9b28d6ef9c8249e22de459a36d23ce2fefa3c7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/slowed-and-reverb/",
+    "contentKey": "slowed-and-reverb",
+    "title": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+    "description": "Turn any song into a slowed and reverb version in your browser: set the speed near 0.8x, add reverb, preview, and export a clean MP3 or WAV with no watermark.",
+    "index": false,
+    "canonical": "/",
+    "navLabel": "Slowed + Reverb",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/slowed-and-reverb/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9b404200b76430eed53aa371d2ac023810040051c22bc7f68ded867396334ee2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9453aaa0c2789d9132e15f868998d26d58079ec7bc9218816a96fc07b48c9c71",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Everything Is Free | Slowed and Reverb",
+    "description": "Every tool on Slowed and Reverb is free: all five presets, MP3 and WAV export, no watermark, no sign-up. If paid features ever arrive, they will be announced here.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "523a32d4eec14cdd3e51a965df3fbb001bc63b68b0e6bc9427822f9f47f4a7f9",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:2ab7997a90baf752c27a699cec98746beaa17da37041d1214b5cb11746c2d9b6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Us | Slowed and Reverb",
+    "description": "Contact Slowed and Reverb through the message form: a result that looks wrong, a missing feature, or a privacy request. Include your settings and what you expected.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1d7507a41bdfcdd62a81f0f466599dcebc5330fd16769de02f27099c8a1f1a78",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d3250f2687a982b87e07585655e3cdc18bbb30821dc23a4d57264e0a2046fa86",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Slowed and Reverb",
+    "description": "Privacy on Slowed and Reverb is simple: your audio and video files are processed in your browser and uploaded nowhere. The site collects only the messages you send.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2ae5295a0e9a9b66c76f0e728e275bc511fb2036626122e93bc01f86fa955def",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:89a517634faab412311f1af06c419f4e61a5a3e57a0f07520d43210372a87333",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | Slowed and Reverb",
+    "description": "The terms of use for Slowed and Reverb: your files and their rights stay yours, you must have permission for the music you process, and the free tools come as they are.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "14d8a98a3103a0b18ee1504db60b8be49c31f97b8189024b098ec2fd9542ef60",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:59b50359a4ac2efa3260022a6222501b157b100c227a12b391c4e2375ead96ed",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-05"
+  }
+],
   "nav": [
-    {
-      "label": "Slowed + Reverb",
-      "href": "/"
-    },
-    {
-      "label": "Nightcore",
-      "href": "/nightcore/"
-    },
-    {
-      "label": "Sped Up",
-      "href": "/sped-up/"
-    },
-    {
-      "label": "Daycore",
-      "href": "/daycore/"
-    },
-    {
-      "label": "Bass Boost",
-      "href": "/bass-boost/"
-    },
-    {
-      "label": "Guide",
-      "href": "/slowed-and-reverb/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Slowed + Reverb",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Nightcore",
+        "href": "/nightcore/"
+      },
+      {
+        "label": "Sped Up",
+        "href": "/sped-up/"
+      },
+      {
+        "label": "Daycore",
+        "href": "/daycore/"
+      },
+      {
+        "label": "Bass Boost",
+        "href": "/bass-boost/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#081b2e",
-    "surface": "#102741",
-    "text": "#e8eef6",
-    "accent": "#f2b544",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#081a2c",
+  "surface": "#0e2740",
+  "text": "#eaf1f8",
+  "accent": "#f2b544",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "Tool-first page: one committed navy field, headline and tool",
-    "navigationModel": "Three header entries (Slowed + Reverb, Pricing, Contact) gro",
-    "heroComposition": "Left column: display headline and one lede. Right column: th",
-    "radiusFamily": "One family: 14px on cards and photos, 10px on controls and b",
-    "buttonGeometry": "One flat amber fill primary with dark ink label, 44px minimu",
-    "surfaceTreatment": "Surfaces are fills one tone step up from the navy ground (#1",
-    "backgroundTexture": "None — the ground stays a flat committed navy; every image o",
-    "dataDisplay": "The waveform is the primary data object, drawn in code with",
-    "iconLanguage": "No icon tiles; thin line glyphs only inside controls (upload",
-    "sectionSequence": [
-      "tool-first-screen",
-      "how-it-works",
-      "style-notes",
-      "formats",
-      "private",
-      "who",
-      "faq"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "waveform bars ease their height over 200ms when the speed va",
-      "primary button pressed scales to 0.98 and hover deepens the",
-      "export render shows a named-stage progress bar that fills on"
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#081b2e",
-      "surface": "#102741",
-      "text": "#e8eef6",
-      "accent": "#f2b544",
-      "secondary": "#7fd6c2",
-      "gradient": {
-        "angle": 180,
-        "from": "#242d31",
-        "to": "#4e4935"
-      },
-      "font": "'Public Sans','Segoe UI',sans-serif",
-      "headingFont": "'Outfit','Avenir Next','Segoe UI',sans-serif"
+  "layoutArchetype": "A two-column tool stage on the first screen (promise left, w",
+  "navigationModel": "Header groups the four style tools beside the home label on",
+  "heroComposition": "Two-line display headline and one sentence on the navy groun",
+  "radiusFamily": "one family: 10px on controls, 14px on the tool card and figu",
+  "buttonGeometry": "flat amber fill with dark ink label, 44px minimum height, on",
+  "surfaceTreatment": "panels are fills one tone step above the navy ground; a hair",
+  "backgroundTexture": "none — the ground stays flat navy; the night photographs car",
+  "dataDisplay": "values as tabular live readouts beside each slider; results",
+  "iconLanguage": "one recurring glyph only: the amber waveform bars of the bra",
+  "sectionSequence": [
+    "tool-stage",
+    "how-it-works",
+    "the-sound-itself",
+    "worked-example",
+    "files-and-formats",
+    "sibling-tools",
+    "free",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the waveform strip lights amber left to right as playback or",
+    "the main button's label and state swap in place with a 180ms",
+    "result card and export row fade up 200ms when ready, shown a"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#081a2c",
+    "surface": "#0e2740",
+    "text": "#eaf1f8",
+    "accent": "#f2b544",
+    "secondary": "#a8bacd",
+    "gradient": {
+      "angle": 180,
+      "from": "#242d2f",
+      "to": "#4e4933"
     },
-    "variantDefaults": {
-      "hero": "Left-aligned display block over the committed navy field, ne",
-      "tool": "One bounded card holding the whole loop: drop zone, waveform",
-      "media": "Photograph in a 14px-radius block with a small quiet caption"
-    },
-    "aestheticDirection": "night desk studio — deep navy field, lamp-amber action, stre",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1,
-        "section": 1.15
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The late-night version of your song.",
-      "lede": "Drop in a song, slow it, add reverb, preview and export a clean MP3 or WAV — no upload, no sign-up."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Public Sans','Segoe UI',sans-serif",
+    "headingFont": "'Outfit','Avenir Next','Segoe UI',sans-serif"
   },
+  "variantDefaults": {
+    "hero": "Two-line left-aligned display headline with one sentence; ne",
+    "tool": "One bounded card on a fill one tone above the ground, dashed"
+  },
+  "aestheticDirection": "night desk — deep navy ground, one amber instrument, the wav",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The late-night version of your song.",
+    "lede": "Drop a song or video, dial in the slow, and export a clean MP3 or WAV — right in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "two-line display headline, one sentence, the drawn amber wav",
+                "source": "get-the-sound",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one bounded night-desk card: dashed dropzone, labelled speed",
+                "label": "Slowed + reverb maker",
+                "capability": "slowed-reverb-maker"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "three plainly numbered steps in the site's own type size, no",
+        "source": "how-it-works"
+      },
+      {
+        "type": "prose",
+        "source": "style-notes"
+      },
+      {
+        "type": "prose",
+        "variant": "a worked example: preset values, then what to listen for",
+        "source": "get-the-sound"
+      },
+      {
+        "type": "prose",
+        "source": "files-and-formats"
+      },
+      {
+        "type": "cards",
+        "variant": "four sibling-tool entries, each one line of values and one l",
+        "source": "related-tools"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "free"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the bedroom-speaker photo set in a rounded frame with the am",
+                "source": "free"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "single-column question list",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/nightcore/": {
     "root": {
       "type": "shell",
       "children": [
@@ -456,7 +515,296 @@
         },
         {
           "type": "row",
-          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the same night-desk card preset to 1.25x, reverb 0; the cass",
+                  "label": "Nightcore maker",
+                  "capability": "nightcore-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "settings-guide"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/sped-up/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the night-desk card preset to 1.2x; the page's speed scale d",
+                  "label": "Sped up maker",
+                  "capability": "sped-up-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "settings-guide"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/daycore/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the night-desk card preset to 0.8x with reverb 20; the night",
+                  "label": "Daycore maker",
+                  "capability": "daycore-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "settings-guide"
+        },
+        {
+          "type": "prose",
+          "source": "daycore-vs-slowed"
+        },
+        {
+          "type": "prose",
+          "source": "where-daycore-fits"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-boost/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the night-desk card preset to speed 1.0, bass +6 dB; a low-f",
+                  "label": "Bass booster",
+                  "capability": "bass-boost-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "settings-guide"
+        },
+        {
+          "type": "prose",
+          "source": "where-a-boost-helps"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/slowed-and-reverb/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "what-it-does",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the same card preset as home, kept above the fold",
+                  "label": "Slowed + reverb maker",
+                  "capability": "slowed-reverb-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "how-to-make-it"
+        },
+        {
+          "type": "prose",
+          "source": "chopped-and-screwed"
+        },
+        {
+          "type": "cards",
+          "variant": "sibling tools, one line each",
+          "source": "related-tools"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "a short headline stating everything is free, one sentence",
+          "source": "what-is-free",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "what free covers, set as plainly equal entries, no plan card",
+          "source": "what-is-free"
+        },
+        {
+          "type": "prose",
+          "source": "if-that-ever-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
           "children": [
             {
               "type": "group",
@@ -464,7 +812,7 @@
               "children": [
                 {
                   "type": "hero",
-                  "variant": "left-aligned display headline and one lede over the committe",
+                  "source": "what-to-write",
                   "emphasis": "lead"
                 }
               ]
@@ -474,81 +822,15 @@
               "span": 5,
               "children": [
                 {
-                  "type": "tool",
-                  "variant": "one bounded night-deck card: drop zone with visible edge and",
-                  "label": "Slowed + reverb maker",
-                  "capability": "sr-slowed-reverb"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "steps",
-              "variant": "plain numbered steps at text size, two-column wrap on deskto",
-              "source": "how-it-works"
-            },
-            {
-              "type": "row",
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "style-notes",
-                  "span": 7
-                },
-                {
                   "type": "media",
-                  "variant": "photo in a 14px-radius block with a small caption beneath",
-                  "source": "style-notes",
-                  "span": 5
-                }
-              ]
-            },
-            {
-              "type": "cards",
-              "variant": "two wide tone-step cards, no icon tiles",
-              "source": "formats"
-            },
-            {
-              "type": "row",
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "media",
-                  "source": "private",
-                  "span": 5
+                  "variant": "the contact-desk photo as a quiet side figure",
+                  "source": "what-to-write"
                 },
                 {
                   "type": "prose",
-                  "source": "private",
-                  "span": 7
+                  "source": "what-i-cannot-help-with"
                 }
               ]
-            },
-            {
-              "type": "row",
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "media",
-                  "source": "who",
-                  "span": 5
-                },
-                {
-                  "type": "prose",
-                  "source": "who",
-                  "span": 7
-                }
-              ]
-            },
-            {
-              "type": "faq",
-              "variant": "single-column question list, full-fluid width",
-              "source": "faq"
             }
           ]
         },
@@ -558,1499 +840,985 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short honest headline; this is a free-today page, not a plan",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "the single free plan as three plain benefit cards, no icons",
-            "source": "free"
-          },
-          {
-            "type": "table",
-            "variant": "free-today versus paid-coming-soon comparison, amber header",
-            "source": "roadmap"
-          },
-          {
-            "type": "prose",
-            "source": "why-free"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "form",
-                "variant": "name, email and message fields with visible edges; send butt",
-                "span": 7,
-                "capability": "contact-message",
-                "children": [
-                  {
-                    "type": "input",
-                    "label": "Your name",
-                    "name": "name",
-                    "placeholder": "Optional"
-                  },
-                  {
-                    "type": "input",
-                    "label": "Your email",
-                    "name": "email",
-                    "placeholder": "you@example.com",
-                    "required": true,
-                    "inputType": "email"
-                  },
-                  {
-                    "type": "textarea",
-                    "label": "Your message",
-                    "name": "message",
-                    "placeholder": "Which tool you used, the file type, and what you heard versus what you expected",
-                    "required": true
-                  }
-                ]
-              },
-              {
-                "type": "media",
-                "source": "what-to-write",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "four plain cards, no icons",
-            "source": "what-to-write"
-          },
-          {
-            "type": "prose",
-            "source": "what-not"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "files"
-              },
-              {
-                "type": "prose",
-                "source": "data"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "use"
-              },
-              {
-                "type": "prose",
-                "source": "responsibility"
-              },
-              {
-                "type": "prose",
-                "source": "disclaimer"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/nightcore/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "left-aligned display headline and one lede over the committed navy field",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
-                    "label": "Nightcore maker",
-                    "capability": "sr-nightcore"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps at text size, two-column wrap on desktop",
-                "source": "how-it-works"
-              },
-              {
-                "type": "cards",
-                "variant": "two-column grid of short cards, no icon tiles",
-                "source": "preset-notes"
-              },
-              {
-                "type": "prose",
-                "source": "private"
-              },
-              {
-                "type": "faq",
-                "variant": "single-column question list, full-fluid width",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/sped-up/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "left-aligned display headline and one lede over the committed navy field",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
-                    "label": "Sped up song maker",
-                    "capability": "sr-sped-up"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps at text size, two-column wrap on desktop",
-                "source": "how-it-works"
-              },
-              {
-                "type": "cards",
-                "variant": "two-column grid of short cards, no icon tiles",
-                "source": "preset-notes"
-              },
-              {
-                "type": "prose",
-                "source": "private"
-              },
-              {
-                "type": "faq",
-                "variant": "single-column question list, full-fluid width",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/daycore/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "left-aligned display headline and one lede over the committed navy field",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
-                    "label": "Daycore maker",
-                    "capability": "sr-daycore"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps at text size, two-column wrap on desktop",
-                "source": "how-it-works"
-              },
-              {
-                "type": "cards",
-                "variant": "two-column grid of short cards, no icon tiles",
-                "source": "preset-notes"
-              },
-              {
-                "type": "prose",
-                "source": "private"
-              },
-              {
-                "type": "faq",
-                "variant": "single-column question list, full-fluid width",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/bass-boost/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "left-aligned display headline and one lede over the committed navy field",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded night-deck card: drop zone with visible edge and waveform",
-                    "label": "Bass booster",
-                    "capability": "sr-bass-boost"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps at text size, two-column wrap on desktop",
-                "source": "how-it-works"
-              },
-              {
-                "type": "cards",
-                "variant": "two-column grid of short cards, no icon tiles",
-                "source": "preset-notes"
-              },
-              {
-                "type": "prose",
-                "source": "private"
-              },
-              {
-                "type": "faq",
-                "variant": "single-column question list, full-fluid width",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "left-aligned display headline and one lede over the committe",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded night-deck card: drop zone with visible edge and",
-                    "label": "Slowed + reverb maker",
-                    "capability": "sr-slowed-reverb"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps at text size, two-column wrap on deskto",
-                "source": "how-it-works"
-              },
-              {
-                "type": "row",
-                "collapse": "stack",
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "style-notes",
-                    "span": 7
-                  },
-                  {
-                    "type": "media",
-                    "variant": "photo in a 14px-radius block with a small caption beneath",
-                    "source": "style-notes",
-                    "span": 5
-                  }
-                ]
-              },
-              {
-                "type": "cards",
-                "variant": "two wide tone-step cards, no icon tiles",
-                "source": "formats"
-              },
-              {
-                "type": "row",
-                "collapse": "stack",
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "private",
-                    "span": 5
-                  },
-                  {
-                    "type": "prose",
-                    "source": "private",
-                    "span": 7
-                  }
-                ]
-              },
-              {
-                "type": "row",
-                "collapse": "stack",
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "who",
-                    "span": 5
-                  },
-                  {
-                    "type": "prose",
-                    "source": "who",
-                    "span": 7
-                  }
-                ]
-              },
-              {
-                "type": "faq",
-                "variant": "single-column question list, full-fluid width",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Send the site a message",
-      "summary": "The contact form's working submission surface: the visitor's name, email and message are cleaned and delivered as the site's contact message, with an honest status line.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message goes to the site owner's contact inbox; the site keeps no copy on any page server.",
-      "inputs": [
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name"
+          "type": "nav"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
+          "type": "prose",
+          "source": "files-you-process",
+          "emphasis": "lead"
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Status line"
-        }
-      ],
-      "states": {
-        "idle": "Form fields empty, send button not ready with its label naming what is missing",
-        "working": "Sending… status line while the message goes out",
-        "success": "Message sent — a reply comes within a few days.",
-        "error": "The message could not be sent — check your email address and try again.",
-        "empty": "No message entered yet"
-      },
-      "validation": [
-        {
-          "id": "email-shape",
-          "rule": "email contains @",
-          "message": "Add a valid email so a reply can reach you."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "Plain text only; no attachments."
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
-  "toolSpecs": [
-    {
-      "id": "sr-slowed-reverb",
-      "title": "Slowed + Reverb Maker",
-      "jtbd": "Take the visitor's audio or video file, slow it to a speed they set around 0.8x, add adjustable reverb, let them preview the slowed + reverb result, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
-      "inputs": [
-        {
-          "id": "srfile",
-          "kind": "file",
-          "label": "Choose an audio or video file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
+          "type": "prose",
+          "source": "messages-you-send"
         },
         {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "required": true
+          "type": "prose",
+          "source": "accounts-and-tracking"
         },
         {
-          "id": "reverb",
-          "kind": "number",
-          "label": "Reverb mix",
-          "required": true
+          "type": "prose",
+          "source": "changes"
         },
         {
-          "id": "bass",
-          "kind": "number",
-          "label": "Bass boost (dB)"
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Export format",
-          "required": true,
-          "options": [
-            {
-              "value": "wav",
-              "label": "WAV"
-            },
-            {
-              "value": "mp3",
-              "label": "MP3"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Watermark-free MP3 or WAV download",
-        "description": "The full processed track, named after the source file, rendered offline in the browser behind a named-stage progress bar (decode, process, encode, done), landing in the device's downloads folder."
-      },
-      "acceptance": [
-        {
-          "id": "sr-preview-export",
-          "given": {
-            "speed": "0.8",
-            "reverb": "40",
-            "bass": "0",
-            "format": "wav"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "0.80x"
-            },
-            {
-              "kind": "contains",
-              "value": "40%"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "srfile",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "srfile": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "sr-no-file",
-          "given": {
-            "speed": "0.8",
-            "reverb": "40"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose an audio file"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "files": {
-            "srfile": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Decoding, the slowed+reverb render and the MP3/WAV encode all run in the visitor's browser via the Web Audio API; no byte is uploaded."
-    },
-    {
-      "id": "sr-nightcore",
-      "title": "Nightcore Maker",
-      "jtbd": "Take the visitor's audio or video file, speed it up to around 1.25x with the pitch raised (the nightcore preset, adjustable), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
-      "inputs": [
-        {
-          "id": "ncfile",
-          "kind": "file",
-          "label": "Choose an audio or video file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
-        },
-        {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "required": true
-        },
-        {
-          "id": "reverb",
-          "kind": "number",
-          "label": "Reverb mix"
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Export format",
-          "required": true,
-          "options": [
-            {
-              "value": "wav",
-              "label": "WAV"
-            },
-            {
-              "value": "mp3",
-              "label": "MP3"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Watermark-free MP3 or WAV download",
-        "description": "The nightcore-speed track rendered offline in the browser behind a named-stage progress bar."
-      },
-      "acceptance": [
-        {
-          "id": "nc-preview-export",
-          "given": {
-            "speed": "1.25",
-            "reverb": "0",
-            "format": "mp3"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "1.25x"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "ncfile",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download MP3",
-              "type": "mp3",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "ncfile": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "nc-no-file",
-          "given": {
-            "speed": "1.25"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose an audio file"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "files": {
-            "ncfile": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine as the home tool with the nightcore preset locked."
-    },
-    {
-      "id": "sr-sped-up",
-      "title": "Sped Up Song Maker",
-      "jtbd": "Take the visitor's audio or video file, speed it up to a rate above normal they set (typically 1.1–1.3x) with pitch following the speed (sped up preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
-      "inputs": [
-        {
-          "id": "sufile",
-          "kind": "file",
-          "label": "Choose an audio or video file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
-        },
-        {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "required": true
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Export format",
-          "required": true,
-          "options": [
-            {
-              "value": "wav",
-              "label": "WAV"
-            },
-            {
-              "value": "mp3",
-              "label": "MP3"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Watermark-free MP3 or WAV download",
-        "description": "The sped-up track rendered offline in the browser behind a named-stage progress bar."
-      },
-      "acceptance": [
-        {
-          "id": "su-preview-export",
-          "given": {
-            "speed": "1.2",
-            "format": "mp3"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "1.20x"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "sufile",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download MP3",
-              "type": "mp3",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "sufile": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "su-no-file",
-          "given": {
-            "speed": "1.2"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose an audio file"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "files": {
-            "sufile": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the sped-up preset locked."
-    },
-    {
-      "id": "sr-daycore",
-      "title": "Daycore Maker",
-      "jtbd": "Take the visitor's audio or video file, slow it below normal speed they set (typically 0.75–0.9x) with the pitch lowered and a softer tone (daycore preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
-      "inputs": [
-        {
-          "id": "dcfile",
-          "kind": "file",
-          "label": "Choose an audio or video file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
-        },
-        {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed",
-          "required": true
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Export format",
-          "required": true,
-          "options": [
-            {
-              "value": "wav",
-              "label": "WAV"
-            },
-            {
-              "value": "mp3",
-              "label": "MP3"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Watermark-free MP3 or WAV download",
-        "description": "The daycore track rendered offline in the browser behind a named-stage progress bar."
-      },
-      "acceptance": [
-        {
-          "id": "dc-preview-export",
-          "given": {
-            "speed": "0.75",
-            "format": "wav"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "0.75x"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "dcfile",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "dcfile": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "dc-no-file",
-          "given": {
-            "speed": "0.75"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose an audio file"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "files": {
-            "dcfile": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the daycore preset locked."
-    },
-    {
-      "id": "sr-bass-boost",
-      "title": "Bass Booster",
-      "jtbd": "Take the visitor's audio or video file, boost its low frequencies with an adjustable bass gain without changing speed (the bass boost preset), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
-      "inputs": [
-        {
-          "id": "bbfile",
-          "kind": "file",
-          "label": "Choose an audio or video file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
-        },
-        {
-          "id": "bass",
-          "kind": "number",
-          "label": "Bass boost (dB)",
-          "required": true
-        },
-        {
-          "id": "speed",
-          "kind": "number",
-          "label": "Speed"
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Export format",
-          "required": true,
-          "options": [
-            {
-              "value": "wav",
-              "label": "WAV"
-            },
-            {
-              "value": "mp3",
-              "label": "MP3"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Watermark-free MP3 or WAV download",
-        "description": "The bass-boosted track at unchanged speed, rendered offline in the browser behind a named-stage progress bar."
-      },
-      "acceptance": [
-        {
-          "id": "bb-preview-export",
-          "given": {
-            "bass": "6",
-            "speed": "1.0",
-            "format": "mp3"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "+6 dB"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "bbfile",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "Preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download MP3",
-              "type": "mp3",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "bbfile": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          }
-        },
-        {
-          "id": "bb-no-file",
-          "given": {
-            "bass": "6"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Choose an audio file"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "files": {
-            "bbfile": null
-          },
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the bass boost preset locked."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Take the visitor's audio or video file, slow it to a speed they set around 0.8x, add adjustable reverb, let them preview the slowed + reverb result, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
-      "Take the visitor's audio or video file, speed it up to around 1.25x with the pitch raised (the nightcore preset, adjustable), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
-      "Take the visitor's audio or video file, speed it up to a rate above normal they set (typically 1.1–1.3x) with pitch following the speed (sped up preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
-      "Take the visitor's audio or video file, slow it below normal speed they set (typically 0.75–0.9x) with the pitch lowered and a softer tone (daycore preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
-      "Take the visitor's audio or video file, boost its low frequencies with an adjustable bass gain without changing speed (the bass boost preset), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload."
-    ],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "4a1266ac445194016704c4af034e072dc4c66a0f817b6774b66e8f75c6d7a7db",
-  "assetPlan": [
-    {
-      "path": "/images/night-listener.png",
-      "subject": "A bearded man in a plaid shirt wearing over-ear headphones, looking upward in a dim room lit warm from one side",
-      "purpose": "",
-      "alt": "A listener wearing headphones in a dim, lamp-lit room at night",
-      "source": "https://images.pexels.com/photos/7046946/pexels-photo-7046946.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-man-in-black-and-white-plaid-dress-shirt-wearing-headphones-7046946/",
-      "license": "pexels-license",
-      "attribution": "Tima Miroshnichenko via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A wide band behind the hero column under a heavy navy scrim (the one permitted gradient: a neutral scrim over a photograph), so the visitor's own moment sits be",
-      "shape": "wide landscape band, 14px bottom radius",
-      "caption": "The hour this tool is made for."
-    },
-    {
-      "path": "/images/cassette-deck.png",
-      "subject": "Labelled cassette tapes scattered over a vintage wood-cased tape deck",
-      "purpose": "",
-      "alt": "Vintage cassette tapes on a retro tape player",
-      "source": "https://images.pexels.com/photos/34435597/pexels-photo-34435597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/",
-      "license": "pexels-license",
-      "attribution": "Steph Quernemoen via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "style-notes",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set in a 14px-radius block beside the prose, small quiet caption beneath; the frozen copy's own image for this section.",
-      "shape": "portrait-leaning block beside the text column",
-      "caption": "Slowed and reverb grew out of tape culture — records played slower than they were cut."
-    },
-    {
-      "path": "/images/headphones-night.png",
-      "subject": "A dark desk at night with headphones, a laptop clock at 1:00, a lamp and speakers",
-      "purpose": "",
-      "alt": "Headphones and a laptop showing 1:00 AM on a dark desk at night",
-      "source": "https://images.pexels.com/photos/880989/pexels-photo-880989.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/",
-      "license": "pexels-license",
-      "attribution": "Julien Bachelet via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "private",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Radius block beside the privacy prose; the one place the site's 1 a.m. idea is photographed literally.",
-      "shape": "landscape block beside the text",
-      "caption": "It all happens on this desk: nothing is sent anywhere."
-    },
-    {
-      "path": "/images/bedroom-speaker.png",
-      "subject": "A silver compact stereo system with dials and speakers on a shelf, photographed close",
-      "purpose": "",
-      "alt": "A compact stereo system with speakers on a shelf",
-      "source": "https://images.pexels.com/photos/28771661/pexels-photo-28771661.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/vintage-stereo-system-with-speakers-28771661/",
-      "license": "pexels-license",
-      "attribution": "Cương Vũ via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "who",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Radius block beside the who prose; ordinary equipment, honestly ordinary.",
-      "shape": "landscape block beside the text",
-      "caption": "Not a DJ studio — the setup you already have is the point."
-    },
-    {
-      "path": "/images/pricing-night-window.png",
-      "subject": "A building facade at night with several windows lit warm yellow",
-      "purpose": "",
-      "alt": "A building at night with warm lit windows",
-      "source": "https://images.pexels.com/photos/27230467/pexels-photo-27230467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-window-with-a-light-on-it-27230467/",
-      "license": "pexels-license",
-      "attribution": "roy musttang via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "roadmap",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A quiet radius block below the comparison table, caption carrying the honest roadmap metaphor; small, never louder than the table.",
-      "shape": "landscape block under the table",
-      "caption": "Paid plans are the lit windows down the street — visible, not open yet."
-    },
-    {
-      "path": "/images/contact-desk.png",
-      "subject": "A hand holding a gold pen writing in a spiral notepad on a white desk",
-      "purpose": "",
-      "alt": "A hand writing notes in a small notebook on a desk",
-      "source": "https://images.pexels.com/photos/6779331/pexels-photo-6779331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/",
-      "license": "pexels-license",
-      "attribution": "Artem Podrez via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set beside the form at equal height so writing the message feels like writing a note; the frozen copy's own image for this page.",
-      "shape": "portrait block beside the form"
-    },
-    {
-      "path": "/images/entities/free-tools.svg",
-      "subject": "Slowed + reverb, nightcore, sped up, daycore, bass boost",
-      "purpose": "",
-      "alt": "Slowed + reverb, nightcore, sped up, daycore, bass boost",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-tools",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-export.svg",
-      "subject": "Watermark-free MP3 and WAV export",
-      "purpose": "",
-      "alt": "Watermark-free MP3 and WAV export",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-export",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-signin.svg",
-      "subject": "Sign-in required",
-      "purpose": "",
-      "alt": "Sign-in required",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-signin",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/paid-roadmap.svg",
-      "subject": "Batch jobs, extra formats, faster processing",
-      "purpose": "",
-      "alt": "Batch jobs, extra formats, faster processing",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "paid-roadmap",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#081b2e;--surface:#102741;--surface-2:#16304d;--text:#e8eef6;--text-quiet:#a7b8cb;--accent:#f2b544;--accent-ink:#241703;--secondary:#7fd6c2;--line:#6b8bb0;--space-related:10px;--space-group:28px;--space-section:64px;--radius-card:14px;--radius-control:10px;--container:1200px}html{background:var(--background);color:var(--text);font-family:'Public Sans','Segoe UI',sans-serif;font-size:17px;line-height:1.6}h1,h2,h3,.lead{text-wrap:balance;font-family:'Outfit','Avenir Next','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.01em}p,li,figcaption{text-wrap:pretty}.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}a{color:var(--secondary)}.btn{min-height:44px;padding:0 20px;border-radius:var(--radius-control);border:1px solid transparent;font-weight:600;transition:background-color .15s cubic-bezier(.3,0,.2,1),transform .1s}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#f6c266}.btn-primary:active{transform:scale(.98);background:#e2a434}.btn-primary[aria-disabled=\"true\"]{background:#5c5233;color:#b7ad92;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn-secondary:hover{background:#1d3d63;border-color:#8fa9c9}.btn-secondary:active{background:#0d1f36;transform:scale(.98)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.dropzone{border:2px dashed var(--line);border-radius:var(--radius-card);background:var(--surface);padding:20px;transition:border-color .15s,background-color .15s}.dropzone:hover,.dropzone.dragover{border-color:var(--accent);background:#1d3d63}.dropzone:active{background:#0d1f36}input[type=range]{accent-color:var(--accent);height:44px;width:100%}select{appearance:none;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;padding:0 34px 0 12px}select:hover{border-color:#8fa9c9;background:#1d3d63}select:active{background:#0d1f36}.waveform rect{fill:#2c4561;transition:height .2s cubic-bezier(.3,0,.2,1)}.waveform rect.played{fill:var(--accent)}@media(prefers-reduced-motion:reduce){*{transition-duration:0.01ms!important;animation:none!important}}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "sr-slowed-reverb",
-      "sr-nightcore",
-      "sr-sped-up",
-      "sr-daycore",
-      "sr-bass-boost"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/night-listener.png",
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Tools",
-      "links": [
-        {
-          "label": "Slowed + reverb maker",
-          "href": "/"
-        },
-        {
-          "label": "Nightcore maker",
-          "href": "/nightcore/"
-        },
-        {
-          "label": "Sped up song maker",
-          "href": "/sped-up/"
-        },
-        {
-          "label": "Daycore maker",
-          "href": "/daycore/"
-        },
-        {
-          "label": "Bass booster",
-          "href": "/bass-boost/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of use",
-          "href": "/terms/"
+          "type": "footer"
         }
       ]
     }
-  ],
-  "footerNote": "Slowed and Reverb is a free, independent browser tool: your audio is processed on your own device and never uploaded. Paid plans are not on sale yet, and nothing here is affiliated with any platform or artist.",
-  "contactEmail": "hello@slowrv.com",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-P59265LPP6",
-    "cloudflare": "5522352b923c429ba1b9d885cc715c39",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "slowrv.com"
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "your-files",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "rights-to-source-music"
+        },
+        {
+          "type": "prose",
+          "source": "service-as-is"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "two-line display headline, one sentence, the drawn amber wav",
+                  "source": "get-the-sound",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one bounded night-desk card: dashed dropzone, labelled speed",
+                  "label": "Slowed + reverb maker",
+                  "capability": "slowed-reverb-maker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "three plainly numbered steps in the site's own type size, no",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "style-notes"
+        },
+        {
+          "type": "prose",
+          "variant": "a worked example: preset values, then what to listen for",
+          "source": "get-the-sound"
+        },
+        {
+          "type": "prose",
+          "source": "files-and-formats"
+        },
+        {
+          "type": "cards",
+          "variant": "four sibling-tool entries, each one line of values and one l",
+          "source": "related-tools"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "free"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the bedroom-speaker photo set in a rounded frame with the am",
+                  "source": "free"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single-column question list",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "slowed-reverb-maker",
+    "title": "Slowed + reverb maker",
+    "jtbd": "Take the visitor's audio or video file, slow it to a speed they set around 0.8x, add adjustable reverb, let them preview the slowed + reverb result, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio or video file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3, WAV, M4A, FLAC or video file with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed"
+      },
+      {
+        "id": "reverb-mix",
+        "kind": "number",
+        "label": "Reverb mix"
+      },
+      {
+        "id": "bass-gain",
+        "kind": "number",
+        "label": "Bass gain (dB)"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3 · 192 kbps"
+          },
+          {
+            "value": "wav",
+            "label": "WAV"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Slowed + reverb result",
+      "description": "A waveform preview with played-portion highlight, an A/B original-vs-processed pair, and the exported watermark-free file as MP3 · 192 kbps or WAV"
+    },
+    "acceptance": [
+      {
+        "id": "slowed-export-wav",
+        "given": {
+          "speed": "0.8",
+          "reverb-mix": "40",
+          "bass-gain": "0",
+          "format": "wav"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0.80x"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "contains",
+            "value": "WAV"
+          },
+          {
+            "kind": "not-contains",
+            "value": "watermark"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "demo-loop.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in your browser — no upload, no account, no watermark, no export limit."
+  },
+  {
+    "id": "nightcore-maker",
+    "title": "Nightcore maker",
+    "jtbd": "Take the visitor's audio or video file, speed it up to around 1.25x with the pitch raised (the nightcore preset, adjustable), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio or video file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3, WAV, M4A, FLAC or video file with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed"
+      },
+      {
+        "id": "reverb-mix",
+        "kind": "number",
+        "label": "Reverb mix"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3 · 192 kbps"
+          },
+          {
+            "value": "wav",
+            "label": "WAV"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Nightcore result",
+      "description": "A preview at the raised speed and pitch and a watermark-free MP3 or WAV export"
+    },
+    "acceptance": [
+      {
+        "id": "nightcore-export",
+        "given": {
+          "speed": "1.25",
+          "reverb-mix": "0",
+          "format": "wav"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1.25x"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "contains",
+            "value": "WAV"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "demo-loop.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in your browser — no upload, no account, no watermark, no export limit."
+  },
+  {
+    "id": "sped-up-maker",
+    "title": "Sped up maker",
+    "jtbd": "Take the visitor's audio or video file, speed it up to a rate above normal they set (typically 1.1–1.3x) with pitch following the speed (sped up preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio or video file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3, WAV, M4A, FLAC or video file with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed"
+      },
+      {
+        "id": "reverb-mix",
+        "kind": "number",
+        "label": "Reverb mix"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3 · 192 kbps"
+          },
+          {
+            "value": "wav",
+            "label": "WAV"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Sped up result",
+      "description": "A preview at the chosen speed with pitch following, and a watermark-free MP3 or WAV export"
+    },
+    "acceptance": [
+      {
+        "id": "spedup-export",
+        "given": {
+          "speed": "1.2",
+          "reverb-mix": "0",
+          "format": "mp3"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1.20x"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "contains",
+            "value": "MP3"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "demo-loop.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in your browser — no upload, no account, no watermark, no export limit."
+  },
+  {
+    "id": "daycore-maker",
+    "title": "Daycore maker",
+    "jtbd": "Take the visitor's audio or video file, slow it below normal speed they set (typically 0.75–0.9x) with the pitch lowered and a softer tone (daycore preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio or video file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3, WAV, M4A, FLAC or video file with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed"
+      },
+      {
+        "id": "reverb-mix",
+        "kind": "number",
+        "label": "Reverb mix"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3 · 192 kbps"
+          },
+          {
+            "value": "wav",
+            "label": "WAV"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Daycore result",
+      "description": "A slower, softer preview and a watermark-free MP3 or WAV export"
+    },
+    "acceptance": [
+      {
+        "id": "daycore-export",
+        "given": {
+          "speed": "0.8",
+          "reverb-mix": "20",
+          "format": "mp3"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0.80x"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "contains",
+            "value": "MP3"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "demo-loop.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in your browser — no upload, no account, no watermark, no export limit."
+  },
+  {
+    "id": "bass-boost-maker",
+    "title": "Bass booster",
+    "jtbd": "Take the visitor's audio or video file, boost its low frequencies with an adjustable bass gain without changing speed (the bass boost preset), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio or video file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3, WAV, M4A, FLAC or video file, 4-10 MB"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed"
+      },
+      {
+        "id": "bass-gain",
+        "kind": "number",
+        "label": "Bass gain (dB)"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "mp3",
+            "label": "MP3 · 192 kbps"
+          },
+          {
+            "value": "wav",
+            "label": "WAV"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Bass-boosted result",
+      "description": "A preview with the raised low end at unchanged speed and a watermark-free MP3 or WAV export"
+    },
+    "acceptance": [
+      {
+        "id": "bass-export",
+        "given": {
+          "speed": "1.0",
+          "bass-gain": "6",
+          "format": "wav"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "+6 dB"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          },
+          {
+            "kind": "contains",
+            "value": "WAV"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "demo-loop.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in your browser — no upload, no account, no watermark, no export limit."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Take the visitor's audio or video file, slow it to a speed they set around 0.8x, add adjustable reverb, let them preview the slowed + reverb result, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.","Take the visitor's audio or video file, speed it up to around 1.25x with the pitch raised (the nightcore preset, adjustable), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.","Take the visitor's audio or video file, speed it up to a rate above normal they set (typically 1.1–1.3x) with pitch following the speed (sped up preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.","Take the visitor's audio or video file, slow it below normal speed they set (typically 0.75–0.9x) with the pitch lowered and a softer tone (daycore preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.","Take the visitor's audio or video file, boost its low frequencies with an adjustable bass gain without changing speed (the bass boost preset), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "4a1266ac445194016704c4af034e072dc4c66a0f817b6774b66e8f75c6d7a7db",
+  "assetPlan": [
+  {
+    "path": "/images/headphones-night.png",
+    "subject": "A dark desk at night: headphones resting beside a laptop showing 1:00 AM, a lamp's warm light on the speakers",
+    "purpose": "",
+    "alt": "Headphones on a dark desk at 1 AM beside a laptop, lit by a lamp",
+    "source": "https://images.pexels.com/photos/880989/pexels-photo-880989.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/",
+    "license": "pexels-license",
+    "attribution": "Julien Bachelet via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a wide band behind the first screen's lower edge with a navy scrim, so the night-desk light bleeds into the tool card's ground without competing with it",
+    "caption": "The hour this sound is made for."
+  },
+  {
+    "path": "/images/bedroom-speaker.png",
+    "subject": "A compact silver stereo system with speakers on a shelf",
+    "purpose": "",
+    "alt": "A compact stereo system with speakers on a shelf",
+    "source": "https://images.pexels.com/photos/28771661/pexels-photo-28771661.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/vintage-stereo-system-with-speakers-28771661/",
+    "license": "pexels-license",
+    "attribution": "Cương Vũ via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "free",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A rounded framed figure beside the free section's prose, graded slightly toward the navy night palette"
+  },
+  {
+    "path": "/images/night-walk-headphones.png",
+    "subject": "A person wearing headphones walking through a city street at night",
+    "purpose": "",
+    "alt": "A person wearing headphones outdoors at night",
+    "source": "https://images.pexels.com/photos/31156897/pexels-photo-31156897.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/nightlife-exploration-in-bustling-city-streets-31156897/",
+    "license": "pexels-license",
+    "attribution": "Ruby F via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "style-notes",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A quiet rounded figure set beside the style-notes prose, dimmed into the navy palette"
+  },
+  {
+    "path": "/images/night-lamp-room.png",
+    "subject": "A bedroom at night lit by one warm lamp",
+    "purpose": "",
+    "alt": "A dim bedroom at night lit by a warm lamp",
+    "source": "https://images.pexels.com/photos/4913538/pexels-photo-4913538.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/lamp-on-bedside-table-in-cozy-bedroom-4913538/",
+    "license": "pexels-license",
+    "attribution": "Maria Orlova via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "get-the-sound",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A wide low figure anchoring the worked example, warm lamp light matching the amber accent"
+  },
+  {
+    "path": "/images/cassette-deck.png",
+    "subject": "Labelled cassette tapes scattered over a vintage tape deck",
+    "purpose": "",
+    "alt": "Cassette tapes on a vintage tape deck",
+    "source": "https://images.pexels.com/photos/34435597/pexels-photo-34435597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/",
+    "license": "pexels-license",
+    "attribution": "Steph Quernemoen via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": "/nightcore/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A low band under the tool card, dimmed to sit behind the night palette, never inside the tool loop"
+  },
+  {
+    "path": "/images/night-listener.png",
+    "subject": "A bearded man in a plaid shirt wearing over-ear headphones, looking upward in a dim room",
+    "purpose": "",
+    "alt": "A man wearing over-ear headphones in a dim room",
+    "source": "https://images.pexels.com/photos/7046946/pexels-photo-7046946.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-man-in-black-and-white-plaid-dress-shirt-wearing-headphones-7046946/",
+    "license": "pexels-license",
+    "attribution": "Tima Miroshnichenko via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": "/daycore/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Low band under the card with a navy scrim, dimmer than the sourced original"
+  },
+  {
+    "path": "/images/contact-desk.png",
+    "subject": "A hand holding a gold pen writing in a spiral notepad on a white desk",
+    "purpose": "",
+    "alt": "A hand writing in a notepad on a desk",
+    "source": "https://images.pexels.com/photos/6779331/pexels-photo-6779331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/",
+    "license": "pexels-license",
+    "attribution": "Artem Podrez via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/contact/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A quiet framed figure in the right column, lighter grade than the tool pages"
+  },
+  {
+    "path": "/images/pricing-night-window.png",
+    "subject": "Night view of a building facade with several windows lit by warm yellow light",
+    "purpose": "",
+    "alt": "A building at night with warm lit windows",
+    "source": "https://images.pexels.com/photos/27230467/pexels-photo-27230467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-window-with-a-light-on-it-27230467/",
+    "license": "pexels-license",
+    "attribution": "roy musttang via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/pricing/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A wide quiet figure under the free-coverage list, warm windows echoing the amber accent"
+  },
+  {
+    "path": "/images/entities/nightcore-speed-110.svg",
+    "subject": "1.10x",
+    "purpose": "",
+    "alt": "1.10x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-speed-110",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-speed-125.svg",
+    "subject": "1.25x",
+    "purpose": "",
+    "alt": "1.25x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-speed-125",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nightcore-speed-140.svg",
+    "subject": "1.40x",
+    "purpose": "",
+    "alt": "1.40x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nightcore-speed-140",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spedup-speed-110.svg",
+    "subject": "1.1x",
+    "purpose": "",
+    "alt": "1.1x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spedup-speed-110",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spedup-speed-120.svg",
+    "subject": "1.2x",
+    "purpose": "",
+    "alt": "1.2x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spedup-speed-120",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/spedup-speed-130.svg",
+    "subject": "1.3x",
+    "purpose": "",
+    "alt": "1.3x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "spedup-speed-130",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/daycore-vs-slowed-pitch.svg",
+    "subject": "Pitch",
+    "purpose": "",
+    "alt": "Pitch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "daycore-vs-slowed-pitch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/daycore-vs-slowed-reverb.svg",
+    "subject": "Extra layer",
+    "purpose": "",
+    "alt": "Extra layer",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "daycore-vs-slowed-reverb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/daycore-vs-slowed-speed.svg",
+    "subject": "Usual speed",
+    "purpose": "",
+    "alt": "Usual speed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "daycore-vs-slowed-speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/daycore-vs-slowed-feel.svg",
+    "subject": "Feels like",
+    "purpose": "",
+    "alt": "Feels like",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "daycore-vs-slowed-feel",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#081a2c;--surface:#0e2740;--surface-2:#143355;--text:#eaf1f8;--quiet:#a8bacd;--accent:#f2b544;--accent-ink:#2a1b03;--line:#55759e;--r-card:14px;--r-ctl:10px}html{background:var(--background);color:var(--text);font:400 17px/1.65 'Public Sans','Segoe UI',sans-serif}h1,h2,h3{font-family:'Outfit','Avenir Next','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.container{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.btn{min-height:44px;padding:0 22px;border-radius:var(--r-ctl);font:600 16px 'Public Sans',sans-serif;transition:background-color .18s ease,transform .1s ease}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#f7c765}.btn-primary:active{background:#dfa22e;transform:scale(.98)}.btn-primary[aria-disabled=true]{background:#4c4227;color:#b7ad92}.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.btn-secondary:hover{background:#1a3d63}.btn-secondary:active{background:#21507f}.dropzone{border:2px dashed var(--line);background:var(--surface-2);cursor:pointer;transition:border-color .18s ease}.dropzone:hover,.dropzone.dragover{border-color:var(--accent)}.dropzone:active{background:#1a3d63}.dropzone[aria-disabled=true]{opacity:.55;cursor:not-allowed}select,input[type=text]{appearance:none;background:var(--surface-2);color:var(--text);border:1px solid var(--line);min-height:44px;transition:background-color .18s ease}select:hover{background:#1a3d63}select:disabled{opacity:.55}.more{display:none}[data-state=loaded] .more,[data-state=playing] .more{display:block}.result{opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .28s ease}[data-state=done] .result,[data-state=playing] .result{opacity:1;transform:none}.alert-error{display:none}[data-state=error] .alert-error{display:block;background:#3a1520;border:1px solid #c04a5e;color:#f6d5da;border-radius:var(--r-ctl);padding:12px 14px;font-size:15px}@media(max-width:900px){header .container{flex-wrap:wrap}nav.main{flex-wrap:wrap;gap:4px 18px;margin-left:0;width:100%}nav.main a{padding:10px 4px}}.wave-strip{width:100%;height:64px}.wave-strip .played{fill:var(--accent)}.wave-strip .rest{fill:var(--surface-2)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.result{opacity:1;transform:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "slowed-reverb-maker",
+    "nightcore-maker",
+    "sped-up-maker",
+    "daycore-maker",
+    "bass-boost-maker"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
+  "ogImage": "/images/headphones-night.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Slowed + Reverb",
+        "href": "/"
+      },
+      {
+        "label": "Nightcore",
+        "href": "/nightcore/"
+      },
+      {
+        "label": "Sped Up",
+        "href": "/sped-up/"
+      },
+      {
+        "label": "Daycore",
+        "href": "/daycore/"
+      },
+      {
+        "label": "Bass Boost",
+        "href": "/bass-boost/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Slowed and Reverb is an independent free tool and is not affiliated with any platform or artist. Process only music you have the rights to use; exports are for your own lawful use."
 }

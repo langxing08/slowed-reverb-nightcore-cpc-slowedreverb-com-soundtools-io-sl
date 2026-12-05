@@ -16,9 +16,7 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
-    "@breezystack/lamejs": "^1.2.7",
     "@opennextjs/cloudflare": "1.20.16",
-    "@waffo/pancake-ts": "^0.29.0",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
@@ -39,6 +37,8 @@
   "overrides": {
     "brace-expansion@^2": "2.1.7",
     "brace-expansion@^5": "5.0.12",
+    "cross-spawn": "7.1.0",
+    "ws": "8.23.0",
     "postcss": "8.5.28",
     "glob": "12.0.0",
     "minimatch": "10.2.5",

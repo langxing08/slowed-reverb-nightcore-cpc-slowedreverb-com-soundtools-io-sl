@@ -1,46 +1,64 @@
 {
-  "title": "Slowed and Reverb Contact — Wrong Result, Preset, Privacy",
-  "description": "Slowed and Reverb contact page: report a wrong-sounding result, request a missing preset, ask about future paid plans, or send a privacy request.",
-  "h1": "Contact Slowed and Reverb",
-  "heroText": "This site is run by its owner, not a support team, so every message is read by a person. Use the form below and expect a reply within a few days.",
-  "ctas": [],
+  "title": "Contact Us | Slowed and Reverb",
+  "description": "Contact Slowed and Reverb through the message form: a result that looks wrong, a missing feature, or a privacy request. Include your settings and what you expected.",
+  "h1": "Contact us",
+  "heroText": "This is an independent site run by its owner, and the message form below goes straight to that person. Tell me what happened and I'll read it and answer what I can.",
+  "ctas": [
+    {
+      "label": "Write the message below",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "",
+      "title": "What to include",
+      "body": "A note of what you were doing saves a round of questions.",
       "items": [
         {
-          "title": "A result that sounds wrong",
-          "body": "Say which tool you used, the file type (MP3, WAV or video), and the speed or gain you set. A short description of what you heard versus what you expected is enough."
+          "title": "A result that looks wrong",
+          "body": "Tell me the file type you used, the speed and reverb you set, and what you expected to hear instead. That is usually enough to reproduce the problem."
         },
         {
-          "title": "A missing tool or setting",
-          "body": "Tell us what you tried to do. Nightcore, sped up, daycore and bass boost each have their own page; if you wanted a preset or an export format that is not there, say so and it may be added."
+          "title": "A feature that is missing",
+          "body": "Say what you were trying to do and what stopped you. Requests have shaped this site before, and the simplest ones are the ones most likely to be built."
         },
         {
-          "title": "A question about future paid plans",
-          "body": "Prices are not set yet. You can ask what is planned and you will be answered from this page's own roadmap, not with a guess."
-        },
-        {
-          "title": "Privacy or deletion requests",
-          "body": "Because files are processed in your browser and never uploaded, there is normally nothing stored to delete. If you believe otherwise, describe exactly where you saw your data."
+          "title": "A privacy or deletion request",
+          "body": "Include the message you previously sent if you want it deleted. Files you processed were never uploaded, so there is nothing of them stored to remove — the request applies to correspondence only."
         }
       ]
     },
     {
-      "id": "what-not",
-      "title": "What this site cannot help with",
-      "body": "We cannot identify or recover a song for you, restore audio quality a file never had, or advise on the copyright status of a track you do not own. Questions about third-party apps or sites are also out of scope. Copyright questions about your own material belong with a lawyer, not with us."
+      "id": "what-i-cannot-help-with",
+      "title": "What I cannot help with",
+      "body": "Two things come up that this site has no answer for.",
+      "items": [
+        {
+          "title": "Permission to use a song",
+          "body": "I cannot grant rights to music I do not own. If your slowed version is for publication, clear the original with its rights holder first; the tool only changes the sound of the file you give it."
+        },
+        {
+          "title": "A file you did not export",
+          "body": "Because processing never uploads anything, a file you closed without exporting is gone from the browser's memory and cannot be recovered from this end. Run it again — it only takes a moment."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Us",
+        "url": "https://slowrv.com/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
   }
 }

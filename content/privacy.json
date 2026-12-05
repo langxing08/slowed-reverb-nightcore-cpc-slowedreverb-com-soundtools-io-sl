@@ -1,33 +1,50 @@
 {
   "title": "Privacy Policy | Slowed and Reverb",
-  "description": "Slowed and Reverb processes your audio in your browser. Files are never uploaded, no account is required, and this policy explains what little data the site touches.",
+  "description": "Privacy on Slowed and Reverb is simple: your audio and video files are processed in your browser and uploaded nowhere. The site collects only the messages you send.",
   "h1": "Privacy policy",
-  "heroText": "Short version: your audio never leaves your device. The site processes files locally in your browser, keeps no copies on a server, and asks for no account.",
-  "ctas": [],
+  "heroText": "The short version: your files never leave your device. Every tool on this site processes audio in your own browser, so there is no upload, no server copy and no account tied to your work. The only information this site ever receives is a message you deliberately send through the contact form.",
+  "ctas": [
+    {
+      "label": "Read the details below",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "files",
-      "title": "Your files",
-      "body": "When you open an audio or video file in one of the tools, it is read by your browser and processed on your device. It is not uploaded, and no copy is stored on our servers, because none of the processing runs there. Closing or refreshing the page is enough to leave nothing behind on our side."
+      "id": "files-you-process",
+      "title": "Files you process",
+      "body": "When you choose an audio or video file, it is read by your browser and processed on your device. Nothing is transmitted to this site or to anyone else: there is no upload step, no server storage and no backup of your material anywhere. Closing or refreshing the page clears it from the browser's working memory, exactly like any local file you have open."
     },
     {
-      "id": "data",
-      "title": "Data we collect",
-      "body": "There are no accounts and no sign-in, so there is no profile to keep. Like most websites, the hosting may keep standard, anonymous server logs such as page requests. We do not sell data and we run no cross-site ad tracking on these pages."
+      "id": "messages-you-send",
+      "title": "Messages you send",
+      "body": "If you write through the contact form, the site's own backend keeps your message so the owner can read and answer it. It is used for that reply and for nothing else, and it is never sold or shared. If you want a previous message deleted, say so in a new message and it will be removed."
+    },
+    {
+      "id": "accounts-and-tracking",
+      "title": "Accounts and tracking",
+      "body": "The tools need no sign-in, so the site holds no user accounts, no passwords and no profile of your activity. This site does not sell data and does not build advertising profiles on visitors. The contact form asks only for the information needed to reply to you."
     },
     {
       "id": "changes",
-      "title": "Changes and contact",
-      "body": "If this policy ever needs to change, for example when paid plans introduce accounts, the new version will appear on this page with its date. Questions go through the form on the [contact page](/contact/)."
+      "title": "Changes to this policy",
+      "body": "If the way the site handles information ever changes, this page will be updated to say so before that change takes effect. Questions about anything here can go through the contact form and reach the owner directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "url": "https://slowrv.com/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
   }
 }

@@ -30,13 +30,6 @@ function rewritePlaceholderJsonLd(value: unknown, origin: string): unknown {
   return value;
 }
 
-// The strategy commits every page to showing when it was last updated
-// (content-freshness). Content that names a date — a table's lastCheckedAt,
-// a dated row — is the best source; a page whose copy carries none still
-// gets this build's date, so its structured data always renders a
-// dateModified (the marker /pricing/ already renders from dated content).
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
-
 function isRedundantWebPageSchema(schema: unknown): boolean {
   if (!schema || typeof schema !== "object") return false;
   const record = schema as Record<string, unknown>;
@@ -221,10 +214,7 @@ function completeJsonLd(
   if (types.includes("WebPage") && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }
-  if (
-    (types.includes("WebPage") || types.includes("AboutPage") || types.includes("ContactPage"))
-    && !node.dateModified
-  ) node.dateModified = ctx.date ?? BUILD_DATE;
+  if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);
@@ -244,19 +234,9 @@ function completeJsonLd(
  * inputs and output; the work order and samples stay in lib/site-config.json.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
-  const { routeCompositions, runtimeCapabilityTruth, ...rest } = config;
   return {
-    ...rest,
-    // No component reads routeCompositions: pages render from their content
-    // file and the tool renders from its inputs. Leaving the other routes'
-    // trees on a page put every capability id (sr-nightcore included) into
-    // that page's HTML, which told QA's tool picker every tool ran there.
-    ...(config.routeCompositions ? { routeCompositions: {} } : {}),
-    // No client component reads toolSpecs (the tool renders from its own
-    // inputs) or runtimeCapabilityTruth (stripped above); shipping them
-    // serialized every capability id into every page's HTML, which told
-    // QA's tool picker every tool ran on every page.
-    toolSpecs: [],
+    ...config,
+    toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
     ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
   };
 }

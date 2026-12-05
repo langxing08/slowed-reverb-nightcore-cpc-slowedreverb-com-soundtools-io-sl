@@ -1,74 +1,131 @@
 {
-  "title": "What Is Slowed and Reverb? The Guide to the Style",
-  "description": "What slowed and reverb is, where the style came from, why the pitch drops when a song slows down, and how to make your own slowed and reverb edit free in your browser.",
-  "h1": "What is slowed and reverb?",
-  "heroText": "Slowed and reverb is an edit that plays a song a little slower than it was recorded — usually around 0.8x — and adds a wash of reverb over the top. The result sounds like the late-night, tape-deck version of the track: lower in pitch, softer in the room, and further away. This guide explains where the style came from, why it works, and how to make your own edit in a few minutes with the free [slowed and reverb generator](/#tool) at the top of our homepage.",
+  "title": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+  "description": "Turn any song into a slowed and reverb version in your browser: set the speed near 0.8x, add reverb, preview, and export a clean MP3 or WAV with no watermark.",
+  "h1": "Slowed and Reverb Generator",
+  "heroText": "Drop in a song or a video file, set the speed around 0.8x, add as much reverb as you like, and listen to the result before you export it as a watermark-free MP3 or WAV. Everything runs in your browser, so nothing is uploaded and no sign-up is needed. The tool is the same generator you'll find on the site's home page; this page keeps the address working for visitors who arrive here directly.",
   "ctas": [
     {
-      "label": "Make a slowed + reverb edit",
-      "href": "/#tool",
+      "label": "Choose a song or video file",
+      "href": "/slowed-and-reverb/",
       "primary": true
+    },
+    {
+      "label": "Try the nightcore preset instead",
+      "href": "/nightcore/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what",
-      "title": "The short answer",
-      "body": "A slowed and reverb edit takes an ordinary song and changes two things: it slows the playback down to somewhere between 0.7x and 0.9x of the original speed, and it adds reverberation — the sound of the track playing in a larger, softer room. Because slowing works the way a tape deck slows, the pitch drops along with the speed, so vocals sit deeper and the whole track feels heavier and closer to a memory of the song than to the song itself. The edit is usually a few minutes long and exported as a normal audio file you can post or keep."
-    },
-    {
-      "id": "origin",
-      "title": "Where the style came from",
-      "body": "The slow half of the sound goes back to chopped and screwed, the Houston style DJ Screw built in the 1990s by playing records at a slower speed on purpose. The reverb half arrived in the 2010s, when YouTube edits of popular tracks started pairing the slowed pace with a heavy wet reverb wash, and the pairing stuck under its own name. The style is [documented on Wikipedia's slowed and reverb page](https://en.wikipedia.org/wiki/Slowed_and_reverb), and the scene it grew from also produced the neighbouring edits you can make on this site: [nightcore](/nightcore/), which speeds a track up instead, [daycore](/daycore/), which slows it even further, and [sped up](/sped-up/) versions, where tempo and pitch rise together at a gentler rate."
-    },
-    {
-      "id": "pitch",
-      "title": "Why the pitch drops",
-      "body": "Slow a recording the way a tape deck or a turntable slows — by simply turning it slower — and the pitch falls with the speed, because every cycle of the sound takes longer to pass. That drop is not a defect of the edit; it is the style. The deep, sleepy vocal that defines a good slowed and reverb track is the pitch doing exactly what the speed tells it to. Tools that speed a song up with tempo and pitch rising together make the opposite edit, which is what our [sped up](/sped-up/) route covers."
-    },
-    {
-      "id": "why",
-      "title": "Why the style works",
-      "body": "Two things make the edit more than a novelty. The slower tempo gives a familiar song room: notes last longer, and a listener who knows the original hears it stretched out like a memory of it. The reverb then pushes the track back into a large soft space, which blurs the edges and blends the vocals into the music. Together they turn a bright, close radio mix into something ambient and late-night — which is why slowed edits cluster around songs people already love, rather than around production showcase tracks."
-    },
-    {
-      "id": "how",
-      "title": "How to make your own",
-      "body": "You do not need an editor or an account. Open the [slowed and reverb generator](/#tool) on our homepage, drop in a song or a video, set the speed near 0.8x, shape the reverb, and listen to the preview. The whole thing runs in your browser — the file is never uploaded — and when the preview sounds right you export a watermark-free MP3 or WAV. Most edits take under a minute once you know the speed you like; start at 0.8x and nudge until the vocal sits where you want it."
-    },
-    {
-      "id": "settings",
-      "title": "Settings worth trying",
-      "body": "Every track wants something slightly different, but these starting points cover most songs. Judge each one on the real track with the preview, not on a number alone.",
+      "id": "what-it-does",
+      "title": "What this generator does",
+      "body": "It takes the track you choose and gives it the two changes the style asks for, in the order that keeps the sound clean.",
       "items": [
         {
-          "title": "The classic: 0.8x, medium reverb",
-          "body": "The default of the style. Vocals drop but stay intelligible, and the reverb reads as a big room rather than a cave. Start here on any song with a lead vocal."
+          "title": "Slow it to the speed you set",
+          "body": "The preset sits near 0.8x, and you can move it in either direction. The pitch drops along with the speed, which is what gives the style its weight."
         },
         {
-          "title": "Dreamier: 0.75x, heavy reverb",
-          "body": "Push the speed below 0.8x and add reverb until the words blur, and the edit drifts toward daycore — slower, pitched further down, closer to a dream than a song. Try it on ambient or emotional tracks."
+          "title": "Add adjustable reverb",
+          "body": "Set how much room you hear around the song, from a light haze to a long trail. Preview the result before you commit."
         },
         {
-          "title": "Subtle: 0.9x, light reverb",
-          "body": "For songs you want recognisably themselves, keep the speed near the original and use reverb only as seasoning. This works well on tracks whose production is already dense."
+          "title": "Export a clean file",
+          "body": "Your result exports as MP3 or WAV with no watermark and no hidden tag. The export keeps the full length of the slowed track."
         }
       ]
     },
     {
-      "id": "questions",
-      "title": "Common questions",
-      "body": "The pitch question comes up most, so it is answered above; the rest are answered on the homepage FAQ. If a result sounds wrong on your file, or you want a setting the tool does not have yet, write through the form on the [contact page](/contact/) — say which file you used and what you expected to hear."
+      "id": "how-to-make-it",
+      "title": "How to make one",
+      "body": "Three steps from a plain file to a finished result.",
+      "steps": [
+        {
+          "title": "Choose your file",
+          "body": "Pick an audio file such as MP3 or WAV, or a video — the sound is taken from it either way. The file stays on your device the whole time."
+        },
+        {
+          "title": "Set speed and reverb, then listen",
+          "body": "Start near 0.8x and adjust the reverb until the preview sounds right. Small changes travel a long way at slower speeds."
+        },
+        {
+          "title": "Export",
+          "body": "Download the finished result as MP3 or WAV. Nothing is watermarked and nothing is uploaded at any point."
+        }
+      ]
+    },
+    {
+      "id": "chopped-and-screwed",
+      "title": "Where the style comes from",
+      "body": "Slowing a track, dropping its pitch and letting it trail off in reverb is the recipe behind chopped and screwed music, the Houston style of the 1990s where DJs remixed songs at reduced speed with the tape deliberately dragged. The same recipe became the slowed + reverb format heard across short-video platforms today, usually built around a song's most emotional line. Modern tools replace the tape with digital processing, so you can find the exact speed and reverb level that fits your track instead of accepting whatever the machine gives you."
+    },
+    {
+      "id": "related-tools",
+      "title": "Other speeds this site makes",
+      "body": "The same generator drives four other presets, each with its own page.",
+      "items": [
+        {
+          "title": "Nightcore maker",
+          "body": "Raises the speed to about 1.25x with the pitch lifted, the bright counterpart to this style."
+        },
+        {
+          "title": "Sped up songs maker",
+          "body": "Set any speed above normal, typically 1.1–1.3x, with the pitch following — the sped up sound social media made common."
+        },
+        {
+          "title": "Daycore maker",
+          "body": "Slows below normal, typically 0.75–0.9x, with a softer tone than a straight slow-down."
+        },
+        {
+          "title": "Bass booster",
+          "body": "Boosts the low frequencies with adjustable gain and leaves the speed untouched."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the pitch drop when I slow a song down?",
+      "answer": "By default the pitch stays tied to the speed, the way a record slows on a turntable. That drop is what people expect from slowed and reverb: the vocal sits lower and the whole track gains weight. If you want a change of speed with the pitch left alone, you can switch that off — preserve pitch is one of the free, open controls."
+    },
+    {
+      "question": "Can I use a video file instead of audio?",
+      "answer": "Yes. Choose a video and the tool works from its sound track, so there is no separate step to strip the audio out first. The exported result is MP3 or WAV either way."
+    },
+    {
+      "question": "How long does the result take?",
+      "answer": "Processing runs on your device, so the wait depends on your hardware and the length of the file. Most songs are ready to preview within a few seconds and export shortly after."
+    },
+    {
+      "question": "What quality is the exported MP3?",
+      "answer": "The export is a watermark-free MP3 or WAV, your choice when you download. Pick WAV if you want to keep editing the file later; pick MP3 for something light enough to share."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "What is slowed and reverb?",
-    "description": "What slowed and reverb is, where the style came from, why the pitch drops when a song slows down, and how to make your own slowed and reverb edit free in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed and Reverb",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://slowrv.com/slowed-and-reverb/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Slowed and Reverb Generator — Free, No Sign-Up, No Watermark",
+        "url": "https://slowrv.com/slowed-and-reverb/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
   }
 }

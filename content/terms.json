@@ -1,38 +1,50 @@
 {
   "title": "Terms of Use | Slowed and Reverb",
-  "description": "Terms of use for Slowed and Reverb's free audio tools: your rights to the files you make, your responsibility for the material you process, and the limits.",
+  "description": "The terms of use for Slowed and Reverb: your files and their rights stay yours, you must have permission for the music you process, and the free tools come as they are.",
   "h1": "Terms of use",
-  "heroText": "Use the tools freely for the audio you have the right to process. The terms below are short on purpose.",
-  "ctas": [],
+  "heroText": "These terms cover the free tools on this site. In short: the files you process and the results you export stay yours, you are responsible for having the right to use the music you put in, and the tools are provided free, as they are, without warranty.",
+  "ctas": [
+    {
+      "label": "Back to the free generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "use",
-      "title": "What you may do",
-      "body": "You may use every tool on the site, free of charge, to change the speed and pitch of files you own or have permission to process, and to export the results as MP3 or WAV. Exports are yours to use within whatever rights you hold in the original recording; we claim no share in them and add no watermark."
+      "id": "your-files",
+      "title": "Your files and your results",
+      "body": "This site does not claim any right over the files you process or the versions you export. They remain yours, governed by whatever rights you already hold in the source material. Because nothing is uploaded, the site cannot see, keep or license your work."
     },
     {
-      "id": "responsibility",
-      "title": "Your responsibility",
-      "body": "You are responsible for having the rights to the material you process. Processing a copyrighted song for personal listening is one thing; publishing or monetising the result is governed by the rights you hold, not by this site."
+      "id": "rights-to-source-music",
+      "title": "Rights to the music you use",
+      "body": "The tools change the sound of a file you provide; they do not grant permission to use it. If you publish a sped up or slowed version of a song you do not own, clearing that with the rights holder is your responsibility. This site is independent and is not affiliated with, endorsed by or connected to TikTok, any record label or any artist named on its pages; product names appear only to describe what visitors search for."
     },
     {
-      "id": "disclaimer",
-      "title": "No warranty",
-      "body": "The tools are provided as is, without any promise of fitness for a particular purpose. Audio processing can behave unexpectedly on unusual files, so check your export before you rely on it."
+      "id": "service-as-is",
+      "title": "The service, as it is",
+      "body": "Every tool is free and offered without warranty. Results depend on your browser and device, and while the site aims for accurate, faithful processing, it is provided as is, without any guarantee for a particular purpose. Nothing on this site is legal advice."
     },
     {
       "id": "changes",
-      "title": "Changes",
-      "body": "These terms may be updated as the site grows, most likely if paid plans introduce accounts. The current version always lives on this page, and questions go through the [contact page](/contact/)."
+      "title": "Changes to these terms",
+      "body": "If these terms change, the updated version takes effect when it is published on this page. Continued use of the site after that means you accept the current version. Anything unclear can be raised through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Use",
+        "url": "https://slowrv.com/terms/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
   }
 }

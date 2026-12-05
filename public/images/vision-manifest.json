@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T15:42:51.779Z",
+  "updatedAt": "2026-12-05T13:07:04.422Z",
   "assets": {
     "/images/bedroom-speaker.png": {
       "path": "/images/bedroom-speaker.png",
@@ -135,6 +135,41 @@
       "annotatedAt": "2026-11-29T15:42:51.779Z",
       "sourceEtag": "4f511c17a853b36ad136c3f4586b36ed"
     },
+    "/images/night-lamp-room.png": {
+      "path": "/images/night-lamp-room.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#363a35",
+        "#484942",
+        "#232a26",
+        "#42443d",
+        "#59544e"
+      ],
+      "contentDescription": "A dim bedroom at night with white pillows and bedding on the left; a lit table lamp with a stacked-stone base sits on a wooden nightstand against a plain wall.",
+      "subjectTags": [
+        "bedroom",
+        "night",
+        "lamp",
+        "warm-light",
+        "interior",
+        "bed"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:07:04.422Z",
+      "sourceEtag": "27b054c1377b8f21e9605725f83ab2c6"
+    },
     "/images/night-listener.png": {
       "path": "/images/night-listener.png",
       "width": 1880,
@@ -167,6 +202,41 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-29T15:42:51.779Z",
       "sourceEtag": "4c2e2632575dd63ac71dc9fa2be1b37b"
+    },
+    "/images/night-walk-headphones.png": {
+      "path": "/images/night-walk-headphones.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#090c0a",
+        "#161613",
+        "#252b27",
+        "#28241b",
+        "#343835"
+      ],
+      "contentDescription": "A person with long dark hair wearing white over-ear headphones, seen from behind at night on a city street, with blurred neon signs, lights, and a car in the background.",
+      "subjectTags": [
+        "night",
+        "city",
+        "headphones",
+        "neon",
+        "street",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:05:44.712Z",
+      "sourceEtag": "56c1df87ffa536a15b1b3546e1149968"
     },
     "/images/pricing-night-window.png": {
       "path": "/images/pricing-night-window.png",
@@ -204,6 +274,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-11-29T15:42:51.779Z"
+    "lastVlmSuccessAt": "2026-12-05T13:07:04.422Z"
   }
 }

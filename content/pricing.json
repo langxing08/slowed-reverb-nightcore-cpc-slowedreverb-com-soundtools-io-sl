@@ -1,125 +1,68 @@
 {
-  "title": "Pricing — Free Forever, Paid Plans Coming Soon | Slowed and Reverb",
-  "description": "Everything on Slowed and Reverb is free today: all five tools, full MP3 and WAV export, no sign-up. Paid plans are coming later and will never gate the free tools.",
-  "h1": "Pricing: free today, paid plans coming soon",
-  "heroText": "Every tool on this site is free right now. You can slow a track and add a reverb effect, make nightcore, make sped up versions, try daycore or boost the bass, then export a clean MP3 or WAV without a watermark and without signing up. Paid plans are on the way, and they will add to the free tools, not take the free tools away.",
+  "title": "Pricing — Everything Is Free | Slowed and Reverb",
+  "description": "Every tool on Slowed and Reverb is free: all five presets, MP3 and WAV export, no watermark, no sign-up. If paid features ever arrive, they will be announced here.",
+  "h1": "Pricing: everything is free",
+  "heroText": "There is no plan to buy. Every tool on this site — slowed and reverb, nightcore, sped up, daycore and bass boost — runs free in your browser, exports a watermark-free MP3 or WAV, and never asks you to create an account. This page exists so you can confirm that before you start, and it is where any future change to that would be announced first.",
   "ctas": [
     {
-      "label": "Open the free slowed + reverb maker",
+      "label": "Open the free generator",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "free",
-      "title": "What free includes",
-      "body": "There is one plan today and it costs nothing.",
+      "id": "what-is-free",
+      "title": "What free covers",
+      "body": "Free is not a trial with a quota. It covers the whole product:",
       "items": [
         {
           "title": "All five tools",
-          "body": "Slowed + reverb, nightcore, sped up, daycore and bass boost, each on its own page with its preset already set."
+          "body": "The slowed and reverb generator and its four sibling presets are the same free tool with different starting settings."
         },
         {
-          "title": "Full-length export",
-          "body": "Watermark-free MP3 and WAV export of the whole track, as many times as you like."
+          "title": "Full-quality export",
+          "body": "MP3 and WAV exports carry no watermark, no tag and no length cut. What you hear in the preview is what you download."
         },
         {
           "title": "No account, no upload",
-          "body": "Your file never leaves your browser, so there is nothing to sign into and nothing stored on a server."
+          "body": "There is nothing to sign up for and nothing to pay for later. Your files are processed in your browser and never leave your device, so there is no storage plan to outgrow either."
         }
       ]
     },
     {
-      "id": "roadmap",
-      "title": "What paid plans will add",
-      "body": "When paid plans arrive they will buy convenience: longer batches, faster processing on big files, and formats or settings beyond the free defaults. The pricing here will be written on this page the day it exists, with exact prices. Nothing on the free tier will move behind a paywall.",
-      "table": {
-        "caption": "Free today versus paid, when it arrives",
-        "columns": [
-          "Feature",
-          "Free (today)",
-          "Paid (coming soon)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Slowed + reverb, nightcore, sped up, daycore, bass boost",
-              "Included",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "free-tools",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Watermark-free MP3 and WAV export",
-              "No stated cap",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "free-export",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Sign-in required",
-              "No",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "free-signin",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Batch jobs, extra formats, faster processing",
-              "—",
-              "Planned"
-            ],
-            "status": "expired",
-            "recordKey": "paid-roadmap",
-            "observedAt": "2026-11-30"
-          }
-        ]
-      }
-    },
-    {
-      "id": "why-free",
-      "title": "Why the tools can stay free",
-      "body": "The processing happens on your own device. Your browser does the speed and pitch work and the reverb effect itself, so there is no server bill per song for the site to pass on to you. That is also why there is no upload bar and no wait: the audio waveform you see is drawn from your file where it sits."
+      "id": "if-that-ever-changes",
+      "title": "If paid features ever arrive",
+      "body": "This site costs little to run, so free is easy to keep. Should a future feature ever need to charge — for example a cloud job heavier than a browser can carry — the plan, its price and its limits would be published on this page first, and the existing tools would stay free as they are today. Until such an announcement appears here, everything you see on the site is free and nothing will ask you for payment."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free, or free with a catch?",
-      "answer": "It is free with no catch today. No watermark, no export cap, no sign-up, and your audio never leaves your browser. If that ever changes, this page will say so plainly before it happens."
+      "question": "Is it really free, or free with limits?",
+      "answer": "Really free. There is no quota, no trial window and no locked export. You can make as many versions as you like, and every one exports as a full, watermark-free MP3 or WAV."
     },
     {
-      "question": "When do paid plans start, and what will they cost?",
-      "answer": "There is no date yet. When a plan goes on sale, its exact price, what it adds and how to cancel it will all be listed on this page. Nothing will be charged before then."
+      "question": "Do I need an account to use the tools?",
+      "answer": "No. Nothing on the site requires sign-in. You choose a file, adjust the settings, and download the result — no email address is asked for at any point."
     },
     {
-      "question": "The slowed-and-reverb style is also called chopped and screwed — do the tools cover that?",
-      "answer": "Yes. Slow a track toward 0.8x with reverb and you get the same syrupy result the chopped and screwed scene is known for. The free tools are the whole product today."
-    },
-    {
-      "question": "How do I cancel a paid plan?",
-      "answer": "You cannot have one yet. When plans exist, cancelling will be a self-serve action on this site and refunds will follow the [terms of use](/terms/)."
-    },
-    {
-      "question": "Will exports made while it is free keep working?",
-      "answer": "Yes. MP3 and WAV files you exported are plain audio files on your device. Nothing on this site expires them or ties them to an account that does not exist."
+      "question": "Will there be a paid plan someday?",
+      "answer": "Only if a feature ever needs one, and it would be announced on this page first. Today every tool and every export is free, and paying for any of them is not possible."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Pricing — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing — Everything Is Free",
+        "url": "https://slowrv.com/pricing/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
   }
 }

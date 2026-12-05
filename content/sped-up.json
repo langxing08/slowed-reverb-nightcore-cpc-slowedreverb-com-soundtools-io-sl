@@ -1,99 +1,139 @@
 {
-  "title": "Sped Up Song Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-  "description": "Speed a song up in your browser. The 1.2x preset is set, the pitch follows the speed; preview live, then export a watermark-free MP3 or WAV for free.",
-  "h1": "Free Sped Up Song Maker Online",
-  "heroText": "A sped up song is the middle ground between a track and its nightcore twin: fast enough to lift the energy, close enough to the original that every word still lands. This maker opens at 1.2x — the rate most sped up edits use — with the pitch rising along with the tempo the way a tape speeds up, and it previews the real processed audio before you save a watermark-free MP3 or WAV. Like [the slowed + reverb maker](/) it all runs in this tab: no upload, no sign-in.",
+  "title": "Sped Up Songs Maker — Speed Up a Song Online Free | Slowed and Reverb",
+  "description": "Turn any track into a sped up version. Set a speed above normal with the pitch raised, preview it, and export a clean MP3 or WAV — free, no sign-up, no watermark.",
+  "h1": "Sped Up Songs Maker",
+  "heroText": "Sped up songs are everywhere in short video: a track plays a little faster than normal, the pitch climbs with it, and a familiar song gets a lighter, quicker feel. This maker does exactly that. Press the single button to choose an audio or video file, set the speed you want, preview it, and export a watermark-free MP3 or WAV. It runs entirely in your browser, free, with no account.",
   "ctas": [
     {
-      "label": "Make a sped up edit",
-      "href": "/sped-up/#tool",
+      "label": "Speed up a song now",
+      "href": "/sped-up/",
       "primary": true
-    },
-    {
-      "label": "Going further? Try nightcore",
-      "href": "/nightcore/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How to speed up a song",
-      "body": "The whole edit is three moves, and none of them send your file anywhere.",
+      "body": "The tool opens on the sped up preset, tuned for the range most edits use. Pick a file, adjust if you like, listen, download.",
       "steps": [
         {
           "title": "Pick your track",
-          "body": "Load a song from your device — an MP3, WAV, M4A or FLAC file, or the sound track of a video. The browser reads the audio on the spot; nothing uploads."
+          "body": "The file picker opens the moment you press the button, and the track's audio waveform draws across the screen as it loads, so you can confirm you grabbed the right one."
         },
         {
-          "title": "Set the rate",
-          "body": "The maker opens at 1.2x, the usual sped up rate. The slider runs from 1.0x to 1.5x, so the 1.1–1.3x range the style lives in is all within easy reach, and the readout shows the exact value."
+          "title": "Choose the speed",
+          "body": "The preset sits in the 1.1x to 1.3x range that sped up edits usually use. Type the rate you want; the pitch follows the speed automatically, so the song rises in key as it quickens."
         },
         {
-          "title": "Preview, then save",
-          "body": "The preview plays the real sped up audio and the A/B switch puts the original beside it. When it sounds right, export a watermark-free MP3 or WAV straight to your downloads folder."
+          "title": "Listen before you keep it",
+          "body": "Preview the result against the original feel you had in mind, and hear the edited version at full length before exporting."
+        },
+        {
+          "title": "Export MP3 or WAV",
+          "body": "Download the finished file with no watermark added and nothing to sign up for."
         }
       ]
     },
     {
-      "id": "preset-notes",
-      "title": "What the sped up preset does",
-      "body": "The page arrives pre-set to the sound most edits want, and everything stays adjustable. New to the style? The guide, [What is slowed and reverb](/slowed-and-reverb/), covers where it came from and how it works.",
+      "id": "settings-guide",
+      "title": "Choosing your speed",
+      "body": "The difference between a good sped up edit and a rushed one is small. Most creators stay just above normal speed; the further you push, the more the song turns into nightcore.",
       "items": [
         {
-          "title": "1.2x to start",
-          "body": "1.2x lifts a song enough to change its feel without turning it into nightcore. It is the preset, not a ceiling: nudge toward 1.1x to keep vocals relaxed, toward 1.3x for more drive."
+          "title": "Sped up or nightcore?",
+          "body": "Both raise speed and pitch together. A [nightcore maker](/nightcore/) pushes further, around 1.25x and up, for the anime-edit sound; sped up edits stay closer to the original."
         },
         {
-          "title": "Pitch follows the speed",
-          "body": "Like a record sped up, the pitch rises with the tempo. That coupled lift is what makes a sped up edit recognizable, so there is no separate pitch control to fight with."
-        },
-        {
-          "title": "Clean export, your call",
-          "body": "The export is the exact audio the preview approved — no watermark, no extra processing — as an MP3 for posting or a WAV for further editing."
+          "title": "Slower, not faster?",
+          "body": "For a track that sits below normal speed with a softer tone, the [daycore maker](/daycore/) is the same tool set the other way."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Speed settings for sped up songs",
+        "columns": [
+          "Speed",
+          "The result",
+          "When to use it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1.1x",
+              "Subtle quickening, key barely moves",
+              "Talking sections, songs you still want calm"
+            ],
+            "status": "working",
+            "recordKey": "spedup-speed-110",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "1.2x",
+              "The common sped up feel",
+              "Short-video edits of most pop tracks"
+            ],
+            "status": "working",
+            "recordKey": "spedup-speed-120",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "1.3x",
+              "Noticeably fast and bright",
+              "Dance and electronic tracks"
+            ],
+            "status": "working",
+            "recordKey": "spedup-speed-130",
+            "observedAt": "2026-12-05"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
     },
     {
-      "id": "private",
-      "title": "Your song never leaves your device",
-      "body": "Speeding up, previewing and exporting all run inside this browser tab. No server holds a copy of your music and no account is required, so an unreleased demo gets the same treatment as a finished track. The [privacy policy](/privacy/) records what the site does and does not collect."
+      "id": "faq",
+      "title": "FAQ",
+      "body": "What people ask before their first sped up edit, answered below; anything else goes to the [contact page](/contact/)."
     }
   ],
   "faq": [
     {
-      "question": "What speed should a sped up song be?",
-      "answer": "Most sped up edits sit between 1.1x and 1.3x, which is why the maker opens at 1.2x. Treat that as a starting point: preview at a couple of settings and let the song decide. Below about 1.1x the change is subtle, and past 1.4x you are in nightcore territory."
+      "question": "How much faster should I make my song?",
+      "answer": "Most sped up edits land between 1.1x and 1.3x. Start at 1.2x and listen: pop vocals usually hold up well there, while spoken parts and dense mixes sound better nearer 1.1x. The pitch rises with the speed, so higher rates change the key noticeably and the track drifts toward the nightcore sound."
     },
     {
-      "question": "Is this the same as nightcore?",
-      "answer": "The engine is the same — tempo and pitch rise together — but nightcore commits to the bright, high-energy end of the range, classically 1.25x and up. A sped up edit stays closer to the original song. If that is the sound you want, the nightcore maker starts pre-set for it."
+      "question": "Is this different from nightcore?",
+      "answer": "They use the same mechanics, speed and pitch rising together. Nightcore is the louder end of that range, a recognisable style of its own. Sped up songs usually sit closer to the original so the track stays familiar, which is what short-video edits call for."
     },
     {
-      "question": "Does the vocal stay understandable?",
-      "answer": "Usually yes at 1.1–1.3x: the words speed up but keep their shape. Judge it on the preview with your own track, because dense vocals tighten faster than sparse ones."
+      "question": "What files can I open?",
+      "answer": "Common audio files work directly, and video files work too: the tool reads their sound track and exports audio. The finished file comes out as MP3 or WAV, whichever you choose at export, and neither carries a watermark."
     },
     {
-      "question": "Is the sped up maker free?",
-      "answer": "Yes: no sign-up and no watermark, and the export is an ordinary audio file with nothing attached to it. The pricing page records the current state honestly — the tools are free now, with paid plans marked as coming later rather than hidden behind a paywall."
+      "question": "Does the song stay on my device?",
+      "answer": "Yes. The editing runs in your browser and nothing is uploaded to a server, so the file stays yours the whole time. If a result sounds wrong or you hit a bug, tell us what file and settings you used through the [contact page](/contact/) and we will look into it."
+    },
+    {
+      "question": "What does this cost?",
+      "answer": "Nothing. The tool is free with no sign-up, and the same is true of every other tool on the site, from a [bass booster](/bass-boost/) to the [slowed and reverb generator](/). Details are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Sped Up Song Maker",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "url": "https://site.example/sped-up/",
-        "description": "Browser-based sped up song maker: speeds a song up around 1.2x with the pitch following, previews the result live, and exports a watermark-free MP3 or WAV. Processing stays on the visitor's device.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Sped Up Songs Maker by Slowed and Reverb",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://slowrv.com/sped-up/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb",
+      "url": "https://slowrv.com/"
+    }
   }
 }
