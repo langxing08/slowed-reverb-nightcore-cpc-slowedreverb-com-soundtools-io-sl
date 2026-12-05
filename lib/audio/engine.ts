@@ -300,59 +300,107 @@ export async function encodeWav(
   return new Blob([arrayBuffer], { type: "audio/wav" });
 }
 
-/** MP3 encoder: LAME 3.100 compiled to WebAssembly (@mediabunny/mp3-encoder —
- *  SIMD, running in its own worker, ~55x realtime). The previous pure-JS
- *  lamejs build encoded in about real time, so a full-length song blew the
- *  bounded wait and the MP3 download never appeared. Samples are fed in
- *  ~1 s chunks so the progress bar paints between them. */
+/** MP3 encoder: LAME 3.100 compiled to WebAssembly (SIMD, ~55x realtime) — the
+ *  same build the @mediabunny/mp3-encoder extension runs inside its worker,
+ *  copied to public/mp3/lame.esm.js at build time by scripts/copy-mp3-lame.mjs
+ *  and imported here from the site's own origin. It runs on the main thread
+ *  with the same slice-and-yield loop as the WAV encoder above. Reason: in
+ *  this environment a Web Worker's WebAssembly compilation never settles (the
+ *  worker never answers its first compile, while the main thread compiles the
+ *  same bytes instantly), which stalled the extension's worker before its
+ *  first response and hung every MP3 export mid-job. */
 export async function encodeMp3(
   buffer: AudioBuffer,
   kbps: number,
   onProgress?: (fraction: number) => void,
 ): Promise<Blob> {
-  const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
-  const { AudioSample, AudioSampleSource, BufferTarget, Mp3OutputFormat, Output } =
-    await import("mediabunny");
-  registerMp3Encoder();
+  // Minimal shape of the LAME Emscripten module this encoder drives.
+  interface LameModule {
+    cwrap(name: string, returnType: string | null, argTypes: string[]): (...args: number[]) => number;
+    _malloc(size: number): number;
+    _free(ptr: number): void;
+    HEAPU8: Uint8Array<ArrayBuffer>;
+  }
+  // A variable, not a literal: the module lives in public/ and is served,
+  // never bundled (the ignore comments keep both bundlers out of it).
+  const lameUrl = "/mp3/lame.esm.js";
+  const factory = (await import(
+    /* webpackIgnore: true */ /* turbopackIgnore: true */ lameUrl
+  )) as { default: () => Promise<LameModule> };
+  const lame = await factory.default();
+  const initLame = lame.cwrap("init_lame", "number", ["number", "number", "number"]);
+  const encodeSamples = lame.cwrap(
+    "encode_samples",
+    "number",
+    ["number", "number", "number", "number", "number", "number"],
+  );
+  const flushLame = lame.cwrap("flush_lame", "number", ["number", "number", "number"]);
+  const closeLame = lame.cwrap("close_lame", null, ["number"]);
 
   const channels = Math.min(2, buffer.numberOfChannels);
   const sampleRate = buffer.sampleRate;
-  const source = new AudioSampleSource({ codec: "mp3", bitrate: kbps * 1000 });
-  const target = new BufferTarget();
-  const output = new Output({ format: new Mp3OutputFormat(), target });
-  output.addAudioTrack(source);
-  await output.start();
+  const lamePtr = initLame(channels, sampleRate, kbps * 1000);
+  if (lamePtr === 0) throw new Error("Failed to initialize the MP3 encoder.");
 
+  // Working buffers inside LAME's heap, grown on demand, freed at the end.
+  let inPtr = 0;
+  let inSize = 0;
+  let outPtr = 0;
+  let outSize = 0;
+  const grown = (ptr: number, size: number, have: number): number => {
+    if (ptr !== 0 && have >= size) return ptr;
+    if (ptr !== 0) lame._free(ptr);
+    const next = lame._malloc(size);
+    if (next === 0) throw new Error(`Failed to allocate ${size} bytes for MP3 encoding.`);
+    return next;
+  };
+
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
   const left = buffer.getChannelData(0);
   const right = channels > 1 ? buffer.getChannelData(1) : null;
   const CHUNK = 1152 * 40; // ~46k frames, about one second of audio per yield
-  let timestampUs = 0;
-  for (let i = 0; i < left.length; i += CHUNK) {
-    const end = Math.min(left.length, i + CHUNK);
-    const frames = end - i;
-    // f32-planar: the channel planes laid end to end.
-    const data = new Float32Array(frames * channels);
-    data.set(left.subarray(i, end), 0);
-    if (right) data.set(right.subarray(i, end), frames);
-    await source.add(
-      new AudioSample({
-        format: "f32-planar",
-        sampleRate,
-        numberOfFrames: frames,
-        numberOfChannels: channels,
-        timestamp: timestampUs,
-        data,
-      }),
-    );
-    timestampUs += Math.round((frames / sampleRate) * 1e6);
-    onProgress?.(Math.min(1, end / left.length));
-    // Encoding runs in the extension's worker; this yield only lets the
-    // progress bar repaint.
-    await new Promise((resolve) => setTimeout(resolve, 0));
+  try {
+    for (let i = 0; i < left.length; i += CHUNK) {
+      const end = Math.min(left.length, i + CHUNK);
+      const frames = end - i;
+      // s16-planar: channel planes laid end to end, clamped like the WAV path.
+      const planeBytes = frames * 2;
+      const s16 = new Int16Array(frames * channels);
+      for (let j = 0; j < frames; j++) {
+        const l = Math.max(-1, Math.min(1, left[i + j]));
+        s16[j] = l < 0 ? l * 0x8000 : l * 0x7fff;
+        if (right) {
+          const r = Math.max(-1, Math.min(1, right[i + j]));
+          s16[frames + j] = r < 0 ? r * 0x8000 : r * 0x7fff;
+        }
+      }
+      inPtr = grown(inPtr, planeBytes * channels, inSize);
+      inSize = planeBytes * channels;
+      lame.HEAPU8.set(new Uint8Array(s16.buffer), inPtr);
+      const requiredOut = Math.ceil(1.25 * frames + 7200);
+      outPtr = grown(outPtr, requiredOut, outSize);
+      outSize = requiredOut;
+      const rightPtr = inPtr + (channels - 1) * planeBytes;
+      const written = encodeSamples(lamePtr, inPtr, rightPtr, frames, outPtr, outSize);
+      if (written < 0) throw new Error(`MP3 encoding failed with LAME error code ${written}.`);
+      if (written > 0) chunks.push(lame.HEAPU8.slice(outPtr, outPtr + written));
+      onProgress?.(Math.min(1, end / left.length));
+      // Yield between slices so React can paint the progress bar and the page
+      // stays alive; at ~55x realtime the yields cost a song only fractions of
+      // a second of extra wall time.
+      if (end < left.length) await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    outPtr = grown(outPtr, 7200, outSize);
+    outSize = 7200;
+    const flushed = flushLame(lamePtr, outPtr, outSize);
+    if (flushed < 0) throw new Error(`MP3 encoder flush failed with LAME error code ${flushed}.`);
+    if (flushed > 0) chunks.push(lame.HEAPU8.slice(outPtr, outPtr + flushed));
+  } finally {
+    closeLame(lamePtr);
+    if (inPtr !== 0) lame._free(inPtr);
+    if (outPtr !== 0) lame._free(outPtr);
   }
-  source.close();
-  await output.finalize();
-  return new Blob([target.buffer as ArrayBuffer], { type: "audio/mpeg" });
+  return new Blob(chunks, { type: "audio/mpeg" });
 }
 
 /** mm:ss (or h:mm:ss past an hour) for readouts. */
