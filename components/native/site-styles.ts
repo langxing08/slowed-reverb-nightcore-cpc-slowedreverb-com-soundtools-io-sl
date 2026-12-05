@@ -211,6 +211,7 @@ main { display: block; padding-bottom: 8px; }
 .page-head { padding-top: 40px; }
 .page-head h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; }
 .page-lede { color: var(--text); font-size: 1.05rem; max-width: 44em; margin: 0; }
+.page-lede a { text-decoration: underline; }
 
 .legal { max-width: 74ch; margin-top: 28px; }
 .legal h2 { font-size: 1.25rem; margin: 30px 0 8px; }
@@ -218,6 +219,7 @@ main { display: block; padding-bottom: 8px; }
 .legal p, .legal li { margin: 0 0 10px; }
 .legal ul, .legal ol { padding-left: 22px; margin: 0 0 12px; }
 .legal a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
+.legal a.btn, .legal a.btn:hover { color: var(--accent-ink, #241703); text-decoration: none; }
 .lede a, .section-body a, .prose a, .prose-side a, .item-card a, .step a, .faq-a a, .help-body a, .contact-help a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
 .legal a:hover { color: var(--accent); }
 

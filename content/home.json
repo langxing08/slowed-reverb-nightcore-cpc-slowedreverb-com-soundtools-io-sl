@@ -1,6 +1,6 @@
 {
-  "title": "Slowed and Reverb Maker — Free, No Upload, Watermark-Free MP3 & WAV",
-  "description": "Make a slowed and reverb version of any song right in your browser. Set the speed, add reverb, preview, and export a clean MP3 or WAV. Free, no upload, no sign-up.",
+  "title": "Slowed and Reverb Generator — Free, No Upload MP3 & WAV",
+  "description": "The free slowed and reverb generator turns any song into its late-night self in your browser: set the speed, add reverb, and export a clean MP3 or WAV.",
   "h1": "Free Slowed and Reverb Maker Online",
   "heroText": "Turn a song into its late-night self: slowed down around 0.8x, washed in reverb, and saved as a clean audio file you can post or edit. That is exactly what [the slowed + reverb maker](/) at the top of this page does, and it does the whole job in your browser. Nothing is uploaded, nothing asks you to sign in, and the export carries no watermark.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three settings stand between your file and a finished slowed and reverb edit. You set the speed, shape the reverb, listen to the result, and take the file. The whole thing happens on this page, nothing is sent anywhere, and most edits take under a minute once you know the speed you like.",
+      "body": "Three settings stand between your file and a finished slowed and reverb edit. The generator sets the speed, shapes the reverb, lets you listen to the result, and hands you the file. The whole thing happens on this page, nothing is sent anywhere, and most edits take under a minute once you know the speed you like.",
       "steps": [
         {
           "title": "Pick your file",
@@ -91,13 +91,35 @@
     {
       "id": "who",
       "title": "Built for late-night editors",
-      "body": "This page is for the person who heard a slowed and reverb edit at 1 a.m., wanted their own version of a song they love, and did not want to learn an audio editor to get it. That covers bedroom producers trying a demo slowed to around 0.8x, fans making a keepsake of a favourite track, and creators cutting a TikTok audio for tomorrow's post. It is not a DJ studio and does not pretend to be one: one job, done quickly, in the browser you already have open.",
+      "body": "This page is for the person who heard a slowed and reverb edit at 1 a.m., wanted their own version of a song they love, and did not want to learn an audio editor to get it. That covers bedroom producers trying a demo slowed to around 0.8x, fans making a keepsake of a favourite track, and creators cutting a TikTok audio for tomorrow's post. It is not a DJ studio and does not pretend to be one: one job, done quickly, in the browser you already have open. Curious about the sound itself? The guide, [What is slowed and reverb](/slowed-and-reverb/), explains where the style came from and why it works.",
       "table": {
-        "columns": ["You are", "What you make here", "What it costs"],
+        "columns": [
+          "You are",
+          "What you make here",
+          "What it costs"
+        ],
         "rows": [
-          { "cells": ["A bedroom producer trying a demo", "The demo slowed to around 0.8x", "Nothing — free, no account"] },
-          { "cells": ["A fan of a favourite track", "A keepsake slowed edit of the song", "Nothing — the work runs in your browser"] },
-          { "cells": ["A creator cutting tomorrow's post", "A TikTok audio, exported clean", "Nothing — MP3 or WAV, no watermark"] }
+          {
+            "cells": [
+              "A bedroom producer trying a demo",
+              "The demo slowed to around 0.8x",
+              "Nothing — free, no account"
+            ]
+          },
+          {
+            "cells": [
+              "A fan of a favourite track",
+              "A keepsake slowed edit of the song",
+              "Nothing — the work runs in your browser"
+            ]
+          },
+          {
+            "cells": [
+              "A creator cutting tomorrow's post",
+              "A TikTok audio, exported clean",
+              "Nothing — MP3 or WAV, no watermark"
+            ]
+          }
         ]
       },
       "items": [
@@ -124,7 +146,7 @@
     },
     {
       "question": "Can I use a music video instead of an audio file?",
-      "answer": "Yes. Give the maker a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
+      "answer": "Yes. Give the generator a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
     },
     {
       "question": "Can I post my slowed edit to TikTok or YouTube?",
@@ -190,7 +212,7 @@
             "name": "Can I use a music video instead of an audio file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Give the maker a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
+              "text": "Yes. Give the generator a video file and it works with the sound inside it, so you get a clean audio export without extracting the track first. The picture is ignored and the export is audio only, as an MP3 or a WAV, whichever fits what you do next with the file."
             }
           },
           {
