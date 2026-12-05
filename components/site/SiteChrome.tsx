@@ -86,12 +86,14 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </nav>
         ))}
       </div>
-      <div className="container footer-smallprint">
+      <div className="container">
+        <div className="footer-smallprint">
         <span>{formatMessage(t.footerSmall, { year: new Date().getFullYear(), name: config.brandName })}</span>
         {config.footerNote ? <span className="footer-note">{config.footerNote}</span> : null}
         <a className="footer-credit" href="https://shipsite.ai" rel="noopener noreferrer">
           {t.shipsiteCredit}
         </a>
+        </div>
       </div>
     </footer>
   );

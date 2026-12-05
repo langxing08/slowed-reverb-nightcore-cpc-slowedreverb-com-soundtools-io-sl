@@ -77,12 +77,14 @@ export default function HomePage({
             their own route (one page, one tool), where their depth belongs —
             this row hands the visitor straight to them. The slowed + reverb
             hero above stays this page's one tool. */}
-        <div className="tool-switcher container">
-          {homeTools.map((tool) => (
-            <a key={tool.id} className="tool-switch-link" href={tool.href}>
-              {tool.label}
-            </a>
-          ))}
+        <div className="container">
+          <div className="tool-switcher">
+            {homeTools.map((tool) => (
+              <a key={tool.id} className="tool-switch-link" href={tool.href}>
+                {tool.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         {content.sections.map((section) => (
@@ -153,6 +155,9 @@ function HomeSection({
             </p>
           ) : null}
           {section.id === "private" ? <ProcessFigure strings={strings} /> : null}
+          {section.id === "how-it-works" ? <SlowedFigure /> : null}
+          {section.id === "get-the-sound" ? <ControlsFigure /> : null}
+          {section.id === "files-and-formats" ? <FormatsFigure /> : null}
           {section.steps?.length ? <Steps steps={section.steps} /> : null}
           {section.items?.length ? <ItemsGrid items={section.items} /> : null}
           {section.table ? <TableBlock table={section.table} strings={strings} /> : null}
@@ -204,6 +209,96 @@ function ProcessFigure({ strings }: { strings: ReturnType<typeof uiStringsFor> }
         <span className="stage-chip done">{strings.stageSave}</span>
       </div>
       <figcaption>{strings.procCaption}</figcaption>
+    </figure>
+  );
+}
+
+// What 0.8× + reverb does to a song's envelope, drawn in code: the same
+// bars, stretched and slowed, with the reverb tail ringing on after the
+// original ends. The caption states exactly what the two rows show.
+function SlowedFigure() {
+  const bars = (seed: number, n: number) =>
+    Array.from({ length: n }, (_, i) => {
+      const v = Math.abs(Math.sin(i * 0.7 + seed) * 0.6 + Math.sin(i * 0.23 + seed * 2) * 0.4);
+      return Math.max(6, Math.round(v * 46));
+    });
+  const row = (heights: number[], cls: string, label: string) => (
+    <div className={`wave-row ${cls}`}>
+      <span className="wave-label">{label}</span>
+      <span className="wave-bars" aria-hidden="true">
+        {heights.map((h, i) => (
+          <i key={i} style={{ height: `${h}px` }} />
+        ))}
+      </span>
+    </div>
+  );
+  const original = bars(3, 44);
+  const slowed = bars(3, 36);
+  const tail = Array.from({ length: 12 }, (_, i) => Math.max(5, Math.round(38 * Math.exp(-i / 4))));
+  return (
+    <figure className="slowed-figure">
+      {row(original, "wave-original", "Original, 1.0×")}
+      {row([...slowed, ...tail], "wave-slowed", "Slowed 0.8× + reverb")}
+      <figcaption>
+        The same passage drawn as level bars: at 0.8× it stretches longer, and the
+        reverb tail rings on after the original would have ended.
+      </figcaption>
+    </figure>
+  );
+}
+
+// How big the two exports are, drawn from real relative sizes for the same
+// three-minute song: the MP3 a short post-ready file, the WAV uncompressed.
+function FormatsFigure() {
+  return (
+    <figure className="figure formats-figure">
+      <div className="format-row">
+        <span>MP3 · 192 kbps</span>
+        <span className="format-bar" style={{ width: "22%" }} aria-hidden="true" />
+        <span className="format-size">≈ 5 MB</span>
+      </div>
+      <div className="format-row">
+        <span>WAV · uncompressed</span>
+        <span className="format-bar wav" style={{ width: "100%" }} aria-hidden="true" />
+        <span className="format-size">≈ 38 MB</span>
+      </div>
+      <figcaption>
+        Same three-minute song, both exports: the MP3 is small enough to post,
+        the WAV keeps every sample for further editing.
+      </figcaption>
+    </figure>
+  );
+}
+
+function ControlsFigure() {
+  const bars = (seed: number, n: number) =>
+    Array.from({ length: n }, (_, i) => {
+      const v = Math.abs(Math.sin(i * 0.7 + seed) * 0.6 + Math.sin(i * 0.23 + seed * 2) * 0.4);
+      return Math.max(6, Math.round(v * 46));
+    });
+  const row = (heights: number[], cls: string, label: string) => (
+    <div className={`wave-row ${cls}`}>
+      <span className="wave-label">{label}</span>
+      <span className="wave-bars" aria-hidden="true">
+        {heights.map((h, i) => (
+          <i key={i} style={{ height: `${h}px` }} />
+        ))}
+      </span>
+    </div>
+  );
+  const base = bars(5, 40);
+  const bass = base.map((h, i) => Math.min(52, Math.round(h * 1.45)));
+  const verb = [...base.slice(0, 34), ...Array.from({ length: 12 }, (_, i) => Math.max(5, Math.round(30 * Math.exp(-i / 4))))];
+  return (
+    <figure className="slowed-figure controls-figure">
+      {row(bars(7, 36), "wave-dry", "Speed 0.8× alone")}
+      {row(verb, "wave-verb", "+ Reverb 40%")}
+      {row(bass, "wave-bass", "+ Bass boost")}
+      <figcaption>
+        What each control does to the same passage: the speed dial stretches it,
+        the reverb dial rings a tail on after each hit, and the bass dial lifts
+        the low bars without touching the rest.
+      </figcaption>
     </figure>
   );
 }
@@ -285,7 +380,7 @@ function Figure({ image }: { image?: PageImage }) {
   return (
     <figure className="figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt} loading="lazy" />
+      <figure className="figure"><img src={image.src} alt={image.alt} loading="lazy" /></figure>
       <figcaption>
         {image.caption ? `${image.caption} ` : ""}
         {image.credit && image.sourceUrl ? (

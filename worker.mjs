@@ -114,7 +114,6 @@ export function cacheControlFor(pathname, status) {
 // contact form and the platform's event sink — handled before the asset
 // layer, which serves no routes of its own.
 import { handleSiteApi } from "./backend/site.mjs";
-import { handlePayApi } from "./backend/pay.mjs";
 import { json } from "./backend/util.mjs";
 
 export default {
