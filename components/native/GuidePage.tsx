@@ -43,6 +43,18 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 <section key={s.id} id={s.id}>
                   <h2>{s.title}</h2>
                   <Rich text={s.body} />
+                  {s.steps?.length ? (
+                    <ol className="steps">
+                      {s.steps.map((step) => (
+                        <li key={step.title}>
+                          <strong>{step.title}</strong>
+                          <p>
+                            <Rich text={step.body} />
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
                   {s.items?.length ? (
                     <ul className="items-grid">
                       {s.items.map((item) => (
@@ -69,6 +81,21 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                     </a>
                   ))}
                 </div>
+              ) : null}
+              {content.faq?.length ? (
+                <section id="faq">
+                  <h2>{t.faqHeading}</h2>
+                  <div className="faq-list">
+                    {content.faq.map((item) => (
+                      <details key={item.question} className="faq">
+                        <summary>{item.question}</summary>
+                        <div className="faq-a">
+                          <Rich text={item.answer} />
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </section>
               ) : null}
             </div>
             <p className="legal-return">

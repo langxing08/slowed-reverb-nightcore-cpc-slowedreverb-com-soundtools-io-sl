@@ -134,10 +134,10 @@ function HomeSection({
       {split ? (
         <>
           <div className="split">
-            <div className="prose-side">
+            <div>
               <h2>{section.title}</h2>
               {section.body ? (
-                <p className="section-body">
+                <p className="section-body prose-side">
                   <Rich text={section.body} />
                 </p>
               ) : null}

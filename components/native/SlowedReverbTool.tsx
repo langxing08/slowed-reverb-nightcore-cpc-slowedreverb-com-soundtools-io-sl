@@ -1006,14 +1006,17 @@ export default function SlowedReverbTool({
       >
         <button
           type="button"
-          className="btn btn-secondary"
+          className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
+          data-tool-primary={hasFile ? undefined : ""}
+          data-jtbd-action={hasFile ? undefined : ""}
+          data-idle={hasFile ? undefined : "true"}
           onClick={(e) => {
             e.stopPropagation();
             if (fileInputRef.current) fileInputRef.current.value = "";
             fileInputRef.current?.click();
           }}
         >
-          {t.chooseFile}
+          {hasFile ? t.chooseFile : t.primaryNotReady}
         </button>
         <p className="dz-note">{t.dropzoneText}</p>
       </div>
@@ -1441,18 +1444,17 @@ export default function SlowedReverbTool({
                 ? download.label
                 : ""}
           </a>
-        ) : (
+        ) : decodedRef.current ? (
           <button
             type="button"
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
-            data-idle={!decodedRef.current ? "true" : undefined}
             onClick={onPrimary}
           >
             {primaryLabel}
           </button>
-        )}
+        ) : null}
       </div>
 
       {/* The marked example control renders INSIDE the tool section — its

@@ -67,6 +67,7 @@ input[type=range].slider::-webkit-slider-thumb{appearance:none;width:22px;height
 .sample-lead{color:var(--quiet);font-size:14px}
 .tool-privacy{color:var(--quiet);font-size:13px;margin-top:12px}
 .tool-switcher{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;padding:0;list-style:none}
+.ctas{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:0}
 .tool-switcher a{display:inline-flex;align-items:center;min-height:40px;color:var(--quiet);font-size:15px}
 .tool-switcher a:hover{color:var(--accent)}
 .switch-note{color:var(--quiet);font-size:14px}
