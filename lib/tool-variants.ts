@@ -29,7 +29,7 @@ export type ToolVariant = {
 };
 
 export const SLOWED_VARIANT: ToolVariant = {
-  id: "sr-slowed-reverb",
+  id: "slowed-reverb-maker",
   fileInputId: "srfile",
   controlPrefix: "sr",
   suffix: "-slowed-reverb",
@@ -42,7 +42,7 @@ export const SLOWED_VARIANT: ToolVariant = {
 };
 
 export const NIGHTCORE_VARIANT: ToolVariant = {
-  id: "sr-nightcore",
+  id: "nightcore-maker",
   fileInputId: "ncfile",
   controlPrefix: "nc",
   suffix: "-nightcore",
@@ -64,7 +64,7 @@ export const NIGHTCORE_VARIANT: ToolVariant = {
 };
 
 export const SPED_UP_VARIANT: ToolVariant = {
-  id: "sr-sped-up",
+  id: "sped-up-maker",
   fileInputId: "sufile",
   controlPrefix: "su",
   suffix: "-sped-up",
@@ -85,7 +85,7 @@ export const SPED_UP_VARIANT: ToolVariant = {
 };
 
 export const DAYCORE_VARIANT: ToolVariant = {
-  id: "sr-daycore",
+  id: "daycore-maker",
   fileInputId: "dcfile",
   controlPrefix: "dc",
   suffix: "-daycore",
@@ -106,7 +106,7 @@ export const DAYCORE_VARIANT: ToolVariant = {
 };
 
 export const BASS_BOOST_VARIANT: ToolVariant = {
-  id: "sr-bass-boost",
+  id: "bass-boost-maker",
   fileInputId: "bbfile",
   controlPrefix: "bb",
   suffix: "-bass-boost",
