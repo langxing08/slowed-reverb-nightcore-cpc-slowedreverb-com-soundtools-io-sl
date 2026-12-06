@@ -6,6 +6,7 @@
 
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -22,6 +23,27 @@ function normalizePath(p: string): string {
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
   const pathname = usePathname();
+  // Phones open the menu through a native <details>. This closes it again
+  // when the visitor taps elsewhere or presses Escape, the way an app menu
+  // behaves; at desktop widths the toggle never renders, so this only ever
+  // fires on the phone header.
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const details = menuRef.current;
+    if (!details) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (details.open && !details.contains(event.target as Node)) details.open = false;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && details.open) details.open = false;
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
   const current = normalizePath(pathname ?? currentPath ?? "");
   return (
     <header className="site-header">
@@ -47,7 +69,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         {/* Phones carry the same links behind one Menu toggle: a native
             <details>, so it opens and closes with no script. Desktop hides the
             toggle and shows the inline row above. */}
-        <details className="mobile-nav">
+        <details className="mobile-nav" ref={menuRef}>
           <summary>{t.mobileMenuLabel}</summary>
           <nav className="mobile-nav-panel" aria-label={t.navAria}>
             {config.nav.map((link) => (

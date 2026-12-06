@@ -19,6 +19,7 @@ export type UiStrings = {
   dropzoneText: string;
   dropzonePrivacy: string;
   pickerAskedLine: string;
+  wechatNote: string;
   trySampleLead: string;
   trySampleLink: string;
   sampleCredit: string;
@@ -116,6 +117,8 @@ const en: UiStrings = {
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzonePrivacy: "Your audio never leaves your device.",
   pickerAskedLine: "Pick an audio or video file to start.",
+  wechatNote:
+    "WeChat's browser can't save files directly — tap the menu at the top right, choose Open in browser, then tap the download button.",
   trySampleLead: "Hear it first?",
   trySampleLink: "Load the sample song",
   sampleCredit:

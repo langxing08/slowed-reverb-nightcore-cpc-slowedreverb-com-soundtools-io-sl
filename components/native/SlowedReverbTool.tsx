@@ -109,6 +109,15 @@ export default function SlowedReverbTool({
   const [resultLine, setResultLine] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [pickerAsked, setPickerAsked] = useState(false);
+  // WeChat's in-app browsers (WKWebView on iOS, X5/XWeb on Android) ignore
+  // the download attribute and block blob navigation, so the finished file
+  // cannot be saved in place there. The result card shows those visitors
+  // the save-via-browser line instead. Detected after mount so SSR and the
+  // hydrated tree agree.
+  const [isWeChat, setIsWeChat] = useState(false);
+  useEffect(() => {
+    setIsWeChat(/MicroMessenger/i.test(navigator.userAgent));
+  }, []);
   // The finished file is always offered as a real link in the success state:
   // a programmatic click fired after the async render carries dead user
   // activation in WebKit, so the code-fired download cannot be the only path.
@@ -1420,6 +1429,7 @@ export default function SlowedReverbTool({
             </span>
           </div>
           <p className="result-sub">{t.resultHint}</p>
+          {isWeChat ? <p className="wechat-note">{t.wechatNote}</p> : null}
         </div>
       ) : null}
 

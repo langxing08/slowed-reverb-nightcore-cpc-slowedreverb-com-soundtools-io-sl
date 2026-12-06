@@ -254,6 +254,11 @@ main { display: block; padding-bottom: 8px; }
 .status-line.is-success { color: var(--secondary); }
 .status-line.is-error { color: var(--danger); }
 .form-note { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+/* WeChat's in-app browsers (WKWebView on iOS, X5/XWeb on Android) ignore the
+   download attribute and block blob navigation, so a finished file cannot be
+   saved in place there. The result card shows those visitors one honest line
+   (UA-gated in the tool); every other browser never renders it. */
+.wechat-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
@@ -281,6 +286,14 @@ main { display: block; padding-bottom: 8px; }
   .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--text-quiet); text-decoration: none; font-size: 0.95rem; }
   .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
   .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  /* Touch targets on phones (mobile-compatibility round): the A/B switch
+     buttons, the legal TOC and the footer credit reach the 44px thumb
+     minimum (the footer nav links already do at every width). Everything
+     here sits inside this phone-only query, so the sizes at >=561px — and
+     the desktop tool loop at >=980px — stay exactly as they were. */
+  .abswitch button { min-height: 44px; }
+  .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal-toc a { min-height: 44px; padding: 10px 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

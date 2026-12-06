@@ -8,8 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-- 2026-12-06 · 每次改动单独成版，每版设停预览（holdGoLive），质检通过后停在预览等站主明确点头才上线；绝不把多项改动捆进一版，绝不自动上线。 — owner's words: "每项单独成版，做完先停在预览给站长确认，站长点头才上线，绝不捆绑、绝不自动上线。" — examples, not rules: 第1项单按钮、第2项手机兼容、第3项统计补丁、第4项 Daycore/Bass Boost 各自成版，按此顺序逐个来 — why: 2026-12-05 捆绑版（按钮合并+漏斗事件+手机适配）出问题被站主回滚，站主重新逐项批准并定下这条发布规则。 (from dijiang:turn_bc6d0ef827ea4b7d926b)
-- 2026-12-06 · 2026-12-06 起，本站冻结自动上线：任何版本（含库里未发布的旧版）未经站长明确批准不得上线；重做工作先出方案、站长逐项批准后再改代码，且每版先停预览（holdGoLive）由站长确认。 — owner's words: "”立即暂停一切自动上线……在站长批准前不要让它们或任何新版本上线””现在重新优化的流程是：先给方案、站长同意后再改代码。””在站长明确同意之前，不要改任何代码、不要启动构建。”" — why: 2026-12-05 晚的版本把全站重生成捆着两项小修一起上线，站长认为问题很大并手动回滚；站长原话要求先方案后代码。 (from dijiang:turn_57b59a27a54842e683f8)
+- 2026-12-06 · 2026-12-06 站长恢复自动上线：站点活跃、自动上线已恢复；各项改动仍单独成版，但质检通过即自动上线并通知站长，不再停预览等确认；之前的冻结只曾针对版本上线，外链跟踪、增长、统计从来不受影响也不要停。 — owner's words: "”恢复自动上线功能,每次手动确认效率太低。””后续批准过的各项(手机兼容、统计补丁、Daycore/Bass Boost 遗留)继续单独成版,但改回自动上线——质检通过即上线并通知站长,不再停在预览”" — examples, not rules: 外链跟踪、增长、统计等工作从来不受影响也不要停; 手机兼容、统计补丁、Daycore/Bass Boost 各自单独成版，顺序 1→2→3→4 — why: 2026-12-05 捆绑版被站长回滚后一度全站冻结；站长 2026-12-06 认为逐版手动确认效率太低，明确解除冻结并恢复自动上线。 (from dijiang:turn_8f2c5395df6948c3a1d0)
 
 ## Never do
 _(none yet)_
