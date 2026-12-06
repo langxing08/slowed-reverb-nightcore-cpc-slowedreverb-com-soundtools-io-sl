@@ -1059,6 +1059,7 @@ export default function SlowedReverbTool({
         }}
       >
         <span className="dz-note">{t.dropzoneText}</span>
+        <span className="dz-choose" aria-hidden="true">{t.dropzoneChoose}</span>
         <input
           ref={fileInputRef}
           type="file"

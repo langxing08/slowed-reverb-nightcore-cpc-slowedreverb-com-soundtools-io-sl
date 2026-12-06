@@ -84,6 +84,9 @@ main { display: block; padding-bottom: 8px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
 .tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
 .dz-note { margin: 0; color: var(--text-quiet); font-size: 0.92rem; max-width: 30em; }
+  /* The picker's visible press-target (QA control-affordance, both widths):
+     the label is the real control; this is its button-look affordance. */
+  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--radius-control); background: rgba(242, 181, 68, 0.08); color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; }
 .tool-card .dropzone .btn-secondary { min-width: 200px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .picker-status { margin: 10px 0 0; font-size: 0.92rem; color: var(--text); }

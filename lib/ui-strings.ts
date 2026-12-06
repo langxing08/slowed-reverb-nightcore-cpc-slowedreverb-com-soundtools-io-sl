@@ -17,6 +17,7 @@ export type UiStrings = {
   toolCardAria: string;
   dropzoneAria: string;
   dropzoneText: string;
+  dropzoneChoose: string;
   dropzonePrivacy: string;
   pickerAskedLine: string;
   wechatNote: string;
@@ -115,6 +116,7 @@ const en: UiStrings = {
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
+  dropzoneChoose: "Choose file",
   dropzonePrivacy: "Your audio never leaves your device.",
   pickerAskedLine: "Pick an audio or video file to start.",
   wechatNote:
