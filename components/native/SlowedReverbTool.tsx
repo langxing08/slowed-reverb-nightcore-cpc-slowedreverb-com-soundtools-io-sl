@@ -182,6 +182,13 @@ export default function SlowedReverbTool({
   // first start already happened, which decides task_start's retry flag.
   const attemptIdRef = useRef(`sr-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`);
   const startedOnceRef = useRef(false);
+  // Whether this attempt's first export run has happened: the load's
+  // task_start covers it, and every later run of the same attempt opens
+  // a fresh task_start of its own the moment its render begins.
+  const exportedSinceLoadRef = useRef(false);
+  // Where the loaded audio came from, so a repeated export's task_start
+  // names the same source the load named.
+  const lastSourceRef = useRef<"own_file" | "sample">("own_file");
   // The plan names the tool prop without the surface prefix: slowed-reverb,
   // nightcore, sped-up, daycore, bass-boost (prd.md §5).
   const planTool = variant.id.replace(/^sr-/, "");
@@ -491,6 +498,9 @@ export default function SlowedReverbTool({
         tool: planTool,
       });
       startedOnceRef.current = true;
+      // The attempt's first export run is the one the start above covers.
+      exportedSinceLoadRef.current = false;
+      lastSourceRef.current = source;
       setPhase("decoding");
       setStage("decode");
       setPct(null);
@@ -715,6 +725,21 @@ export default function SlowedReverbTool({
       const prev = jobRef.current;
       flushJob(prev.outcome === "error" || (prev.speed === speed && prev.reverb === reverb && prev.bass === bass) ? "retry" : "adjust");
     }
+    // A repeated export is a job in its own right: the load's task_start
+    // covered this attempt's first run, so any later run (a setting was
+    // adjusted, or a failed job retried) opens a fresh task_start the
+    // moment its render begins. The later start carries retry, per
+    // owner-accounts.md "Events"; task_complete and result below still
+    // fire exactly once per finished job, and only on success.
+    if (exportedSinceLoadRef.current) {
+      trackEvent("task_start", {
+        attempt_id: attemptIdRef.current,
+        retry: true,
+        source: lastSourceRef.current,
+        tool: planTool,
+      });
+    }
+    exportedSinceLoadRef.current = true;
     const jobDur = buffer.duration;
     const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
