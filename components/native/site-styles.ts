@@ -46,6 +46,16 @@ main { display: block; padding-bottom: 8px; }
 .intro { grid-column: 1; grid-row: 1; }
 .card-col { grid-column: 1; grid-row: 2; min-width: 0; }
 .follow { grid-column: 1; grid-row: 3; max-width: 62ch; }
+/* Desktop hero (owner request): intro copy left (~40%), the tool panel
+   right, so headline, selling points and the tool share the first screen;
+   the moved full hero paragraph + calls to action stay under the panel.
+   Below the 980px desktop breakpoint the section keeps the stacked order
+   (text, panel, facts+ctas) — phones and tablets are unchanged. */
+@media (min-width: 981px) {
+  .home-first.hero-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px var(--space-group); }
+  .home-first.hero-split .card-col { grid-column: 2; grid-row: 1; }
+  .home-first.hero-split .follow { grid-column: 1 / -1; grid-row: 2; }
+}
 .tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(107, 139, 176, 0.25); }
 .tool-card { scroll-margin-top: 16px; }
 
@@ -85,8 +95,17 @@ main { display: block; padding-bottom: 8px; }
 .tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
 .dz-note { margin: 0; color: var(--text-quiet); font-size: 0.92rem; max-width: 30em; }
   /* The picker's visible press-target (QA control-affordance, both widths):
-     the label is the real control; this is its button-look affordance. */
-  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--radius-control); background: rgba(242, 181, 68, 0.08); color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; }
+     the label is the real control; this is its button-look affordance.
+     While no file is decoded it IS the panel's primary action — the solid
+     accent look of .btn-primary, because the big duplicate picker button
+     under the export row is gone (owner request: the dropzone is the only
+     file entry). Once a file is decoded it steps back to the quiet bordered
+     look, so the Download control stays the one solid accent button. */
+  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; }
+  .dz-choose:hover { background: #f6c266; }
+  .dz-choose:active { background: #e2a434; }
+  .dropzone.has-file .dz-choose { border-color: var(--accent); background: rgba(242, 181, 68, 0.08); color: var(--accent); font-size: 0.92rem; }
+  .dropzone.has-file .dz-choose:hover { background: rgba(242, 181, 68, 0.16); border-color: var(--accent-bright); color: var(--accent-bright); }
 .tool-card .dropzone .btn-secondary { min-width: 200px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
 .picker-status { margin: 10px 0 0; font-size: 0.92rem; color: var(--text); }
@@ -279,6 +298,7 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .dropzone { padding: 16px 14px; }
   .slider-row { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 58px; gap: 8px; }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
+  .tool-card .dropzone .dz-choose { width: 100%; }
   .display { font-size: 2.05rem; }
   .site-nav { display: none; }
   .mobile-nav { display: block; margin-left: auto; position: relative; }

@@ -986,18 +986,18 @@ export default function SlowedReverbTool({
     fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
   const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
-  // The single entry control's label by state: no decoded file yet → the
-  // file picker; decoding or rendering → the work in progress; a decoded
-  // file → the download in the format selected below.
+  // The foot control's label by state — it only mounts once a file is
+  // decoded (in the empty state the primary is the dropzone's own button,
+  // so the dropzone stays the one file entry): decoding or rendering → the
+  // work in progress; a decoded file → the download in the format selected
+  // below.
   const processing = phase === "working" || phase === "decoding";
   const choosing = !decodedRef.current && !processing;
   const primaryLabel = processing
     ? t.primaryWorking
-    : choosing
-      ? t.primaryNotReady
-      : format === "wav"
-        ? t.primaryWav
-        : t.primaryMp3;
+    : format === "wav"
+      ? t.primaryWav
+      : t.primaryMp3;
 
   // The download control's state, derived once: which format a job in
   // flight will deliver, whether the control must be the inert pending
@@ -1084,7 +1084,19 @@ export default function SlowedReverbTool({
         }}
       >
         <span className="dz-note">{t.dropzoneText}</span>
-        <span className="dz-choose" aria-hidden="true">{t.dropzoneChoose}</span>
+        {/* The dropzone's own button is the panel's primary action while no
+            file is decoded (owner request: the dropzone is the only file
+            entry). The data-tool-primary marker lives here in that state
+            only, so exactly one primary exists at all times: the export
+            control carries it once a file is decoded. */}
+        <span
+          className="dz-choose"
+          aria-hidden="true"
+          data-tool-primary={choosing || undefined}
+          data-jtbd-action={choosing ? "" : undefined}
+        >
+          {t.dropzoneChoose}
+        </span>
         <input
           ref={fileInputRef}
           type="file"
@@ -1459,6 +1471,12 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
+      {/* The foot control covers the export/download states only. In the
+          choosing (no file decoded) state it stays out of the DOM — the
+          dropzone's own primary button above is the one file entry, so no
+          second "choose a file" button sits under the export row (owner
+          request). */}
+      {showPending || showLink || !choosing ? (
       <div className="foot">
         {showPending || showLink ? (
           // One control, three honest states. While a render or re-encode is
@@ -1517,13 +1535,13 @@ export default function SlowedReverbTool({
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
-            data-idle={choosing ? "true" : undefined}
             onClick={onPrimary}
           >
             {primaryLabel}
           </button>
         )}
       </div>
+      ) : null}
 
       {/* The entry's asked-for-a-file state (every state after an action
           shows): one guidance line, shown the moment the entry asked for a

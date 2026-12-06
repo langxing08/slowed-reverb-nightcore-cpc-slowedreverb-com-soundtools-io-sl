@@ -71,6 +71,7 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  heroLede?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -177,6 +178,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    heroLede: page.heroLede ? sanitizeProse(page.heroLede) : undefined,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",

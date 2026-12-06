@@ -116,7 +116,7 @@ const en: UiStrings = {
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
-  dropzoneChoose: "Choose file",
+  dropzoneChoose: "Choose an audio or video file",
   dropzonePrivacy: "Your audio never leaves your device.",
   pickerAskedLine: "Pick an audio or video file to start.",
   wechatNote:

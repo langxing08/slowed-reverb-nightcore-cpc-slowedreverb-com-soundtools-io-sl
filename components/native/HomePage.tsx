@@ -45,22 +45,30 @@ export default function HomePage({
     <>
       <SiteHeader config={config} currentPath={path} />
       <main id="main">
-        <section className="home-first container">
+        {/* Desktop hero (owner request): two columns — intro copy on the
+            left (about 40%: title, one-line lede, the selling-point facts),
+            the tool panel on the right, so headline, selling points and the
+            tool share the first screen at desktop widths. The full hero
+            paragraph moves below the panel. Below the 980px desktop
+            breakpoint the section falls back to the stacked order (text,
+            panel, paragraph+ctas) — phones are unchanged. */}
+        <section className="home-first container hero-split">
           <div className="intro">
             <h1 className="display">{content.h1}</h1>
-            <p className="lede">
-              <Rich text={content.heroText} />
-            </p>
-          </div>
-          <div className="card-col">
-            <SlowedReverbTool strings={t} />
-          </div>
-          <div className="follow">
+            {content.heroLede ? <p className="lede">{content.heroLede}</p> : null}
             <ul className="facts">
               <li>{t.factFormats}</li>
               <li>{t.factWatermark}</li>
               <li>{t.factFree}</li>
             </ul>
+          </div>
+          <div className="card-col">
+            <SlowedReverbTool strings={t} />
+          </div>
+          <div className="follow">
+            <p className="lede">
+              <Rich text={content.heroText} />
+            </p>
             {content.ctas && content.ctas.length > 0 ? (
               <div className="ctas">
                 {content.ctas.map((cta) => (
