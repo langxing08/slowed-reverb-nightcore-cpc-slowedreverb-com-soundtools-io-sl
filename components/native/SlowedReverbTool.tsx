@@ -1086,17 +1086,22 @@ export default function SlowedReverbTool({
         <span className="dz-note">{t.dropzoneText}</span>
         {/* The dropzone's own button is the panel's primary action while no
             file is decoded (owner request: the dropzone is the only file
-            entry). The data-tool-primary marker lives here in that state
-            only, so exactly one primary exists at all times: the export
-            control carries it once a file is decoded. */}
-        <span
+            entry). It is a real <button> — not a styled span — so the
+            control-affordance scan and assistive tech both see one visible,
+            solid-accent control carrying the picker's label; pressing it
+            opens the same picker through the shared input. The
+            data-tool-primary marker lives here in that state only, so
+            exactly one primary exists at all times: the export control
+            carries it once a file is decoded. */}
+        <button
+          type="button"
           className="dz-choose"
-          aria-hidden="true"
           data-tool-primary={choosing || undefined}
           data-jtbd-action={choosing ? "" : undefined}
+          onClick={() => fileInputRef.current?.click()}
         >
           {t.dropzoneChoose}
-        </span>
+        </button>
         <input
           ref={fileInputRef}
           type="file"
@@ -1104,7 +1109,7 @@ export default function SlowedReverbTool({
           data-tool-input={variant.fileInputId}
           accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
           className="sr-file-input"
-          aria-label={t.dropzoneAria}
+          aria-label={t.fileInputAria}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) void loadFile(file);

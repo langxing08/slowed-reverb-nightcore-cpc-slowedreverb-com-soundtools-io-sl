@@ -101,7 +101,8 @@ main { display: block; padding-bottom: 8px; }
      under the export row is gone (owner request: the dropzone is the only
      file entry). Once a file is decoded it steps back to the quiet bordered
      look, so the Download control stays the one solid accent button. */
-  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; }
+  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .dz-choose:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
   .dz-choose:hover { background: #f6c266; }
   .dz-choose:active { background: #e2a434; }
   .dropzone.has-file .dz-choose { border-color: var(--accent); background: rgba(242, 181, 68, 0.08); color: var(--accent); font-size: 0.92rem; }

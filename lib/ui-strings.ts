@@ -16,6 +16,7 @@ export type UiStrings = {
   toolTitle: string;
   toolCardAria: string;
   dropzoneAria: string;
+  fileInputAria: string;
   dropzoneText: string;
   dropzoneChoose: string;
   dropzonePrivacy: string;
@@ -115,6 +116,7 @@ const en: UiStrings = {
   toolTitle: "Slowed + reverb maker",
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
+  fileInputAria: "Audio or video file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzoneChoose: "Choose an audio or video file",
   dropzonePrivacy: "Your audio never leaves your device.",
