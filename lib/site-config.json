@@ -1283,7 +1283,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio or video file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1401,7 +1401,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio or video file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1513,7 +1513,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio or video file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1625,7 +1625,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio or video file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1743,7 +1743,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio or video file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [

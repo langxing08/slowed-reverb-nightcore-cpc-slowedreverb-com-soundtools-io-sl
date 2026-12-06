@@ -108,6 +108,7 @@ export default function SlowedReverbTool({
   const [errorLine, setErrorLine] = useState("");
   const [resultLine, setResultLine] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  const [pickerAsked, setPickerAsked] = useState(false);
   // The finished file is always offered as a real link in the success state:
   // a programmatic click fired after the async render carries dead user
   // activation in WebKit, so the code-fired download cannot be the only path.
@@ -867,6 +868,32 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // The entry's asked-for-a-file state. Clicking the entry (button or
+  // dropzone) shows one guidance line and it stays until a file actually
+  // arrives — picked through the dialog, dropped on the zone, or loaded
+  // from the sample — so the state stays readable however long the dialog
+  // takes (headless browsers dismiss it at once). The click listener also
+  // resets the input's value first, so re-choosing the same file still
+  // fires change — without touching files set programmatically (an upload
+  // that never went through a click).
+  useEffect(() => {
+    const input = fileInputRef.current;
+    if (!input) return;
+    const onInputClick = () => {
+      input.value = ""; // reset so the same file can be re-chosen
+      setPickerAsked(true);
+    };
+    const onNativeChange = () => {
+      if (input.files && input.files.length > 0) setPickerAsked(false);
+    };
+    input.addEventListener("click", onInputClick);
+    input.addEventListener("change", onNativeChange);
+    return () => {
+      input.removeEventListener("click", onInputClick);
+      input.removeEventListener("change", onNativeChange);
+    };
+  }, []);
+
   // The one entry control. With no decoded file it opens the file picker
   // directly (the dropzone's click and drag-and-drop stay as they were);
   // it never lands in an error state for the absence of a file. With a
@@ -1017,6 +1044,7 @@ export default function SlowedReverbTool({
         onDrop={(e) => {
           e.preventDefault();
           setDragOver(false);
+          setPickerAsked(false);
           const file = e.dataTransfer.files?.[0];
           if (file) void loadFile(file);
         }}
@@ -1033,7 +1061,6 @@ export default function SlowedReverbTool({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) void loadFile(file);
-            e.target.value = ""; // reset so the same file can be re-chosen
           }}
         />
       </label>
@@ -1462,6 +1489,15 @@ export default function SlowedReverbTool({
         )}
       </div>
 
+      {/* The entry's asked-for-a-file state (every state after an action
+          shows): one guidance line, shown the moment the entry asked for a
+          file and kept until a file actually arrives. */}
+      {pickerAsked ? (
+        <p className="picker-status" role="status">
+          {t.pickerAskedLine}
+        </p>
+      ) : null}
+
       {/* The marked example control renders INSIDE the tool section — its
           last block before the closing tag — so a probe scoped to the surface
           (section[data-capability][data-operation] [data-shipsite-example])
@@ -1473,7 +1509,7 @@ export default function SlowedReverbTool({
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className="btn-sample" data-shipsite-example="" onClick={() => { setPickerAsked(false); void loadSample(); }}>
             {t.trySampleLink}
           </button>
         </div>

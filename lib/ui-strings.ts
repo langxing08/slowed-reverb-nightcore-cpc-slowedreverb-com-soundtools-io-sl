@@ -18,6 +18,7 @@ export type UiStrings = {
   dropzoneAria: string;
   dropzoneText: string;
   dropzonePrivacy: string;
+  pickerAskedLine: string;
   trySampleLead: string;
   trySampleLink: string;
   sampleCredit: string;
@@ -114,6 +115,7 @@ const en: UiStrings = {
   dropzoneAria: "Choose an audio or video file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzonePrivacy: "Your audio never leaves your device.",
+  pickerAskedLine: "Pick an audio or video file to start.",
   trySampleLead: "Hear it first?",
   trySampleLink: "Load the sample song",
   sampleCredit:
