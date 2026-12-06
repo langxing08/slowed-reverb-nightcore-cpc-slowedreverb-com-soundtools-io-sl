@@ -1283,7 +1283,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Choose an audio or video file"
             }
           ],
           "actions": [
@@ -1294,8 +1294,7 @@
           ],
           "files": {
             "srfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
@@ -1402,7 +1401,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Choose an audio or video file"
             }
           ],
           "actions": [
@@ -1413,8 +1412,7 @@
           ],
           "files": {
             "ncfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
@@ -1515,7 +1513,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Choose an audio or video file"
             }
           ],
           "actions": [
@@ -1526,8 +1524,7 @@
           ],
           "files": {
             "sufile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
@@ -1628,7 +1625,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Choose an audio or video file"
             }
           ],
           "actions": [
@@ -1639,8 +1636,7 @@
           ],
           "files": {
             "dcfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
@@ -1747,7 +1743,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Choose an audio or video file"
             }
           ],
           "actions": [
@@ -1758,8 +1754,7 @@
           ],
           "files": {
             "bbfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",

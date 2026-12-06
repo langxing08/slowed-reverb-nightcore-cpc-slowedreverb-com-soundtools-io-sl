@@ -867,15 +867,19 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // The one entry control. With no decoded file it opens the file picker
+  // directly (the dropzone's click and drag-and-drop stay as they were);
+  // it never lands in an error state for the absence of a file. With a
+  // decoded file it runs the export.
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
     if (!decodedRef.current) {
-      setPhase("error");
-      setErrorLine(t.errorNoFile);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      fileInputRef.current?.click();
       return;
     }
     void runExport();
-  }, [phase, runExport, t]);
+  }, [phase, runExport]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -921,14 +925,18 @@ export default function SlowedReverbTool({
     fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
   const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
-  const primaryLabel =
-    phase === "empty" || (!decodedRef.current && phase !== "working")
+  // The single entry control's label by state: no decoded file yet → the
+  // file picker; decoding or rendering → the work in progress; a decoded
+  // file → the download in the format selected below.
+  const processing = phase === "working" || phase === "decoding";
+  const choosing = !decodedRef.current && !processing;
+  const primaryLabel = processing
+    ? t.primaryWorking
+    : choosing
       ? t.primaryNotReady
-      : phase === "working" || phase === "decoding"
-        ? t.primaryWorking
-        : format === "wav"
-          ? t.primaryWav
-          : t.primaryMp3;
+      : format === "wav"
+        ? t.primaryWav
+        : t.primaryMp3;
 
   // The download control's state, derived once: which format a job in
   // flight will deliver, whether the control must be the inert pending
@@ -995,12 +1003,12 @@ export default function SlowedReverbTool({
         ) : null}
       </ul>
 
-      <div
+      {/* The dropzone is the file input's real label: clicking it opens the
+          picker through the native label→input activation (no JS click, so
+          it can never open twice or error), and drag-and-drop is unchanged. */}
+      <label
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
-        onClick={() => {
-          if (fileInputRef.current) fileInputRef.current.value = "";
-          fileInputRef.current?.click();
-        }}
+        htmlFor={variant.fileInputId}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -1013,32 +1021,22 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       >
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (fileInputRef.current) fileInputRef.current.value = "";
-            fileInputRef.current?.click();
+        <span className="dz-note">{t.dropzoneText}</span>
+        <input
+          ref={fileInputRef}
+          type="file"
+          id={variant.fileInputId}
+          data-tool-input={variant.fileInputId}
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
+          className="sr-file-input"
+          aria-label={t.dropzoneAria}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void loadFile(file);
+            e.target.value = ""; // reset so the same file can be re-chosen
           }}
-        >
-          {t.chooseFile}
-        </button>
-        <p className="dz-note">{t.dropzoneText}</p>
-      </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        id={variant.fileInputId}
-        data-tool-input={variant.fileInputId}
-        accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-        className="sr-file-input"
-        aria-label={t.dropzoneAria}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void loadFile(file);
-        }}
-      />
+        />
+      </label>
 
       {hasFile ? (
         <div className="player">
@@ -1456,7 +1454,7 @@ export default function SlowedReverbTool({
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
-            data-idle={!decodedRef.current ? "true" : undefined}
+            data-idle={choosing ? "true" : undefined}
             onClick={onPrimary}
           >
             {primaryLabel}
