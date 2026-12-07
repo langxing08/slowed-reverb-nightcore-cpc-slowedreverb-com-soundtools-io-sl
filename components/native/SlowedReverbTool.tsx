@@ -518,12 +518,11 @@ export default function SlowedReverbTool({
         downloadFmtRef.current = null;
         fileDurationRef.current = buffer.duration;
         setFileDuration(buffer.duration);
-        // Fresh defaults for the deep controls on the new file: no fade,
-        // the whole take kept (trim = full range).
-        setFadeInS(0);
-        fadeInRef.current = 0;
-        setFadeOutS(0);
-        fadeOutRef.current = 0;
+        // Deep controls survive the decode (P26: never silently reset a
+        // visitor's settings when async processing completes): a Fade in/out
+        // set in the empty state keeps its values here and the export below
+        // applies them. Trim is range-bound, so it re-anchors to the new
+        // file's full length — the whole take kept.
         setTrimA(0);
         trimARef.current = 0;
         setTrimB(buffer.duration);
@@ -598,6 +597,45 @@ export default function SlowedReverbTool({
       bass: job.bass,
     });
   }, []);
+  // P28: a finished export keeps the decoded file, the finished render and
+  // the current settings, so the visitor can export the other format right
+  // away. The session ends only when the visitor says so — this control —
+  // and it ends completely: nothing of the previous file survives it.
+  const clearSession = useCallback(() => {
+    flushJob("another");
+    stopPlayback();
+    if (downloadUrlRef.current) {
+      URL.revokeObjectURL(downloadUrlRef.current);
+      downloadUrlRef.current = null;
+    }
+    decodedRef.current = null;
+    renderedRef.current = null;
+    renderedParamsRef.current = null;
+    downloadFmtRef.current = null;
+    switchJobRef.current += 1;
+    transcodeRef.current = false;
+    setSwitching(null);
+    setDownload(null);
+    setPendingFmt(null);
+    setStale(false);
+    setProcessedPeaks([]);
+    setPeaks([]);
+    setFileDuration(0);
+    fileDurationRef.current = 0;
+    setFileName("");
+    // Trim is range-bound, so it goes back to the empty-state defaults;
+    // the sound settings (speed, reverb, bass, fades) are the visitor's
+    // choices and stay.
+    setTrimA(0);
+    trimARef.current = 0;
+    setTrimB(0);
+    trimBRef.current = 0;
+    setStage(null);
+    setPct(null);
+    setErrorLine("");
+    setResultLine("");
+    setPhase("empty");
+  }, [flushJob, stopPlayback]);
   // The visitor hid or closed the page before acting: the pending job
   // reports as "leave" over the Worker's sendBeacon path.
   useEffect(() => {
@@ -750,6 +788,31 @@ export default function SlowedReverbTool({
     const startedAt = performance.now();
     // A new export run begins: a completed one may report `result` again.
     resultFiredRef.current = false;
+    // P49: the job is bounded. If the render or encode stalls for real —
+    // a throttled background tab, a device that gave up — the visitor
+    // gets a clear timeout error instead of a "Processing…" that hangs
+    // forever with no download and no message.
+    const EXPORT_TIMEOUT_MS = 300_000;
+    let timedOut = false;
+    const watch = window.setTimeout(() => {
+      timedOut = true;
+      setStage(null);
+      setPct(null);
+      setPendingFmt(null);
+      setPhase("error");
+      setErrorLine(t.errorTimeout);
+      jobRef.current = {
+        outcome: "error",
+        reason: "timeout",
+        ms: Math.round(performance.now() - startedAt),
+        dur_s: jobDur,
+        fmt: jobFmt,
+        speed,
+        reverb,
+        bass,
+      };
+      trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "timeout", tool: planTool });
+    }, EXPORT_TIMEOUT_MS);
     try {
       const rendered = await renderSlowed(buffer, {
         speed,
@@ -760,6 +823,7 @@ export default function SlowedReverbTool({
         fadeInS,
         fadeOutS,
       });
+      if (timedOut) return; // the watchdog above already reported the timeout
       setStage("encode");
       // The visitor's format choice wins: the encode follows the select
       // until the two agree, so the one file handed off always matches the
@@ -879,6 +943,7 @@ export default function SlowedReverbTool({
       // visitor meets at the result is recorded the moment it appears.
       trackPaywallShown("after_export", "download_free_note", planTool);
     } catch {
+      if (timedOut) return; // the watchdog already reported the timeout
       setStage(null);
       setPct(null);
       setPendingFmt(null);
@@ -895,6 +960,8 @@ export default function SlowedReverbTool({
         bass,
       };
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
+    } finally {
+      window.clearTimeout(watch);
     }
   }, [bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
 
@@ -1345,7 +1412,12 @@ export default function SlowedReverbTool({
                 <output htmlFor={`${variant.controlPrefix}-trim-b`}>{formatDuration(trimB)}</output>
               </div>
             </>
-          ) : null}
+          ) : (
+            // Empty state: the trim sliders unlock once the file's length is
+            // known (their range is the duration), so the slot shows why and
+            // what is coming instead of hiding the control entirely.
+            <p className="slider-hint">{t.trimHint}</p>
+          )}
 
           <label className="field">
             <span className="field-label">{t.formatLabel}</span>
@@ -1413,6 +1485,12 @@ export default function SlowedReverbTool({
           >
             <div className={pct === null ? "bar-fill indeterminate" : "bar-fill"} style={barWidth ? { width: barWidth } : undefined} />
           </div>
+          {phase === "working" ? (
+            // Background tabs throttle timers hard (setTimeout clamps to
+            // ~1 s, then ~1/min), which used to stall exports silently:
+            // the visitor is told up front to keep the tab in front.
+            <p className="progress-note">{t.foregroundNotice}</p>
+          ) : null}
         </div>
       ) : null}
 
@@ -1567,6 +1645,16 @@ export default function SlowedReverbTool({
         <p className="picker-status" role="status">
           {t.pickerAskedLine}
         </p>
+      ) : null}
+
+      {/* P28: the session outlives an export — this is the only control
+          that clears it, shown whenever a file is loaded and no job is
+          running, so "export the other format" and "start over" are both
+          one click away and nothing is wiped without the visitor asking. */}
+      {hasFile && phase !== "working" && phase !== "decoding" ? (
+        <button type="button" className="clear-file" onClick={clearSession}>
+          {t.clearFile}
+        </button>
       ) : null}
 
       {/* The marked example control renders INSIDE the tool section — its

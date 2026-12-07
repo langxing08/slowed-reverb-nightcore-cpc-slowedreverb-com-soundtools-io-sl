@@ -70,6 +70,10 @@ export type UiStrings = {
   presetAria: string;
   resultLine: string;
   resultHint: string;
+  errorTimeout: string;
+  foregroundNotice: string;
+  clearFile: string;
+  trimHint: string;
   // contact form
   contactFormAria: string;
   contactNameLabel: string;
@@ -173,6 +177,13 @@ const en: UiStrings = {
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
+  errorTimeout:
+    "The export ran too long and stopped — your file is still loaded, so try again with this tab in front.",
+  foregroundNotice:
+    "Keep this tab in front while it works — a background tab slows to a crawl and can stall the export.",
+  clearFile: "Choose another file",
+  trimHint:
+    "Trim start and end unlock once your file is loaded — their range is the song's real length.",
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",

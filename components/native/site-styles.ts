@@ -345,6 +345,14 @@ main { display: block; padding-bottom: 8px; }
   .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .error-row .error-line { margin: 0; }
   .btn-retry { flex: none; }
+  .progress-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+  .slider-hint { margin: 0; font-size: 0.85rem; color: var(--text-quiet); }
+  .clear-file {
+    display: inline-block; margin: 10px 0 0; background: none;
+    border: 1px solid #23405f; border-radius: 999px; color: var(--accent);
+    font: inherit; font-size: 0.85rem; padding: 6px 16px; min-height: 32px; cursor: pointer;
+  }
+  .clear-file:hover { border-color: var(--accent); text-decoration: underline; }
 
 /* ---------- desktop: the whole tool loop in one screen (P4/D01) ----------
    From 980px up the deep controls stay open all the time — that is the

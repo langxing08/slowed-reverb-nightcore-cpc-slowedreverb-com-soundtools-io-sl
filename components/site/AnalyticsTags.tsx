@@ -2,10 +2,12 @@
 
 // The site's measurement. Shipsite keeps the owner's analytics tags current in
 // lib/site-config.json (analyticsTags); this component reads them at run time
-// and appends each configured vendor tag to <head>. It renders nothing and
-// loads nothing on a preview build: measurement is production-only, gated on
-// the same NEXT_PUBLIC_BUILD_ENV switch isPreviewDeployment() uses, and each
-// tag loads only when its key is present. Every URL written here is one of the
+// and appends each configured vendor tag to <head>. It renders nothing.
+// Microsoft Clarity (the owner's behavioral analytics, orq_r1d5ki5p16) loads on
+// every build, so it also reports from the preview QA measures; the other four
+// vendor tags stay production-only, gated on the same NEXT_PUBLIC_BUILD_ENV
+// switch isPreviewDeployment() uses, so preview and QA traffic never reaches
+// them. Each tag loads only when its key is present. Every URL written here is one of the
 // four vendor bootstrap addresses; the Plausible src comes from the config,
 // never from this file. The production CSP allows these hosts through
 // scripts/csp-script-hosts.mjs.
@@ -20,9 +22,9 @@ type AnalyticsWindow = {
 
 export default function AnalyticsTags() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     const tags = siteConfig.analyticsTags;
     if (!tags) return;
+    const productionOnly = process.env.NEXT_PUBLIC_BUILD_ENV !== "production";
 
     const head = document.head;
     const marker = "data-analytics-tag";
@@ -46,8 +48,8 @@ export default function AnalyticsTags() {
     };
 
     // Google Analytics 4: the gtag.js bootstrap as ordinary code, then its
-    // loader script.
-    if (tags.ga4) {
+    // loader script. Production builds only (see above).
+    if (tags.ga4 && !productionOnly) {
       const id = tags.ga4;
       const win = window as AnalyticsWindow;
       win.dataLayer = win.dataLayer || [];
@@ -77,8 +79,8 @@ export default function AnalyticsTags() {
       });
     }
 
-    // Cloudflare Web Analytics.
-    if (tags.cloudflare) {
+    // Cloudflare Web Analytics. Production builds only.
+    if (tags.cloudflare && !productionOnly) {
       append("cloudflare", {
         src: "https://static.cloudflareinsights.com/beacon.min.js",
         defer: true,
@@ -87,7 +89,8 @@ export default function AnalyticsTags() {
     }
 
     // Plausible: both the src and the site domain come from the config.
-    if (tags.plausible?.src) {
+    // Production builds only.
+    if (tags.plausible?.src && !productionOnly) {
       append("plausible", {
         src: tags.plausible.src,
         defer: true,
