@@ -52,7 +52,7 @@ main { display: block; padding-bottom: 8px; }
    Below the 980px desktop breakpoint the section keeps the stacked order
    (text, panel, facts+ctas) — phones and tablets are unchanged. */
 @media (min-width: 981px) {
-  .home-first.hero-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px var(--space-group); }
+  .home-first.hero-split { grid-template-columns: minmax(0, 1.55fr) minmax(0, 3fr); gap: 18px var(--space-group); }
   .home-first.hero-split .card-col { grid-column: 2; grid-row: 1; }
   .home-first.hero-split .follow { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -81,7 +81,7 @@ main { display: block; padding-bottom: 8px; }
 @media (max-width: 560px) {
   .home-tools { gap: 34px; margin-top: 22px; }
 }
-.display { font-size: clamp(2.25rem, 4.3vw, 3.15rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; }
+.display { font-size: clamp(2rem, 2.7vw, 2.3rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
 .lede { font-size: 1.02rem; color: var(--text); max-width: 36em; margin: 0 0 14px; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--text-quiet); font-size: 0.95rem; margin: 0 0 12px; padding: 0; list-style: none; }
 .ctas { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
@@ -145,6 +145,7 @@ main { display: block; padding-bottom: 8px; }
 .more summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--text-quiet); border-bottom: 2px solid var(--text-quiet); transform: rotate(45deg); transition: transform 140ms ease; }
 .more[open] summary::after { transform: rotate(225deg); }
 .more-body { display: grid; gap: 12px; padding: 2px 0 14px; }
+.core-controls { display: grid; gap: 12px; margin-top: 4px; }
 .field { display: grid; gap: 6px; }
 .field-label { font-size: 0.92rem; color: var(--text); }
 .tool-card select { width: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9c6d8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; font-size: 0.95rem; }
@@ -191,6 +192,7 @@ main { display: block; padding-bottom: 8px; }
 }
 .section > h2, .section .container > h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); margin: 0 0 12px; }
 .section-lede { color: var(--text-quiet); max-width: 62ch; margin: 0 0 8px; }
+.section h2 { max-width: 62ch; }
 .prose { max-width: 62ch; }
 .section-body { max-width: 62ch; }
 .closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
@@ -224,7 +226,7 @@ main { display: block; padding-bottom: 8px; }
 .figure figcaption a { color: var(--text-quiet); text-decoration: underline; text-underline-offset: 3px; }
 .figure figcaption a:hover { color: var(--accent); }
 
-.faq-list { display: grid; gap: 10px; margin-top: 18px; max-width: 74ch; }
+.faq-list { display: grid; gap: 10px; margin-top: 18px; max-width: 62ch; }
 .faq-list details { background: var(--surface); border-radius: var(--radius-control); padding: 2px 16px; }
 .faq-list summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }
 .faq-list summary::-webkit-details-marker { display: none; }

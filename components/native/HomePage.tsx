@@ -150,11 +150,13 @@ function HomeSection({
           <div className="split">
             <div className="prose-side">
               <h2>{section.title}</h2>
-              {section.body ? (
-                <p className="section-body">
-                  <Rich text={section.body} />
-                </p>
-              ) : null}
+              {section.body
+                ? section.body.split("\n\n").map((para, pi) => (
+                    <p key={pi} className="section-body">
+                      <Rich text={para} />
+                    </p>
+                  ))
+                : null}
             </div>
             <Figure image={section.image} />
           </div>
@@ -163,11 +165,13 @@ function HomeSection({
       ) : (
         <>
           <h2>{section.title}</h2>
-          {section.body ? (
-            <p className="section-body">
-              <Rich text={section.body} />
-            </p>
-          ) : null}
+          {section.body
+            ? section.body.split("\n\n").map((para, pi) => (
+                <p key={pi} className="section-body">
+                  <Rich text={para} />
+                </p>
+              ))
+            : null}
           {section.id === "private" ? <ProcessFigure strings={strings} /> : null}
           {section.steps?.length ? <Steps steps={section.steps} /> : null}
           {section.items?.length ? <ItemsGrid items={section.items} /> : null}

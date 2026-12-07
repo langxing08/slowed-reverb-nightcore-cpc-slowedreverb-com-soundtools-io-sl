@@ -156,8 +156,20 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
+// Paragraph breaks ("blank line" in the content JSON) survive sanitization:
+// pages split body prose on "\n\n" into separate <p> elements. Each paragraph
+// gets the same sentence-level cleanup; consumers that render a body inline
+// just see whitespace where the break was, which HTML collapses safely.
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map((para) => sanitizeProseParagraph(para))
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function sanitizeProseParagraph(value: string): string {
+  const normalized = stripEvidenceMarkers(value).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
