@@ -4,11 +4,12 @@
 // lib/site-config.json (analyticsTags); this component reads them at run time
 // and appends each configured vendor tag to <head>. It renders nothing.
 // Microsoft Clarity (the owner's behavioral analytics, orq_r1d5ki5p16) loads on
-// every build, so it also reports from the preview QA measures; the other four
+// every build, so it also reports from the preview QA measures; the other
 // vendor tags stay production-only, gated on the same NEXT_PUBLIC_BUILD_ENV
 // switch isPreviewDeployment() uses, so preview and QA traffic never reaches
-// them. Each tag loads only when its key is present. Every URL written here is one of the
-// four vendor bootstrap addresses; the Plausible src comes from the config,
+// them (Google Tag Manager, Google Analytics 4, Cloudflare Web Analytics and
+// Plausible). Each tag loads only when its key is present. Every URL written here is one of the
+// vendor bootstrap addresses; the Plausible src comes from the config,
 // never from this file. The production CSP allows these hosts through
 // scripts/csp-script-hosts.mjs.
 import { useEffect } from "react";
@@ -17,6 +18,7 @@ import { siteConfig } from "@/lib/site-config";
 type AnalyticsWindow = {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
+  gtm?: (...args: unknown[]) => void;
   clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
 };
 
@@ -60,6 +62,25 @@ export default function AnalyticsTags() {
       win.gtag("config", id);
       append("ga4", {
         src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`,
+        async: true,
+      });
+    }
+
+    // Google Tag Manager: the standard gtm.js bootstrap. Shares the dataLayer
+    // a gtag.js bootstrap already created, so both can run side by side.
+    // Production builds only (see above).
+    if (tags.gtm && !productionOnly) {
+      const id = tags.gtm;
+      const win = window as AnalyticsWindow;
+      win.dataLayer = win.dataLayer || [];
+      win.gtm =
+        win.gtm ||
+        function gtm() {
+          win.dataLayer!.push(arguments);
+        };
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      append("gtm", {
+        src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`,
         async: true,
       });
     }

@@ -160,6 +160,13 @@ main { display: block; padding-bottom: 8px; }
 .bar-fill.indeterminate { width: 42%; animation: bar-slide 1.1s ease-in-out infinite alternate; }
 @keyframes bar-slide { from { margin-left: -12%; } to { margin-left: 68%; } }
 
+/* The export row groups the format select and the download control.
+   Below the desktop breakpoint they stack (field above, button below);
+   from 980px up the row lays them out on one line — format left,
+   export right. */
+.export-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 16px; }
+.export-row .field { min-width: 0; }
+.export-row .foot { margin-top: 0; }
 .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; }
 .format-note { color: var(--text-quiet); font-size: 0.88rem; }
 .tool-card .foot .btn-primary { min-width: 220px; font-size: 1rem; }
@@ -349,10 +356,11 @@ main { display: block; padding-bottom: 8px; }
   .slider-hint { margin: 0; font-size: 0.85rem; color: var(--text-quiet); }
   .clear-file {
     display: inline-block; margin: 10px 0 0; background: none;
-    border: 1px solid #23405f; border-radius: 999px; color: var(--accent);
-    font: inherit; font-size: 0.85rem; padding: 6px 16px; min-height: 32px; cursor: pointer;
+    border: 0; border-radius: 0; color: var(--accent);
+    font: inherit; font-size: 0.85rem; padding: 8px 2px; min-height: 44px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
   }
-  .clear-file:hover { border-color: var(--accent); text-decoration: underline; }
+  .clear-file:hover { color: var(--text); }
 
 /* ---------- desktop: the whole tool loop in one screen (P4/D01) ----------
    From 980px up the deep controls stay open all the time — that is the
@@ -385,6 +393,9 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .result .result-ab { margin-top: 8px; }
   .tool-card .progress { margin-top: 10px; }
   .tool-card .foot { margin-top: 8px; }
+  .tool-card .export-row { margin-top: 12px; flex-direction: row; align-items: flex-end; gap: 12px 18px; }
+  .tool-card .export-row .field { flex: 1 1 auto; }
+  .tool-card .export-row .foot { margin-top: 0; margin-left: auto; flex: none; }
   .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
 }
 `;
