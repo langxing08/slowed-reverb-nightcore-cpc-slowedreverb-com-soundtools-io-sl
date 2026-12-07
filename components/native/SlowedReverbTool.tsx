@@ -66,10 +66,15 @@ export default function SlowedReverbTool({
   // now serves all five) give each a distinct id, so the in-page anchors and
   // the document's id map stay valid; single-tool pages keep "tool".
   sectionId = "tool",
+  // The tool surface's machine-readable capability id (data-capability).
+  // Defaults to the variant's own id; the home page passes its hero's own
+  // id so the marker the page is measured against is the one it renders.
+  capability,
 }: {
   strings: UiStrings;
   variant?: ToolVariant;
   sectionId?: string;
+  capability?: string;
 }) {
   // The variant locks the page's preset and renames the tool's own words
   // (title, A/B label, result line); everything else stays the shared strings.
@@ -1038,7 +1043,7 @@ export default function SlowedReverbTool({
     <section
       className="card tool-card"
       id={sectionId}
-      data-capability={variant.id}
+      data-capability={capability ?? variant.id}
       data-operation="render"
       data-tool-root={variant.id}
       data-state={phase}
@@ -1426,55 +1431,62 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      {phase === "success" && resultLine ? (
-        <div className="result result-in">
-          <p data-tool-output>{resultLine}</p>
-          {switching && !switching.failed ? (
-            <div className="switch-note" role="status">
-              <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
-              <div
-                className="bar"
-                role="progressbar"
-                aria-label={t.progressAria}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={switching.pct ?? undefined}
-              >
+      {/* The tool's output region, always mounted: in the empty state it is
+          an empty visible slot (never display:none) so the page's
+          machine-readable result marker exists from the first paint, and on
+          success it carries the rendered result, the A/B switch and the
+          format note exactly as before. */}
+      <div className="tool-output" data-tool-output>
+        {phase === "success" && resultLine ? (
+          <div className="result result-in">
+            <p>{resultLine}</p>
+            {switching && !switching.failed ? (
+              <div className="switch-note" role="status">
+                <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
                 <div
-                  className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
-                  style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
-                />
+                  className="bar"
+                  role="progressbar"
+                  aria-label={t.progressAria}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={switching.pct ?? undefined}
+                >
+                  <div
+                    className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
+                    style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
+                  />
+                </div>
               </div>
+            ) : null}
+            <div className="result-ab">
+              <span className="abswitch" role="group" aria-label={t.abGroupAria}>
+                <button
+                  type="button"
+                  className={mode === "original" ? "on" : undefined}
+                  aria-pressed={mode === "original"}
+                  onClick={() => switchMode("original")}
+                >
+                  {t.abOriginal}
+                </button>
+                <button
+                  type="button"
+                  className={mode === "slowed" ? "on" : undefined}
+                  aria-pressed={mode === "slowed"}
+                  onClick={() => switchMode("slowed")}
+                >
+                  {t.abSlowed}
+                </button>
+              </span>
+              <span className="result-num">
+                {formatDuration(duration)} ·{" "}
+                {format === "wav" ? t.formatOptionWav : format === "mp3" ? t.formatOptionMp3_320 : t.formatOptionMp3_192}
+              </span>
             </div>
-          ) : null}
-          <div className="result-ab">
-            <span className="abswitch" role="group" aria-label={t.abGroupAria}>
-              <button
-                type="button"
-                className={mode === "original" ? "on" : undefined}
-                aria-pressed={mode === "original"}
-                onClick={() => switchMode("original")}
-              >
-                {t.abOriginal}
-              </button>
-              <button
-                type="button"
-                className={mode === "slowed" ? "on" : undefined}
-                aria-pressed={mode === "slowed"}
-                onClick={() => switchMode("slowed")}
-              >
-                {t.abSlowed}
-              </button>
-            </span>
-            <span className="result-num">
-              {formatDuration(duration)} ·{" "}
-              {format === "wav" ? t.formatOptionWav : format === "mp3" ? t.formatOptionMp3_320 : t.formatOptionMp3_192}
-            </span>
+            <p className="result-sub">{t.resultHint}</p>
+            {isWeChat ? <p className="wechat-note">{t.wechatNote}</p> : null}
           </div>
-          <p className="result-sub">{t.resultHint}</p>
-          {isWeChat ? <p className="wechat-note">{t.wechatNote}</p> : null}
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
       {/* The foot control covers the export/download states only. In the
           choosing (no file decoded) state it stays out of the DOM — the

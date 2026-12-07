@@ -63,7 +63,10 @@ export default function HomePage({
             </ul>
           </div>
           <div className="card-col">
-            <SlowedReverbTool strings={t} />
+            {/* This page's tool surface is measured as capability
+                "slowed-reverb-maker" (data-capability); the variant's own
+                sr-slowed-reverb id stays on data-tool-root beneath it. */}
+            <SlowedReverbTool strings={t} capability="slowed-reverb-maker" />
           </div>
           <div className="follow">
             <p className="lede">
