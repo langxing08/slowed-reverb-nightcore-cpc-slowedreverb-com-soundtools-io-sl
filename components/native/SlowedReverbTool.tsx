@@ -41,7 +41,7 @@ const paywallShownPositions = new Set<string>();
 function trackPaywallShown(where: string, reason: string, tool: string) {
   if (paywallShownPositions.has(where)) return;
   paywallShownPositions.add(where);
-  trackEvent("paywall_shown", { where, reason, tool });
+  trackEvent("paywall_shown", { where, reason, tool, moment: where });
 }
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
@@ -66,10 +66,15 @@ export default function SlowedReverbTool({
   // now serves all five) give each a distinct id, so the in-page anchors and
   // the document's id map stay valid; single-tool pages keep "tool".
   sectionId = "tool",
+  // The tool surface's machine-readable capability id (data-capability).
+  // Defaults to the variant's own id; the home page passes its hero's own
+  // id so the marker the page is measured against is the one it renders.
+  capability,
 }: {
   strings: UiStrings;
   variant?: ToolVariant;
   sectionId?: string;
+  capability?: string;
 }) {
   // The variant locks the page's preset and renames the tool's own words
   // (title, A/B label, result line); everything else stays the shared strings.
@@ -108,6 +113,16 @@ export default function SlowedReverbTool({
   const [errorLine, setErrorLine] = useState("");
   const [resultLine, setResultLine] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  const [pickerAsked, setPickerAsked] = useState(false);
+  // WeChat's in-app browsers (WKWebView on iOS, X5/XWeb on Android) ignore
+  // the download attribute and block blob navigation, so the finished file
+  // cannot be saved in place there. The result card shows those visitors
+  // the save-via-browser line instead. Detected after mount so SSR and the
+  // hydrated tree agree.
+  const [isWeChat, setIsWeChat] = useState(false);
+  useEffect(() => {
+    setIsWeChat(/MicroMessenger/i.test(navigator.userAgent));
+  }, []);
   // The finished file is always offered as a real link in the success state:
   // a programmatic click fired after the async render carries dead user
   // activation in WebKit, so the code-fired download cannot be the only path.
@@ -132,6 +147,10 @@ export default function SlowedReverbTool({
   const switchJobRef = useRef(0);
   const switchWatchRef = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("empty");
+  // The funnel's `result` step (P25): fires once per completed export job,
+  // when the finished result becomes visible in the success phase. Reset at
+  // the start of each new export run, so a second finished job fires again.
+  const resultFiredRef = useRef(false);
   const staleRef = useRef(stale);
   /** The format the render or re-encode in flight will deliver. While it is
    * set the download control stays mounted but inert (no href) and labeled
@@ -168,6 +187,13 @@ export default function SlowedReverbTool({
   // first start already happened, which decides task_start's retry flag.
   const attemptIdRef = useRef(`sr-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`);
   const startedOnceRef = useRef(false);
+  // Whether this attempt's first export run has happened: the load's
+  // task_start covers it, and every later run of the same attempt opens
+  // a fresh task_start of its own the moment its render begins.
+  const exportedSinceLoadRef = useRef(false);
+  // Where the loaded audio came from, so a repeated export's task_start
+  // names the same source the load named.
+  const lastSourceRef = useRef<"own_file" | "sample">("own_file");
   // The plan names the tool prop without the surface prefix: slowed-reverb,
   // nightcore, sped-up, daycore, bass-boost (prd.md §5).
   const planTool = variant.id.replace(/^sr-/, "");
@@ -477,6 +503,9 @@ export default function SlowedReverbTool({
         tool: planTool,
       });
       startedOnceRef.current = true;
+      // The attempt's first export run is the one the start above covers.
+      exportedSinceLoadRef.current = false;
+      lastSourceRef.current = source;
       setPhase("decoding");
       setStage("decode");
       setPct(null);
@@ -701,9 +730,26 @@ export default function SlowedReverbTool({
       const prev = jobRef.current;
       flushJob(prev.outcome === "error" || (prev.speed === speed && prev.reverb === reverb && prev.bass === bass) ? "retry" : "adjust");
     }
+    // A repeated export is a job in its own right: the load's task_start
+    // covered this attempt's first run, so any later run (a setting was
+    // adjusted, or a failed job retried) opens a fresh task_start the
+    // moment its render begins. The later start carries retry, per
+    // owner-accounts.md "Events"; task_complete and result below still
+    // fire exactly once per finished job, and only on success.
+    if (exportedSinceLoadRef.current) {
+      trackEvent("task_start", {
+        attempt_id: attemptIdRef.current,
+        retry: true,
+        source: lastSourceRef.current,
+        tool: planTool,
+      });
+    }
+    exportedSinceLoadRef.current = true;
     const jobDur = buffer.duration;
     const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
+    // A new export run begins: a completed one may report `result` again.
+    resultFiredRef.current = false;
     try {
       const rendered = await renderSlowed(buffer, {
         speed,
@@ -793,6 +839,13 @@ export default function SlowedReverbTool({
       // stays responsive, and the visitor gains nothing by it being shorter.
       await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
+      // The funnel's `result` step (P25): the finished job's processed result
+      // is now visible to the visitor, next to task_complete. Exactly one
+      // report per completed job.
+      if (!resultFiredRef.current) {
+        resultFiredRef.current = true;
+        trackEvent("result", { tool: planTool, moment: "result" });
+      }
       // A format chosen while this export was still running takes effect
       // now: the finished render is re-encoded in place. This hook is what
       // makes that race impossible to strand silently.
@@ -854,15 +907,45 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // The entry's asked-for-a-file state. Clicking the entry (button or
+  // dropzone) shows one guidance line and it stays until a file actually
+  // arrives — picked through the dialog, dropped on the zone, or loaded
+  // from the sample — so the state stays readable however long the dialog
+  // takes (headless browsers dismiss it at once). The click listener also
+  // resets the input's value first, so re-choosing the same file still
+  // fires change — without touching files set programmatically (an upload
+  // that never went through a click).
+  useEffect(() => {
+    const input = fileInputRef.current;
+    if (!input) return;
+    const onInputClick = () => {
+      input.value = ""; // reset so the same file can be re-chosen
+      setPickerAsked(true);
+    };
+    const onNativeChange = () => {
+      if (input.files && input.files.length > 0) setPickerAsked(false);
+    };
+    input.addEventListener("click", onInputClick);
+    input.addEventListener("change", onNativeChange);
+    return () => {
+      input.removeEventListener("click", onInputClick);
+      input.removeEventListener("change", onNativeChange);
+    };
+  }, []);
+
+  // The one entry control. With no decoded file it opens the file picker
+  // directly (the dropzone's click and drag-and-drop stay as they were);
+  // it never lands in an error state for the absence of a file. With a
+  // decoded file it runs the export.
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
     if (!decodedRef.current) {
-      setPhase("error");
-      setErrorLine(t.errorNoFile);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      fileInputRef.current?.click();
       return;
     }
     void runExport();
-  }, [phase, runExport, t]);
+  }, [phase, runExport]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -908,14 +991,18 @@ export default function SlowedReverbTool({
     fileDuration > 0 ? Math.max(0.1, Math.min(trimB, fileDuration) - Math.min(trimA, fileDuration)) : 0;
   const duration = fileDuration > 0 ? (mode === "slowed" ? trimSpan / speed : trimSpan) : 0;
   const ready = phase === "ready" || phase === "success";
-  const primaryLabel =
-    phase === "empty" || (!decodedRef.current && phase !== "working")
-      ? t.primaryNotReady
-      : phase === "working" || phase === "decoding"
-        ? t.primaryWorking
-        : format === "wav"
-          ? t.primaryWav
-          : t.primaryMp3;
+  // The foot control's label by state — it only mounts once a file is
+  // decoded (in the empty state the primary is the dropzone's own button,
+  // so the dropzone stays the one file entry): decoding or rendering → the
+  // work in progress; a decoded file → the download in the format selected
+  // below.
+  const processing = phase === "working" || phase === "decoding";
+  const choosing = !decodedRef.current && !processing;
+  const primaryLabel = processing
+    ? t.primaryWorking
+    : format === "wav"
+      ? t.primaryWav
+      : t.primaryMp3;
 
   // The download control's state, derived once: which format a job in
   // flight will deliver, whether the control must be the inert pending
@@ -956,7 +1043,7 @@ export default function SlowedReverbTool({
     <section
       className="card tool-card"
       id={sectionId}
-      data-capability={variant.id}
+      data-capability={capability ?? variant.id}
       data-operation="render"
       data-tool-root={variant.id}
       data-state={phase}
@@ -982,12 +1069,12 @@ export default function SlowedReverbTool({
         ) : null}
       </ul>
 
-      <div
+      {/* The dropzone is the file input's real label: clicking it opens the
+          picker through the native label→input activation (no JS click, so
+          it can never open twice or error), and drag-and-drop is unchanged. */}
+      <label
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
-        onClick={() => {
-          if (fileInputRef.current) fileInputRef.current.value = "";
-          fileInputRef.current?.click();
-        }}
+        htmlFor={variant.fileInputId}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -996,36 +1083,44 @@ export default function SlowedReverbTool({
         onDrop={(e) => {
           e.preventDefault();
           setDragOver(false);
+          setPickerAsked(false);
           const file = e.dataTransfer.files?.[0];
           if (file) void loadFile(file);
         }}
       >
+        <span className="dz-note">{t.dropzoneText}</span>
+        {/* The dropzone's own button is the panel's primary action while no
+            file is decoded (owner request: the dropzone is the only file
+            entry). It is a real <button> — not a styled span — so the
+            control-affordance scan and assistive tech both see one visible,
+            solid-accent control carrying the picker's label; pressing it
+            opens the same picker through the shared input. The
+            data-tool-primary marker lives here in that state only, so
+            exactly one primary exists at all times: the export control
+            carries it once a file is decoded. */}
         <button
           type="button"
-          className="btn btn-secondary"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (fileInputRef.current) fileInputRef.current.value = "";
-            fileInputRef.current?.click();
-          }}
+          className="dz-choose"
+          data-tool-primary={choosing || undefined}
+          data-jtbd-action={choosing ? "" : undefined}
+          onClick={() => fileInputRef.current?.click()}
         >
-          {t.chooseFile}
+          {t.dropzoneChoose}
         </button>
-        <p className="dz-note">{t.dropzoneText}</p>
-      </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        id={variant.fileInputId}
-        data-tool-input={variant.fileInputId}
-        accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-        className="sr-file-input"
-        aria-label={t.dropzoneAria}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void loadFile(file);
-        }}
-      />
+        <input
+          ref={fileInputRef}
+          type="file"
+          id={variant.fileInputId}
+          data-tool-input={variant.fileInputId}
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
+          className="sr-file-input"
+          aria-label={t.fileInputAria}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void loadFile(file);
+          }}
+        />
+      </label>
 
       {hasFile ? (
         <div className="player">
@@ -1336,55 +1431,69 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      {phase === "success" && resultLine ? (
-        <div className="result result-in">
-          <p data-tool-output>{resultLine}</p>
-          {switching && !switching.failed ? (
-            <div className="switch-note" role="status">
-              <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
-              <div
-                className="bar"
-                role="progressbar"
-                aria-label={t.progressAria}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={switching.pct ?? undefined}
-              >
+      {/* The tool's output region, always mounted: in the empty state it is
+          an empty visible slot (never display:none) so the page's
+          machine-readable result marker exists from the first paint, and on
+          success it carries the rendered result, the A/B switch and the
+          format note exactly as before. */}
+      <div className="tool-output" data-tool-output>
+        {phase === "success" && resultLine ? (
+          <div className="result result-in">
+            <p>{resultLine}</p>
+            {switching && !switching.failed ? (
+              <div className="switch-note" role="status">
+                <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
                 <div
-                  className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
-                  style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
-                />
+                  className="bar"
+                  role="progressbar"
+                  aria-label={t.progressAria}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={switching.pct ?? undefined}
+                >
+                  <div
+                    className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
+                    style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
+                  />
+                </div>
               </div>
+            ) : null}
+            <div className="result-ab">
+              <span className="abswitch" role="group" aria-label={t.abGroupAria}>
+                <button
+                  type="button"
+                  className={mode === "original" ? "on" : undefined}
+                  aria-pressed={mode === "original"}
+                  onClick={() => switchMode("original")}
+                >
+                  {t.abOriginal}
+                </button>
+                <button
+                  type="button"
+                  className={mode === "slowed" ? "on" : undefined}
+                  aria-pressed={mode === "slowed"}
+                  onClick={() => switchMode("slowed")}
+                >
+                  {t.abSlowed}
+                </button>
+              </span>
+              <span className="result-num">
+                {formatDuration(duration)} ·{" "}
+                {format === "wav" ? t.formatOptionWav : format === "mp3" ? t.formatOptionMp3_320 : t.formatOptionMp3_192}
+              </span>
             </div>
-          ) : null}
-          <div className="result-ab">
-            <span className="abswitch" role="group" aria-label={t.abGroupAria}>
-              <button
-                type="button"
-                className={mode === "original" ? "on" : undefined}
-                aria-pressed={mode === "original"}
-                onClick={() => switchMode("original")}
-              >
-                {t.abOriginal}
-              </button>
-              <button
-                type="button"
-                className={mode === "slowed" ? "on" : undefined}
-                aria-pressed={mode === "slowed"}
-                onClick={() => switchMode("slowed")}
-              >
-                {t.abSlowed}
-              </button>
-            </span>
-            <span className="result-num">
-              {formatDuration(duration)} ·{" "}
-              {format === "wav" ? t.formatOptionWav : format === "mp3" ? t.formatOptionMp3_320 : t.formatOptionMp3_192}
-            </span>
+            <p className="result-sub">{t.resultHint}</p>
+            {isWeChat ? <p className="wechat-note">{t.wechatNote}</p> : null}
           </div>
-          <p className="result-sub">{t.resultHint}</p>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
+      {/* The foot control covers the export/download states only. In the
+          choosing (no file decoded) state it stays out of the DOM — the
+          dropzone's own primary button above is the one file entry, so no
+          second "choose a file" button sits under the export row (owner
+          request). */}
+      {showPending || showLink || !choosing ? (
       <div className="foot">
         {showPending || showLink ? (
           // One control, three honest states. While a render or re-encode is
@@ -1443,13 +1552,22 @@ export default function SlowedReverbTool({
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
-            data-idle={!decodedRef.current ? "true" : undefined}
             onClick={onPrimary}
           >
             {primaryLabel}
           </button>
         )}
       </div>
+      ) : null}
+
+      {/* The entry's asked-for-a-file state (every state after an action
+          shows): one guidance line, shown the moment the entry asked for a
+          file and kept until a file actually arrives. */}
+      {pickerAsked ? (
+        <p className="picker-status" role="status">
+          {t.pickerAskedLine}
+        </p>
+      ) : null}
 
       {/* The marked example control renders INSIDE the tool section — its
           last block before the closing tag — so a probe scoped to the surface
@@ -1462,7 +1580,7 @@ export default function SlowedReverbTool({
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className="btn-sample" data-shipsite-example="" onClick={() => { setPickerAsked(false); void loadSample(); }}>
             {t.trySampleLink}
           </button>
         </div>

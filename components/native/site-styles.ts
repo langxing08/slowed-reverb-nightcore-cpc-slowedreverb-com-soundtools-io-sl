@@ -46,6 +46,16 @@ main { display: block; padding-bottom: 8px; }
 .intro { grid-column: 1; grid-row: 1; }
 .card-col { grid-column: 1; grid-row: 2; min-width: 0; }
 .follow { grid-column: 1; grid-row: 3; max-width: 62ch; }
+/* Desktop hero (owner request): intro copy left (~40%), the tool panel
+   right, so headline, selling points and the tool share the first screen;
+   the moved full hero paragraph + calls to action stay under the panel.
+   Below the 980px desktop breakpoint the section keeps the stacked order
+   (text, panel, facts+ctas) — phones and tablets are unchanged. */
+@media (min-width: 981px) {
+  .home-first.hero-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px var(--space-group); }
+  .home-first.hero-split .card-col { grid-column: 2; grid-row: 1; }
+  .home-first.hero-split .follow { grid-column: 1 / -1; grid-row: 2; }
+}
 .tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(107, 139, 176, 0.25); }
 .tool-card { scroll-margin-top: 16px; }
 
@@ -84,8 +94,22 @@ main { display: block; padding-bottom: 8px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
 .tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
 .dz-note { margin: 0; color: var(--text-quiet); font-size: 0.92rem; max-width: 30em; }
+  /* The picker's visible press-target (QA control-affordance, both widths):
+     the label is the real control; this is its button-look affordance.
+     While no file is decoded it IS the panel's primary action — the solid
+     accent look of .btn-primary, because the big duplicate picker button
+     under the export row is gone (owner request: the dropzone is the only
+     file entry). Once a file is decoded it steps back to the quiet bordered
+     look, so the Download control stays the one solid accent button. */
+  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .dz-choose:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+  .dz-choose:hover { background: #f6c266; }
+  .dz-choose:active { background: #e2a434; }
+  .dropzone.has-file .dz-choose { border-color: var(--accent); background: rgba(242, 181, 68, 0.08); color: var(--accent); font-size: 0.92rem; }
+  .dropzone.has-file .dz-choose:hover { background: rgba(242, 181, 68, 0.16); border-color: var(--accent-bright); color: var(--accent-bright); }
 .tool-card .dropzone .btn-secondary { min-width: 200px; }
 .tool-privacy { margin: 0; color: var(--secondary); font-size: 0.88rem; }
+.picker-status { margin: 10px 0 0; font-size: 0.92rem; color: var(--text); }
 .sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .link-quiet { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
@@ -253,6 +277,11 @@ main { display: block; padding-bottom: 8px; }
 .status-line.is-success { color: var(--secondary); }
 .status-line.is-error { color: var(--danger); }
 .form-note { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+/* WeChat's in-app browsers (WKWebView on iOS, X5/XWeb on Android) ignore the
+   download attribute and block blob navigation, so a finished file cannot be
+   saved in place there. The result card shows those visitors one honest line
+   (UA-gated in the tool); every other browser never renders it. */
+.wechat-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
@@ -270,6 +299,7 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .dropzone { padding: 16px 14px; }
   .slider-row { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 58px; gap: 8px; }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
+  .tool-card .dropzone .dz-choose { width: 100%; }
   .display { font-size: 2.05rem; }
   .site-nav { display: none; }
   .mobile-nav { display: block; margin-left: auto; position: relative; }
@@ -280,6 +310,14 @@ main { display: block; padding-bottom: 8px; }
   .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--text-quiet); text-decoration: none; font-size: 0.95rem; }
   .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
   .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  /* Touch targets on phones (mobile-compatibility round): the A/B switch
+     buttons, the legal TOC and the footer credit reach the 44px thumb
+     minimum (the footer nav links already do at every width). Everything
+     here sits inside this phone-only query, so the sizes at >=561px — and
+     the desktop tool loop at >=980px — stay exactly as they were. */
+  .abswitch button { min-height: 44px; }
+  .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal-toc a { min-height: 44px; padding: 10px 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

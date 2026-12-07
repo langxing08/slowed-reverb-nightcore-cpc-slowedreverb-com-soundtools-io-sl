@@ -1283,7 +1283,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1294,13 +1294,15 @@
           ],
           "files": {
             "srfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Decoding, the slowed+reverb render and the MP3/WAV encode all run in the visitor's browser via the Web Audio API; no byte is uploaded."
+      "privacyNote": "Decoding, the slowed+reverb render and the MP3/WAV encode all run in the visitor's browser via the Web Audio API; no byte is uploaded.",
+      "routes": [
+        "/"
+      ]
     },
     {
       "id": "sr-nightcore",
@@ -1399,7 +1401,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1410,13 +1412,15 @@
           ],
           "files": {
             "ncfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine as the home tool with the nightcore preset locked."
+      "privacyNote": "Same in-browser engine as the home tool with the nightcore preset locked.",
+      "routes": [
+        "/nightcore/"
+      ]
     },
     {
       "id": "sr-sped-up",
@@ -1509,7 +1513,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1520,13 +1524,15 @@
           ],
           "files": {
             "sufile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the sped-up preset locked."
+      "privacyNote": "Same in-browser engine with the sped-up preset locked.",
+      "routes": [
+        "/sped-up/"
+      ]
     },
     {
       "id": "sr-daycore",
@@ -1619,7 +1625,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1630,13 +1636,15 @@
           ],
           "files": {
             "dcfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the daycore preset locked."
+      "privacyNote": "Same in-browser engine with the daycore preset locked.",
+      "routes": [
+        "/daycore/"
+      ]
     },
     {
       "id": "sr-bass-boost",
@@ -1735,7 +1743,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Choose an audio file"
+              "value": "Pick an audio or video file"
             }
           ],
           "actions": [
@@ -1746,13 +1754,15 @@
           ],
           "files": {
             "bbfile": null
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Same in-browser engine with the bass boost preset locked."
+      "privacyNote": "Same in-browser engine with the bass boost preset locked.",
+      "routes": [
+        "/bass-boost/"
+      ]
     }
   ],
   "runtimeRequirements": {
@@ -2045,9 +2055,14 @@
   "footerNote": "Slowed and Reverb is a free, independent browser tool: your audio is processed on your own device and never uploaded. Paid plans are not on sale yet, and nothing here is affiliated with any platform or artist.",
   "contactEmail": "hello@slowrv.com",
   "attribution": false,
+  "analytics": {
+    "clarity": "zp50cejza6"
+  },
   "analyticsTags": {
     "ga4": "G-P59265LPP6",
+    "clarity": "zp50cejza6",
     "cloudflare": "5522352b923c429ba1b9d885cc715c39",
+    "gtm": "GTM-W22R3227",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "slowrv.com"
