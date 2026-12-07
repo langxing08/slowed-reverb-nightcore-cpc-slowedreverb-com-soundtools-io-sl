@@ -24,6 +24,7 @@
 // that built it (owner rule 2026-11-12); its runtime is its own
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
+  "https://www.googletagmanager.com/gtm.js",
   "https://www.googletagmanager.com/gtag/js",
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",

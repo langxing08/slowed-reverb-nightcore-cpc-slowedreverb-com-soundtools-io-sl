@@ -207,6 +207,7 @@ export type SiteConfig = {
 };
 
 export type AnalyticsTags = {
+  gtm?: string;
   ga4?: string;
   clarity?: string;
   cloudflare?: string;
