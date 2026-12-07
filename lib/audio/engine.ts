@@ -15,6 +15,28 @@ export type SlowedSettings = {
 };
 
 export const MIN_EXPORT_SECONDS = 1;
+
+// Yield to the event loop without setTimeout: browsers throttle timer
+// callbacks in a background tab (clamped to ~1 s, then to about one per
+// minute), which stalled a backgrounded export forever (owner finding:
+// "Processing…" for 100+ s, no download, no error). Message events are
+// never throttled, so a backgrounded encode keeps running at full speed
+// and the progress state keeps painting when the tab comes forward.
+let yieldChannel: MessageChannel | null = null;
+function yieldToLoop(): Promise<void> {
+  if (typeof MessageChannel === "undefined") {
+    return new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  if (!yieldChannel) yieldChannel = new MessageChannel();
+  return new Promise((resolve) => {
+    const channel = yieldChannel!;
+    channel.port1.onmessage = () => {
+      channel.port1.onmessage = null;
+      resolve();
+    };
+    channel.port2.postMessage(0);
+  });
+}
 export const MAX_INPUT_BYTES = 500 * 1024 * 1024; // honest device-memory guard
 export const IMPULSE_SECONDS = 2.4;
 
@@ -245,7 +267,7 @@ export async function encodeWav(
     // Yield between slices so React can paint the progress bar and the page
     // stays alive. A 5-minute song encodes in well under a second of CPU;
     // the yield exists for the visible progress state, not for speed.
-    if (end < frames) await new Promise((resolve) => setTimeout(resolve, 0));
+    if (end < frames) await yieldToLoop();
   }
   return new Blob([arrayBuffer], { type: "audio/wav" });
 }

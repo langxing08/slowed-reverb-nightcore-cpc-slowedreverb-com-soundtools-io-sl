@@ -127,6 +127,10 @@ export default function SlowedReverbTool({
   // a programmatic click fired after the async render carries dead user
   // activation in WebKit, so the code-fired download cannot be the only path.
   const [download, setDownload] = useState<DownloadItem | null>(null);
+  // The export watchdog's timer id (orq_raei7uuuk3): armed at the start of
+  // every export run so a wedged or throttled pipeline cannot hang the
+  // panel on "Processing…" forever.
+  const exportWatchRef = useRef<number | null>(null);
   // True when the loaded file's settings changed after the last render, so
   // the primary becomes a render button again instead of re-serving the old
   // file behind the download link.
@@ -518,12 +522,11 @@ export default function SlowedReverbTool({
         downloadFmtRef.current = null;
         fileDurationRef.current = buffer.duration;
         setFileDuration(buffer.duration);
-        // Fresh defaults for the deep controls on the new file: no fade,
-        // the whole take kept (trim = full range).
-        setFadeInS(0);
-        fadeInRef.current = 0;
-        setFadeOutS(0);
-        fadeOutRef.current = 0;
+        // The whole take is kept by default on the new file (trim = full
+        // range). Fade in/out is NOT reset here: values the visitor set in
+        // the empty state must survive the decode and apply to the export
+        // exactly as set (owner request — a reset here silently dropped
+        // them, so the exported file had no fade).
         setTrimA(0);
         trimARef.current = 0;
         setTrimB(buffer.duration);
@@ -598,6 +601,59 @@ export default function SlowedReverbTool({
       bass: job.bass,
     });
   }, []);
+  // The export's watchdog helper (orq_raei7uuuk3): every exit path of the
+  // export and every new input clears it, so it can only fire while this
+  // exact run is the one still on screen.
+  const clearExportWatch = useCallback(() => {
+    if (exportWatchRef.current !== null) {
+      window.clearTimeout(exportWatchRef.current);
+      exportWatchRef.current = null;
+    }
+  }, []);
+
+  // The visitor's own clear (orq_rp55hvjzuv): after an export everything
+  // stays live — the decoded audio, every slider setting and the finished
+  // download — so a second format needs no re-upload. The session resets
+  // only when the visitor presses "Choose another file" here.
+  const clearSession = useCallback(() => {
+    flushJob("another");
+    stopSource();
+    playingRef.current = false;
+    setPlaying(false);
+    posRef.current = 0;
+    setPosition(0);
+    setErrorLine("");
+    setResultLine("");
+    setPeaks([]);
+    setProcessedPeaks([]);
+    // A clear also retires any in-flight format switch.
+    setSwitching(null);
+    switchJobRef.current += 1;
+    transcodeRef.current = false;
+    clearExportWatch();
+    if (downloadUrlRef.current) {
+      URL.revokeObjectURL(downloadUrlRef.current);
+      downloadUrlRef.current = null;
+    }
+    setDownload(null);
+    setPendingFmt(null);
+    setStale(false);
+    setFileDuration(0);
+    fileDurationRef.current = 0;
+    decodedRef.current = null;
+    renderedRef.current = null;
+    renderedParamsRef.current = null;
+    downloadFmtRef.current = null;
+    setFileName("");
+    setTrimA(0);
+    trimARef.current = 0;
+    setTrimB(0);
+    trimBRef.current = 0;
+    if (pickerAsked) setPickerAsked(false);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    setPhase("empty");
+  }, [clearExportWatch, flushJob, stopSource]);
+
   // The visitor hid or closed the page before acting: the pending job
   // reports as "leave" over the Worker's sendBeacon path.
   useEffect(() => {
@@ -723,6 +779,21 @@ export default function SlowedReverbTool({
     setSwitching(null);
     setStage("render");
     setPct(null);
+    // Bounded (orq_raei7uuuk3, P26/P48): a foreground export finishes in
+    // tens of seconds. If the tab was backgrounded and the browser stalled
+    // the pipeline anyway, this surfaces a clear, retryable error instead
+    // of a bar that never moves and never explains itself.
+    clearExportWatch();
+    exportWatchRef.current = window.setTimeout(() => {
+      exportWatchRef.current = null;
+      if (phaseRef.current !== "working") return;
+      setStage(null);
+      setPct(null);
+      setPendingFmt(null);
+      setPhase("error");
+      setErrorLine(t.errorTimeout);
+      trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "timeout", tool: planTool });
+    }, 120_000);
     // A previous job's report is still pending: this run is the visitor's
     // first action after it — retry (same input again) or adjust (a setting
     // was changed and it rendered again).
@@ -792,6 +863,7 @@ export default function SlowedReverbTool({
         setPhase("error");
         setErrorLine(formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }));
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "format_moved", tool: planTool });
+        clearExportWatch();
         return;
       }
       // The finished render stays in memory: a later format switch
@@ -839,6 +911,7 @@ export default function SlowedReverbTool({
       // stays responsive, and the visitor gains nothing by it being shorter.
       await new Promise((resolve) => setTimeout(resolve, 600));
       setPhase("success");
+      clearExportWatch();
       // The funnel's `result` step (P25): the finished job's processed result
       // is now visible to the visitor, next to task_complete. Exactly one
       // report per completed job.
@@ -879,6 +952,7 @@ export default function SlowedReverbTool({
       // visitor meets at the result is recorded the moment it appears.
       trackPaywallShown("after_export", "download_free_note", planTool);
     } catch {
+      clearExportWatch();
       setStage(null);
       setPct(null);
       setPendingFmt(null);
@@ -1303,49 +1377,53 @@ export default function SlowedReverbTool({
             <output htmlFor={`${variant.controlPrefix}-fade-out`}>{fadeOutS.toFixed(1)} s</output>
           </div>
 
-          {hasFile ? (
-            <>
-              <div className="slider-row">
-                <label htmlFor={`${variant.controlPrefix}-trim-a`}>{t.trimStartLabel}</label>
-                <input
-                  id={`${variant.controlPrefix}-trim-a`}
-                  data-tool-input="trim-start"
-                  className="slider"
-                  type="range"
-                  min={0}
-                  max={Math.max(0.5, fileDuration)}
-                  step={0.1}
-                  value={Math.min(trimA, Math.max(0.5, fileDuration))}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    setTrimA(Math.max(0, Math.min(v, trimB - 0.5)));
-                    setStale(true);
-                  }}
-                />
-                <output htmlFor={`${variant.controlPrefix}-trim-a`}>{formatDuration(trimA)}</output>
-              </div>
+          {/* Trim is presettable in the empty state like every other slider
+              (orq_rkxu98z1d7): until a file is decoded it renders disabled
+              with a hint, its range clamped to the 0.5 s placeholder, and
+              it unlocks the moment the duration is known. */}
+          <div className="slider-row">
+            <label htmlFor={`${variant.controlPrefix}-trim-a`}>{t.trimStartLabel}</label>
+            <input
+              id={`${variant.controlPrefix}-trim-a`}
+              data-tool-input="trim-start"
+              className="slider"
+              type="range"
+              min={0}
+              max={Math.max(0.5, fileDuration)}
+              step={0.1}
+              value={Math.min(trimA, Math.max(0.5, fileDuration))}
+              disabled={!hasFile}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setTrimA(Math.max(0, Math.min(v, trimB - 0.5)));
+                setStale(true);
+              }}
+            />
+            <output htmlFor={`${variant.controlPrefix}-trim-a`}>{hasFile ? formatDuration(trimA) : "—"}</output>
+          </div>
 
-              <div className="slider-row">
-                <label htmlFor={`${variant.controlPrefix}-trim-b`}>{t.trimEndLabel}</label>
-                <input
-                  id={`${variant.controlPrefix}-trim-b`}
-                  data-tool-input="trim-end"
-                  className="slider"
-                  type="range"
-                  min={0}
-                  max={Math.max(0.5, fileDuration)}
-                  step={0.1}
-                  value={Math.min(Math.max(trimB, 0), Math.max(0.5, fileDuration))}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    setTrimB(Math.min(fileDuration || v, Math.max(v, trimA + 0.5)));
-                    setStale(true);
-                  }}
-                />
-                <output htmlFor={`${variant.controlPrefix}-trim-b`}>{formatDuration(trimB)}</output>
-              </div>
-            </>
-          ) : null}
+          <div className="slider-row">
+            <label htmlFor={`${variant.controlPrefix}-trim-b`}>{t.trimEndLabel}</label>
+            <input
+              id={`${variant.controlPrefix}-trim-b`}
+              data-tool-input="trim-end"
+              className="slider"
+              type="range"
+              min={0}
+              max={Math.max(0.5, fileDuration)}
+              step={0.1}
+              value={Math.min(Math.max(trimB, 0), Math.max(0.5, fileDuration))}
+              disabled={!hasFile}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setTrimB(Math.min(fileDuration || v, Math.max(v, trimA + 0.5)));
+                setStale(true);
+              }}
+            />
+            <output htmlFor={`${variant.controlPrefix}-trim-b`}>{hasFile ? formatDuration(trimB) : "—"}</output>
+          </div>
+
+          {hasFile ? null : <p className="slider-hint">{t.trimHint}</p>}
 
           <label className="field">
             <span className="field-label">{t.formatLabel}</span>
@@ -1413,6 +1491,10 @@ export default function SlowedReverbTool({
           >
             <div className={pct === null ? "bar-fill indeterminate" : "bar-fill"} style={barWidth ? { width: barWidth } : undefined} />
           </div>
+          {/* Visible while the job runs (orq_raei7uuuk3): the render and
+              encode run in this tab, so a backgrounded tab is throttled —
+              the visitor must know to keep the page in the foreground. */}
+          <p className="progress-note">{t.foregroundNotice}</p>
         </div>
       ) : null}
 
@@ -1452,10 +1534,14 @@ export default function SlowedReverbTool({
                   aria-valuenow={switching.pct ?? undefined}
                 >
                   <div
-                    className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
-                    style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
-                  />
+                  className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
+                  style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
+                />
                 </div>
+                {/* Same foreground rule as the first export (orq_raei7uuuk3):
+                    a re-encode runs in this tab too, so a backgrounded tab
+                    stalls it just the same. */}
+                <p className="progress-note">{t.foregroundNotice}</p>
               </div>
             ) : null}
             <div className="result-ab">
@@ -1557,6 +1643,14 @@ export default function SlowedReverbTool({
             {primaryLabel}
           </button>
         )}
+        {/* The visitor's own clear (orq_rp55hvjzuv): nothing auto-resets
+            after an export — this button is the only thing that clears the
+            session, and it stays out of the way while a job runs. */}
+        {hasFile && !processing ? (
+          <button type="button" className="btn btn-secondary clear-file" onClick={clearSession}>
+            {t.clearFile}
+          </button>
+        ) : null}
       </div>
       ) : null}
 

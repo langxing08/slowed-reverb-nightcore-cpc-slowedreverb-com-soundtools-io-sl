@@ -64,6 +64,10 @@ export type UiStrings = {
   errorDecode: string;
   errorEmpty: string;
   errorExport: string;
+  errorTimeout: string;
+  foregroundNotice: string;
+  clearFile: string;
+  trimHint: string;
   switchFailed: string;
   retry: string;
   allControlsFree: string;
@@ -176,6 +180,11 @@ const en: UiStrings = {
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",
+  foregroundNotice: "Keep this tab in the foreground while your file renders — background tabs are paused by the browser.",
+  errorTimeout:
+    "The export did not finish in time, most likely because this tab was in the background. Keep the page in the foreground and try again.",
+  clearFile: "Choose another file",
+  trimHint: "Load a file to set the trim — the sliders unlock once the length is known.",
   allControlsFree: "All controls are free — no account, no watermark, no export limit.",
   presetAria: "This page's locked preset",
 

@@ -138,6 +138,9 @@ main { display: block; padding-bottom: 8px; }
 .slider-row label { font-size: 0.92rem; color: var(--text); }
 .slider-row output { font-variant-numeric: tabular-nums; text-align: right; color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 .tool-card input[type="range"] { margin: 0; }
+.progress-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+.slider-hint { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-quiet); }
+.clear-file { margin-top: 10px; }
 
 .more { background: var(--surface-2); border-radius: var(--radius-control); padding: 4px 14px; margin-top: 12px; }
 .more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; font-size: 0.92rem; color: var(--text); cursor: pointer; list-style: none; }
