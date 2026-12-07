@@ -55,7 +55,6 @@ export default function HomePage({
         <section className="home-first container hero-split">
           <div className="intro">
             <h1 className="display">{content.h1}</h1>
-            {content.heroLede ? <p className="lede">{content.heroLede}</p> : null}
             <ul className="facts">
               <li>{t.factFormats}</li>
               <li>{t.factWatermark}</li>
@@ -63,13 +62,19 @@ export default function HomePage({
             </ul>
           </div>
           <div className="card-col">
-            {/* This page's tool surface is measured as capability
-                "slowed-reverb-maker" (data-capability); the variant's own
-                sr-slowed-reverb id stays on data-tool-root beneath it. */}
-            <SlowedReverbTool strings={t} capability="slowed-reverb-maker" />
+            {/* The page's tool surface carries the variant's own id as its
+                capability marker — data-capability="sr-slowed-reverb", the
+                id the plan and QA's acceptance replay measure the tool by
+                (data-tool-root carries the same id). */}
+            <SlowedReverbTool strings={t} />
           </div>
           <div className="follow">
             <p className="lede">
+              {content.heroLede ? (
+                <>
+                  {content.heroLede}{" "}
+                </>
+              ) : null}
               <Rich text={content.heroText} />
             </p>
             {content.ctas && content.ctas.length > 0 ? (
