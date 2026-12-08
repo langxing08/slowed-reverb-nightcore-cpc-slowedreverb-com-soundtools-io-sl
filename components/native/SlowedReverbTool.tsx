@@ -29,20 +29,13 @@ import {
 import { offerBlobDownload } from "@/lib/audio/download";
 import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 
-// The paid funnel's paywall_shown (owner-accounts.md, "Events"): fired at
-// the real moments this page shows its pricing guidance, through the site's
-// one helper. The tool is free today, so the guidance is its free-plan
-// note; these are the exact positions a paywall would appear at the day
-// paid plans ship. Once per page view per position: the home page mounts
-// all five tool surfaces, so the registry lives at module scope — one per
-// document load — and a page view counts once, not once per mounted tool.
-// Position and reason only: never anything about the visitor.
-const paywallShownPositions = new Set<string>();
-function trackPaywallShown(where: string, reason: string, tool: string) {
-  if (paywallShownPositions.has(where)) return;
-  paywallShownPositions.add(where);
-  trackEvent("paywall_shown", { where, reason, tool, moment: where });
-}
+// The paid funnel (owner-accounts.md, "The selling funnel"): paywall_shown
+// and cta_click no longer fire from here. They come only from a real paid
+// choice the page renders — an element carrying data-shipsite-paywall or a
+// control carrying data-shipsite-cta — through the one delegate installed
+// in lib/measure.ts. This page renders no paid element today (the pricing
+// contract is free-only), so it fires neither event. The free-plan note
+// below stays exactly as it is: it is copy, not a paywall.
 
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
 type Mode = "slowed" | "original";
@@ -219,13 +212,6 @@ export default function SlowedReverbTool({
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, []);
-
-  // The paid funnel's first position: the tool's foot carries the standing
-  // price note ("Free, no sign-up.") from the first paint, so the pricing
-  // hint is recorded the moment the tool is on screen.
-  useEffect(() => {
-    trackPaywallShown("first_paint", "free_plan_note", planTool);
-  }, [planTool]);
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
@@ -938,10 +924,6 @@ export default function SlowedReverbTool({
         tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
-      // The paid funnel's after-export position: the finished file's row
-      // shows the price note beside the download, so the pricing hint the
-      // visitor meets at the result is recorded the moment it appears.
-      trackPaywallShown("after_export", "download_free_note", planTool);
     } catch {
       if (timedOut) return; // the watchdog already reported the timeout
       setStage(null);
