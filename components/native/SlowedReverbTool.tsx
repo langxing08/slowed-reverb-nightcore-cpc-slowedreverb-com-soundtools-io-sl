@@ -1264,52 +1264,59 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
+      {/* Speed and reverb are the tool's whole job, so they sit outside the
+          "More options" drawer and are settable before any file is chosen:
+          the visitor can dial in the sound first, then drop the file in.
+          Trim, fades and bass stay in the drawer. */}
+      <div className="core-controls">
+        <div className="slider-row span-2">
+          <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
+          <input
+            id={`${variant.controlPrefix}-speed`}
+            data-tool-input="speed"
+            className="slider"
+            type="range"
+            min={variant.speedRange.min}
+            max={variant.speedRange.max}
+            step={variant.speedRange.step}
+            value={speed}
+            onChange={(e) => {
+              setSpeed(Number(e.target.value));
+              setStale(true);
+            }}
+          />
+          <output htmlFor={`${variant.controlPrefix}-speed`}>
+            {speed.toFixed(2)}x · pitch {pitchSt >= 0 ? "+" : ""}
+            {pitchSt.toFixed(1)} st
+          </output>
+        </div>
+
+        {variant.reverbRange ? (
+          <div className="slider-row">
+            <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
+            <input
+              id={`${variant.controlPrefix}-reverb`}
+              data-tool-input="reverb"
+              className="slider"
+              type="range"
+              min={variant.reverbRange.min}
+              max={variant.reverbRange.max}
+              step={variant.reverbRange.step}
+              value={reverb}
+              onChange={(e) => {
+                setReverb(Number(e.target.value));
+                setStale(true);
+              }}
+            />
+            <output htmlFor={`${variant.controlPrefix}-reverb`}>{reverb}%</output>
+          </div>
+        ) : null}
+      </div>
+
       <details className="more" open={hasFile || wide || undefined}>
         <summary className="more-summary">{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
-          <div className="slider-row span-2">
-            <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
-            <input
-              id={`${variant.controlPrefix}-speed`}
-              data-tool-input="speed"
-              className="slider"
-              type="range"
-              min={variant.speedRange.min}
-              max={variant.speedRange.max}
-              step={variant.speedRange.step}
-              value={speed}
-              onChange={(e) => {
-                setSpeed(Number(e.target.value));
-                setStale(true);
-              }}
-            />
-            <output htmlFor={`${variant.controlPrefix}-speed`}>
-              {speed.toFixed(2)}x · pitch {pitchSt >= 0 ? "+" : ""}
-              {pitchSt.toFixed(1)} st
-            </output>
-          </div>
-
-          {variant.reverbRange ? (
-            <div className="slider-row">
-              <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
-              <input
-                id={`${variant.controlPrefix}-reverb`}
-                data-tool-input="reverb"
-                className="slider"
-                type="range"
-                min={variant.reverbRange.min}
-                max={variant.reverbRange.max}
-                step={variant.reverbRange.step}
-                value={reverb}
-                onChange={(e) => {
-                  setReverb(Number(e.target.value));
-                  setStale(true);
-                }}
-              />
-              <output htmlFor={`${variant.controlPrefix}-reverb`}>{reverb}%</output>
-            </div>
-          ) : null}
 
           {variant.bassRange ? (
             <div className="slider-row">
