@@ -34,7 +34,7 @@
     {
       "id": "how",
       "title": "How to make your own",
-      "body": "You do not need an editor or an account. Open the [slowed and reverb generator](/#tool) on our homepage, drop in a song or a video, set the speed near 0.8x, shape the reverb, and listen to the preview. The whole thing runs in your browser — the file is never uploaded — and when the preview sounds right you export a watermark-free MP3 or WAV. Most edits take under a minute once you know the speed you like; start at 0.8x and nudge until the vocal sits where you want it."
+      "body": "You do not need an editor or an account. Open the [slowed and reverb generator](/#tool) on our homepage, drop in a song or a video, set the speed near 0.8x, shape the reverb, and listen to the preview. The whole thing runs in your browser — the file is never uploaded — and when the preview sounds right you export a watermark-free MP3 or WAV. Most edits take under a minute once you know the speed you like; start at 0.8x and nudge until the vocal sits where you want it. If you would rather open a page already pre-set for the sound, the [slow reverb generator](/slow-reverb-generator/) locks in the classic 0.8x, medium-reverb preset — same engine, one job per page."
     },
     {
       "id": "settings",
