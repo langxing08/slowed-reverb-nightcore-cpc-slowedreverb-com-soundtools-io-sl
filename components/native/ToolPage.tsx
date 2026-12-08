@@ -7,6 +7,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import SlowedReverbTool from "@/components/native/SlowedReverbTool";
+import ProcessFigure from "@/components/native/ProcessFigure";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -58,7 +59,7 @@ export default function ToolPage({
         </section>
 
         {content.sections.map((section) => (
-          <ToolSection key={section.id} section={section} />
+          <ToolSection key={section.id} section={section} strings={base} />
         ))}
 
         {content.faq && content.faq.length > 0 ? (
@@ -91,7 +92,13 @@ export default function ToolPage({
   );
 }
 
-function ToolSection({ section }: { section: PageSection }) {
+function ToolSection({
+  section,
+  strings,
+}: {
+  section: PageSection;
+  strings: ReturnType<typeof uiStringsFor>;
+}) {
   const band = section.id === "private" ? " band" : "";
   return (
     <section id={section.id} className={`section${band}`}>
@@ -114,6 +121,7 @@ function ToolSection({ section }: { section: PageSection }) {
             ))}
           </ol>
         ) : null}
+        {section.id === "how-it-works" ? <ProcessFigure strings={strings} /> : null}
         {section.items?.length ? (
           <ul className="items-grid">
             {section.items.map((item, i) => (
@@ -125,6 +133,35 @@ function ToolSection({ section }: { section: PageSection }) {
               </li>
             ))}
           </ul>
+        ) : null}
+        {section.table ? (
+          <figure className="data-figure">
+            <div className="data-table-wrap">
+              <table className="data-table">
+                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                <thead>
+                  <tr>
+                    {section.table.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, ri) => (
+                    <tr key={ri} className={row.status ? `row-${row.status}` : undefined}>
+                      {row.cells.map((cell, ci) => (
+                        <td key={ci}>
+                          <Rich text={cell} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </figure>
         ) : null}
       </div>
     </section>

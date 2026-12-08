@@ -7,6 +7,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import SlowedReverbTool from "@/components/native/SlowedReverbTool";
+import ProcessFigure from "@/components/native/ProcessFigure";
 import {
   BASS_BOOST_VARIANT,
   DAYCORE_VARIANT,
@@ -87,19 +88,20 @@ export default function HomePage({
               </div>
             ) : null}
           </div>
+          {/* Anchor row under the hero, inside the hero's grid so the hero and
+              the first section below keep the one shared section-space token:
+              the four companion makers each live on their own route (one page,
+              one tool), where their depth belongs — this row hands the visitor
+              straight to them. The slowed + reverb hero above stays this
+              page's one tool. */}
+          <div className="tool-switcher">
+            {homeTools.map((tool) => (
+              <a key={tool.id} className="tool-switch-link" href={tool.href}>
+                {tool.label}
+              </a>
+            ))}
+          </div>
         </section>
-
-        {/* Anchor row under the hero: the four companion makers each live on
-            their own route (one page, one tool), where their depth belongs —
-            this row hands the visitor straight to them. The slowed + reverb
-            hero above stays this page's one tool. */}
-        <div className="tool-switcher container">
-          {homeTools.map((tool) => (
-            <a key={tool.id} className="tool-switch-link" href={tool.href}>
-              {tool.label}
-            </a>
-          ))}
-        </div>
 
         {content.sections.map((section) => (
           <HomeSection
@@ -202,31 +204,8 @@ function FaqList({ items }: { items: NonNullable<PageContent["faq"]> }) {
   );
 }
 
-// Where the work runs — the one figure on this stretch of the page. It shows
-// the maker's four stages as the tool itself names them, and its caption says
-// what the section claims: the whole chain runs in the tab.
-function ProcessFigure({ strings }: { strings: ReturnType<typeof uiStringsFor> }) {
-  return (
-    <figure className="process-figure">
-      <div className="process-row">
-        <span className="stage-chip done">{strings.stageDecode}</span>
-        <span className="process-arrow" aria-hidden="true">
-          →
-        </span>
-        <span className="stage-chip done">{strings.stageRender}</span>
-        <span className="process-arrow" aria-hidden="true">
-          →
-        </span>
-        <span className="stage-chip done">{strings.stageEncode}</span>
-        <span className="process-arrow" aria-hidden="true">
-          →
-        </span>
-        <span className="stage-chip done">{strings.stageSave}</span>
-      </div>
-      <figcaption>{strings.procCaption}</figcaption>
-    </figure>
-  );
-}
+// (ProcessFigure lives in its own module — the ToolPage routes render the
+// same figure so their reading stretches have the same anchor.)
 
 function Steps({ steps }: { steps: NonNullable<PageSection["steps"]> }) {
   return (
@@ -264,7 +243,7 @@ function TableBlock({ table, strings }: { table: PageTable; strings: ReturnType<
     checked &&
     checked.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   return (
-    <>
+    <figure className="data-figure">
       <div className="data-table-wrap">
         <table className="data-table">
           {table.caption ? <caption>{table.caption}</caption> : null}
@@ -296,7 +275,7 @@ function TableBlock({ table, strings }: { table: PageTable; strings: ReturnType<
           <time dateTime={table.lastCheckedAt}>{checkedText}</time>
         </p>
       ) : null}
-    </>
+    </figure>
   );
 }
 
