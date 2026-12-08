@@ -15,6 +15,7 @@ import {
   BASS_BOOST_VARIANT,
   DAYCORE_VARIANT,
   NIGHTCORE_VARIANT,
+  SLOW_REVERB_VARIANT,
   SPED_UP_VARIANT,
 } from "../../lib/tool-variants";
 
@@ -41,4 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/sped-up/": (props) => <ToolPage {...props} variant={SPED_UP_VARIANT} />,
   "/daycore/": (props) => <ToolPage {...props} variant={DAYCORE_VARIANT} />,
   "/bass-boost/": (props) => <ToolPage {...props} variant={BASS_BOOST_VARIANT} />,
+  "/slow-reverb-generator/": (props) => (
+    <ToolPage {...props} variant={SLOW_REVERB_VARIANT} />
+  ),
 };

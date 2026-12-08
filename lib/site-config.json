@@ -328,12 +328,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/slow-reverb-generator/",
+      "contentKey": "slow-reverb-generator",
+      "role": "tool_adjacent",
+      "title": "Slow Reverb Generator — Free, No Upload MP3 & WAV",
+      "description": "Free slow reverb generator that runs in your browser: pick a tempo scale and reverb, preview instantly, and export MP3 or WAV watermark-free. No upload, no sign-up.",
+      "index": true,
+      "navLabel": "Slow Reverb",
+      "lastModified": "2026-12-08",
+      "canonical": "/slow-reverb-generator/"
     }
   ],
   "nav": [
     {
       "label": "Slowed + Reverb",
       "href": "/"
+    },
+    {
+      "label": "Slow Reverb",
+      "href": "/slow-reverb-generator/"
     },
     {
       "label": "Nightcore",
@@ -2027,6 +2042,10 @@
         {
           "label": "Bass booster",
           "href": "/bass-boost/"
+        },
+        {
+          "label": "Slow reverb generator",
+          "href": "/slow-reverb-generator/"
         },
         {
           "label": "Pricing",

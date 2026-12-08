@@ -1,0 +1,82 @@
+{
+  "title": "Slow Reverb Generator — Free, No Upload MP3 & WAV",
+  "description": "Free slow reverb generator that runs in your browser: pick a tempo scale and reverb, preview instantly, and export MP3 or WAV watermark-free. No upload, no sign-up.",
+  "h1": "Slow Reverb Generator",
+  "heroText": "This slow reverb generator takes your song, plays it slower with a wash of reverb over the top, and hands you back a finished audio file — free, with no upload, no sign-up and no watermark. Everything runs in your browser: your file stays on your device, the deep controls are open to everyone rather than locked behind a paid tier, and you export a clean MP3 or WAV you can post straight away. The tool is at the top of this page — drop a file in and you are previewing within seconds.",
+  "ctas": [
+    {
+      "label": "Generate a slow reverb track",
+      "href": "/slow-reverb-generator/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-free",
+      "title": "Why this one is actually free",
+      "body": "Most online generators let you reach the preview and then put the export behind a sign-up, stamp a watermark on the file, or hide the reverb controls in a premium tier. This one can afford not to, because nothing leaves your device: the slowing, the reverb and the encoding all run locally in your browser on your own hardware, so there is no server bill per use. That architecture is also why it is private — no account, no queue, and your song never touches a server you would have to trust."
+    },
+    {
+      "id": "how",
+      "title": "How to make a slow reverb edit",
+      "body": "Four steps, and the whole thing takes about a minute once you know the sound you want.",
+      "items": [
+        {
+          "title": "Drop a file in",
+          "body": "Drag your song onto the tool at the top of this page, or tap to pick one. Audio and video both work — a video file has its audio track extracted automatically."
+        },
+        {
+          "title": "Choose your tempo scale",
+          "body": "The classic slow reverb range sits around 0.80–0.85x: the pitch drops with the speed, so the vocal sits deeper without becoming muddy. Nudge the slider and let your ears settle it."
+        },
+        {
+          "title": "Dial in the reverb",
+          "body": "Add reverberation until the track reads as a big, soft room. Start moderate and push it further only if you want the dreamier, more distant sound."
+        },
+        {
+          "title": "Preview, then export",
+          "body": "Listen to the preview, adjust until it sounds right, and export watermark-free — MP3 at 128 to 320 kbps, or WAV if you want lossless."
+        }
+      ]
+    },
+    {
+      "id": "right-tool",
+      "title": "Is this the right page for you?",
+      "body": "This page exists because some visitors search for a generator — they want the tool in front of them, working — while others want to understand the style first. If you want the background, the [slowed and reverb guide](/slowed-and-reverb/) covers where the sound came from, why the pitch drops, and settings worth trying. If you want the opposite direction — a track that plays faster and brighter — that is the [sped up](/sped-up/) tool, which makes the rising-pitch edit this generator's slower range reverses. And if you have landed here wanting more than slowed and reverb, the rest of the family is one tab away: [nightcore](/nightcore/), [daycore](/daycore/) and [bass boost](/bass-boost/). Same engine, one job per page."
+    },
+    {
+      "id": "files",
+      "title": "Files and devices it handles",
+      "body": "The browser-based engine takes large files comfortably — roughly 500MB or 30 minutes of audio — so full tracks and long mixes go through without trimming first. Drop a video file and only its audio is used. It works on phones as well as desktops, including iOS Safari, so you can make the edit and export it from the same device you post from."
+    },
+    {
+      "id": "start",
+      "title": "Make your first one now",
+      "body": "The generator is at the top of this page, ready before you scroll. Drop in a track, find your tempo scale, shape the reverb, and export the finished file — free, watermark-free, and never uploaded anywhere.",
+      "items": [
+        {
+          "title": "Generate a slow reverb track",
+          "body": "Open the slow reverb generator at the top of this page and turn your song into the edit you searched for."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best tempo for slow reverb?",
+      "answer": "Somewhere between 0.80x and 0.85x suits most songs: the vocal drops enough to sound like the style while staying clear. Below that, edits drift toward daycore; above it, the effect becomes subtle. Judge on the preview with your actual track, not on a number."
+    },
+    {
+      "question": "Which file formats can I import and export?",
+      "answer": "You can import common audio formats and video files, with the audio track pulled out of videos automatically. Exports are MP3 at 128 to 320 kbps or WAV."
+    },
+    {
+      "question": "Does it work on mobile?",
+      "answer": "Yes — including iOS Safari. The tool is built for touch as well as mouse, so the full flow from drop-in to export works on a phone."
+    },
+    {
+      "question": "Are my files ever uploaded?",
+      "answer": "No. Slowing, reverb and encoding all happen in your browser on your own device, and the exported file is saved locally. Nothing is sent to a server."
+    }
+  ]
+}

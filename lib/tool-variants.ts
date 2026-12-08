@@ -125,3 +125,24 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
     resultLine: "Saved {file} — {bass}, {speed}x speed, {duration}, {format}.",
   },
 };
+
+export const SLOW_REVERB_VARIANT: ToolVariant = {
+  id: "sr-slow-reverb",
+  fileInputId: "gvfile",
+  controlPrefix: "gv",
+  suffix: "-slow-reverb",
+  defaults: { speed: 0.8, reverb: 40, bass: 0 },
+  speedRange: { min: 0.5, max: 1, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: null,
+  defaultFormat: "mp3",
+  strings: {
+    toolTitle: "Slow reverb generator",
+    toolCardAria: "Slow reverb generator",
+    abSlowed: "Slow reverb",
+    abGroupAria: "Compare the original with the slow reverb version",
+    fileReadyLine: "Ready to slow. Preview below, then download.",
+    lineRendering: "Rendering the slow reverb audio…",
+    resultLine: "Saved {file} — {speed}x slow reverb speed, {reverb}% reverb, {duration}, {format}.",
+  },
+};
