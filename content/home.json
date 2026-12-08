@@ -55,11 +55,11 @@
         },
         {
           "title": "Daycore is the slower cousin",
-          "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes daycore: even slower, pitched further down, closer to a dream than a song. It is a neighbouring style in the same scene."
+          "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes [daycore](/daycore/): even slower, pitched further down, closer to a dream than a song. It is a neighbouring style in the same scene."
         },
         {
-          "title": "Nightcore and bass boost face the other way",
-          "body": "The scene also produced the opposite moves: nightcore speeds a track up with the pitch rising, and bass boost fattens the low end without touching the speed at all. Useful to know when a slowed edit is not the sound you are after."
+          "title": "Nightcore, sped up and bass boost face the other way",
+          "body": "The scene also produced the opposite moves: [nightcore](/nightcore/) speeds a track up with the pitch rising, [bass boost](/bass-boost/) fattens the low end without touching the speed at all, and the [sped up maker](/sped-up/) works the same faster trick from a gentler 1.2x. Useful to know when a slowed edit is not the sound you are after."
         }
       ],
       "image": {
@@ -68,6 +68,11 @@
         "credit": "Steph Quernemoen via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/"
       }
+    },
+    {
+      "id": "generator-compared",
+      "title": "Choosing a slowed and reverb generator",
+      "body": "Most pages answering to \"slowed and reverb generator online\" work the same way: you upload the song, wait on a server, and the file comes back wearing a logo or sitting behind a sign-up. This one is a free slowed and reverb generator because the processing never leaves your device — the slowing, the reverb and the MP3 or WAV export all run inside the tab you already have open. A slowed reverb maker built that way carries a second benefit: an unreleased demo can be slowed without ever being sent anywhere. If you would rather read about the sound than just apply it, [What is slowed and reverb](/slowed-and-reverb/) covers where the style came from, and the [slow reverb generator guide](/slow-reverb-generator/) walks through the styles and the settings behind it."
     },
     {
       "id": "formats",
@@ -156,6 +161,18 @@
     {
       "question": "Will it work on my phone?",
       "answer": "Yes. The tool runs in a modern mobile browser and the page is built for a phone screen first, since most visitors arrive on one. Processing speed depends on the device: recent phones handle a standard song quickly, while older hardware takes longer on long files. Headphones help you judge the reverb, but phone speakers work too."
+    },
+    {
+      "question": "Is this a free slowed and reverb generator?",
+      "answer": "Yes — free, with no account and no watermark on the export. Everything from the slowing to the MP3 or WAV encoding happens on your device, so there is no upload or server cost to pass on to you."
+    },
+    {
+      "question": "Can I make slowed and reverb online, or do I need to install something?",
+      "answer": "You make it right here. Slowed and reverb online means the tool lives on this page and runs in your browser — any modern browser, on a laptop or a phone. There is nothing to install and nothing to update: open the page and the current version of the slowed reverb generator is already there."
+    },
+    {
+      "question": "How is a slowed reverb maker different from a sped up or nightcore edit?",
+      "answer": "Speed and pitch move together in all of them; the difference is the direction and the finish. A slowed reverb maker drops the pace to around 0.8x and adds a wet reverb wash. The [nightcore](/nightcore/) and [sped up](/sped-up/) makers raise the pace instead, the [daycore](/daycore/) maker goes slower still, and the [bass booster](/bass-boost/) fattens the low end without touching the speed."
     },
     {
       "question": "Why does the pitch drop when I slow a song down?",
