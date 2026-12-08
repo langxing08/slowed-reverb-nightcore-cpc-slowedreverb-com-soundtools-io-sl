@@ -144,6 +144,7 @@ function HomeSection({
 }) {
   const band = section.id === "private" ? " band" : "";
   const split = Boolean(section.image) && Boolean(section.body || section.items);
+  const tableAside = Boolean(section.table) && !split;
   return (
     <section id={section.id} className={`section${band}`}>
       <div className="container">
@@ -163,6 +164,35 @@ function HomeSection({
             <Figure image={section.image} />
           </div>
           {section.items?.length ? <ItemsGrid items={section.items} /> : null}
+        </>
+      ) : tableAside ? (
+        // A section whose anchor is its data table gets the same two-column
+        // composition as an illustrated one: prose on the left, the table on
+        // the right, so no text section is left as a lone 66ch column with an
+        // empty half beside it (the table stacks below the prose under 860px,
+        // same as the figure does).
+        <>
+          <div className="split split-table">
+            <div className="prose-side">
+              <h2>{section.title}</h2>
+              {section.body
+                ? section.body.split("\n\n").map((para, pi) => (
+                    <p key={pi} className="section-body">
+                      <Rich text={para} />
+                    </p>
+                  ))
+                : null}
+            </div>
+            <div className="table-side">
+              {section.table ? (
+                <TableBlock table={section.table} strings={strings} />
+              ) : null}
+            </div>
+          </div>
+          {section.id === "private" ? <ProcessFigure strings={strings} /> : null}
+          {section.steps?.length ? <Steps steps={section.steps} /> : null}
+          {section.items?.length ? <ItemsGrid items={section.items} /> : null}
+          {faq && faq.length > 0 ? <FaqList items={faq} /> : null}
         </>
       ) : (
         <>

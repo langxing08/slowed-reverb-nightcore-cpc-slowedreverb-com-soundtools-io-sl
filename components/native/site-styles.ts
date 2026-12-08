@@ -75,7 +75,7 @@ main { display: block; padding-bottom: 8px; }
 @media (max-width: 560px) {
   .home-tools { gap: 34px; margin-top: 22px; }
 }
-.display { font-size: clamp(2rem, 2.7vw, 2.3rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
+.display { font-size: clamp(2.05rem, 3.1vw, 2.85rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
 .lede { font-size: 1.02rem; color: var(--text); max-width: 36em; margin: 0 0 14px; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--text-quiet); font-size: 0.95rem; margin: 0 0 12px; padding: 0; list-style: none; }
 .ctas { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }

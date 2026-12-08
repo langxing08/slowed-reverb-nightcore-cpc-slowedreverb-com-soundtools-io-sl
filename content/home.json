@@ -82,10 +82,6 @@
           "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes [daycore](/daycore/): even slower, pitched further down, closer to a dream than a song."
         },
         {
-          "title": "A neighbour in the same scene",
-          "body": "Daycore is a neighbouring style in the same scene."
-        },
-        {
           "title": "Nightcore and bass boost face the other way",
           "body": "The scene also produced the opposite moves: [nightcore](/nightcore/) speeds a track up with the pitch rising, and [bass boost](/bass-boost/) fattens the low end without touching the speed at all."
         },
@@ -104,7 +100,7 @@
     {
       "id": "generator-compared",
       "title": "Choosing a slowed and reverb generator",
-      "body": "Most pages answering to \"slowed and reverb generator online\" work the same way: you upload the song, wait on a server, and the file comes back wearing a logo or sitting behind a sign-up.\n\nThis one is a free slowed and reverb generator because the processing never leaves your device — the slowing, the reverb and the MP3 or WAV export all run inside the tab you already have open. A slowed reverb maker built that way carries a second benefit: an unreleased demo can be slowed without ever being sent anywhere.\n\nIf you would rather read about the sound than just apply it, [What is slowed and reverb](/slowed-and-reverb/) covers where the style came from, and the [slow reverb generator guide](/slowed-and-reverb/) walks through the styles and the settings behind it.",
+      "body": "Most pages answering to \"slowed and reverb generator online\" work the same way: the song is sent to their server, the wait is a queue on that server, and the file comes back wearing a logo or sitting behind a sign-up.\n\nThis one is a free slowed and reverb generator because the processing never leaves your device — the slowing, the reverb and the MP3 or WAV export all run inside the tab you already have open. A slowed reverb maker built that way carries a second benefit: an unreleased demo can be slowed without ever being sent anywhere.\n\nIf you would rather read about the sound than just apply it, [What is slowed and reverb](/slowed-and-reverb/) covers where the style came from, and the [slow reverb generator guide](/slowed-and-reverb/) walks through the styles and the settings behind it.",
       "table": {
         "columns": [
           "",
