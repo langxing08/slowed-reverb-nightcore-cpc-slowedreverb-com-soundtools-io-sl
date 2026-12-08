@@ -24,19 +24,35 @@
       "steps": [
         {
           "title": "Pick your file",
-          "body": "Choose a song from your device, or a music video if the sound you want lives in one. The audio is read on the spot and the picture is left behind, so there is no separate extracting step before you start."
+          "body": "Choose a song from your device, or a music video if the sound you want lives in one."
+        },
+        {
+          "title": "No extracting step",
+          "body": "The audio is read on the spot and the picture is left behind, so there is no separate extracting step before you start."
         },
         {
           "title": "Set the speed",
-          "body": "The classic slowed and reverb sound sits near 0.8x, so that is where the speed starts. You set the exact rate you want, and the pitch drops along with it, the way a tape deck slows. Nudge in either direction until the vocal sits where you want it."
+          "body": "The classic slowed and reverb sound sits near 0.8x, so that is where the speed starts."
         },
         {
-          "title": "Shape the reverb and preview",
-          "body": "Add as much or as little reverb as the track needs, then listen before you commit. The preview plays the actual processed audio, so what you approve there is exactly what the export contains. Judge it on the song you are editing, not on a generic example."
+          "title": "The pitch slows like tape",
+          "body": "You set the exact rate you want, and the pitch drops along with it, the way a tape deck slows. Nudge in either direction until the vocal sits where you want it."
+        },
+        {
+          "title": "Shape the reverb",
+          "body": "Add as much or as little reverb as the track needs, then listen before you commit."
+        },
+        {
+          "title": "Preview the real audio",
+          "body": "The preview plays the actual processed audio, so what you approve there is exactly what the export contains. Judge it on the song you are editing, not on a generic example."
         },
         {
           "title": "Export and post",
-          "body": "Download the finished track as a watermark-free MP3 or WAV and it is ready to post, sample or drop into a video edit. The file lands in your device's normal downloads folder like any other file, with no account attached to it."
+          "body": "Download the finished track as a watermark-free MP3 or WAV and it is ready to post, sample or drop into a video edit."
+        },
+        {
+          "title": "Saves like any file",
+          "body": "The file lands in your device's normal downloads folder like any other file, with no account attached to it."
         }
       ]
     },
@@ -47,19 +63,35 @@
       "items": [
         {
           "title": "Pitch follows speed",
-          "body": "Slow a song the way tape slows and the pitch drops with it, which is where the deep, sleepy vocal comes from. There is no separate pitch dial to fight with: the drop is the style."
+          "body": "Slow a song the way tape slows and the pitch drops with it, which is where the deep, sleepy vocal comes from."
+        },
+        {
+          "title": "No pitch dial to fight",
+          "body": "There is no separate pitch dial to fight with: the drop is the style."
         },
         {
           "title": "Reverb is the seasoning",
-          "body": "Too much reverb buries the words; too little sounds like a plain speed edit. Start with less than feels right, preview on the real track, then add until the room sounds right."
+          "body": "Too much reverb buries the words; too little sounds like a plain speed edit."
+        },
+        {
+          "title": "Start low, then add",
+          "body": "Start with less than feels right, preview on the real track, then add until the room sounds right."
         },
         {
           "title": "Daycore is the slower cousin",
-          "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes daycore: even slower, pitched further down, closer to a dream than a song. It is a neighbouring style in the same scene."
+          "body": "Push below 0.8x toward 0.75x and keep the tone soft, and the same idea becomes [daycore](/daycore/): even slower, pitched further down, closer to a dream than a song."
+        },
+        {
+          "title": "A neighbour in the same scene",
+          "body": "Daycore is a neighbouring style in the same scene."
         },
         {
           "title": "Nightcore and bass boost face the other way",
-          "body": "The scene also produced the opposite moves: nightcore speeds a track up with the pitch rising, and bass boost fattens the low end without touching the speed at all. Useful to know when a slowed edit is not the sound you are after."
+          "body": "The scene also produced the opposite moves: [nightcore](/nightcore/) speeds a track up with the pitch rising, and [bass boost](/bass-boost/) fattens the low end without touching the speed at all."
+        },
+        {
+          "title": "Sped up, more gently",
+          "body": "The [sped up maker](/sped-up/) works the same faster trick from a gentler 1.2x — useful to know when a slowed edit is not the sound you are after."
         }
       ],
       "image": {
@@ -67,6 +99,48 @@
         "alt": "Vintage cassette tapes on a retro player",
         "credit": "Steph Quernemoen via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/"
+      }
+    },
+    {
+      "id": "generator-compared",
+      "title": "Choosing a slowed and reverb generator",
+      "body": "Most pages answering to \"slowed and reverb generator online\" work the same way: you upload the song, wait on a server, and the file comes back wearing a logo or sitting behind a sign-up.\n\nThis one is a free slowed and reverb generator because the processing never leaves your device — the slowing, the reverb and the MP3 or WAV export all run inside the tab you already have open. A slowed reverb maker built that way carries a second benefit: an unreleased demo can be slowed without ever being sent anywhere.\n\nIf you would rather read about the sound than just apply it, [What is slowed and reverb](/slowed-and-reverb/) covers where the style came from, and the [slow reverb generator guide](/slowed-and-reverb/) walks through the styles and the settings behind it.",
+      "table": {
+        "columns": [
+          "",
+          "Upload sites",
+          "This generator"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Audio leaves your device",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "cells": [
+              "Wait in a server queue",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "cells": [
+              "Logo on the export",
+              "Often",
+              "Never"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-up or account",
+              "Common",
+              "Not needed"
+            ]
+          }
+        ]
       }
     },
     {
@@ -156,6 +230,18 @@
     {
       "question": "Will it work on my phone?",
       "answer": "Yes. The tool runs in a modern mobile browser and the page is built for a phone screen first, since most visitors arrive on one. Processing speed depends on the device: recent phones handle a standard song quickly, while older hardware takes longer on long files. Headphones help you judge the reverb, but phone speakers work too."
+    },
+    {
+      "question": "Is this a free slowed and reverb generator?",
+      "answer": "Yes — free, with no account and no watermark on the export. Everything from the slowing to the MP3 or WAV encoding happens on your device, so there is no upload or server cost to pass on to you."
+    },
+    {
+      "question": "Can I make slowed and reverb online, or do I need to install something?",
+      "answer": "You make it right here. Slowed and reverb online means the tool lives on this page and runs in your browser — any modern browser, on a laptop or a phone. There is nothing to install and nothing to update: open the page and the current version of the slowed reverb generator is already there."
+    },
+    {
+      "question": "How is a slowed reverb maker different from a sped up or nightcore edit?",
+      "answer": "Speed and pitch move together in all of them; the difference is the direction and the finish. A slowed reverb maker drops the pace to around 0.8x and adds a wet reverb wash. The [nightcore](/nightcore/) and [sped up](/sped-up/) makers raise the pace instead, the [daycore](/daycore/) maker goes slower still, and the [bass booster](/bass-boost/) fattens the low end without touching the speed."
     },
     {
       "question": "Why does the pitch drop when I slow a song down?",
