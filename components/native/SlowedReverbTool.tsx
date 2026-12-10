@@ -1350,6 +1350,7 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
+      <div className="foot">
         {/* The export format lives on the same row as the download button:
             choose the format on the left, export on the right (owner,
             2026-12-03). Narrow screens fall back to stacked via CSS. */}

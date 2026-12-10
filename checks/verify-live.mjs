@@ -147,7 +147,10 @@ async function exportFormat(page, tag, pageUrl, format) {
   await sel.selectOption(format);
   const link = page.locator("a[data-tool-primary]");
   await page.waitForTimeout(1200);
-  if ((await link.getAttribute("href")) == null) {
+  // The primary is a <button> until a render finishes and an <a> afterwards;
+  // never let getAttribute wait on the anchor before it exists.
+  const href = (await link.count()) ? await link.getAttribute("href", { timeout: 2000 }).catch(() => null) : null;
+  if (href == null) {
     // needs a fresh render: press the primary until it becomes a real link
     const btn = page.locator("[data-tool-root] .foot [data-tool-primary]");
     const label = (await btn.textContent()) || "";
