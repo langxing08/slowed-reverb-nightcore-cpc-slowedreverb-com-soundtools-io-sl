@@ -125,7 +125,7 @@ const en: UiStrings = {
   closingCta: "Choose an audio file",
   decodingLine: "Decoding your file…",
   fileReadyLine: "Ready to slow. Preview below, then download.",
-  preview: "Preview",
+  preview: "Play preview",
   pause: "Pause",
   stop: "Stop",
   abGroupAria: "Compare the original with the slowed version",

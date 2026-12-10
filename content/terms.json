@@ -1,36 +1,65 @@
 {
-  "title": "Terms of Use | Slowed and Reverb",
-  "description": "Terms for using Slowed and Reverb: use audio you have rights to, exports come with no warranty, and the site is independent of any platform or artist.",
-  "h1": "Terms of Use",
-  "heroText": "Use the tools with audio you have the right to modify. The site is an independent project and is not affiliated with TikTok, any artist, label or rights holder named on these pages.",
-  "ctas": [
-    {
-      "label": "Questions about these terms",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service — Slowed and Reverb",
+  "description": "Terms of Service for Slowed and Reverb: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Slowed and Reverb. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "What you may process",
-      "body": "Only files you own or have permission to modify. The exports are for lawful personal use; publishing a modified song remains your responsibility under the rights that govern the original."
+      "id": "site-does-not-license-clear-or-broker-music-righ",
+      "title": "Site Does Not License, Clear Or Broker Music Rights; User Bears Responsibility For Publishing Derivative Edits",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
     },
     {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The tools are provided as is. Results depend on the file you give them, and the site does not promise a specific sound on a specific source."
+      "id": "service-provided-as-is-no-warranty-on-output",
+      "title": "Service Provided As-Is, No Warranty On Output",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the site's owner is not liable for losses that come from using the tools or the exports they produce."
+      "id": "liability-limitation",
+      "title": "Liability Limitation",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "acceptable-use-no-unlawful-content",
+      "title": "Acceptable Use (No Unlawful Content)",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Slowed and Reverb you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Slowed and Reverb or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://slowrv.com/terms/"
+    "name": "Terms of Service",
+    "dateModified": "2026-12-10"
   }
 }

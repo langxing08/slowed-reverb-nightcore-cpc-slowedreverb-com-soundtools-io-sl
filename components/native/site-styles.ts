@@ -1,0 +1,409 @@
+// The site's page-level styles, written by the engineer on top of the design
+// recipe (recipe-styles.ts holds the tokens, the buttons, the dropzone, the
+// select and the waveform states). recipe-styles.ts appends this string to its
+// own, so PageRenderer ships one sheet on every page. No rules here fetch,
+// execute or cover anything.
+
+export const siteStyles: string = `
+
+/* ---------- brand extension + text hygiene ---------- */
+
+.container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+.btn { min-height: 44px; padding: 0 20px; border-radius: var(--r-ctl); border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s cubic-bezier(.3, 0, .2, 1), transform .1s; }
+a { color: var(--link); }
+:root { --accent-bright: #ffd489; --danger: #ff9f96; --link: #7fd6c2; --container: 1200px; --space-related: 10px; --space-group: 28px; --space-section: 64px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+
+/* ---------- chrome ---------- */
+.skip-link { position: absolute; left: 16px; top: -64px; z-index: 80; background: var(--accent); color: #241703; padding: 10px 16px; border-radius: var(--r-ctl); font-weight: 600; text-decoration: none; transition: top 120ms ease; }
+.skip-link:focus { top: 12px; }
+
+.site-header { background: var(--surface); }
+.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.06rem; padding: 8px 0; }
+.brand img { width: 28px; height: 28px; display: block; }
+.site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.site-nav a { display: inline-flex; align-items: center; padding: 10px 14px; min-height: 44px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
+.site-nav a:hover { color: var(--text); background: #1d3d63; }
+.site-nav a:active { background: #0d1f36; }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+/* Phones: the same links behind one Menu toggle (a native <details>, no JS).
+   The toggle is hidden on desktop, where the inline row above shows. */
+.mobile-nav { display: none; }
+
+.site-footer { background: #0a2036; margin-top: var(--space-section); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); padding-block: 42px 26px; }
+.footer-name { display: inline-flex; align-items: center; gap: 10px; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1rem; color: var(--text); margin: 0 0 10px; }
+.footer-name img { width: 26px; height: 26px; display: block; }
+.footer-tagline { color: var(--quiet); font-size: 0.92rem; max-width: 32em; margin: 0; }
+.footer-group h3 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.footer-group a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; color: var(--quiet); text-decoration: none; }
+.footer-group a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-smallprint { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 18px 22px; font-size: 0.85rem; color: var(--quiet); }
+.footer-smallprint a { color: var(--quiet); }
+.footer-smallprint a:hover { color: var(--accent); }
+
+main { display: block; padding-bottom: 8px; }
+
+/* ---------- home first screen ---------- */
+.home-first { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; padding-top: 24px; }
+.intro { grid-column: 1; grid-row: 1; }
+.card-col { grid-column: 1; grid-row: 2; min-width: 0; }
+.follow { grid-column: 1; grid-row: 3; max-width: 640px; }
+/* Desktop hero (owner request): intro copy left (~40%), the tool panel
+   right, so headline, selling points and the tool share the first screen;
+   the moved full hero paragraph + calls to action stay under the panel.
+   Below the 980px desktop breakpoint the section keeps the stacked order
+   (text, panel, facts+ctas) — phones and tablets are unchanged. */
+@media (min-width: 981px) {
+  .home-first.hero-split { grid-template-columns: minmax(0, 1.55fr) minmax(0, 3fr); gap: 18px var(--space-group); }
+  .home-first.hero-split .card-col { grid-column: 2; grid-row: 1; }
+  .home-first.hero-split .follow { grid-column: 1 / -1; grid-row: 2; }
+}
+.tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(107, 139, 176, 0.25); }
+.tool-card { scroll-margin-top: 16px; }
+
+/* Anchor row under the hero + the four companion tool sections it points
+   to. Pills wrap onto more rows on phones (never sideways scroll); each
+   companion tool keeps a readable measure centered in the container. */
+/* The switcher is the hero grid's own bottom row (inside the hero section, so
+   the hero and the first section below it keep the one shared section-space
+   token); it paints its own tray (the pills' inset tone) across the full
+   content width, so its left edge is the page's shared content edge. */
+.tool-switcher { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 10px; padding-block: 10px; background: #0d1f36; border-radius: var(--r-card); }
+.tool-switch-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.tool-switch-link:hover { border-color: var(--accent); color: var(--accent); }
+.tool-switch-link:active { background: #0d1f36; }
+.home-tools { display: grid; gap: 44px; margin-top: 28px; }
+.home-tools .tool-card { max-width: 720px; width: 100%; margin-inline: auto; }
+@media (max-width: 560px) {
+  .home-tools { gap: 34px; margin-top: 22px; }
+}
+.display { font-size: clamp(2.05rem, 3.1vw, 2.85rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 1.02rem; color: var(--text); max-width: 36em; margin: 0 0 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--quiet); font-size: 0.95rem; margin: 0 0 12px; padding: 0; list-style: none; }
+.ctas { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.cta-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.cta-link:hover { color: var(--accent-bright); }
+
+/* ---------- tool card ---------- */
+.card { background: var(--surface); border-radius: var(--r-card); }
+.tool-card { padding: 22px; }
+.tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
+.tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
+.dz-note { margin: 0; color: var(--quiet); font-size: 0.92rem; max-width: 30em; }
+  /* The picker's visible press-target (QA control-affordance, both widths):
+     the label is the real control; this is its button-look affordance.
+     While no file is decoded it IS the panel's primary action — the solid
+     accent look of .btn-primary, because the big duplicate picker button
+     under the export row is gone (owner request: the dropzone is the only
+     file entry). Once a file is decoded it steps back to the quiet bordered
+     look, so the Download control stays the one solid accent button. */
+  .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--r-ctl); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .dz-choose:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+  .dz-choose:hover { background: #f6c266; }
+  .dz-choose:active { background: #e2a434; }
+  .dropzone.has-file .dz-choose { border-color: var(--accent); background: rgba(242, 181, 68, 0.08); color: var(--accent); font-size: 0.92rem; }
+  .dropzone.has-file .dz-choose:hover { background: rgba(242, 181, 68, 0.16); border-color: var(--accent-bright); color: var(--accent-bright); }
+.tool-card .dropzone .btn-secondary { min-width: 200px; }
+.tool-privacy { margin: 10px 0 0; color: var(--link); font-size: 0.88rem; }
+.picker-status { margin: 10px 0 0; font-size: 0.92rem; color: var(--text); }
+.sr-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.link-quiet { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.link-quiet:hover { color: var(--accent-bright); }
+.sample-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+.sample-lead { margin: 0; font-size: 0.9rem; color: var(--quiet); }
+.btn-sample { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--r-ctl); background: transparent; color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.btn-sample:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+.btn-sample:active { background: #0d1f36; }
+.sample-credit { display: block; font-size: 0.78rem; color: var(--quiet); margin: 10px 0 0; max-width: 640px; }
+
+.player { margin-top: 14px; display: grid; gap: 10px; }
+.fileline { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; font-size: 0.92rem; color: var(--text); }
+.fileline .file-name { overflow-wrap: anywhere; min-width: 0; }
+.fileline .file-dur { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.waveform { width: 100%; height: 72px; display: block; border-radius: 8px; background: #0d1f36; cursor: pointer; touch-action: none; }
+.waveform:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.transport { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.transport .time { margin-left: auto; color: var(--quiet); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.abswitch { display: inline-flex; padding: 3px; gap: 2px; background: #0d1f36; border-radius: 999px; }
+.abswitch button { border: 0; background: transparent; color: var(--quiet); font: inherit; font-size: 0.88rem; padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer; }
+.abswitch button.on { background: #35506e; color: var(--text); font-weight: 700; }
+.abswitch button:hover:not(.on) { color: var(--text); }
+
+.slider-row { display: grid; grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 64px; align-items: center; gap: 10px; }
+.slider-row label { font-size: 0.92rem; color: var(--text); }
+.slider-row output { font-variant-numeric: tabular-nums; text-align: right; color: var(--accent); font-size: 0.95rem; font-weight: 700; }
+.tool-card input[type="range"] { margin: 0; }
+
+.more { background: var(--surface-2); border-radius: var(--r-ctl); padding: 4px 14px; margin-top: 12px; }
+.more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; font-size: 0.92rem; color: var(--text); cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--quiet); border-bottom: 2px solid var(--quiet); transform: rotate(45deg); transition: transform 140ms ease; }
+.more[open] summary::after { transform: rotate(225deg); }
+.more-body { display: grid; gap: 12px; padding: 2px 0 14px; }
+.core-controls { display: grid; gap: 12px; margin-top: 4px; }
+.field { display: grid; gap: 6px; }
+.field-label { font-size: 0.92rem; color: var(--text); }
+.tool-card select { width: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9c6d8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; font-size: 0.95rem; }
+
+.progress { margin-top: 14px; display: grid; gap: 8px; }
+.stage-line { margin: 0; font-size: 0.92rem; color: var(--text); }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stage-chip { font-size: 0.78rem; padding: 5px 10px; border-radius: 999px; background: #0d1f36; color: var(--quiet); }
+.stage-chip.done { color: var(--link); }
+.stage-chip.active { color: var(--accent); background: #1d3d63; font-weight: 700; }
+.bar { height: 10px; border-radius: 999px; background: #0d1f36; overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 200ms ease; }
+.bar-fill.indeterminate { width: 42%; animation: bar-slide 1.1s ease-in-out infinite alternate; }
+@keyframes bar-slide { from { margin-left: -12%; } to { margin-left: 68%; } }
+
+/* The export row groups the format select and the download control.
+   Below the desktop breakpoint they stack (field above, button below);
+   from 980px up the row lays them out on one line — format left,
+   export right. */
+.export-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 16px; }
+.export-row .field { min-width: 0; }
+.export-row .foot { margin-top: 0; }
+.foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; }
+.format-note { color: var(--quiet); font-size: 0.88rem; }
+.tool-card .foot .btn-primary { min-width: 220px; font-size: 1rem; }
+
+.error-line { margin: 12px 0 0; color: var(--danger); font-size: 0.94rem; }
+.result { margin-top: 12px; background: var(--surface-2); border-radius: var(--r-ctl); padding: 12px 14px; animation: result-in 220ms ease; }
+.result p { margin: 0; font-size: 0.94rem; overflow-wrap: anywhere; }
+.result .result-sub { color: var(--quiet); font-size: 0.85rem; margin-top: 4px; }
+@keyframes result-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- sections ---------- */
+.section { margin-top: var(--space-section); }
+.section.band { background: var(--surface); padding-block: 32px; margin-top: calc(var(--space-section) - 32px); }
+/* A band that also carries .container paints exactly the content column, so
+   its box starts on the same edge as the transparent sections around it
+   instead of 32px left of them; the text inside stays where it was. */
+/* Any section that carries its own container aligns to the page's shared
+   content edge, exactly as the banded sections do. */
+.section.container, .container.band {
+  max-width: min(calc(var(--container) - 2*clamp(16px, 4vw, 32px)), calc(100% - 2*clamp(16px, 4vw, 32px)));
+  padding-inline: 0;
+}
+.section > h2, .section .container > h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); margin: 0 0 12px; }
+.section-lede { color: var(--quiet); max-width: 640px; margin: 0 0 8px; }
+.section h2 { max-width: 640px; }
+.prose { max-width: 640px; }
+.section-body { max-width: 640px; margin: 0 0 12px; }
+.section-body:last-child { margin-bottom: 0; }
+.closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.closing-line { margin: 0; font-size: 1.05rem; max-width: 640px; }
+.closing .btn { display: inline-flex; align-items: center; padding: 0 26px; }
+.figure { margin: 0; min-width: 0; }
+.figure img { width: 100%; height: auto; display: block; border-radius: var(--r-card); }
+.figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--quiet); line-height: 1.5; }
+.process-figure { margin: 18px 0 0; }
+.process-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.process-arrow { color: var(--quiet); font-size: 0.9rem; }
+.process-figure figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--quiet); line-height: 1.5; }
+.contact-help-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; line-height: 1.5; }
+.contact-help-list .help-lead { display: block; margin: 0 0 3px; color: var(--text); }
+.contact-help-list .help-body { display: block; }
+.prose p { margin: 0 0 12px; }
+.split { display: grid; grid-template-columns: minmax(0, 66ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
+.split .prose-side { min-width: 0; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.step { background: var(--surface); border-radius: var(--r-card); padding: 18px; }
+.step h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.step p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
+
+.items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
+.item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
+
+.figure { margin: 0; min-width: 0; }
+.figure figcaption a { color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
+.figure figcaption a:hover { color: var(--accent); }
+
+.faq-list { display: grid; gap: 10px; margin-top: 18px; max-width: 640px; }
+.faq-list details { background: var(--surface); border-radius: var(--r-ctl); padding: 2px 16px; }
+.faq-list summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list details[open] summary { color: var(--accent); }
+.faq-list .faq-a { margin: 0 0 14px; color: var(--quiet); }
+
+.data-figure { margin: 18px 0 0; min-width: 0; }
+.data-figure .data-table-wrap { margin-top: 0; }
+.data-table-wrap { overflow-x: auto; margin-top: 18px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table caption { text-align: left; color: var(--quiet); font-size: 0.9rem; margin-bottom: 8px; }
+.data-table th { text-align: left; padding: 10px 12px; vertical-align: top; color: var(--text); background: var(--surface); min-width: 128px; }
+.data-table td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid rgba(107, 139, 176, 0.35); }
+.table-checked { color: var(--quiet); font-size: 0.85rem; margin-top: 8px; }
+
+/* ---------- inner pages ---------- */
+.page-head { padding-top: 40px; }
+.page-head h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; max-width: 640px; }
+.page-lede { color: var(--text); font-size: 1.05rem; max-width: 640px; margin: 0; text-wrap: balance; }
+.page-lede a { text-decoration: underline; }
+
+.legal { max-width: 640px; margin-top: 28px; }
+.legal h2 { font-size: 1.25rem; margin: 30px 0 8px; }
+.legal h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+.legal p, .legal li { margin: 0 0 10px; }
+.legal ul, .legal ol { padding-left: 22px; margin: 0 0 12px; }
+.legal a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.legal a.btn, .legal a.btn:hover { color: var(--accent-ink, #241703); text-decoration: none; }
+.lede a, .section-body a, .prose a, .prose-side a, .item-card a, .step a, .faq-a a, .help-body a, .contact-help a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.legal a:hover { color: var(--accent); }
+
+.plan-card { background: var(--surface); border-radius: var(--r-card); padding: 26px; max-width: 560px; }
+.plan-figures { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin: 6px 0 14px; }
+.plan-price { font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--text); }
+.plan-figures .plan-then { color: var(--quiet); font-size: 0.95rem; }
+.plan-includes { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.plan-includes li { color: var(--text); font-size: 0.98rem; padding-left: 26px; position: relative; }
+.plan-includes li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 7px; height: 4px; border-left: 2px solid var(--link); border-bottom: 2px solid var(--link); transform: rotate(-45deg); }
+
+.item-card { background: var(--surface-2); border-radius: var(--r-card); padding: 16px 18px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; margin-top: 28px; }
+/* The grid paints the content column as one tray — the same inset tone the
+   home switcher uses — so its left edge is the page's shared content edge
+   (the form's raised card keeps its 22px inset inside it, as before). */
+.contact-grid.container {
+  max-width: min(calc(var(--container) - 2*clamp(16px, 4vw, 32px)), calc(100% - 2*clamp(16px, 4vw, 32px)));
+  padding-inline: 0;
+  padding-block: 22px;
+  background: #0d1f36;
+  border-radius: var(--r-card);
+}
+.contact-form-panel { background: var(--surface); border-radius: var(--r-card); padding: 22px; }
+.contact-form { display: grid; gap: 14px; margin: 0; }
+.contact-form label { display: grid; gap: 6px; font-size: 0.92rem; color: var(--text); }
+.contact-form input, .contact-form textarea { width: 100%; background: #0d1f36; border: 1px solid var(--line); border-radius: var(--r-ctl); color: var(--text); font: inherit; padding: 10px 12px; min-height: 44px; }
+.contact-form input:hover, .contact-form textarea:hover { border-color: #8fa9c9; }
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.status-line { margin: 0; font-size: 0.94rem; color: var(--quiet); }
+.status-line.is-success { color: var(--link); }
+.status-line.is-error { color: var(--danger); }
+.form-note { margin: 10px 0 0; font-size: 0.85rem; color: var(--quiet); }
+/* WeChat's in-app browsers (WKWebView on iOS, X5/XWeb on Android) ignore the
+   download attribute and block blob navigation, so a finished file cannot be
+   saved in place there. The result card shows those visitors one honest line
+   (UA-gated in the tool); every other browser never renders it. */
+.wechat-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--quiet); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .home-first { grid-template-columns: minmax(0, 1fr); }
+  .intro, .card-col, .follow { grid-column: 1; grid-row: auto; }
+  .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 560px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .tool-card { padding: 18px 16px; }
+  .tool-card .dropzone { padding: 16px 14px; }
+  .slider-row { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 58px; gap: 8px; }
+  .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
+  .tool-card .dropzone .dz-choose { width: 100%; }
+  .display { font-size: 2.05rem; }
+  .site-nav { display: none; }
+  .mobile-nav { display: block; margin-left: auto; position: relative; }
+  .mobile-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--quiet); font-size: 0.95rem; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav[open] summary, .mobile-nav summary:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; max-width: calc(100vw - 32px); display: grid; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
+  .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
+  .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  /* Touch targets on phones (mobile-compatibility round): the A/B switch
+     buttons, the legal TOC and the footer credit reach the 44px thumb
+     minimum (the footer nav links already do at every width). Everything
+     here sits inside this phone-only query, so the sizes at >=561px — and
+     the desktop tool loop at >=980px — stay exactly as they were. */
+  .abswitch button { min-height: 44px; }
+  .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal-toc a { min-height: 44px; padding: 10px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill.indeterminate { animation: none; width: 100%; opacity: 0.6; }
+  .result { animation: none; }
+  .skip-link { transition: none; }
+}
+
+
+.legal-toc-label { margin: 22px 0 4px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
+.footer-brand { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.footer-note { margin: 8px 0 0; color: var(--quiet); font-size: 0.85rem; max-width: 32em; }
+
+/* ---------- legal documents ---------- */
+.legal-wrap { max-width: 64ch; margin-inline: auto; }
+.legal-toc { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.legal-toc a { display: inline-block; padding: 8px 2px; color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.legal-toc a:hover { text-decoration: underline; }
+.legal-return { margin-top: 36px; }
+
+
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: -6px 0 14px; padding: 0; }
+  .preset-pills li { margin: 0; }
+  .preset-pills .pill { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #0d1f36; border: 1px solid #23405f; color: var(--quiet); }
+  .controls-free { margin: 0 0 12px; font-size: 0.85rem; color: var(--quiet); }
+  .switch-note { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 0.85rem; color: var(--quiet); }
+  .switch-note .bar { flex: 1; min-width: 90px; }
+  .result-ab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .result-num { font-size: 0.85rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .error-row .error-line { margin: 0; }
+  .btn-retry { flex: none; }
+  .progress-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--quiet); }
+  .slider-hint { margin: 0; font-size: 0.85rem; color: var(--quiet); }
+  .clear-file {
+    display: inline-block; margin: 10px 0 0; background: none;
+    border: 0; border-radius: 0; color: var(--accent);
+    font: inherit; font-size: 0.85rem; padding: 8px 2px; min-height: 44px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .clear-file:hover { color: var(--text); }
+
+/* ---------- desktop: the whole tool loop in one screen (P4/D01) ----------
+   From 980px up the deep controls stay open all the time — that is the
+   promise the card copy makes and what the top competitors do — so the
+   card pays for them with tighter spacing instead of pushing the export
+   row with the Download button below the fold at 1440x900. Phones keep
+   the "More options" drawer until a file is loaded (the recorded
+   first-screen decision for 390px). */
+@media (min-width: 980px) {
+  .tool-card { padding: 16px 20px 12px; }
+  .tool-card h2 { margin: 0 0 8px; }
+  .tool-card .preset-pills { margin: -2px 0 10px; }
+  .tool-card .dropzone { padding: 8px 16px; gap: 4px; }
+  .tool-card .dropzone.has-file .dz-note { display: none; }
+  .tool-card .player { margin-top: 6px; gap: 4px; }
+  .tool-card .waveform { height: 36px; }
+  .tool-card .more { margin-top: 6px; padding: 2px 12px; }
+  .tool-card .more > .more-summary { display: none; }
+  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 0 0 6px; align-items: center; }
+  .tool-card .more-body > * { min-width: 0; }
+  .tool-card .more-body .controls-free,
+  .tool-card .more-body .slider-row.span-2,
+  .tool-card .more-body .field { grid-column: 1 / -1; }
+  .tool-card .more-body .controls-free { margin: 0; }
+  .tool-card .more-body .slider-row { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px; gap: 6px; }
+  .tool-card .more-body .slider-row.span-2 { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto; }
+  .tool-card .more-body input[type="range"] { height: 20px; }
+  .tool-card .more-body .field { gap: 4px; }
+  .tool-card .result { margin-top: 10px; padding: 10px 12px; }
+  .tool-card .result .result-ab { margin-top: 8px; }
+  .tool-card .progress { margin-top: 10px; }
+  .tool-card .foot { margin-top: 8px; }
+  .tool-card .export-row { margin-top: 12px; flex-direction: row; align-items: flex-end; gap: 12px 18px; }
+  .tool-card .export-row .field { flex: 1 1 auto; }
+  .tool-card .export-row .foot { margin-top: 0; margin-left: auto; flex: none; }
+  .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
+}
+`;

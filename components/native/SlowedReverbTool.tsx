@@ -961,7 +961,7 @@ export default function SlowedReverbTool({
       className="card tool-card"
       id={sectionId}
       data-capability={variant.id}
-      data-operation="render"
+      data-operation="tool-spec"
       data-tool-root={variant.id}
       data-state={phase}
       aria-label={t.toolCardAria}
@@ -1024,7 +1024,7 @@ export default function SlowedReverbTool({
         ref={fileInputRef}
         type="file"
         id={variant.fileInputId}
-        data-tool-input={variant.fileInputId}
+        data-tool-input="audio-file"
         accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
         className="sr-file-input"
         aria-label={t.dropzoneAria}
@@ -1140,7 +1140,7 @@ export default function SlowedReverbTool({
               <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
                 id={`${variant.controlPrefix}-reverb`}
-                data-tool-input="reverb"
+                data-tool-input="reverb-mix"
                 className="slider"
                 type="range"
                 min={variant.reverbRange.min}
@@ -1161,7 +1161,7 @@ export default function SlowedReverbTool({
               <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
               <input
                 id={`${variant.controlPrefix}-bass`}
-                data-tool-input="bass"
+                data-tool-input="bass-gain"
                 className="slider"
                 type="range"
                 min={variant.bassRange.min}
@@ -1262,7 +1262,7 @@ export default function SlowedReverbTool({
           <label className="field">
             <span className="field-label">{t.formatLabel}</span>
             <select
-              data-tool-input="format"
+              data-tool-input="export-format"
               value={format}
               onChange={(e) => {
                 const next = e.target.value as ExportFormat;

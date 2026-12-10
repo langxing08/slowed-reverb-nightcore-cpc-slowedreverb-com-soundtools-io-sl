@@ -70,7 +70,7 @@ export const SPED_UP_VARIANT: ToolVariant = {
   suffix: "-sped-up",
   defaults: { speed: 1.2, reverb: 0, bass: 0 },
   speedRange: { min: 1, max: 1.5, step: 0.01 },
-  reverbRange: null,
+  reverbRange: { min: 0, max: 100, step: 1 },
   bassRange: null,
   defaultFormat: "mp3",
   strings: {
@@ -89,9 +89,9 @@ export const DAYCORE_VARIANT: ToolVariant = {
   fileInputId: "dcfile",
   controlPrefix: "dc",
   suffix: "-daycore",
-  defaults: { speed: 0.75, reverb: 0, bass: 0 },
+  defaults: { speed: 0.75, reverb: 20, bass: 0 },
   speedRange: { min: 0.5, max: 1, step: 0.01 },
-  reverbRange: null,
+  reverbRange: { min: 0, max: 100, step: 1 },
   bassRange: null,
   defaultFormat: "wav",
   strings: {
@@ -124,4 +124,19 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
     lineRendering: "Rendering the bass boosted audio…",
     resultLine: "Saved {file} — {bass}, {speed}x speed, {duration}, {format}.",
   },
+};
+
+/** The /slow-reverb-generator/ page's variant: the same slowed + reverb maker
+ *  under its generator name, with its own control prefix and file suffix. */
+export const SLOW_REVERB_VARIANT: ToolVariant = {
+  id: "slow-reverb-generator",
+  fileInputId: "grfile",
+  controlPrefix: "gr",
+  suffix: "-slow-reverb",
+  defaults: { speed: 0.8, reverb: 40, bass: 0 },
+  speedRange: { min: 0.5, max: 1.6, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: { min: 0, max: 15, step: 1 },
+  defaultFormat: "wav",
+  strings: {},
 };

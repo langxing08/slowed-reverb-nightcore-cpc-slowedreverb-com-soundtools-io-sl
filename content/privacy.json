@@ -1,36 +1,40 @@
 {
-  "title": "Privacy Policy | Slowed and Reverb",
-  "description": "Your audio is processed in your browser and never uploaded. What Slowed and Reverb collects, what it does not, and how to ask for deletion.",
+  "title": "Privacy Policy — Slowed and Reverb",
+  "description": "Privacy Policy for Slowed and Reverb: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "The short version: your audio files are processed entirely in your browser and never leave your device. Nothing you open in the tools is uploaded, stored or seen by anyone.",
-  "ctas": [
-    {
-      "label": "Ask a privacy question",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the privacy policy for Slowed and Reverb. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
+      "id": "cookieless-aggregate-analytics-disclosure",
+      "title": "Cookieless Aggregate Analytics Disclosure",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "contact-method",
+      "title": "Contact Method",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: none (source: browser; purpose: user audio is decoded, processed and exported entirely in browser memory; never uploaded or stored server-side; retention: not retained; discarded when tab closes; processor: first party (client-side code only); legal basis: not_applicable); usage (source: server (cookieless aggregate counts); purpose: aggregate page/interaction counts for the owner's traffic review (P20); retention: aggregate only; no device storage, no identifiers; processor: first party; legal basis: legitimate interest). No personal data beyond what is listed here is collected."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
       "id": "your-files",
-      "title": "Your files",
-      "body": "The tools read your audio or video file with your browser's own audio processing and write the export to your device. No copy reaches this site's servers, so there is no upload log, no file store and nothing to leak."
-    },
-    {
-      "id": "what-we-collect",
-      "title": "What the site collects",
-      "body": "A message sent through the contact form is kept so the owner can read and answer it. Standard, anonymous usage analytics record which pages are visited and nothing about the audio you work on."
-    },
-    {
-      "id": "choices",
-      "title": "Your choices",
-      "body": "To have a contact message deleted, send a note through the contact page saying which message to remove. Questions about anything here get the same route."
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://slowrv.com/privacy/"
+    "dateModified": "2026-12-10"
   }
 }
