@@ -324,6 +324,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/how-to-slow-and-reverb-songs/",
+      "contentKey": "how-to-slow-and-reverb-songs",
+      "role": "guide",
+      "title": "How to Slow and Reverb Songs — Step-by-Step Free Guide",
+      "description": "Learn how to slow and reverb any song step by step: pick a file, slow the tempo, dial in reverb, avoid common mistakes, then export free in your browser.",
+      "index": true,
+      "navLabel": "How to Slow & Reverb",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-slow-and-reverb-songs/"
     }
   ],
   "nav": [
@@ -336,6 +347,10 @@
     {
       "label": "Guides",
       "items": [
+        {
+          "label": "How to Slow & Reverb",
+          "href": "/how-to-slow-and-reverb-songs/"
+        },
         {
           "label": "Nightcore",
           "href": "/nightcore/"
@@ -2177,6 +2192,10 @@
         {
           "label": "What is slowed + reverb",
           "href": "/slowed-and-reverb/"
+        },
+        {
+          "label": "How to slow & reverb a song",
+          "href": "/how-to-slow-and-reverb-songs/"
         },
         {
           "label": "Pricing",

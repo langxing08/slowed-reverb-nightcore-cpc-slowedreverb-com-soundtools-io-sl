@@ -31,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/bass-boost/": BassBoostRoute,
   "/contact/": ContactPage,
   "/daycore/": DaycoreRoute,
+  "/how-to-slow-and-reverb-songs/": GuidePage,
   "/nightcore/": NightcoreRoute,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
