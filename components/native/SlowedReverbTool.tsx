@@ -29,21 +29,6 @@ import {
 import { offerBlobDownload } from "@/lib/audio/download";
 import { SLOWED_VARIANT, type ToolVariant } from "@/lib/tool-variants";
 
-// The paid funnel's paywall_shown (owner-accounts.md, "Events"): fired at
-// the real moments this page shows its pricing guidance, through the site's
-// one helper. The tool is free today, so the guidance is its free-plan
-// note; these are the exact positions a paywall would appear at the day
-// paid plans ship. Once per page view per position: the home page mounts
-// all five tool surfaces, so the registry lives at module scope — one per
-// document load — and a page view counts once, not once per mounted tool.
-// Position and reason only: never anything about the visitor.
-const paywallShownPositions = new Set<string>();
-function trackPaywallShown(where: string, reason: string, tool: string) {
-  if (paywallShownPositions.has(where)) return;
-  paywallShownPositions.add(where);
-  trackEvent("paywall_shown", { where, reason, tool });
-}
-
 type Phase = "empty" | "decoding" | "ready" | "working" | "success" | "error";
 type Mode = "slowed" | "original";
 type ExportFormat = "wav" | "mp3" | "mp3-192";
@@ -53,7 +38,28 @@ const BUCKETS = 56;
 const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
+import { entryOffer } from "@/lib/offers";
+import { OfferCard, PaywallMoments } from "@/components/Paywall";
 import { reportEvent } from "@/lib/measure";
+
+/** The result moment's one standard card (components/Paywall.tsx), wrapped in
+ *  its own PaywallMoments registry so it claims moment="result" exactly once.
+ *  Renders nothing while the pricing contract has no entry offer (free-first). */
+function ResultOffer({ variantId }: { variantId: string }) {
+  const card = entryOffer(variantId);
+  if (!card) return null;
+  return (
+    <PaywallMoments>
+      <OfferCard
+        moment="result"
+        offer={card.offer}
+        title={card.title}
+        bullets={card.bullets}
+        workaround={card.workaround ?? null}
+      />
+    </PaywallMoments>
+  );
+}
 
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   reportEvent(name, props);
@@ -193,13 +199,6 @@ export default function SlowedReverbTool({
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, []);
-
-  // The paid funnel's first position: the tool's foot carries the standing
-  // price note ("Free, no sign-up.") from the first paint, so the pricing
-  // hint is recorded the moment the tool is on screen.
-  useEffect(() => {
-    trackPaywallShown("first_paint", "free_plan_note", planTool);
-  }, [planTool]);
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
@@ -821,10 +820,6 @@ export default function SlowedReverbTool({
         tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
-      // The paid funnel's after-export position: the finished file's row
-      // shows the price note beside the download, so the pricing hint the
-      // visitor meets at the result is recorded the moment it appears.
-      trackPaywallShown("after_export", "download_free_note", planTool);
     } catch {
       setStage(null);
       setPct(null);
@@ -1349,6 +1344,13 @@ export default function SlowedReverbTool({
           <p className="result-sub">{t.resultHint}</p>
         </div>
       ) : null}
+
+      {/* The result moment's one card (orq_rkf6fzt1to): immediately after
+          task_complete's result shows. The standard OfferCard with the entry
+          offer from lib/offers.ts — never a hand-built paywall. In free-first
+          entryOffer returns null, so this renders nothing; it goes live
+          unchanged when payments open. */}
+      <ResultOffer variantId={variant.id} />
 
       <div className="foot">
         {/* The export format lives on the same row as the download button:

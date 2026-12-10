@@ -4,6 +4,7 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import AnalyticsTags from "@/components/AnalyticsTags";
+import FunnelDelegate from "@/components/FunnelDelegate";
 import "./globals.css";
 
 export const metadata = {
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <AnalyticsTags />
+      <FunnelDelegate />
     </>
   );
 }
