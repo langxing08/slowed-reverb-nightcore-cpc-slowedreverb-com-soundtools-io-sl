@@ -16,12 +16,9 @@ export type UiStrings = {
   toolTitle: string;
   toolCardAria: string;
   dropzoneAria: string;
-  fileInputAria: string;
+  chooseFile: string;
   dropzoneText: string;
-  dropzoneChoose: string;
   dropzonePrivacy: string;
-  pickerAskedLine: string;
-  wechatNote: string;
   trySampleLead: string;
   trySampleLink: string;
   sampleCredit: string;
@@ -60,6 +57,7 @@ export type UiStrings = {
   primaryWav: string;
   primaryMp3: string;
   primaryWorking: string;
+  errorNoFile: string;
   errorTooLarge: string;
   errorDecode: string;
   errorEmpty: string;
@@ -70,10 +68,6 @@ export type UiStrings = {
   presetAria: string;
   resultLine: string;
   resultHint: string;
-  errorTimeout: string;
-  foregroundNotice: string;
-  clearFile: string;
-  trimHint: string;
   // contact form
   contactFormAria: string;
   contactNameLabel: string;
@@ -120,19 +114,15 @@ const en: UiStrings = {
   toolTitle: "Slowed + reverb maker",
   toolCardAria: "Slowed and reverb maker",
   dropzoneAria: "Choose an audio or video file",
-  fileInputAria: "Audio or video file",
+  chooseFile: "Choose file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
-  dropzoneChoose: "Choose an audio or video file",
   dropzonePrivacy: "Your audio never leaves your device.",
-  pickerAskedLine: "Pick an audio or video file to start.",
-  wechatNote:
-    "WeChat's browser can't save files directly — tap the menu at the top right, choose Open in browser, then tap the download button.",
   trySampleLead: "Hear it first?",
   trySampleLink: "Load the sample song",
   sampleCredit:
     "Sample: “Maple Leaf Rag” (1907) by Vess L. Ossman’s Banjo Orchestra — public domain (Internet Archive).",
   closingLine: "Ready to slow a song of your own? The maker is waiting up top.",
-  closingCta: "Choose an audio or video file",
+  closingCta: "Choose an audio file",
   decodingLine: "Decoding your file…",
   fileReadyLine: "Ready to slow. Preview below, then download.",
   preview: "Preview",
@@ -162,10 +152,11 @@ const en: UiStrings = {
   lineRendering: "Rendering the slowed + reverb audio…",
   lineEncoding: "Encoding {format}…",
   lineDone: "Done — download started.",
-  primaryNotReady: "Choose an audio or video file",
+  primaryNotReady: "Choose an audio file",
   primaryWav: "Download WAV",
   primaryMp3: "Download MP3",
-  primaryWorking: "Processing…",
+  primaryWorking: "Rendering…",
+  errorNoFile: "Choose an audio file to start — drop a song or video above.",
   errorTooLarge:
     "This file is bigger than {limit} — more than most devices can hold in memory. Trim it first, then load it here.",
   errorDecode:
@@ -177,13 +168,6 @@ const en: UiStrings = {
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
-  errorTimeout:
-    "The export ran too long and stopped — your file is still loaded, so try again with this tab in front.",
-  foregroundNotice:
-    "Keep this tab in front while it works — a background tab slows to a crawl and can stall the export.",
-  clearFile: "Choose another file",
-  trimHint:
-    "Trim start and end unlock once your file is loaded — their range is the song's real length.",
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",

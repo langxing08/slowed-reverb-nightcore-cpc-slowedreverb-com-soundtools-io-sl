@@ -28,26 +28,6 @@ export function getAudioContext(): AudioContext {
   return sharedCtx;
 }
 
-// Yields one turn of the event loop without setTimeout: background tabs
-// clamp setTimeout to ~1s (then ~1/min), which stalled exports forever when
-// the tab went to the background (owner report orq_raei7uuuk3). A
-// MessageChannel postMessage is not throttled, so the render keeps running
-// with the tab in the background.
-function yieldToLoop(): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof MessageChannel === "function") {
-      const channel = new MessageChannel();
-      channel.port1.onmessage = () => {
-        channel.port1.close();
-        resolve();
-      };
-      channel.port2.postMessage(0);
-    } else {
-      setTimeout(resolve, 0);
-    }
-  });
-}
-
 /** Decode a visitor's file to an AudioBuffer at the device's sample rate. */
 export async function decodeAudioFile(file: Blob): Promise<AudioBuffer> {
   const bytes = await file.arrayBuffer();
@@ -265,7 +245,7 @@ export async function encodeWav(
     // Yield between slices so React can paint the progress bar and the page
     // stays alive. A 5-minute song encodes in well under a second of CPU;
     // the yield exists for the visible progress state, not for speed.
-    if (end < frames) await yieldToLoop();
+    if (end < frames) await new Promise((resolve) => setTimeout(resolve, 0));
   }
   return new Blob([arrayBuffer], { type: "audio/wav" });
 }
@@ -314,7 +294,7 @@ export async function encodeMp3(
     if (chunk.length > 0) parts.push(new Uint8Array(chunk));
     onProgress?.(Math.min(1, (i + blockSize) / left.length));
     // yield to the event loop so the progress bar and page stay alive
-    if ((i / blockSize) % 2 === 0) await yieldToLoop();
+    if ((i / blockSize) % 2 === 0) await new Promise((r) => setTimeout(r, 0));
   }
   const end = encoder.flush();
   if (end.length > 0) parts.push(new Uint8Array(end));

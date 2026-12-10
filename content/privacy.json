@@ -1,33 +1,36 @@
 {
   "title": "Privacy Policy | Slowed and Reverb",
-  "description": "Slowed and Reverb processes your audio in your browser. Files are never uploaded, no account is required, and this policy explains what little data the site touches.",
-  "h1": "Privacy policy",
-  "heroText": "Short version: your audio never leaves your device. The site processes files locally in your browser, keeps no copies on a server, and asks for no account.",
-  "ctas": [],
+  "description": "Your audio is processed in your browser and never uploaded. What Slowed and Reverb collects, what it does not, and how to ask for deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "The short version: your audio files are processed entirely in your browser and never leave your device. Nothing you open in the tools is uploaded, stored or seen by anyone.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "files",
+      "id": "your-files",
       "title": "Your files",
-      "body": "When you open an audio or video file in one of the tools, it is read by your browser and processed on your device. It is not uploaded, and no copy is stored on our servers, because none of the processing runs there. Closing or refreshing the page is enough to leave nothing behind on our side."
+      "body": "The tools read your audio or video file with your browser's own audio processing and write the export to your device. No copy reaches this site's servers, so there is no upload log, no file store and nothing to leak."
     },
     {
-      "id": "data",
-      "title": "Data we collect",
-      "body": "There are no accounts and no sign-in, so there is no profile to keep. Like most websites, the hosting may keep standard, anonymous server logs such as page requests. We do not sell data and we run no cross-site ad tracking on these pages."
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "A message sent through the contact form is kept so the owner can read and answer it. Standard, anonymous usage analytics record which pages are visited and nothing about the audio you work on."
     },
     {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "If this policy ever needs to change, for example when paid plans introduce accounts, the new version will appear on this page with its date. Questions go through the form on the [contact page](/contact/)."
+      "id": "choices",
+      "title": "Your choices",
+      "body": "To have a contact message deleted, send a note through the contact page saying which message to remove. Questions about anything here get the same route."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "name": "Privacy Policy",
+    "url": "https://slowrv.com/privacy/"
   }
 }

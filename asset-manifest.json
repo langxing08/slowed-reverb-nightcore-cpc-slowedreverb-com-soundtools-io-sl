@@ -4,13 +4,15 @@
     "/images/cassette-deck.png",
     "/images/contact-desk.png",
     "/images/headphones-night.png",
+    "/images/night-lamp-room.png",
     "/images/night-listener.png",
+    "/images/night-walk-headphones.png",
     "/images/pricing-night-window.png",
     "/images/vision-manifest.json",
-    "/images/entities/free-tools.svg",
-    "/images/entities/free-export.svg",
-    "/images/entities/free-signin.svg",
-    "/images/entities/paid-roadmap.svg"
+    "/images/entities/style-slowed-reverb.svg",
+    "/images/entities/style-sped-up.svg",
+    "/images/entities/style-daycore.svg",
+    "/images/entities/style-nightcore.svg"
   ],
   "missing": []
 }

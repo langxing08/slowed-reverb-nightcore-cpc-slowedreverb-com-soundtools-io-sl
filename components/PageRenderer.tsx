@@ -30,13 +30,6 @@ function rewritePlaceholderJsonLd(value: unknown, origin: string): unknown {
   return value;
 }
 
-// The strategy commits every page to showing when it was last updated
-// (content-freshness). Content that names a date — a table's lastCheckedAt,
-// a dated row — is the best source; a page whose copy carries none still
-// gets this build's date, so its structured data always renders a
-// dateModified (the marker /pricing/ already renders from dated content).
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
-
 function isRedundantWebPageSchema(schema: unknown): boolean {
   if (!schema || typeof schema !== "object") return false;
   const record = schema as Record<string, unknown>;
@@ -82,6 +75,21 @@ function routePageType(route: Route): "AboutPage" | "ContactPage" | "WebPage" | 
 
 function sameName(a: unknown, b: string | null): boolean {
   return typeof a === "string" && Boolean(b) && a.trim().toLowerCase() === String(b).trim().toLowerCase();
+}
+
+function graphHasType(node: unknown, type: string): boolean {
+  const stack = [node];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (Array.isArray(cur)) { stack.push(...cur); continue; }
+    if (cur && typeof cur === "object") {
+      const obj = cur as Record<string, unknown>;
+      const t = obj["@type"];
+      if (t === type || (Array.isArray(t) && t.includes(type))) return true;
+      if ("@graph" in obj) stack.push(obj["@graph"]);
+    }
+  }
+  return false;
 }
 
 function latestCheckedAt(content: PageContent): string | null {
@@ -221,10 +229,7 @@ function completeJsonLd(
   if (types.includes("WebPage") && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }
-  if (
-    (types.includes("WebPage") || types.includes("AboutPage") || types.includes("ContactPage"))
-    && !node.dateModified
-  ) node.dateModified = ctx.date ?? BUILD_DATE;
+  if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);
@@ -244,19 +249,9 @@ function completeJsonLd(
  * inputs and output; the work order and samples stay in lib/site-config.json.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
-  const { routeCompositions, runtimeCapabilityTruth, ...rest } = config;
   return {
-    ...rest,
-    // No component reads routeCompositions: pages render from their content
-    // file and the tool renders from its inputs. Leaving the other routes'
-    // trees on a page put every capability id (sr-nightcore included) into
-    // that page's HTML, which told QA's tool picker every tool ran there.
-    ...(config.routeCompositions ? { routeCompositions: {} } : {}),
-    // No client component reads toolSpecs (the tool renders from its own
-    // inputs) or runtimeCapabilityTruth (stripped above); shipping them
-    // serialized every capability id into every page's HTML, which told
-    // QA's tool picker every tool ran on every page.
-    toolSpecs: [],
+    ...config,
+    toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
     ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
   };
 }
@@ -356,7 +351,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  // Freshness: the copy's own lastCheckedAt when it carries one, else the
+  // build date, so every page's structured data carries a dateModified even
+  // when the copy has no observedAt/table date of its own.
+  const lastChecked = latestCheckedAt(content) ?? new Date().toISOString().slice(0, 10);
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,
@@ -389,7 +387,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
-  const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+  // The copy's own schema may be only an application/article node with no
+  // WebPage; without one the freshness stamp has nowhere to land.
+  const hasWebPage = graphHasType(ownSchema, "WebPage");
+  const pageGraph = mergeJsonLdGraph(ownSchema, ([
+    ...(hasWebPage ? [] : [{ "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, dateModified: lastChecked }]),
+    faqSchema, organizationSchema, websiteSchema, breadcrumbSchema,
+  ] as unknown[])
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (

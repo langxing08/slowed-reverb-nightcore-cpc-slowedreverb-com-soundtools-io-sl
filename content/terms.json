@@ -1,38 +1,36 @@
 {
   "title": "Terms of Use | Slowed and Reverb",
-  "description": "Terms of use for Slowed and Reverb's free audio tools: your rights to the files you make, your responsibility for the material you process, and the limits.",
-  "h1": "Terms of use",
-  "heroText": "Use the tools freely for the audio you have the right to process. The terms below are short on purpose.",
-  "ctas": [],
+  "description": "Terms for using Slowed and Reverb: use audio you have rights to, exports come with no warranty, and the site is independent of any platform or artist.",
+  "h1": "Terms of Use",
+  "heroText": "Use the tools with audio you have the right to modify. The site is an independent project and is not affiliated with TikTok, any artist, label or rights holder named on these pages.",
+  "ctas": [
+    {
+      "label": "Questions about these terms",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "use",
-      "title": "What you may do",
-      "body": "You may use every tool on the site, free of charge, to change the speed and pitch of files you own or have permission to process, and to export the results as MP3 or WAV. Exports are yours to use within whatever rights you hold in the original recording; we claim no share in them and add no watermark."
+      "id": "acceptable-use",
+      "title": "What you may process",
+      "body": "Only files you own or have permission to modify. The exports are for lawful personal use; publishing a modified song remains your responsibility under the rights that govern the original."
     },
     {
-      "id": "responsibility",
-      "title": "Your responsibility",
-      "body": "You are responsible for having the rights to the material you process. Processing a copyrighted song for personal listening is one thing; publishing or monetising the result is governed by the rights you hold, not by this site."
-    },
-    {
-      "id": "disclaimer",
+      "id": "no-warranty",
       "title": "No warranty",
-      "body": "The tools are provided as is, without any promise of fitness for a particular purpose. Audio processing can behave unexpectedly on unusual files, so check your export before you rely on it."
+      "body": "The tools are provided as is. Results depend on the file you give them, and the site does not promise a specific sound on a specific source."
     },
     {
-      "id": "changes",
-      "title": "Changes",
-      "body": "These terms may be updated as the site grows, most likely if paid plans introduce accounts. The current version always lives on this page, and questions go through the [contact page](/contact/)."
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the site's owner is not liable for losses that come from using the tools or the exports they produce."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use — Slowed and Reverb",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb"
-    }
+    "name": "Terms of Use",
+    "url": "https://slowrv.com/terms/"
   }
 }

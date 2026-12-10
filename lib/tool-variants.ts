@@ -29,7 +29,7 @@ export type ToolVariant = {
 };
 
 export const SLOWED_VARIANT: ToolVariant = {
-  id: "sr-slowed-reverb",
+  id: "slowed-reverb-maker",
   fileInputId: "srfile",
   controlPrefix: "sr",
   suffix: "-slowed-reverb",
@@ -42,7 +42,7 @@ export const SLOWED_VARIANT: ToolVariant = {
 };
 
 export const NIGHTCORE_VARIANT: ToolVariant = {
-  id: "sr-nightcore",
+  id: "nightcore-maker",
   fileInputId: "ncfile",
   controlPrefix: "nc",
   suffix: "-nightcore",
@@ -64,7 +64,7 @@ export const NIGHTCORE_VARIANT: ToolVariant = {
 };
 
 export const SPED_UP_VARIANT: ToolVariant = {
-  id: "sr-sped-up",
+  id: "sped-up-maker",
   fileInputId: "sufile",
   controlPrefix: "su",
   suffix: "-sped-up",
@@ -85,7 +85,7 @@ export const SPED_UP_VARIANT: ToolVariant = {
 };
 
 export const DAYCORE_VARIANT: ToolVariant = {
-  id: "sr-daycore",
+  id: "daycore-maker",
   fileInputId: "dcfile",
   controlPrefix: "dc",
   suffix: "-daycore",
@@ -106,7 +106,7 @@ export const DAYCORE_VARIANT: ToolVariant = {
 };
 
 export const BASS_BOOST_VARIANT: ToolVariant = {
-  id: "sr-bass-boost",
+  id: "bass-boost-maker",
   fileInputId: "bbfile",
   controlPrefix: "bb",
   suffix: "-bass-boost",
@@ -123,26 +123,5 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
     fileReadyLine: "Ready to boost. Preview below, then download.",
     lineRendering: "Rendering the bass boosted audio…",
     resultLine: "Saved {file} — {bass}, {speed}x speed, {duration}, {format}.",
-  },
-};
-
-export const SLOW_REVERB_VARIANT: ToolVariant = {
-  id: "sr-slow-reverb",
-  fileInputId: "gvfile",
-  controlPrefix: "gv",
-  suffix: "-slow-reverb",
-  defaults: { speed: 0.8, reverb: 40, bass: 0 },
-  speedRange: { min: 0.5, max: 1, step: 0.01 },
-  reverbRange: { min: 0, max: 100, step: 1 },
-  bassRange: null,
-  defaultFormat: "mp3",
-  strings: {
-    toolTitle: "Slow reverb generator",
-    toolCardAria: "Slow reverb generator",
-    abSlowed: "Slow reverb",
-    abGroupAria: "Compare the original with the slow reverb version",
-    fileReadyLine: "Ready to slow. Preview below, then download.",
-    lineRendering: "Rendering the slow reverb audio…",
-    resultLine: "Saved {file} — {speed}x slow reverb speed, {reverb}% reverb, {duration}, {format}.",
   },
 };
