@@ -19,7 +19,8 @@ export type ToolVariant = {
   /** Suffix for exported filenames ("song-nightcore.mp3"). */
   suffix: string;
   defaults: { speed: number; reverb: number; bass: number };
-  speedRange: Range;
+  /** Null when the variant does not change speed (bass boost), so the speed slider is not rendered. */
+  speedRange: Range | null;
   /** null hides the control for this tool. */
   reverbRange: Range | null;
   bassRange: Range | null;
@@ -111,7 +112,7 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
   controlPrefix: "bb",
   suffix: "-bass-boost",
   defaults: { speed: 1, reverb: 0, bass: 6 },
-  speedRange: { min: 0.5, max: 1.5, step: 0.01 },
+  speedRange: null,
   reverbRange: null,
   bassRange: { min: 0, max: 15, step: 1 },
   defaultFormat: "mp3",

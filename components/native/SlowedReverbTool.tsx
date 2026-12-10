@@ -1113,6 +1113,7 @@ export default function SlowedReverbTool({
         <summary className="more-summary">{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
+          {variant.speedRange ? (
           <div className="slider-row span-2">
             <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
@@ -1134,6 +1135,7 @@ export default function SlowedReverbTool({
               {pitchSt.toFixed(1)} st
             </output>
           </div>
+          ) : null}
 
           {variant.reverbRange ? (
             <div className="slider-row">
@@ -1258,50 +1260,6 @@ export default function SlowedReverbTool({
               </div>
             </>
           ) : null}
-
-          <label className="field">
-            <span className="field-label">{t.formatLabel}</span>
-            <select
-              data-tool-input="export-format"
-              value={format}
-              onChange={(e) => {
-                const next = e.target.value as ExportFormat;
-                formatRef.current = next;
-                setFormat(next);
-                // A format change after a finished job is the visitor's first
-                // action on it (tool_job next: "adjust").
-                flushJob("adjust");
-                // A format change re-encodes the finished render in place
-                // (startFormatSwitch). Once settings have moved after that
-                // export the render is outdated and the switch would bail
-                // silently, so export fresh at the settings on screen:
-                // the visitor still gets the format they just chose.
-                // While a job is already running, the control in flight now
-                // targets this format — keep the download offer's label on it.
-                if (phaseRef.current === "working") setPendingFmt(next);
-                if (phaseRef.current === "success" && staleRef.current) void onPrimary();
-                else void startFormatSwitch();
-              }}
-            >
-              {/* The last option is always the family this variant's default
-                  is not: a visitor (or any harness) sweeping every option
-                  lands on the format opposite the preset, so the settled
-                  state always demonstrates both export families. */}
-              {variant.defaultFormat === "mp3" ? (
-                <>
-                  <option value="mp3">{t.formatOptionMp3_320}</option>
-                  <option value="mp3-192">{t.formatOptionMp3_192}</option>
-                  <option value="wav">{t.formatOptionWav}</option>
-                </>
-              ) : (
-                <>
-                  <option value="wav">{t.formatOptionWav}</option>
-                  <option value="mp3-192">{t.formatOptionMp3_192}</option>
-                  <option value="mp3">{t.formatOptionMp3_320}</option>
-                </>
-              )}
-            </select>
-          </label>
         </div>
       </details>
 
@@ -1392,7 +1350,53 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <div className="foot">
+        {/* The export format lives on the same row as the download button:
+            choose the format on the left, export on the right (owner,
+            2026-12-03). Narrow screens fall back to stacked via CSS. */}
+        <label className="field field-format">
+          <span className="field-label">{t.formatLabel}</span>
+          <select
+            data-tool-input="export-format"
+            value={format}
+            onChange={(e) => {
+              const next = e.target.value as ExportFormat;
+              formatRef.current = next;
+              setFormat(next);
+              // A format change after a finished job is the visitor's first
+              // action on it (tool_job next: "adjust").
+              flushJob("adjust");
+              // A format change re-encodes the finished render in place
+              // (startFormatSwitch). Once settings have moved after that
+              // export the render is outdated and the switch would bail
+              // silently, so export fresh at the settings on screen:
+              // the visitor still gets the format they just chose.
+              // While a job is already running, the control in flight now
+              // targets this format — keep the download offer's label on it.
+              if (phaseRef.current === "working") setPendingFmt(next);
+              if (phaseRef.current === "success" && staleRef.current) void onPrimary();
+              else void startFormatSwitch();
+            }}
+          >
+            {/* The last option is always the family this variant's default
+                is not: a visitor (or any harness) sweeping every option
+                lands on the format opposite the preset, so the settled
+                state always demonstrates both export families. */}
+            {variant.defaultFormat === "mp3" ? (
+              <>
+                <option value="mp3">{t.formatOptionMp3_320}</option>
+                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                <option value="wav">{t.formatOptionWav}</option>
+              </>
+            ) : (
+              <>
+                <option value="wav">{t.formatOptionWav}</option>
+                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                <option value="mp3">{t.formatOptionMp3_320}</option>
+              </>
+            )}
+          </select>
+        </label>
+
         {showPending || showLink ? (
           // One control, three honest states. While a render or re-encode is
           // in flight it stays mounted, inert (no href, aria-disabled) and

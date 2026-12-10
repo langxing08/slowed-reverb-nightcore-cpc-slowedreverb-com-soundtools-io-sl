@@ -19,8 +19,11 @@ const PAGES = [
   ["/sped-up/", "sped-up-maker"],
   ["/daycore/", "daycore-maker"],
   ["/bass-boost/", "bass-boost-maker"],
-  ["/slowed-and-reverb/", "slowed-reverb-maker"],
+  ["/slow-reverb-generator/", "slowed-reverb-maker"],
 ];
+// The guide page carries no tool (memory 2026-12-09): check it as a plain page only.
+const PLAIN_PAGES = ["/slowed-and-reverb/", "/pricing/", "/contact/", "/privacy/", "/terms/"];
+const realInput = [];
 const REAL_FILE = FIX?.fixtures?.[FIX?.assignments?.[0]?.fixture]?.file || "come-up-for-air.mp3";
 
 const controls = [], downloads = [];
@@ -46,6 +49,7 @@ function shortWav(file, seconds = 6) {
 async function settle(page, ms) { await page.waitForTimeout(ms); }
 
 async function waitForDone(page, timeoutMs = 480000) {
+  resetStall();
   const start = Date.now();
   let lastSignal = "";
   while (Date.now() - start < timeoutMs) {
@@ -71,6 +75,7 @@ async function waitForDone(page, timeoutMs = 480000) {
   return false;
 }
 let lastStall = 0;
+function resetStall() { lastStall = 0; }
 
 async function playPause(page, tag) {
   const play = page.locator(".player .transport button[aria-label]").first();
@@ -97,7 +102,7 @@ async function playPause(page, tag) {
 }
 
 async function sliders(page, tag) {
-  const sliders = page.locator(".player input[type=range]");
+  const sliders = page.locator("[data-tool-root] input[type=range]");
   const n = await sliders.count();
   ok(`${tag} sliders present`, n >= 3, `${n} range inputs`);
   const speed = page.locator(`input[id$="-speed"]`);
@@ -138,7 +143,7 @@ async function abSwitch(page, tag) {
 }
 
 async function exportFormat(page, tag, pageUrl, format) {
-  const sel = page.locator('select[data-tool-input="format"]');
+  const sel = page.locator('select[data-tool-input="export-format"]');
   await sel.selectOption(format);
   const link = page.locator("a[data-tool-primary]");
   await page.waitForTimeout(1200);
@@ -165,10 +170,11 @@ async function exportFormat(page, tag, pageUrl, format) {
 
 async function drivePage(browser, pageUrl, tool, file, { real = false } = {}) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const tag = pageUrl.replace(/\//g, "") || "home";
+  let t0 = 0, flowOk = true, flowDetail = "";
   page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Report Only")) consoleErrors.push(`${pageUrl}: ${m.text().slice(0, 120)}`); });
   page.on("requestfailed", (r) => { if (r.url().startsWith(URL)) failedRequests.push(`${pageUrl}: ${r.url().slice(0, 120)}`); });
   page.on("response", (r) => { if (r.url().startsWith(URL) && r.status() >= 400) failedRequests.push(`${pageUrl}: ${r.status()} ${r.url().slice(0, 100)}`); });
-  const tag = pageUrl.replace(/\//g, "") || "home";
   try {
     await page.goto(BASE + pageUrl.slice(1), { waitUntil: "networkidle" });
     // single idle chooser (owner request orq_rnpzntvuzr): exactly one chooser before a file is loaded
@@ -176,6 +182,7 @@ async function drivePage(browser, pageUrl, tool, file, { real = false } = {}) {
     ok(`${tag} single idle chooser`, idle === 1, `${idle} idle chooser(s)`);
 
     await page.setInputFiles('input[type="file"]', file);
+    if (real && !t0) t0 = Date.now();
     await page.waitForSelector(".player .file-name", { timeout: 120000 });
     const name = await page.locator(".player .file-name").textContent();
     ok(`${tag} file loaded`, Boolean(name), name || "");
@@ -185,7 +192,7 @@ async function drivePage(browser, pageUrl, tool, file, { real = false } = {}) {
     await abSwitch(page, tag);
 
     // format select sweeps to the opposite family (T3)
-    const sel = page.locator('select[data-tool-input="format"]');
+    const sel = page.locator('select[data-tool-input="export-format"]');
     const opts = await sel.locator("option").evaluateAll((os) => os.map((o) => o.value));
     ok(`${tag} both formats offered`, opts.includes("wav") && opts.some((o) => o.startsWith("mp3")), opts.join(","));
 
@@ -214,8 +221,22 @@ async function drivePage(browser, pageUrl, tool, file, { real = false } = {}) {
     });
     ok(`${tag} loop in first screen (1440x900)`, loop);
   } catch (e) {
-    ok(`${tag} flow`, false, e.message.slice(0, 160));
+    flowOk = false;
+    flowDetail = e.message.slice(0, 160);
+    ok(`${tag} flow`, false, flowDetail);
   } finally {
+    if (real) {
+      const secs = t0 ? Math.round((Date.now() - t0) / 1000) : 0;
+      const dn = downloads.filter((d) => d.name.startsWith(`${tag}-`));
+      realInput.push({
+        tool,
+        fixtures: ["song-come-up-for-air"],
+        ok: flowOk && dn.some((d) => d.ok),
+        finished: flowOk,
+        seconds: secs,
+        detail: dn.length ? `renders+downloads ${dn.map((d) => d.name.split("-").pop() + " " + d.bytes + "B").join(", ")}` : flowDetail || "no download",
+      });
+    }
     await page.close();
   }
 }
@@ -289,8 +310,9 @@ async function main() {
     await wb.close();
   }
 
-  const allOk = controls.every((c) => c.ok) && downloads.every((d) => d.ok) && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0;
-  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, overflow, consoleErrors, failedRequests }));
+  const allOk = controls.every((c) => c.ok) && downloads.every((d) => d.ok) && realInput.every((r) => r.ok)
+    && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0;
+  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, realInput, overflow, consoleErrors, failedRequests }));
   process.exit(allOk ? 0 : 1);
 }
 main();

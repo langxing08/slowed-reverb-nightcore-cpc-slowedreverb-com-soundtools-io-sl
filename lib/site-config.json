@@ -1434,6 +1434,7 @@
   "toolSpecs": [
   {
     "id": "slowed-reverb-maker",
+"routes": ["/", "/slow-reverb-generator/"],
     "title": "Slowed and Reverb Maker",
     "jtbd": "Take the visitor's audio or video file, slow it to a speed they set around 0.8x, add adjustable reverb, let them preview the slowed + reverb result, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
     "inputs": [
@@ -1526,6 +1527,7 @@
   },
   {
     "id": "nightcore-maker",
+"routes": ["/nightcore/"],
     "title": "Nightcore Maker",
     "jtbd": "Take the visitor's audio or video file, speed it up to around 1.25x with the pitch raised (the nightcore preset, adjustable), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
     "inputs": [
@@ -1606,6 +1608,7 @@
   },
   {
     "id": "sped-up-maker",
+"routes": ["/sped-up/"],
     "title": "Sped Up Song Maker",
     "jtbd": "Take the visitor's audio or video file, speed it up to a rate above normal they set (typically 1.1–1.3x) with pitch following the speed (sped up preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
     "inputs": [
@@ -1686,6 +1689,7 @@
   },
   {
     "id": "daycore-maker",
+"routes": ["/daycore/"],
     "title": "Daycore Maker",
     "jtbd": "Take the visitor's audio or video file, slow it below normal speed they set (typically 0.75–0.9x) with the pitch lowered and a softer tone (daycore preset), preview it, and export a watermark-free MP3 or WAV in-browser, no upload.",
     "inputs": [
@@ -1773,6 +1777,7 @@
   },
   {
     "id": "bass-boost-maker",
+"routes": ["/bass-boost/"],
     "title": "Bass Booster",
     "jtbd": "Take the visitor's audio or video file, boost its low frequencies with an adjustable bass gain without changing speed (the bass boost preset), let them preview it, and export a watermark-free MP3 or WAV — entirely in the browser, no upload.",
     "inputs": [

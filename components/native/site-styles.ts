@@ -170,6 +170,14 @@ main { display: block; padding-bottom: 8px; }
 .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; }
 .format-note { color: var(--quiet); font-size: 0.88rem; }
 .tool-card .foot .btn-primary { min-width: 220px; font-size: 1rem; }
+/* Owner: desktop "Export format" on the left, "Download" on the right, one row;
+   narrow screens keep the stacked fallback (flex-wrap above). */
+.tool-card .foot .field-format { flex: 1 1 200px; max-width: 320px; margin: 0; }
+.tool-card .foot .field-format .field-label { margin-bottom: 4px; }
+@media (max-width: 599px) {
+  .tool-card .foot .field-format { flex-basis: 100%; max-width: none; }
+  .tool-card .foot .btn-primary { flex: 1 1 100%; }
+}
 
 .error-line { margin: 12px 0 0; color: var(--danger); font-size: 0.94rem; }
 .result { margin-top: 12px; background: var(--surface-2); border-radius: var(--r-ctl); padding: 12px 14px; animation: result-in 220ms ease; }
