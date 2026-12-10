@@ -3,6 +3,7 @@
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
+import AnalyticsTags from "@/components/AnalyticsTags";
 import "./globals.css";
 
 export const metadata = {
@@ -11,5 +12,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      <AnalyticsTags />
+    </>
+  );
 }

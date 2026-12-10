@@ -8,9 +8,10 @@ type EventProps = Record<string, string | number | boolean | undefined>;
 declare global {
   interface Window {
     __shipsiteEvents?: { name: string; path: string; at: string; props: EventProps }[];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     plausible?: (event: string, options?: { props?: EventProps }) => void;
-    clarity?: (...args: unknown[]) => void;
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
 

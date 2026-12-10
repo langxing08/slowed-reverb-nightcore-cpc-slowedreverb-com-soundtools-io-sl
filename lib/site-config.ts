@@ -203,6 +203,7 @@ export type SiteConfig = {
    *  lib/site-config.json on every version it writes; AnalyticsTags reads them. */
   analyticsTags?: {
     ga4?: string | null;
+    gtm?: string | null;
     clarity?: string | null;
     cloudflare?: string | null;
     plausible?: { src?: string | null; host?: string | null; domain?: string | null } | null;
