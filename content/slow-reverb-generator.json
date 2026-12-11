@@ -1,8 +1,8 @@
 {
   "title": "Slow Reverb Generator — Free, No Upload MP3 & WAV",
-  "description": "Free slow reverb generator: set your speed near 0.8x, add adjustable reverb, preview, and export a watermark-free MP3 or WAV. Runs in your browser, no upload.",
+  "description": "Free slow reverb generator (also your slow and reverb generator or slowed and reverb maker): set the speed near 0.8x, add adjustable reverb, preview, and export a watermark-free MP3 or WAV online, no upload.",
   "h1": "Slow Reverb Generator",
-  "heroText": "A slow reverb generator that turns any audio or video file into a slowed + reversion edit: you set the speed, tune the reverb, hear it before you commit, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
+  "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. You set the speed, tune the reverb, hear it before you commit, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
   "ctas": [
     {
       "label": "Slow and reverb my track",
@@ -53,7 +53,7 @@
     {
       "id": "getting-the-sound-right",
       "title": "Getting the sound right",
-      "body": "The style is two decisions: how slow, and how wet. The [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) walks through both with starting numbers.",
+      "body": "The style is two decisions: how slow, and how wet. The [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) walks through both with starting numbers, and the [what is slowed and reverb](/slowed-and-reverb/) guide explains the style itself.",
       "steps": [
         {
           "title": "Choose the file",
