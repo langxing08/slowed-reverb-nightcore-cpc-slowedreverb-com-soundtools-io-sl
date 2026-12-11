@@ -102,6 +102,33 @@ function ToolSection({ section }: { section: PageSection }) {
             <Rich text={section.body} />
           </p>
         ) : null}
+        {section.table ? (
+          <div className="data-table-wrap">
+            <table className="data-table">
+              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {section.table.columns.map((column) => (
+                    <th key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row, ri) => (
+                  <tr key={ri}>
+                    {row.cells.map((cell, ci) => (
+                      <td key={ci}>
+                        <Rich text={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
         {section.steps?.length ? (
           <ol className="steps">
             {section.steps.map((step, i) => (
