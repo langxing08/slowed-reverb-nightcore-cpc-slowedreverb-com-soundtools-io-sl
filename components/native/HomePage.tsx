@@ -42,9 +42,9 @@ export default function HomePage({
             {/* The full intro paragraph and the licence/privacy smallprint
                 live under the tool (first-screen-text): the lede above the
                 panel stays one short line. */}
-            {content.heroShort ? (
+            {content.heroText ? (
               <p className="lede">
-              <Rich text={content.heroShort ?? content.heroText} />
+              <Rich text={content.heroText} />
             </p>
             ) : null}
             <ul className="facts">

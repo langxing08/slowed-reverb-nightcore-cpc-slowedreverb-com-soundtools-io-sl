@@ -18,12 +18,12 @@
   ],
   "sections": [
     {
-      "id": "bass-tuning",
+      "id": "how-it-works",
       "title": "How to tune bass boost: frequency region and gain starting points",
       "body": "The low end a bass booster works on lives roughly between 60 and 250 Hz — kick drums, 808s and the body of a bass guitar. This tool shapes that region with one gain dial from 0 to +15 dB rather than a graphic EQ, so the whole low end moves together. Start at +3 dB and preview; a typical song reads clearly fuller there. +6 dB is the everyday maximum for phone and laptop playback, where the speakers cannot reproduce much below 150 Hz anyway. Reserve +9 dB and beyond for systems with real sub-bass drivers."
     },
     {
-      "id": "clarity-no-mud",
+      "id": "settings-guide",
       "title": "Boosting the bass while keeping the mix clear: settings that avoid mud",
       "body": "Mud arrives when the gain outruns the recording or the speakers. Three habits prevent it: raise the gain in small steps and preview after each, judge on the busiest chorus rather than the intro, and stop at the first hint of distortion or boom rather than pushing one step further. Tracks that already carry strong 808s need a lighter touch than acoustic or vocal recordings, which have room to fill. And the dial only lifts what is there — a thin recording boosted hard sounds loud and thin, not deep."
     },
