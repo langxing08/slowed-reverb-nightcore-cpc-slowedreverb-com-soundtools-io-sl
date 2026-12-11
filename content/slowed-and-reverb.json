@@ -12,149 +12,39 @@
   ],
   "sections": [
     {
-      "id": "how-the-sound-works",
-      "title": "How the sound works",
-      "body": "Two changes make the whole style, and each one is audible in the first few seconds.",
-      "items": [
-        {
-          "title": "Speed and pitch travel together",
-          "body": "Slowing playback to 0.8x lowers every frequency the same way a record slowed on a turntable does: vocals deepen, the beat drapes, the song stretches roughly 25% longer."
-        },
-        {
-          "title": "The reverb effect",
-          "body": "Reverb is the sound of a space. Added after the slowdown, it smears each note into soft trails, which is what gives slowed + reverb its distant, late-night feel."
-        },
-        {
-          "title": "Why 0.8x",
-          "body": "Around 0.8x is the convention because the voice still sounds human while the mood flips. Push much lower and speech-like vocals start to slump."
-        }
-      ]
+      "id": "how-to-make-slowed-and-reverb-songs-overview",
+      "title": "How to make slowed and reverb songs: overview",
+      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. This page covers the key points and settings for each step, so you can run through it with the [in-page tool](/slow-reverb-generator/) right after reading; for step-by-step detail, see our [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
     },
     {
-      "id": "where-it-came-from",
-      "title": "Where it came from",
-      "body": "The lineage runs through Houston, and the modern version runs through short-video apps.",
-      "items": [
-        {
-          "title": "Chopped and screwed",
-          "body": "In early-1990s Houston, DJ Screw slowed records on his turntable and chopped them into looped passages, creating the [chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) style that slowed + reverb descends from."
-        },
-        {
-          "title": "The short-video era",
-          "body": "The current wave keeps the slowdown and the reverb and drops the chopping: full songs, slowed and smeared, circulated first as edits on YouTube and then as sped up and slowed sounds on TikTok, where creators post both versions of the same track."
-        }
-      ]
+      "id": "what-songs-suit",
+      "title": "Which songs work best for slowed and reverb",
+      "body": "Songs with a melodic vocal and a beat that isn't too dense work best — ballads, R&B, lo-fi and pop ballads. Songs with dense drums or a heavily electronic sound turn muddy when slowed, so use less reverb and don't slow them as far."
     },
     {
-      "id": "how-to-make-one",
-      "title": "How to make one",
-      "body": "Three settings separate a good edit from a muddy one. The [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) guide walks through the same moves with starting numbers you can copy.",
-      "steps": [
-        {
-          "title": "Pick the right song",
-          "body": "Tracks with space in the mix — sparse beats, clear vocals — survive the slowdown best. Dense wall-of-sound mixes turn to fog."
-        },
-        {
-          "title": "Set the speed",
-          "body": "Start at 0.8x and listen to the chorus. Drop toward 0.75x for a heavier feel, back toward 0.9x to keep the vocal natural."
-        },
-        {
-          "title": "Add reverb last, modestly",
-          "body": "Reverb exaggerates whatever the slowdown did. Add it after the speed feels right, and stop before lyrics lose their words."
-        },
-        {
-          "title": "Preview, then export",
-          "body": "Listen to the loudest part of the song, then export a clean MP3 or WAV with no watermark."
-        }
-      ]
+      "id": "slow-tempo-range",
+      "title": "How far to slow it (the 0.75–0.85 range)",
+      "body": "The mainstream range is 0.75–0.85x. 0.75x gives the strongest classic slowed feel; 0.85x stays closer to the original and suits vocal-heavy songs. Start at 0.8x and nudge either way."
     },
     {
-      "id": "slowed-reverb-vs-relatives",
-      "title": "Slowed + reverb and its relatives",
-      "body": "The same speed control, pointed the other way, produces the style's siblings.",
-      "table": {
-        "caption": "The speed-and-pitch family at a glance",
-        "columns": [
-          "Style",
-          "Speed",
-          "Pitch",
-          "Feels like"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Slowed + reverb",
-              "around 0.8x, plus reverb",
-              "follows the speed down",
-              "warm, distant, late night"
-            ],
-            "status": "working",
-            "recordKey": "style-slowed-reverb",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Sped up",
-              "typically 1.1–1.3x",
-              "follows the speed up",
-              "bright, energetic, clip-ready"
-            ],
-            "status": "working",
-            "recordKey": "style-sped-up",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Daycore",
-              "typically 0.75–0.9x, no reverb emphasis",
-              "follows the speed down",
-              "soft, hushed, dreamy"
-            ],
-            "status": "working",
-            "recordKey": "style-daycore",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Nightcore",
-              "typically around 1.25x",
-              "raised",
-              "fast, high, euphoric"
-            ],
-            "status": "working",
-            "recordKey": "style-nightcore",
-            "observedAt": "2026-11-30"
-          }
-        ],
-        "lastCheckedAt": "2026-11-30"
-      }
+      "id": "reverb-space",
+      "title": "How to add reverb for a sense of space",
+      "body": "Pick a medium-to-large room or hall character and start the reverb mix at 25%–35% — paired with a speed around 0.8x that sounds most natural. Too much smears the mix; too little loses the atmosphere."
     },
     {
-      "id": "make-yours",
-      "title": "Make your own",
-      "body": "Everything this page describes is one file away: the generator takes your audio or video file, applies the speed and reverb you set, and exports it without a watermark."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does slowing a song change its pitch?",
-      "answer": "Yes, when speed and pitch are linked, which is the convention for this style. A track played at 0.8x sounds roughly a few semitones lower, the same effect as slowing a vinyl record. Some editors can slow without dropping the pitch, but that produces the time-stretch artifact sound, not the classic slowed and reverb feel."
+      "id": "in-page-tool-try",
+      "title": "Try it and export with the in-page tool",
+      "body": "You can start now: upload a song in the [in-page tool](/slow-reverb-generator/), try it once with the settings above, and export when you're happy. For step-by-step detail, see the [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
     },
     {
-      "question": "How much slower should a slowed and reverb edit be?",
-      "answer": "Around 0.8x is the usual starting point, with 0.75x–0.9x as the working range. Slower than 0.75x and vocals often stop sounding like a person singing; closer to 1x and the mood change is barely there. Judge by ear on the chorus."
+      "id": "common-mistakes",
+      "title": "Common mistakes and how to fix them",
+      "body": "Slowing too far (below 0.7x) makes the song fall apart — go back to 0.8x. Reverb turned up too high smears the vocal — drop the mix below 30% and listen again. Bass that's too heavy turns muddy — trim the low end a little. One or two small adjustments usually bring it back."
     },
     {
-      "question": "Can I post a slowed and reverb version on TikTok?",
-      "answer": "TikTok's audio tools let creators upload slowed and sped up sounds, and such remixes are common there, but the rights to the original song do not change: use audio you have permission to modify, and expect platforms to enforce the rights holder's claims."
-    },
-    {
-      "question": "What is the difference between slowed + reverb and daycore?",
-      "answer": "Both slow the song with the pitch dropping. Daycore usually stops there, at 0.75–0.9x with a soft, hushed tone and little or no added reverb. Slowed and reverb leans on the reverb effect for its distant, roomy sound. If you want the quieter variant, the daycore maker handles it."
-    },
-    {
-      "question": "Do I need to install anything or sign up?",
-      "answer": "No. The generator on this site runs entirely in your browser: your file is never uploaded, there is no account, and the export is watermark-free."
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Does the pitch change — you can keep the original pitch or let it follow the speed change. How long does it take — a few seconds after the file loads. Can you export — yes, MP3 or WAV. Do you need an account — no, it works without sign-in."
     }
   ],
   "schema": {
