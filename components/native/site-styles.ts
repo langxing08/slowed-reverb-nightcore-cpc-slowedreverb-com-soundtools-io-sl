@@ -183,6 +183,14 @@ main { display: block; padding-bottom: 8px; }
 .result { margin-top: 12px; background: var(--surface-2); border-radius: var(--r-ctl); padding: 12px 14px; animation: result-in 220ms ease; }
 .result p { margin: 0; font-size: 0.94rem; overflow-wrap: anywhere; }
 .result .result-sub { color: var(--quiet); font-size: 0.85rem; margin-top: 4px; }
+/* The result moment's paid card (orq_rkf6fzt1to): one strong, honest card
+   right after the result, the moment the visitor has just felt the value. */
+.offer-coming-soon { margin-top: 12px; padding: 16px; border: 1px solid var(--accent); border-radius: var(--r-ctl); background: rgba(242, 181, 68, 0.08); display: flex; flex-direction: column; gap: 8px; }
+.offer-coming-soon .offer-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--accent); }
+.offer-coming-soon .offer-body { margin: 0; font-size: 0.92rem; color: inherit; }
+.offer-coming-soon .offer-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; margin-top: 2px; border: 1px solid transparent; border-radius: var(--r-ctl); background: var(--accent); color: #241703; font: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.offer-coming-soon .offer-cta:hover { background: var(--accent-bright); color: #241703; }
+.offer-coming-soon .offer-cta:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
 @keyframes result-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ---------- sections ---------- */

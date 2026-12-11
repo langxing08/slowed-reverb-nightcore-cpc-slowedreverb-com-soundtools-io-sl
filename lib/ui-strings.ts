@@ -68,6 +68,11 @@ export type UiStrings = {
   presetAria: string;
   resultLine: string;
   resultHint: string;
+  // the result moment's paid-plans-coming-soon card (free-first: no price,
+  // no date, no feature list while the pricing contract has no paid tier)
+  resultOfferTitle: string;
+  resultOfferBody: string;
+  resultOfferCta: string;
   // contact form
   contactFormAria: string;
   contactNameLabel: string;
@@ -168,6 +173,10 @@ const en: UiStrings = {
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
+  resultOfferTitle: "Paid plans are coming soon",
+  resultOfferBody:
+    "Everything you just made is free — yours to keep, no watermark, no account. When paid plans open, they'll show up right here.",
+  resultOfferCta: "See pricing",
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",
