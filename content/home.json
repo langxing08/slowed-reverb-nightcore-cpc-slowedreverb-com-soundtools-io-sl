@@ -162,7 +162,7 @@
     {
       "id": "formats-supported",
       "title": "Supports the common formats: MP3, WAV and more",
-      "body": "The maker reads the formats people actually keep music in — MP3, WAV, M4A, FLAC and OGG — plus video files (MP4, MOV, WebM), whose audio track is used. On the way out you choose MP3 (320 or 192 kbps) or WAV. An unusual container does not need converting first: if your player can play it, the maker can almost always read its sound."
+      "body": "The input list is the one above, in the maker's file formats. On the way out you choose MP3 (320 or 192 kbps) or WAV. An unusual container does not need converting first: if your player can play it, the maker can almost always read its sound."
     },
     {
       "id": "adjustable-ranges",

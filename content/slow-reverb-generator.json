@@ -3,7 +3,7 @@
   "description": "Make slowed reverb free online — no upload, works in your browser. Tune speed and reverb live, export MP3 or WAV.",
   "h1": "Slow Reverb Generator",
   "heroShort": "Slow any song to the speed you set, add reverb, and hear it before you export a watermark-free MP3 or WAV in your browser.",
-  "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. You set the speed, tune the reverb, hear it before you commit, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
+  "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. A 3-minute chorus at 0.8x with the reverb near 35% is the classic first render — load your file, try it, and nudge the dials from there. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
   "ctas": [
     {
       "label": "Slow and reverb my track",
