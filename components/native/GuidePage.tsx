@@ -43,6 +43,33 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 <section key={s.id} id={s.id}>
                   <h2>{s.title}</h2>
                   <Rich text={s.body} />
+                  {s.table ? (
+                    <div className="data-table-wrap">
+                      <table className="data-table">
+                        {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {s.table.columns.map((column) => (
+                              <th key={column} scope="col">
+                                {column}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.table.rows.map((row, ri) => (
+                            <tr key={ri}>
+                              {row.cells.map((cell, ci) => (
+                                <td key={ci}>
+                                  <Rich text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                   {s.steps?.length ? (
                     <ol className="steps">
                       {s.steps.map((step) => (
@@ -66,6 +93,19 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                         </li>
                       ))}
                     </ul>
+                  ) : null}
+                  {s.ctas?.length ? (
+                    <div className="ctas">
+                      {s.ctas.map((cta) => (
+                        <a
+                          key={cta.href}
+                          className={cta.primary ? "btn btn-primary" : "btn"}
+                          href={cta.href}
+                        >
+                          {cta.label}
+                        </a>
+                      ))}
+                    </div>
                   ) : null}
                 </section>
               ))}
