@@ -153,7 +153,7 @@
     {
       "id": "export-formats",
       "title": "Export: MP3 or WAV",
-      "body": "The export is watermark-free and comes in two formats. MP3 gives you a small file that drops straight into a video editor or a phone; WAV keeps the full uncompressed quality for further editing. Both save straight to your device.",
+      "body": "The export is watermark-free and saves straight to your device, in the same three formats the choosing-the-export section above covers: MP3 320 kbps, MP3 192 kbps, or WAV for lossless editing.",
       "image": {
         "src": "/images/night-listener.png",
         "alt": "A listener wearing headphones",
@@ -164,7 +164,7 @@
     {
       "id": "getting-the-sound-right",
       "title": "Getting the sound right",
-      "body": "The style is two decisions: how slow, and how wet. The [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) walks through both with starting numbers, and the [what is slowed and reverb](/slowed-and-reverb/) guide explains the style itself.",
+      "body": "The style is two decisions: how slow, and how wet. The [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) guide walks through both with starting numbers, and the [what is slowed and reverb](/slowed-and-reverb/) guide explains the style itself.",
       "steps": [
         {
           "title": "Choose the file",

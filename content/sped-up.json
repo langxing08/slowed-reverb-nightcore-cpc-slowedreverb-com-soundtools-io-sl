@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How to make a sped up song",
+      "title": "How to make sped up songs: three steps",
       "body": "A sped up edit is one decision: how fast. The pitch rises with the pace, which is why sped up songs sound lighter and brighter than the originals. The tool handles the rest in three steps.",
       "steps": [
         {
@@ -35,6 +35,49 @@
         "credit": "Tima Miroshnichenko via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-man-in-black-and-white-plaid-dress-shirt-wearing-headphones-7046946/"
       }
+    },
+    {
+      "id": "speed-and-pitch-modes",
+      "title": "Speed settings and the two pitch modes, compared",
+      "body": "Any sped up maker works on the same two decisions — how fast, and what happens to the pitch while the speed moves. The table lines the two pitch modes up against the speeds this page covers, so you can see what each combination gives before you load a file.",
+      "table": {
+        "caption": "Speed settings against the two pitch modes",
+        "columns": ["Speed setting", "Pitch follows the speed (what this maker does)", "Pitch preserved (DJ-style resampling)"],
+        "rows": [
+          {
+            "cells": ["1.2x", "The vocal lifts slightly; the song still reads as the same track, a touch brighter.", "Original key unchanged, but the lift that defines the sped up sound is missing."]
+          },
+          {
+            "cells": ["1.35x", "The classic sped up sound: clearly lighter and brighter vocal, about a quarter shorter.", "Natural key, but the result sounds like a plain tempo push rather than the style."]
+          },
+          {
+            "cells": ["1.5x", "Maximum pace; the pitch rise is obvious and the tone brightens most.", "Fast yet flat-sounding next to a classic edit of the same song."]
+          }
+        ]
+      }
+    },
+    {
+      "id": "preset-sounds",
+      "title": "What the preset sounds like, by song type",
+      "body": "The page's preset starts a track at 1.2x with the pitch following, the gentlest entry into the sped up sound. How that preset lands depends on what you feed it — these are the listening examples to check against your own song.",
+      "items": [
+        {
+          "title": "Pop and R&B vocals",
+          "body": "A chorus that felt relaxed at normal speed picks up sparkle: consonants snap and the hook lands sooner. If the singer's tone starts to sound chipmunk-adjacent, pull the slider back before exporting."
+        },
+        {
+          "title": "Rap and hip-hop",
+          "body": "Stay near the preset's 1.2x. The flow keeps its intelligibility and the beat tightens; push past 1.4x and fast verses start to slur into double-time."
+        },
+        {
+          "title": "Dance and EDM",
+          "body": "These tolerate the whole range. At the slider's 1.5x top the drop arrives earlier and hits harder, which is exactly the effect hyper edits are built on."
+        },
+        {
+          "title": "Ballads and acoustic",
+          "body": "The most fragile material. Stay at or under 1.2x — an intimate recording pushed harder turns brittle, and the emotion reads as rushed rather than driving."
+        }
+      ]
     },
     {
       "id": "what-is-sped-up",
@@ -71,18 +114,13 @@
       ]
     },
     {
-      "id": "pitch-mode",
-      "title": "Keep the pitch, or let it follow the speed",
-      "body": "Two schools exist. Pitch-preserved edits — the DJ-style approach — raise the tempo while the vocal keeps its original key, which sounds natural but needs resampling tools that most in-browser makers skip. The classic sped up sound lets the pitch climb with the speed: the vocal gets lighter and brighter, and that lift is exactly what people mean when they want to make a song sped up. This sped up songs maker follows the classic approach — the pitch rises with the slider automatically, so there is no extra mode to configure and no way to get it wrong."
-    },
-    {
       "id": "export-three-steps",
       "title": "Export MP3 or WAV in three steps",
       "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps.",
       "steps": [
         {
           "title": "Open your file",
-          "body": "Choose an audio or video file from your device. A video contributes its soundtrack, so a clip works as well as a plain audio file."
+          "body": "Use the file you loaded above. It stays decoded on the page after a preview, so you can move straight from listening to exporting without picking the file again."
         },
         {
           "title": "Set the speed",
@@ -101,11 +139,11 @@
       "items": [
         {
           "title": "1.1x–1.15x for a gentle push",
-          "body": "Barely faster, but noticeably more driving. Good when the vocal should stay close to its original character."
+          "body": "The right push for a track that is already upbeat — a fast pop or drum-driven song needs less of a lift than a slow ballad before it reads as sped up."
         },
         {
           "title": "1.2x–1.3x for the familiar edit sound",
-          "body": "This is the range most sped up songs occupy. Vocals lift clearly, and short clips gain energy without turning shrill."
+          "body": "This is the range most sped up songs occupy, and the safe first try for a clip that should read instantly as the sped up version."
         },
         {
           "title": "Match the speed to the video cut",
@@ -153,6 +191,10 @@
     {
       "question": "How are sped up songs made?",
       "answer": "To make a song sped up, it is played back faster than normal — most sit between 1.2x and 1.5x — with the pitch either preserved for a DJ-style edit or raised along with the speed, which is the classic bright sped up sound. This sped up songs maker produces the classic form in one step: load the track, pick the speed, export."
+    },
+    {
+      "question": "Should the pitch change, or stay unchanged?",
+      "answer": "For the classic sped up sound, let it change — the lightened, brightened vocal is what listeners expect from sped up songs, and it is what this sped up maker produces automatically. A key-unchanged (pitch-preserved) edit sounds more neutral but needs desktop resampling software that in-browser makers, this one included, do not run. If the song must keep its exact original key for a mix, export it unchanged here and do the tempo push in your editor."
     }
   ],
   "schema": {
