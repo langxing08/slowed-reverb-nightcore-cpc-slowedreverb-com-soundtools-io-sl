@@ -13,38 +13,38 @@
   "sections": [
     {
       "id": "how-to-make-slowed-and-reverb-songs-overview",
-      "title": "How to make slowed and reverb songs：做法总览",
-      "body": "想自己做 slowed and reverb 风格的歌？做法总览只有四步：选一首歌、把速度放慢到 0.75–0.85、加一層柔和的混响、导出 MP3 或 WAV。本页讲每步的要点和参数，读完可以直接用[页内工具](/slow-reverb-generator/)做一遍；需要逐步截图操作的细节，见我们的[分步教程页](/how-to-slow-and-reverb-songs/)。"
+      "title": "How to make slowed and reverb songs: overview",
+      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. This page covers the key points and settings for each step, so you can run through it with the [in-page tool](/slow-reverb-generator/) right after reading; for step-by-step detail, see our [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
     },
     {
       "id": "what-songs-suit",
-      "title": "什么样的歌适合做慢速混响",
-      "body": "什么样的歌适合做慢速混响：人声旋律性强、节奏不过密的抒情、R&B、lo-fi 和流行 ballad 效果最好；鼓点密集或电子感太强的歌放慢后容易发闷，可少加混响或不放太慢。"
+      "title": "Which songs work best for slowed and reverb",
+      "body": "Songs with a melodic vocal and a beat that isn't too dense work best — ballads, R&B, lo-fi and pop ballads. Songs with dense drums or a heavily electronic sound turn muddy when slowed, so use less reverb and don't slow them as far."
     },
     {
       "id": "slow-tempo-range",
-      "title": "速度放慢到多少（0.75–0.85 区间）",
-      "body": "速度放慢到多少合适：主流区间是 0.75–0.85。0.75x 最有经典的 slowed 味道，0.85x 更贴近原曲、适合人声多的歌。可以从 0.8x 起试，再往两边微调。"
+      "title": "How far to slow it (the 0.75–0.85 range)",
+      "body": "The mainstream range is 0.75–0.85x. 0.75x gives the strongest classic slowed feel; 0.85x stays closer to the original and suits vocal-heavy songs. Start at 0.8x and nudge either way."
     },
     {
       "id": "reverb-space",
-      "title": "混响怎么加才有空间感",
-      "body": "混响怎么加才有空间感：选中等偏大的房间/大厅感，混响量从 25%–35% 起步，配合 0.8x 左右的速度最自然；太大容易糊，太小又没氛围。"
+      "title": "How to add reverb for a sense of space",
+      "body": "Pick a medium-to-large room or hall character and start the reverb mix at 25%–35% — paired with a speed around 0.8x that sounds most natural. Too much smears the mix; too little loses the atmosphere."
     },
     {
       "id": "in-page-tool-try",
-      "title": "页内工具试做与导出",
-      "body": "读到这里就可以动手：在[页内工具](/slow-reverb-generator/)上传歌曲，按上面的参数试做一遍，满意后导出保存。逐步的图文细节见[分步教程页](/how-to-slow-and-reverb-songs/)。"
+      "title": "Try it and export with the in-page tool",
+      "body": "You can start now: upload a song in the [in-page tool](/slow-reverb-generator/), try it once with the settings above, and export when you're happy. For step-by-step detail, see the [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
     },
     {
       "id": "common-mistakes",
-      "title": "常见翻车点与修正",
-      "body": "常见翻车点与修正：放太慢（低于 0.7x）会让歌散掉——回到 0.8x；混响开太大导致人声糊掉——把混响量降到 30% 以下再听；低音太重发闷——适当削减低频。微调一两档通常就能救回来。"
+      "title": "Common mistakes and how to fix them",
+      "body": "Slowing too far (below 0.7x) makes the song fall apart — go back to 0.8x. Reverb turned up too high smears the vocal — drop the mix below 30% and listen again. Bass that's too heavy turns muddy — trim the low end a little. One or two small adjustments usually bring it back."
     },
     {
       "id": "faq",
-      "title": "常见问题",
-      "body": "常见问题：会变调吗——可以选保留音高或跟随变速；要多长时间——上传后几秒出结果；能导出吗——可导出 MP3 或 WAV；需要注册吗——不需要，免登录即可使用。"
+      "title": "FAQ",
+      "body": "Does the pitch change — you can keep the original pitch or let it follow the speed change. How long does it take — a few seconds after the file loads. Can you export — yes, MP3 or WAV. Do you need an account — no, it works without sign-in."
     }
   ],
   "schema": {
