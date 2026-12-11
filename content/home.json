@@ -36,6 +36,49 @@
       ]
     },
     {
+      "id": "convert",
+      "title": "Convert to slowed and reverb: drop your song in and it converts",
+      "body": "To convert to slowed and reverb you need nothing but the file. This slowed and reverb converter takes the song you already have, slows it to around 0.8x and adds the reverb wash the moment the file loads — and \"the moment\" is literal, because your own browser does the converting and nothing is uploaded anywhere. It works as an audio slowed and reverb maker for any track you have the right to edit; if you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number."
+    },
+    {
+      "id": "file-formats",
+      "title": "Supported formats: MP3 and WAV in, MP3 and WAV out",
+      "body": "The converter reads the everyday audio formats and a few more beside them, and writes the finished edit back in the two formats everyone can play.",
+      "items": [
+        {
+          "title": "What you can load",
+          "body": "MP3, WAV, M4A, FLAC and OGG files, plus video files — MP4, MOV and WebM — whose soundtrack is used. Whatever the container, the audio is read straight from your device."
+        },
+        {
+          "title": "What you get out",
+          "body": "An MP3 at 320 or 192 kbps for posting, or a WAV for lossless quality and further editing. The export carries no watermark and saves straight to your device."
+        }
+      ]
+    },
+    {
+      "id": "keep-vocals-clear",
+      "title": "Keeping vocals clear while converting",
+      "body": "A slowed and reverb edit goes muddy for one of two reasons: too much slowdown, or too much reverb. Four habits keep the voice readable.",
+      "items": [
+        {
+          "title": "Don't overslow the vocal",
+          "body": "Around 0.8x keeps words intact; past 0.75x consonants start to smear and the lyric turns to texture."
+        },
+        {
+          "title": "Set speed first, reverb second",
+          "body": "Nail the pace while the track is still dry, then grow the room. Raising both dials at once means chasing two problems at the same time."
+        },
+        {
+          "title": "Stop before the words bury",
+          "body": "Enough reverb blurs the edges of the song; more than that buries the words. Judge it on the loudest chorus — that is where over-wetting shows first."
+        },
+        {
+          "title": "Trim dead air at the ends",
+          "body": "Reverb tails hang longest after quiet endings, so cutting silent lead-ins and outros before exporting keeps the result tight instead of echoing into nothing."
+        }
+      ]
+    },
+    {
       "id": "style-notes",
       "title": "Why slowed and reverb sounds like late night",
       "body": "The style is one recipe, easy to learn by ear once you know what each part does.",
@@ -122,6 +165,14 @@
     {
       "question": "Can I post the result to TikTok or Instagram?",
       "answer": "You can. The exported file is a normal audio file with nothing stamped on it, so it drops straight into a video editor or a platform's upload flow. You remain responsible for having the rights to the song you edited; the site does not clear or license music for you."
+    },
+    {
+      "question": "Does converting to slowed and reverb hurt the audio quality?",
+      "answer": "No more than the edit itself asks. The slowdown happens by resampling in your browser, and the export is written at full quality — MP3 320 kbps, MP3 192 kbps or lossless WAV — with no watermark. What can sound like quality loss in extreme edits is the pitch drop and heavy reverb of the style, not file damage: keep the speed near 0.8x and the reverb moderate, and the result stays clean."
+    },
+    {
+      "question": "Can I convert a video to slowed and reverb?",
+      "answer": "Partly. You can drop a video file in and the tool reads its soundtrack, but the conversion is audio only for now: the export is an MP3 or WAV, not a video. If you want the slowed edit back inside the clip, export the audio and lay it over the original track in your video editor."
     },
     {
       "question": "Where do I report a bug or suggest a feature?",
