@@ -37,6 +37,64 @@
       }
     },
     {
+      "id": "what-is-sped-up",
+      "title": "What sped up means, and how it differs from nightcore",
+      "body": "A sped up song is the original played back faster — usually 1.2x to 1.5x — so it gains push and drive and fits a shorter clip. Nightcore usually speeds the track up too, but it comes wrapped in the style's own treatment: a higher, brighter pitch that gives the anime-derived sound its signature. A sped up edit keeps the tone more neutral and simply picks the pace the clip needs. Reach for this sped up maker when you want extra drive without the nightcore gloss, and for the [nightcore converter](/nightcore/) when you do want it.",
+      "items": [
+        {
+          "title": "Sped up: a pace, chosen per track",
+          "body": "Speed up the song to whatever the edit calls for, commonly 1.2x–1.5x. The tone stays recognisably the original's — that is the point."
+        },
+        {
+          "title": "Nightcore: a styled genre",
+          "body": "Speeds up around 1.25x with the pitch and brightness pushed along with it, carrying a distinct scene sound rather than a neutral speed change."
+        }
+      ]
+    },
+    {
+      "id": "speed-picks",
+      "title": "Recommended speed settings: 1.2x–1.5x",
+      "body": "Most sped up songs makers, and most sped up songs themselves, live between 1.2x and 1.5x. These three speeds cover nearly every request — set one, preview the chorus, and nudge from there.",
+      "items": [
+        {
+          "title": "1.2x — the gentle lift",
+          "body": "Barely a different song, but clearly more driving. Keeps the vocal's original character, so it suits vocals-forward pop, R&B and longer clips that still need to read as the real track."
+        },
+        {
+          "title": "1.35x — the popular pick",
+          "body": "The speed most sped up edits use. Vocals lift clearly, short clips gain energy without turning shrill, and the song runs about a quarter shorter."
+        },
+        {
+          "title": "1.5x — the most intense",
+          "body": "The slider's top: the shortest, punchiest result. Best for dance, EDM and hyper edits where the pace itself is the effect; preview before exporting, since some vocals turn brittle up here."
+        }
+      ]
+    },
+    {
+      "id": "pitch-mode",
+      "title": "Keep the pitch, or let it follow the speed",
+      "body": "Two schools exist. Pitch-preserved edits — the DJ-style approach — raise the tempo while the vocal keeps its original key, which sounds natural but needs resampling tools that most in-browser makers skip. The classic sped up sound lets the pitch climb with the speed: the vocal gets lighter and brighter, and that lift is exactly what people mean when they want to make a song sped up. This sped up songs maker follows the classic approach — the pitch rises with the slider automatically, so there is no extra mode to configure and no way to get it wrong."
+    },
+    {
+      "id": "export-three-steps",
+      "title": "Export MP3 or WAV in three steps",
+      "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Choose an audio or video file from your device. A video contributes its soundtrack, so a clip works as well as a plain audio file."
+        },
+        {
+          "title": "Set the speed",
+          "body": "Slide to 1.2x–1.5x (or any rate the style calls for, up to 1.5x). The pitch follows automatically, the classic sped up way, and the preview plays the result on the spot."
+        },
+        {
+          "title": "Export and save",
+          "body": "Pick MP3 192 kbps for posting, or WAV for lossless quality and further editing. The download is watermark-free and written straight to your device."
+        }
+      ]
+    },
+    {
       "id": "settings-guide",
       "title": "Finding the right speed",
       "body": "The sped up style leaves more room than nightcore does. Where nightcore sits near a fixed convention, a sped up edit is whatever pace serves the clip it accompanies.",
@@ -83,6 +141,18 @@
     {
       "question": "Do I need an account?",
       "answer": "No. There is no sign-up, and the work happens in your browser, so your file never leaves your device. Open the page, load a file, and export when the preview sounds right."
+    },
+    {
+      "question": "Can I use the exported sped up song directly?",
+      "answer": "Yes. The sped up maker's export carries no watermark and adds nothing to the audio, so the MP3 or WAV is ready to post or drop into an editor as it comes off your device."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The tool runs in the mobile browser you already have, with nothing to install and no account — open the page, pick a file, set the speed, and export on the same device."
+    },
+    {
+      "question": "How are sped up songs made?",
+      "answer": "To make a song sped up, it is played back faster than normal — most sit between 1.2x and 1.5x — with the pitch either preserved for a DJ-style edit or raised along with the speed, which is the classic bright sped up sound. This sped up songs maker produces the classic form in one step: load the track, pick the speed, export."
     }
   ],
   "schema": {

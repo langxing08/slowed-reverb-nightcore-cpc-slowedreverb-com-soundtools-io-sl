@@ -40,6 +40,117 @@
       ]
     },
     {
+      "id": "speed-reverb-cheat-sheet",
+      "title": "Speed × reverb cheat sheet: starting combos you can copy",
+      "body": "Pick a row, load your song into this slow and reverb maker, and dial the two numbers it names — speed first, then the reverb mix as a percentage. The table runs from a lo-fi bedtime edit at the bottom left to a studio-cushion feel toward the top, so one copy-paste read gets you close before your first preview.",
+      "table": {
+        "caption": "Copy-ready combos: the reverb numbers are the generator's reverb mix slider (0–100).",
+        "columns": ["Speed", "Small room", "Medium room", "Large room"],
+        "rows": [
+          {
+            "cells": ["0.9x", "18 · clean, studio-cushion", "32 · soft studio glow", "46 · ambient studio wash"]
+          },
+          {
+            "cells": ["0.85x", "22 · warm and close", "38 · dreamy but clear", "52 · wide night haze"]
+          },
+          {
+            "cells": ["0.8x", "28 · classic lo-fi", "45 · the classic slow and reverb sound", "60 · heavy night mood"]
+          },
+          {
+            "cells": ["0.75x", "34 · thick lo-fi bedtime", "52 · deep night mood", "68 · maximum cushion"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-each-speed-sounds-like",
+      "title": "What 0.75x–0.9x each sound like",
+      "body": "Every step down in speed is a step away from the original record and deeper into the slowed reverb generator sound. Here is what each notch does to the tone, the atmosphere, and the songs it suits.",
+      "items": [
+        {
+          "title": "0.9x — closest to the original",
+          "body": "Barely slower, so vocals stay sharp and the rhythm keeps its shape. The slow and reverb flavor reads as a gentle haze. Best for pop, R&B and acoustic tracks where the words still matter."
+        },
+        {
+          "title": "0.85x — the dreamy middle",
+          "body": "Edges start to blur and the low end warms up, but the song never stops swinging. Suits indie, bedroom pop and lo-fi hip hop that want atmosphere without losing the groove."
+        },
+        {
+          "title": "0.8x — the classic",
+          "body": "This is the sound most people mean by slow and reverb: the low end thickens, reverb blooms into the gaps, and the vocal drifts just behind the beat. The default for hip-hop and R&B edits."
+        },
+        {
+          "title": "0.75x — the deepest night mood",
+          "body": "The strongest night-flavored take: dense, dark and slow, closer to the nightcore community's slowed side than to the original record. Fits moody trap, ambient and late-night edits."
+        }
+      ]
+    },
+    {
+      "id": "vs-other-styles",
+      "title": "How it differs from nightcore, daycore and bass boost",
+      "body": "All four styles move the same three dials — speed, pitch and reverb — in different directions. Slowed and reverb drops the speed below 1x, lets the pitch sink with it, and adds the reverb wash. The others change the mix differently, and each has its own free tool on this site.",
+      "items": [
+        {
+          "title": "Nightcore",
+          "body": "Speeds the song up to around 1.25x with the pitch rising, and stays dry — no reverb wash. The opposite direction, same engine: the [nightcore converter](/nightcore/)."
+        },
+        {
+          "title": "Daycore",
+          "body": "Slows the song like this style but keeps the tone soft and hushed, with little or no reverb. Use the [daycore maker](/daycore/) for that gentler cousin."
+        },
+        {
+          "title": "Bass boost",
+          "body": "Leaves speed and space alone and simply raises the low end. If the beat should hit harder without slowing, the [bass boost tool](/bass-boost/) is the one."
+        },
+        {
+          "title": "Sped up",
+          "body": "A 1.2x–1.5x lift for clip-ready versions, with the pitch following upward. The [sped up song maker](/sped-up/) handles that direction."
+        }
+      ]
+    },
+    {
+      "id": "export-mp3-or-wav",
+      "title": "Choosing the export: MP3 192 vs WAV",
+      "body": "Both exports from this slow reverb generator are watermark-free and save straight to your device. The only decision is the format: MP3 192 kbps for short video and social posts, WAV when you want lossless audio or plan to re-edit the file.",
+      "steps": [
+        {
+          "title": "Set the speed and reverb, then preview",
+          "body": "Dial in a combo from the cheat sheet above and listen to the chorus before you commit."
+        },
+        {
+          "title": "Pick the format",
+          "body": "Choose MP3 192 kbps for posting — a small file that drops straight into any video editor or phone. Choose WAV to keep every sample intact for lossless storage or further editing."
+        },
+        {
+          "title": "Export and save",
+          "body": "The export renders in your browser and downloads immediately — no watermark, no waiting in a queue."
+        }
+      ]
+    },
+    {
+      "id": "no-upload",
+      "title": "What \"no upload\" means",
+      "body": "This slowed reverb generator does all of its work in your browser. Your song is read from your device, processed with the browser's own audio engine, and written back as a new file on your device — it never travels to a server.",
+      "items": [
+        {
+          "title": "Nothing leaves your device",
+          "body": "No upload step exists, so no copy of your song is stored anywhere but your own folder."
+        },
+        {
+          "title": "No queue, no waiting room",
+          "body": "Because there is nothing to upload, there is no server queue either. Processing starts the moment you press play."
+        },
+        {
+          "title": "No account, no sign-up",
+          "body": "Free use needs no registration: open the page, load a file, export."
+        },
+        {
+          "title": "Works on phones too",
+          "body": "The same in-browser engine runs in mobile browsers, so the slow and reverb workflow is the same on a phone — no app install."
+        }
+      ]
+    },
+    {
       "id": "export-formats",
       "title": "Export: MP3 or WAV",
       "body": "The export is watermark-free and comes in two formats. MP3 gives you a small file that drops straight into a video editor or a phone; WAV keeps the full uncompressed quality for further editing. Both save straight to your device.",
@@ -122,6 +233,18 @@
     {
       "question": "How slow should I set the speed?",
       "answer": "Around 0.8x is where the classic slowed and reverb sound lives, with 0.75x–0.9x as the working range. Preview the chorus and trust your ears over any fixed number."
+    },
+    {
+      "question": "How long a song can the slow and reverb generator handle?",
+      "answer": "Typical full songs — three to six minutes — process in well under a minute on most devices. Very long recordings can strain a phone's memory; for those, trim to the section you need or export the song in parts."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The slow and reverb maker runs in the browser you already have — Chrome or Safari on Android and iPhone — with nothing to install. Load a file, preview, and export straight to your device."
+    },
+    {
+      "question": "Can I mix two songs together?",
+      "answer": "Run each track through separately, then splice the two exports in any editor. Keeping them as separate slowed reverb generator runs lets each song keep its own speed and reverb settings, so the mix comes out clean."
     }
   ],
   "schema": {
