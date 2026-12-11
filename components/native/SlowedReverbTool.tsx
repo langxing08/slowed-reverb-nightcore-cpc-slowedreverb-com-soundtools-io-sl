@@ -42,22 +42,41 @@ import { entryOffer } from "@/lib/offers";
 import { OfferCard, PaywallMoments } from "@/components/Paywall";
 import { reportEvent } from "@/lib/measure";
 
-/** The result moment's one standard card (components/Paywall.tsx), wrapped in
- *  its own PaywallMoments registry so it claims moment="result" exactly once.
- *  Renders nothing while the pricing contract has no entry offer (free-first). */
-function ResultOffer({ variantId }: { variantId: string }) {
+/** The result moment's one card (orq_rkf6fzt1to), mounted immediately after
+ *  task_complete's success state. With an entry offer (payments open) it is
+ *  the standard OfferCard wrapped in its PaywallMoments registry so it claims
+ *  moment="result" exactly once. Free-first the pricing contract has no paid
+ *  tier, so the card keeps its moment but carries no price, no countdown and
+ *  no promises — only the honest "coming soon" the contract allows, marked
+ *  for the funnel so paywall_shown fires at the result moment. */
+function ResultOffer({ variantId, strings }: { variantId: string; strings: UiStrings }) {
   const card = entryOffer(variantId);
-  if (!card) return null;
+  if (card) {
+    return (
+      <PaywallMoments>
+        <OfferCard
+          moment="result"
+          offer={card.offer}
+          title={card.title}
+          bullets={card.bullets}
+          workaround={card.workaround ?? null}
+        />
+      </PaywallMoments>
+    );
+  }
   return (
-    <PaywallMoments>
-      <OfferCard
-        moment="result"
-        offer={card.offer}
-        title={card.title}
-        bullets={card.bullets}
-        workaround={card.workaround ?? null}
-      />
-    </PaywallMoments>
+    <div
+      className="offer-coming-soon"
+      data-shipsite-paywall=""
+      data-shipsite-moment="result"
+      data-shipsite-offer="paid-coming-soon"
+    >
+      <p className="offer-title">{strings.resultOfferTitle}</p>
+      <p className="offer-body">{strings.resultOfferBody}</p>
+      <a className="offer-cta" href="/pricing/">
+        {strings.resultOfferCta}
+      </a>
+    </div>
   );
 }
 
@@ -1349,8 +1368,10 @@ export default function SlowedReverbTool({
           task_complete's result shows. The standard OfferCard with the entry
           offer from lib/offers.ts — never a hand-built paywall. In free-first
           entryOffer returns null, so this renders nothing; it goes live
-          unchanged when payments open. */}
-      <ResultOffer variantId={variant.id} />
+          unchanged when payments open. It is mounted only in the success
+          phase: the card appears exactly when the result does, and a new job
+          takes it away again. */}
+      {phase === "success" ? <ResultOffer variantId={variant.id} strings={t} /> : null}
 
       <div className="foot">
         {/* The export format lives on the same row as the download button:
