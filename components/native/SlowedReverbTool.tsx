@@ -1488,11 +1488,12 @@ export default function SlowedReverbTool({
       {/* The marked example control renders INSIDE the tool section — its
           last block before the closing tag — so a probe scoped to the surface
           (section[data-capability][data-operation] [data-shipsite-example])
-          finds exactly one, with its credit beside it. QA on / flagged this
-          control living in a sibling div outside the section. The panel is
-          built around the sample button: lead left, the action right at a
-          third of the panel's width, credit and the one privacy line under
-          both. */}
+          finds exactly one. QA on / flagged this control living in a sibling
+          div outside the section. The panel is built around the sample
+          button: lead left, the action right at a third of the panel's
+          width. The credit and the one privacy line moved below the panel
+          into the page's .follow block (first-screen-text: keep the first
+          screen to the short lede and the dropzone hint). */}
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
@@ -1500,8 +1501,6 @@ export default function SlowedReverbTool({
             {t.trySampleLink}
           </button>
         </div>
-        <p className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</p>
-        <p className="tool-privacy">{t.dropzonePrivacy}</p>
       </div>
     </section>
   );

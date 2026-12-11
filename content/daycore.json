@@ -2,6 +2,7 @@
   "title": "Daycore Maker — Free, In-Browser, No Upload | Slowed and Reverb",
   "description": "Make daycore in your browser: slow a song below normal speed, pitch drops with it, preview and export watermark-free MP3 or WAV. Nothing uploads.",
   "h1": "Daycore Maker",
+  "heroShort": "Slow any song below its normal speed with the pitch falling too — preview it, then export a watermark-free MP3 or WAV in your browser.",
   "heroText": "This daycore maker takes the song or video you choose, slows it to a speed you set below normal, and lets the pitch fall with it, so the whole track drops into that soft, heavy calm the style is known for. You hear the result before you export, and you export a watermark-free MP3 or WAV, free. Everything runs as local audio processing in your browser, so nothing is uploaded and no account is needed.",
   "ctas": [
     {

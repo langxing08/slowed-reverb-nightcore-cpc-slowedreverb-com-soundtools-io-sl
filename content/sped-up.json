@@ -2,6 +2,7 @@
   "title": "Sped Up Song Maker — Make Sped Up Songs Free, In-Browser",
   "description": "Make sped up songs in your browser, free and with no upload. Set any rate above normal, typically 1.1–1.3x, with pitch following the speed, then export MP3 or WAV.",
   "h1": "Sped Up Song Maker",
+  "heroShort": "Raise any track's pace to the speed you set, pitch included — preview it, then export a watermark-free MP3 or WAV in your browser.",
   "heroText": "This sped up song maker raises any track's pace to the rate you set, usually between 1.1x and 1.3x, with the pitch following the speed the way the popular sped up edits sound. Load an audio or video file, preview it, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so your song is never uploaded anywhere. The same engine also powers the site's [nightcore converter](/nightcore/), preset for the faster anime-style sound.",
   "ctas": [
     {
