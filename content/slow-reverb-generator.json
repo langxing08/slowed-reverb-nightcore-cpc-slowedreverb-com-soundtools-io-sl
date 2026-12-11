@@ -1,6 +1,6 @@
 {
-  "title": "Slow Reverb Generator — Free, No Upload MP3 & WAV",
-  "description": "Free slow reverb generator: set your speed near 0.8x, add adjustable reverb, preview, and export a watermark-free MP3 or WAV. Runs in your browser, no upload.",
+  "title": "Slowed & Slow Reverb Generator — Free Online, No Upload MP3/WAV",
+  "description": "Turn any song into slowed & reverb online: set speed, reverb and bass, then export MP3 or WAV free — no upload needed.",
   "h1": "Slow Reverb Generator",
   "heroShort": "Slow any song to the speed you set, add reverb, and hear it before you export a watermark-free MP3 or WAV in your browser.",
   "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. You set the speed, tune the reverb, hear it before you commit, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
@@ -230,6 +230,73 @@
         {
           "title": "Bass boost",
           "body": "Raise the low frequencies without touching the speed."
+        }
+      ]
+    },
+    {
+      "id": "what-is-slow-reverb",
+      "title": "What is slow reverb?",
+      "body": "Slow reverb is the shorthand a lot of listeners use for the slowed and reverb style: a song played below its normal speed — around 0.8x — so the pitch sinks with the tempo, then wrapped in reverb so it sounds like it is drifting through a large, empty room. There is no separate effect chain behind the name. When someone asks for a slow reverb version of a track, they want the same two moves every slowed edit is built on: the slowdown first, the reverb wash second. This page's generator does both in one pass, in your browser."
+    },
+    {
+      "id": "slow-reverb-vs-slowed-and-reverb",
+      "title": "Slow reverb vs slowed and reverb: a difference in name, not in sound",
+      "body": "Both names describe the same edit, and the split is habit rather than technique. \"Slowed and reverb\" is the older, fuller name that spread with the early YouTube edits; \"slow reverb\" is the shorter form that took over in search boxes and captions once the style went mainstream. A creator may say slow reverb in a title and slowed and reverb in the description of the same upload. The settings that make the sound — the speed under 1x and the reverb mix behind it — are identical whichever label the caption carries, so this page uses the terms interchangeably and the tool behind them stays one and the same."
+    },
+    {
+      "id": "why-slow-then-reverb",
+      "title": "Why slow the song first and add the reverb after",
+      "body": "The order matters because reverb exaggerates whatever the slowdown did. Slowed on its own, a song gains weight: the beat drapes, the vocal deepens, the mix breathes slower. Reverb on a full-speed song adds space but keeps the original urgency, which reads as a plain echo effect rather than a mood change. Slowed first, the notes are already stretched, so the reverb trails have longer material to smear and the room the style is famous for appears on its own. That is why every working slow reverb recipe sets the speed, listens, and only then raises the reverb mix — and it is why the generator's preview lets you hear each dial separately before you export."
+    },
+    {
+      "id": "try-in-page",
+      "title": "Try it right on this page: load your audio and hear the effect instantly",
+      "body": "You do not need to picture the result — the tool on this page plays it. Drop in an audio or video file and the slow reverb effect starts immediately: the preview runs at the speed you set with the reverb you set, and moving either slider changes what you hear while it plays. Nothing is uploaded in the process; the audio is decoded and processed by your own browser, so \"load\" means read from your device, not send anywhere. Load the chorus first if you want the fastest verdict — that is where the style shows or hides its problems."
+    },
+    {
+      "id": "speed-and-reverb-tuning",
+      "title": "How to tune the speed and reverb parameters",
+      "body": "The generator gives you wide, fine-grained dials, and three numbers do most of the work.",
+      "items": [
+        {
+          "title": "Speed: 0.5x–1.6x in 0.01 steps",
+          "body": "The classic slow reverb sound sits near 0.8x, with 0.75x–0.9x as the working range. Slower than 0.75x the vocal starts to slump; the slider goes down to 0.5x for deliberately heavy takes and up past 1x if you want to cross into sped up territory."
+        },
+        {
+          "title": "Reverb mix: 0–100%",
+          "body": "Start around 30–40% for the roomy-but-readable feel. Below 20% the edit barely differs from the original; past 60% the wash starts burying words."
+        },
+        {
+          "title": "Bass: 0–15 dB",
+          "body": "A small lift (2–4 dB) adds the warmth most slowed edits carry. Raise it for a darker, heavier cut, and preview before exporting — the low end is the first thing to turn muddy."
+        }
+      ]
+    },
+    {
+      "id": "no-upload-export",
+      "title": "No upload, and the export is a clean MP3 or WAV",
+      "body": "The whole slow reverb job runs in your browser: the file is read from your device, processed locally, and written back as a new file on the same device. No copy reaches a server, so there is no queue to wait in and no account to make. The export is watermark-free and comes in two shapes — MP3 at 320 or 192 kbps for posting and sharing, or lossless WAV when the track is headed for further editing. Either way what lands in your downloads is exactly what you previewed."
+    },
+    {
+      "id": "slow-reverb-faq",
+      "title": "Slow reverb FAQ",
+      "body": "Quick answers to the questions that come up most; the full list sits below the tool.",
+      "items": [
+        {
+          "title": "Is slow reverb the same as slowed and reverb?",
+          "body": "Yes — same style, same settings, two names for it."
+        },
+        {
+          "title": "Will the pitch change?",
+          "body": "Yes, and it should: the pitch sinking with the speed is what gives the style its deep voice."
+        },
+        {
+          "title": "Can I use a video file?",
+          "body": "Yes. The tool takes the soundtrack from a video clip and exports the slowed, reverberated audio as MP3 or WAV."
+        },
+        {
+          "title": "Does it cost anything?",
+          "body": "No. Free use needs no account, there is no export cap, and nothing is watermarked."
         }
       ]
     },

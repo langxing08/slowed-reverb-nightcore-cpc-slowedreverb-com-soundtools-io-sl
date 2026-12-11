@@ -43,16 +43,32 @@
       "body": "Any sped up maker works on the same two decisions — how fast, and what happens to the pitch while the speed moves. The table lines the two pitch modes up against the speeds this page covers, so you can see what each combination gives before you load a file.",
       "table": {
         "caption": "Speed settings against the two pitch modes",
-        "columns": ["Speed setting", "Pitch follows the speed (what this maker does)", "Pitch preserved (DJ-style resampling)"],
+        "columns": [
+          "Speed setting",
+          "Pitch follows the speed (what this maker does)",
+          "Pitch preserved (DJ-style resampling)"
+        ],
         "rows": [
           {
-            "cells": ["1.2x", "The vocal lifts slightly; the song still reads as the same track, a touch brighter.", "Original key unchanged, but the lift that defines the sped up sound is missing."]
+            "cells": [
+              "1.2x",
+              "The vocal lifts slightly; the song still reads as the same track, a touch brighter.",
+              "Original key unchanged, but the lift that defines the sped up sound is missing."
+            ]
           },
           {
-            "cells": ["1.35x", "The classic sped up sound: clearly lighter and brighter vocal, about a quarter shorter.", "Natural key, but the result sounds like a plain tempo push rather than the style."]
+            "cells": [
+              "1.35x",
+              "The classic sped up sound: clearly lighter and brighter vocal, about a quarter shorter.",
+              "Natural key, but the result sounds like a plain tempo push rather than the style."
+            ]
           },
           {
-            "cells": ["1.5x", "Maximum pace; the pitch rise is obvious and the tone brightens most.", "Fast yet flat-sounding next to a classic edit of the same song."]
+            "cells": [
+              "1.5x",
+              "Maximum pace; the pitch rise is obvious and the tone brightens most.",
+              "Fast yet flat-sounding next to a classic edit of the same song."
+            ]
           }
         ]
       }
@@ -117,7 +133,7 @@
     {
       "id": "export-three-steps",
       "title": "Export MP3 or WAV in three steps",
-      "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps.",
+      "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps. For the slowed direction instead of the fast one, the [slow reverb generator](/slow-reverb-generator/) uses the same engine below 1x and adds the reverb wash on top.",
       "steps": [
         {
           "title": "Open your file",

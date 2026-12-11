@@ -32,19 +32,29 @@
       ]
     },
     {
-      "id": "where-it-came-from",
-      "title": "Where it came from",
-      "body": "The lineage runs through Houston, and the modern version runs through short-video apps.",
-      "items": [
-        {
-          "title": "Chopped and screwed",
-          "body": "In early-1990s Houston, DJ Screw slowed records on his turntable and chopped them into looped passages, creating the [chopped and screwed](https://en.wikipedia.org/wiki/Chopped_and_screwed) style that slowed + reverb descends from."
-        },
-        {
-          "title": "The short-video era",
-          "body": "The current wave keeps the slowdown and the reverb and drops the chopping: full songs, slowed and smeared, circulated first as edits on YouTube and then as sped up and slowed sounds on TikTok, where creators post both versions of the same track."
-        }
-      ]
+      "id": "quick-overview-page",
+      "title": "How to make slowed and reverb songs: the quick way, in this page's own steps",
+      "body": "The whole job is four moves, and every one happens on this site's tool: load a file, slow it to 0.8x, add a moderate reverb, export. The sections below take each move in the order you will actually do them — speed first, reverb second, bass last — because the order is the technique: reverb exaggerates the slowdown, so the pace must feel right before the room goes on. The overview further down this page gives the same steps in brief; here they come with the numbers filled in."
+    },
+    {
+      "id": "choosing-speed",
+      "title": "Choosing the speed: where the slow range starts",
+      "body": "Start at 0.80x and treat 0.75x–0.85x as the fence. At 0.80x the mood flips while the singer still sounds human; 0.85x keeps vocals-forward songs natural; 0.75x gives the heaviest classic feel. Below 0.75x, words start to slump into texture — a sound some edits chase deliberately, but a bad default. Play the chorus at each candidate speed before deciding; two songs at the same number can land differently because their original tempos differ."
+    },
+    {
+      "id": "reverb-and-vocal-order",
+      "title": "The reverb amount, and the order: vocals stay readable",
+      "body": "Set the speed first and the reverb second, never both at once. Start the reverb mix at 25%–35% with a medium-to-large room feel: at that level the reverb reads as space around the song rather than a second sound on top of it. Judge it on the quiet verse, not only the chorus — a wash that sounds lush under a big hook can bury a whispered line. If the lyrics stop saying their words, drop the mix below 30% and listen again."
+    },
+    {
+      "id": "bass-and-balance",
+      "title": "Bass and the overall balance",
+      "body": "A slowed edit deepens its own low end as the pitch sinks, so most tracks need little help. A small bass lift — 2–4 dB on the tool's 0–15 dB dial — adds the warmth the style is known for; more than that and the low frequencies pile up under the reverb and the mix turns to fog. If the result sounds muddy after the reverb step, pull the bass back before touching the reverb, and preview on the speakers you will actually post from."
+    },
+    {
+      "id": "make-it-now",
+      "title": "Make it right now with this site's tool, using the parameters above",
+      "body": "Everything above is dial settings, not homework: load your file into the [slow reverb generator](/slow-reverb-generator/), set 0.80x and about 30% reverb, and you are already hearing the style. Preview the chorus, nudge within the ranges in the sections above, and export a watermark-free MP3 or WAV — free, no account, and nothing uploads. For the longer written version of the same walk-through, the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) continues from here."
     },
     {
       "id": "how-to-make-one",
@@ -68,71 +78,6 @@
           "body": "Listen to the loudest part of the song, then export a clean MP3 or WAV with no watermark."
         }
       ]
-    },
-    {
-      "id": "slowed-reverb-vs-relatives",
-      "title": "Slowed + reverb and its relatives",
-      "body": "The same speed control, pointed the other way, produces the style's siblings.",
-      "table": {
-        "caption": "The speed-and-pitch family at a glance",
-        "columns": [
-          "Style",
-          "Speed",
-          "Pitch",
-          "Feels like"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Slowed + reverb",
-              "around 0.8x, plus reverb",
-              "follows the speed down",
-              "warm, distant, late night"
-            ],
-            "status": "working",
-            "recordKey": "style-slowed-reverb",
-            "evidenceRefs": [],
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Sped up",
-              "typically 1.1–1.3x",
-              "follows the speed up",
-              "bright, energetic, clip-ready"
-            ],
-            "status": "working",
-            "recordKey": "style-sped-up",
-            "evidenceRefs": [],
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Daycore",
-              "typically 0.75–0.9x, no reverb emphasis",
-              "follows the speed down",
-              "soft, hushed, dreamy"
-            ],
-            "status": "working",
-            "recordKey": "style-daycore",
-            "evidenceRefs": [],
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Nightcore",
-              "typically around 1.25x",
-              "raised",
-              "fast, high, euphoric"
-            ],
-            "status": "working",
-            "recordKey": "style-nightcore",
-            "evidenceRefs": [],
-            "observedAt": "2026-11-30"
-          }
-        ],
-        "lastCheckedAt": "2026-11-30"
-      }
     },
     {
       "id": "make-yours",

@@ -40,7 +40,7 @@
     {
       "id": "settings-guide",
       "title": "Choosing your speed",
-      "body": "1.25x is the classic nightcore setting, but it is a starting point, not a rule. The right speed depends on the song and where the track will end up.",
+      "body": "1.25x is the classic nightcore setting, but it is a starting point, not a rule. The right speed depends on the song and where the track will end up. If you would rather slow a song down instead of lifting it, the site's [slow reverb generator](/slow-reverb-generator/) runs the same engine below 1x, with the pitch sinking along.",
       "items": [
         {
           "title": "Stay near 1.25x for the classic sound",

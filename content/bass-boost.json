@@ -18,46 +18,24 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps, and the speed of your song never changes.",
-      "steps": [
-        {
-          "title": "Add a song or video",
-          "body": "Pick any audio or video file from your device. The sound is read directly on your machine, and the original file is never sent anywhere, so what happens here stays yours."
-        },
-        {
-          "title": "Set the bass gain",
-          "body": "Choose how much low end to add. A modest gain thickens laptop and phone playback; a strong gain turns up the sub-bass for a club or car sound. The tempo and melody are untouched either way."
-        },
-        {
-          "title": "Preview the low end",
-          "body": "Listen before you export, ideally on the speakers you will actually play it on. What sounds huge on headphones can be mud on a phone speaker, so check both if you can."
-        },
-        {
-          "title": "Export MP3 or WAV",
-          "body": "Save the boosted track as a watermark-free MP3 or WAV. It is ready to drop into an edit, a playlist, or a video the moment it lands in your downloads."
-        }
-      ]
+      "id": "bass-tuning",
+      "title": "How to tune bass boost: frequency region and gain starting points",
+      "body": "The low end a bass booster works on lives roughly between 60 and 250 Hz — kick drums, 808s and the body of a bass guitar. This tool shapes that region with one gain dial from 0 to +15 dB rather than a graphic EQ, so the whole low end moves together. Start at +3 dB and preview; a typical song reads clearly fuller there. +6 dB is the everyday maximum for phone and laptop playback, where the speakers cannot reproduce much below 150 Hz anyway. Reserve +9 dB and beyond for systems with real sub-bass drivers."
     },
     {
-      "id": "settings-guide",
-      "title": "Settings that shape the sound",
-      "body": "Bass boost is one dial with a consequence curve. Here is how to choose.",
-      "items": [
-        {
-          "title": "Bass gain",
-          "body": "Low gain is for clarity: the low end is present without booming. Medium is the everyday sweet spot. High gain is for systems that can carry it; push too far and the low frequencies distort, so preview first."
-        },
-        {
-          "title": "Speed",
-          "body": "There is no speed setting here, and that is the point: a bass booster only changes tone, not time. If you also want the song slower or faster, run it through the [slowed and reverb tool](/slow-reverb-generator/) or the [sped up maker](/sped-up/) first, then boost."
-        },
-        {
-          "title": "Format",
-          "body": "MP3 keeps the file small and plays everywhere; WAV keeps the full signal for further editing. Either export is watermark-free and costs nothing."
-        }
-      ]
+      "id": "clarity-no-mud",
+      "title": "Boosting the bass while keeping the mix clear: settings that avoid mud",
+      "body": "Mud arrives when the gain outruns the recording or the speakers. Three habits prevent it: raise the gain in small steps and preview after each, judge on the busiest chorus rather than the intro, and stop at the first hint of distortion or boom rather than pushing one step further. Tracks that already carry strong 808s need a lighter touch than acoustic or vocal recordings, which have room to fill. And the dial only lifts what is there — a thin recording boosted hard sounds loud and thin, not deep."
+    },
+    {
+      "id": "bass-boost-scenarios",
+      "title": "Where bass boost earns its keep: car, headphones, dance music",
+      "body": "Car systems love it: road noise masks low frequencies, so a +6 to +9 dB lift restores the weight the cabin steals. On headphones, a moderate +3 to +6 dB adds physical feel without straining small drivers. Dance and hip-hop mixes take the strongest boost, since their arrangements leave space for the low end to land. Where it helps least: phone speakers, which cannot reproduce the boosted region at all, and already bass-heavy recordings played on small speakers — there the gain only adds boom."
+    },
+    {
+      "id": "bass-export-formats",
+      "title": "Export formats and quality",
+      "body": "The boosted track exports as MP3 at 320 or 192 kbps, or as lossless WAV — your choice, both watermark-free and free, with no export cap. WAV keeps the lifted low frequencies untouched for a video edit or a mastering pass; MP3 is the everyday pick for playlists and phones. The render happens in your browser from the file you loaded, so the quality ceiling is your source file's, not the bass booster's — and the session stays loaded after an export if you want the same edit in the other format."
     },
     {
       "id": "start",

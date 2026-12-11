@@ -38,7 +38,7 @@
     {
       "id": "starting-settings",
       "title": "Starting settings that work",
-      "body": "If you'd rather not hunt for the sound, these two numbers are a reliable first draft. Load your file, dial them in, and listen — most tracks need at most a small nudge from here.",
+      "body": "If you'd rather not hunt for the sound, these two numbers are a reliable first draft. Load your file into the [slow reverb generator](/slow-reverb-generator/), dial them in, and listen — most tracks need at most a small nudge from here.",
       "items": [
         {
           "title": "Speed: 0.80x–0.85x",
