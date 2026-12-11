@@ -72,6 +72,9 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  // One short line shown above the tool; the full heroText renders below it
+  // (first-screen-text: at most a lede and a hint above the tool's bottom).
+  heroShort?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -178,6 +181,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    heroShort: page.heroShort ? sanitizeProse(page.heroShort) : page.heroShort,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",

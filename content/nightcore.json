@@ -2,6 +2,7 @@
   "title": "Nightcore Maker — Free Nightcore Converter, No Upload",
   "description": "Make a nightcore version of any song in your browser. Speed it up around 1.25x with the pitch raised, preview it, and export MP3 or WAV free — no upload.",
   "h1": "Nightcore Maker",
+  "heroShort": "Speed any song to around 1.25x with the pitch raised to match — hear it first, then export a watermark-free MP3 or WAV in your browser.",
   "heroText": "This nightcore maker speeds up any song to around 1.25x with the pitch raised to match, the way the nightcore style has sounded since its beginnings. Drop in an audio or video file, listen to the result, and export it as a watermark-free MP3 or WAV. Everything runs in your browser, so the file never leaves your device and nothing is uploaded. When you want the opposite mood, the site also has a [daycore maker](/daycore/) that slows a song into a softer, lower version.",
   "ctas": [
     {
@@ -39,7 +40,7 @@
     {
       "id": "settings-guide",
       "title": "Choosing your speed",
-      "body": "1.25x is the classic nightcore setting, but it is a starting point, not a rule. The right speed depends on the song and where the track will end up.",
+      "body": "1.25x is the classic nightcore setting, but it is a starting point, not a rule. The right speed depends on the song and where the track will end up. If you would rather slow a song down instead of lifting it, the site's [slow reverb generator](/slow-reverb-generator/) runs the same engine below 1x, with the pitch sinking along.",
       "items": [
         {
           "title": "Stay near 1.25x for the classic sound",

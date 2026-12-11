@@ -33,13 +33,21 @@ export default function ToolPage({
           <div className="intro">
             <h1 className="display">{content.h1}</h1>
             <p className="lede">
-              <Rich text={content.heroText} />
+              <Rich text={content.heroShort ?? content.heroText} />
             </p>
           </div>
           <div className="card-col">
             <SlowedReverbTool strings={base} variant={variant} />
           </div>
           <div className="follow">
+            {/* The full intro paragraph and the licence/privacy smallprint
+                live under the tool (first-screen-text): the lede above the
+                panel stays one short line. */}
+            {content.heroShort ? (
+              <p className="lede">
+                <Rich text={content.heroText} />
+              </p>
+            ) : null}
             <ul className="facts">
               <li>{base.factFormats}</li>
               <li>{base.factWatermark}</li>
@@ -54,6 +62,8 @@ export default function ToolPage({
                 ))}
               </div>
             ) : null}
+            <p className="sample-credit" data-shipsite-example-credit="">{base.sampleCredit}</p>
+            <p className="tool-privacy">{base.dropzonePrivacy}</p>
           </div>
         </section>
 

@@ -2,6 +2,7 @@
   "title": "Sped Up Song Maker — Make Sped Up Songs Free, In-Browser",
   "description": "Make sped up songs in your browser, free and with no upload. Set any rate above normal, typically 1.1–1.3x, with pitch following the speed, then export MP3 or WAV.",
   "h1": "Sped Up Song Maker",
+  "heroShort": "Raise any track's pace to the speed you set, pitch included — preview it, then export a watermark-free MP3 or WAV in your browser.",
   "heroText": "This sped up song maker raises any track's pace to the rate you set, usually between 1.1x and 1.3x, with the pitch following the speed the way the popular sped up edits sound. Load an audio or video file, preview it, and export a watermark-free MP3 or WAV. It runs entirely in your browser, so your song is never uploaded anywhere. The same engine also powers the site's [nightcore converter](/nightcore/), preset for the faster anime-style sound.",
   "ctas": [
     {
@@ -42,16 +43,32 @@
       "body": "Any sped up maker works on the same two decisions — how fast, and what happens to the pitch while the speed moves. The table lines the two pitch modes up against the speeds this page covers, so you can see what each combination gives before you load a file.",
       "table": {
         "caption": "Speed settings against the two pitch modes",
-        "columns": ["Speed setting", "Pitch follows the speed (what this maker does)", "Pitch preserved (DJ-style resampling)"],
+        "columns": [
+          "Speed setting",
+          "Pitch follows the speed (what this maker does)",
+          "Pitch preserved (DJ-style resampling)"
+        ],
         "rows": [
           {
-            "cells": ["1.2x", "The vocal lifts slightly; the song still reads as the same track, a touch brighter.", "Original key unchanged, but the lift that defines the sped up sound is missing."]
+            "cells": [
+              "1.2x",
+              "The vocal lifts slightly; the song still reads as the same track, a touch brighter.",
+              "Original key unchanged, but the lift that defines the sped up sound is missing."
+            ]
           },
           {
-            "cells": ["1.35x", "The classic sped up sound: clearly lighter and brighter vocal, about a quarter shorter.", "Natural key, but the result sounds like a plain tempo push rather than the style."]
+            "cells": [
+              "1.35x",
+              "The classic sped up sound: clearly lighter and brighter vocal, about a quarter shorter.",
+              "Natural key, but the result sounds like a plain tempo push rather than the style."
+            ]
           },
           {
-            "cells": ["1.5x", "Maximum pace; the pitch rise is obvious and the tone brightens most.", "Fast yet flat-sounding next to a classic edit of the same song."]
+            "cells": [
+              "1.5x",
+              "Maximum pace; the pitch rise is obvious and the tone brightens most.",
+              "Fast yet flat-sounding next to a classic edit of the same song."
+            ]
           }
         ]
       }
@@ -116,7 +133,7 @@
     {
       "id": "export-three-steps",
       "title": "Export MP3 or WAV in three steps",
-      "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps.",
+      "body": "The whole job runs in your browser, so there is nothing to upload and no queue at any point in these three steps. For the slowed direction instead of the fast one, the [slow reverb generator](/slow-reverb-generator/) uses the same engine below 1x and adds the reverb wash on top.",
       "steps": [
         {
           "title": "Open your file",
