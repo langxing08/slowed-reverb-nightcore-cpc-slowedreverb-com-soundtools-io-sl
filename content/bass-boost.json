@@ -35,7 +35,7 @@
     {
       "id": "bass-export-formats",
       "title": "Export formats and quality",
-      "body": "The boosted track exports as MP3 at 320 or 192 kbps, or as lossless WAV — your choice, both watermark-free and free, with no export cap. WAV keeps the lifted low frequencies untouched for a video edit or a mastering pass; MP3 is the everyday pick for playlists and phones. The render happens in your browser from the file you loaded, so the quality ceiling is your source file's, not the bass booster's — and the session stays loaded after an export if you want the same edit in the other format."
+      "body": "The boosted track exports as MP3 at 320 or 192 kbps, or as lossless WAV — your choice, both watermark-free and free. WAV keeps the lifted low frequencies untouched for a video edit or a mastering pass; MP3 is the everyday pick for playlists and phones. The render happens in your browser from the file you loaded, so the quality ceiling is your source file's, not the bass booster's — and the session stays loaded after an export if you want the same edit in the other format."
     },
     {
       "id": "start",

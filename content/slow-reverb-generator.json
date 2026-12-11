@@ -296,7 +296,7 @@
         },
         {
           "title": "Does it cost anything?",
-          "body": "No. Free use needs no account, there is no export cap, and nothing is watermarked."
+          "body": "No. Free use needs no account, and nothing is watermarked."
         }
       ]
     },
@@ -309,7 +309,7 @@
   "faq": [
     {
       "question": "Is this slow reverb generator free?",
-      "answer": "Yes, with no account and no usage cap. The processing runs in your browser rather than on a billable server, so every export is free and watermark-free."
+      "answer": "Yes, and no account is needed. The processing runs in your browser rather than on a billable server, so every export is free and watermark-free."
     },
     {
       "question": "Does the MP3 export have a watermark?",

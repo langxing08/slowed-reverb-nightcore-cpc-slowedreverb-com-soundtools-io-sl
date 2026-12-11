@@ -172,7 +172,7 @@
     {
       "id": "export-quality-free",
       "title": "Export quality, and how much is free",
-      "body": "Exports are written at full quality: MP3 at 320 kbps when you want a large, clean file, 192 kbps when size matters for posting, or lossless WAV for further editing. Every export is free, and there is no quota behind the word free — no daily cap, no per-file limit, no watermark, and no account to make. The processing runs on your device rather than a billable server, which is why the free tier has no ceiling to watch."
+      "body": "Exports are written at full quality: MP3 at 320 kbps when you want a large, clean file, 192 kbps when size matters for posting, or lossless WAV for further editing. Every export is free, carries no watermark, and needs no account — the processing runs on your device rather than a billable server."
     },
     {
       "id": "faq-highlights",
@@ -181,7 +181,7 @@
       "items": [
         {
           "title": "Is it really free?",
-          "body": "Yes — unlimited exports, no account, no watermark."
+          "body": "Yes — exports are free, no account is needed, and no watermark is added."
         },
         {
           "title": "Does a video work as input?",
