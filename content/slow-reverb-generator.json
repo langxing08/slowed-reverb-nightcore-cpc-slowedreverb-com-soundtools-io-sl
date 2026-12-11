@@ -42,7 +42,7 @@
     {
       "id": "speed-reverb-cheat-sheet",
       "title": "Speed × reverb cheat sheet: starting combos you can copy",
-      "body": "Pick a row, load your song into this slow and reverb maker, and dial the two numbers it names — speed first, then the reverb mix as a percentage. The table runs from a lo-fi bedtime edit at the bottom left to a studio-cushion feel toward the top, so one copy-paste read gets you close before your first preview.",
+      "body": "Pick a row, load your song into this slow and reverb maker, and dial the two numbers it names — speed first, then the reverb mix as a percentage. The table runs from a lo-fi bedtime edit at the bottom left to a studio-cushion feel toward the top, so one copy-paste read gets you close before your first preview. If you would rather understand the numbers than copy them, [how to make slowed and reverb songs](/slowed-and-reverb/) explains the thinking behind each combo.",
       "table": {
         "caption": "Copy-ready combos: the reverb numbers are the generator's reverb mix slider (0–100).",
         "columns": ["Speed", "Small room", "Medium room", "Large room"],
