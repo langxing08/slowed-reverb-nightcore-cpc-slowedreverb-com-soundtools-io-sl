@@ -14,7 +14,7 @@
 // without recording a row; it exists on this path so the day checkout
 // ships, the funnel event is written by the code the money must pass.
 import { verifyWebhook } from "@waffo/pancake-ts";
-import { json, randomHex, sha256Hex } from "./util.mjs";
+import { json, randomHex, sha256Hex, errorPage } from "./util.mjs";
 import { ensureSchema } from "./schema.mjs";
 
 const PROVIDER = "waffo";
@@ -29,6 +29,18 @@ const PROVIDER = "waffo";
 const PAID_CHECKOUT_EVENTS = new Set(["order.completed", "subscription.activated"]);
 
 export async function handlePayApi(request, env, url) {
+  // Selling report (owner-accounts.md, "Payments"): what the Worker holds
+  // and would charge with. Honest even while the site sells nothing.
+  if (url.pathname === "/api/pay/status") {
+    return payStatus(request, env);
+  }
+  // No tier is for sale (the pricing contract holds sales; the pages show
+  // no plans or prices), so checkout refuses honestly instead of charging
+  // or pretending. The day a tier ships, /api/pay/checkout is the route
+  // that builds the hosted checkout for it.
+  if (url.pathname === "/api/pay/checkout" || url.pathname === "/api/pay/portal") {
+    return errorPage(request, 503, "checkout_unavailable");
+  }
   if (!url.pathname.startsWith("/api/pay/webhook")) {
     return json({ error: "not_found", message: "Unknown payment route." }, 404);
   }
@@ -155,4 +167,27 @@ function readMetadata(value) {
     }
   }
   return value && typeof value === "object" ? value : null;
+}
+
+// The status the platform reads on the live site (owner-accounts.md):
+// keysBound says the payment keys exist, mode is read from the key set
+// the checkout would charge with (the live keys are bound in production,
+// the test keys on the preview), project is this site's project id, and
+// products lists the product ids checkout charges with — none today,
+// because no tier is for sale; an empty array is the true answer.
+function payStatus(request, env) {
+  const production = env.SHIPSITE_ENVIRONMENT === "production";
+  const merchantId = production ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = production ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  const keysBound = Boolean(merchantId && privateKey);
+  return json(
+    {
+      provider: env.PAYMENT_PROVIDER || PROVIDER,
+      keysBound,
+      mode: keysBound && production ? "live" : "test",
+      project: env.SHIPSITE_PROJECT_ID || null,
+      products: [],
+    },
+    200,
+  );
 }

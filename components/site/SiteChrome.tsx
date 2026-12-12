@@ -9,6 +9,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 // aria-current comes from usePathname, so every page marks its own nav entry
@@ -66,9 +67,15 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             </a>
           ))}
         </nav>
+        {/* The account area sits at the header's right end, after the nav:
+            one Sign in with Google control signed out (data-shipsite-google-
+            login), the account menu signed in. Sign-in reads its readiness
+            from GET /api/auth/config on the Worker. */}
+        <AccountArea />
         {/* Phones carry the same links behind one Menu toggle: a native
             <details>, so it opens and closes with no script. Desktop hides the
-            toggle and shows the inline row above. */}
+            toggle and shows the inline row above. The account area rides in
+            the same menu as a column. */}
         <details className="mobile-nav" ref={menuRef}>
           <summary>{t.mobileMenuLabel}</summary>
           <nav className="mobile-nav-panel" aria-label={t.navAria}>
@@ -77,6 +84,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {link.label}
               </a>
             ))}
+            <AccountArea layout="list" />
           </nav>
         </details>
       </div>
