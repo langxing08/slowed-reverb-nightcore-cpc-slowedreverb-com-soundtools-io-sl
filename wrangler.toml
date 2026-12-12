@@ -21,6 +21,10 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-c8076862-926-slowed-reverb-n.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# This site's own ids: the payment platform tags every product with them
+# (never a literal), and /api/pay/status reports the project.
+SHIPSITE_PROJECT_ID = "prj_c8076862-926"
+PAYMENT_PROVIDER = "waffo"
 
 [env.preview]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n-preview"
@@ -41,6 +45,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-c8076862-926-slowed-reverb-n.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_c8076862-926"
+PAYMENT_PROVIDER = "waffo"
 
 [env.production]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n"
@@ -63,6 +69,8 @@ binding = "CF_VERSION_METADATA"
 # workers.dev and www hosts 301 here.
 NEXT_PUBLIC_SITE_URL = "https://slowrv.com"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c8076862-926"
+PAYMENT_PROVIDER = "waffo"
 
 # Contact inbox + page events, one database per environment so QA's rows
 # never reach visitor data. Schema: migrations/0001_init.sql.

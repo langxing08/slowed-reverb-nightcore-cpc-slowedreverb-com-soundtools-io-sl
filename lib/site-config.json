@@ -2222,12 +2222,6 @@
     }
   ],
   "footerNote": "Slowed and Reverb is an independent free tool, not affiliated with any platform or artist. Use only audio you have the rights to edit; exports come with no warranty.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-P59265LPP6",
     "clarity": "zp50cejza6",
