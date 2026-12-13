@@ -3,7 +3,7 @@
   "description": "Boost the bass of any song in your browser with an adjustable gain, speed untouched. Preview, then export watermark-free MP3 or WAV. No upload.",
   "h1": "Bass Booster",
   "heroShort": "Boost the low end of any song by a gain you set, speed untouched — preview it, then export a watermark-free MP3 or WAV in your browser.",
-  "heroText": "This bass booster raises the low frequencies of a song or video by a gain you set, without touching its speed, so the track keeps its tempo and gains weight. Preview the boosted result, then export a watermark-free MP3 or WAV, free. Everything runs in your browser with local audio processing: no upload, no account, and tiktok audio edits are the usual use.",
+  "heroText": "This bass booster raises the low frequencies of a song or video by a gain you set, without touching its speed, so the track keeps its tempo and gains weight. Load a file, preview the boosted result, then export a watermark-free MP3 or WAV, free. Everything runs in your browser with local audio processing: no upload, no account, and tiktok audio edits are the usual use.",
   "ctas": [
     {
       "label": "Boost my bass",
@@ -18,40 +18,72 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How to tune bass boost: frequency region and gain starting points",
-      "body": "The low end a bass booster works on lives roughly between 60 and 250 Hz — kick drums, 808s and the body of a bass guitar. This tool shapes that region with one gain dial from 0 to +15 dB rather than a graphic EQ, so the whole low end moves together. Start at +3 dB and preview; a typical song reads clearly fuller there. +6 dB is the everyday maximum for phone and laptop playback, where the speakers cannot reproduce much below 150 Hz anyway. Reserve +9 dB and beyond for systems with real sub-bass drivers."
-    },
-    {
-      "id": "settings-guide",
-      "title": "Boosting the bass while keeping the mix clear: settings that avoid mud",
-      "body": "Mud arrives when the gain outruns the recording or the speakers. Three habits prevent it: raise the gain in small steps and preview after each, judge on the busiest chorus rather than the intro, and stop at the first hint of distortion or boom rather than pushing one step further. Tracks that already carry strong 808s need a lighter touch than acoustic or vocal recordings, which have room to fill. And the dial only lifts what is there — a thin recording boosted hard sounds loud and thin, not deep."
-    },
-    {
       "id": "bass-boost-scenarios",
-      "title": "Where bass boost earns its keep: car, headphones, dance music",
-      "body": "Car systems love it: road noise masks low frequencies, so a +6 to +9 dB lift restores the weight the cabin steals. On headphones, a moderate +3 to +6 dB adds physical feel without straining small drivers. Dance and hip-hop mixes take the strongest boost, since their arrangements leave space for the low end to land. Where it helps least: phone speakers, which cannot reproduce the boosted region at all, and already bass-heavy recordings played on small speakers — there the gain only adds boom."
+      "title": "What bass boost solves: the car, headphones and small speakers",
+      "body": "A bass booster exists because most playback systems lose the low end before your ears do: the recording still has its bass, but the room it plays in eats it. This tool gives that end back with one gain dial from 0 to +15 dB, speed untouched, and where the boost earns its keep depends on what the track will play on.",
+      "items": [
+        {
+          "title": "In the car",
+          "body": "Road noise masks low frequencies, so a +6 to +9 dB lift restores the weight the cabin steals. Dance and hip-hop mixes take the strongest boost here, since their arrangements leave space for the low end to land."
+        },
+        {
+          "title": "On headphones",
+          "body": "A moderate +3 to +6 dB adds physical feel without straining small drivers — the everyday setting for most tracks."
+        },
+        {
+          "title": "On small speakers",
+          "body": "Phone and laptop speakers cannot reproduce much below 150 Hz, so a big gain only adds boom there. Keep it low, and expect the most from tracks whose bass sits in the part of the low end the speakers can actually reach."
+        }
+      ]
     },
     {
-      "id": "bass-export-formats",
-      "title": "Export formats and quality",
-      "body": "The boosted track exports as MP3 at 320 or 192 kbps, or as lossless WAV — your choice, both watermark-free and free. WAV keeps the lifted low frequencies untouched for a video edit or a mastering pass; MP3 is the everyday pick for playlists and phones. The render happens in your browser from the file you loaded, so the quality ceiling is your source file's, not the bass booster's — and the session stays loaded after an export if you want the same edit in the other format."
+      "id": "frequency-regions",
+      "title": "How to choose the frequency region: low, mid-low and sub-bass",
+      "body": "The low end splits into three regions, and knowing which one you are missing tells you what the boost should do. This tool shapes the low band with one gain dial rather than a graphic EQ, so the regions move together — the gain raises all three at once, which suits most songs, because a record's low end was mixed to move as one. What the dial cannot do is single one region out for a solo lift; if only one region needs help, keep the gain small so the others follow gently.",
+      "items": [
+        {
+          "title": "Sub-bass: roughly 20–60 Hz",
+          "body": "The feel rather than the hear: the rumble you sense in the chest. Car systems and headphones reproduce it; phone speakers cannot, so a boost aimed at sub-bass pays off only where there is a real low-end driver."
+        },
+        {
+          "title": "Low: roughly 60–150 Hz",
+          "body": "Where kick drums and 808s carry their weight — the region a song's punch lives in, and the one a modest gain lifts most audibly on any system."
+        },
+        {
+          "title": "Mid-low: roughly 150–250 Hz",
+          "body": "The warmth and body under the vocals. Too much here reads as mud rather than depth, which is why the everyday gains stay small."
+        }
+      ]
     },
     {
-      "id": "start",
-      "title": "Boost a track now",
-      "body": "Load a file, raise the gain, listen, export."
+      "id": "gain-guide",
+      "title": "How much gain to use: the distortion signal you have gone too far",
+      "body": "Mud and distortion arrive when the gain outruns the recording or the speakers, and the mix tells you before your ears do. Raise the gain in small steps and preview after each, judge on the busiest chorus rather than the intro, and stop at the first hint of distortion or boom rather than pushing one step further — once the low end smears into the kick or the vocal loses its clarity, the boost has passed what the track can carry. Tracks that already have strong 808s need a lighter touch than acoustic or vocal recordings, which have room to fill. And the dial only lifts what is there — a thin recording boosted hard sounds loud and thin, not deep.",
+      "items": [
+        {
+          "title": "Start at +3 dB",
+          "body": "A typical song reads clearly fuller there, and previewing at +3 first tells you how much headroom the mix still has."
+        },
+        {
+          "title": "+6 dB: the everyday maximum",
+          "body": "The most that phone and laptop playback makes sense for, where the speakers cannot reproduce much below 150 Hz anyway."
+        },
+        {
+          "title": "+9 dB and beyond: real sub-bass systems",
+          "body": "Reserve these for headphones, car systems and speakers with true low-end drivers; on anything smaller the extra gain turns to boom and then to distortion."
+        }
+      ]
     },
     {
-      "id": "faq",
-      "title": "Bass booster questions",
-      "body": "Short answers to what people ask before their first boost."
+      "id": "stacking",
+      "title": "Stacking bass boost with a slowed or sped-up version",
+      "body": "Bass boost combines with the site's other two edits, and the order matters because pitch follows speed: slowing a track shifts its low frequencies down — part of why slowed versions sound heavier — while speeding one up shifts them up, into the region small speakers reproduce more easily. So run the speed first: make the slowed or sped-up version on the [slow reverb generator](/slow-reverb-generator/) or the [sped up maker](/sped-up/), export it, then load that file here and add the low end. Use a smaller gain than you would on the original — a slowed track's low end already sits lower and booms sooner, and a sped-up one needs less help because its bass has moved up into easier reach. Both tools export watermark-free, and this page keeps your file loaded after a boost, so you can compare gains before you commit."
     }
   ],
   "faq": [
     {
       "question": "Does bass boost change the speed of the song?",
-      "answer": "No. Only the low frequencies gain, and the tempo, melody and vocals stay exactly as they were. If you want the song slowed down as well, process the speed first on the [slowed and reverb tool](/slow-reverb-generator/) and then bring the result here for the low end."
+      "answer": "No. Only the low frequencies gain, and the tempo, melody and vocals stay exactly as they were. If you want the song slowed down as well, process the speed first on the [slowed and reverb tool](/slow-reverb-generator/) and then bring the result here for the low end — the section above on stacking covers the order."
     },
     {
       "question": "How much bass gain should I use?",
