@@ -169,7 +169,7 @@ function ToolSection({ section }: { section: PageSection }) {
 }
 
 /** Per-route entries: each tool page passes its own variant to the shared tool page. */
-import { NIGHTCORE_VARIANT, SPED_UP_VARIANT, DAYCORE_VARIANT, BASS_BOOST_VARIANT, SLOWED_VARIANT, SLOW_REVERB_VARIANT } from "@/lib/tool-variants";
+import { NIGHTCORE_VARIANT, SPED_UP_VARIANT, DAYCORE_VARIANT, BASS_BOOST_VARIANT, SLOWED_VARIANT, SLOW_REVERB_VARIANT, SLOWED_STUDIO_VARIANT } from "@/lib/tool-variants";
 
 type RouteProps = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -187,4 +187,7 @@ export function BassBoostRoute(props: RouteProps) {
 }
 export function SlowReverbRoute(props: RouteProps) {
   return <ToolPage {...props} variant={SLOWED_VARIANT} />;
+}
+export function StudioRoute(props: RouteProps) {
+  return <ToolPage {...props} variant={SLOWED_STUDIO_VARIANT} />;
 }

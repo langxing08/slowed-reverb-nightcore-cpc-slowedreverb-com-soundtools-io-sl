@@ -12,6 +12,7 @@ import { NightcoreRoute } from "./ToolPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import { SlowReverbRoute } from "./ToolPage";
+import { StudioRoute } from "./ToolPage";
 import GuidePage from "./GuidePage";
 import { SpedUpRoute } from "./ToolPage";
 import TermsPage from "./TermsPage";
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/slow-reverb-generator/": SlowReverbRoute,
   "/slowed-and-reverb/": GuidePage,
+  "/slowed-and-reverb-studio/": StudioRoute,
   "/sped-up/": SpedUpRoute,
   "/terms/": TermsPage,
 };
