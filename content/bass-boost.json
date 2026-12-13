@@ -18,6 +18,25 @@
   ],
   "sections": [
     {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps from file to finished track, all on this page.",
+      "steps": [
+        {
+          "title": "Pick your file",
+          "body": "Choose an audio or video file from your device and drop it into the tool. The reading and processing happen locally in your browser; no server receives a copy of your music."
+        },
+        {
+          "title": "Set the bass gain",
+          "body": "Raise the gain dial from 0 up to +15 dB, speed untouched. +3 dB is a good first step, and you can push further while the preview stays clean."
+        },
+        {
+          "title": "Preview, then export",
+          "body": "Listen on the busiest chorus before you commit, then save a watermark-free MP3 or WAV. The file is written on your device and nothing is stored anywhere."
+        }
+      ]
+    },
+    {
       "id": "bass-boost-scenarios",
       "title": "What bass boost solves: the car, headphones and small speakers",
       "body": "A bass booster exists because most playback systems lose the low end before your ears do: the recording still has its bass, but the room it plays in eats it. This tool gives that end back with one gain dial from 0 to +15 dB, speed untouched, and where the boost earns its keep depends on what the track will play on.",
@@ -78,6 +97,30 @@
       "id": "stacking",
       "title": "Stacking bass boost with a slowed or sped-up version",
       "body": "Bass boost combines with the site's other two edits, and the order matters because pitch follows speed: slowing a track shifts its low frequencies down — part of why slowed versions sound heavier — while speeding one up shifts them up, into the region small speakers reproduce more easily. So run the speed first: make the slowed or sped-up version on the [slow reverb generator](/slow-reverb-generator/) or the [sped up maker](/sped-up/), export it, then load that file here and add the low end. Use a smaller gain than you would on the original — a slowed track's low end already sits lower and booms sooner, and a sped-up one needs less help because its bass has moved up into easier reach. Both tools export watermark-free, and this page keeps your file loaded after a boost, so you can compare gains before you commit."
+    },
+    {
+      "id": "settings-guide",
+      "title": "Settings that shape the bass boost",
+      "body": "Two decisions shape the result: how much gain, and what you export. Speed is not one of them.",
+      "items": [
+        {
+          "title": "Gain",
+          "body": "The dial runs 0 to +15 dB. +3 dB suits most songs, +6 dB is the everyday maximum on phone and laptop speakers, and +9 dB and beyond is for headphones, car systems and true low-end drivers."
+        },
+        {
+          "title": "Speed",
+          "body": "Fixed at 1x — the tempo, melody and vocals stay exactly as they were. If you want the song slowed or sped up too, run that first on the slow reverb generator or the sped up maker, then load the result here."
+        },
+        {
+          "title": "Format",
+          "body": "MP3 for anything you will share; WAV when lossless quality or an editing pass comes next. Both export without a watermark."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start your first bass boost",
+      "body": "Load a song, set the gain, listen, export."
     }
   ],
   "faq": [

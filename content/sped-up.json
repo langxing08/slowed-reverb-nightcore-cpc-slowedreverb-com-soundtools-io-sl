@@ -162,6 +162,30 @@
           }
         ]
       }
+    },
+    {
+      "id": "settings-guide",
+      "title": "Settings that shape the sped up sound",
+      "body": "Three decisions turn a normal song into a sped up edit: the rate, whether to add space, and what you export.",
+      "items": [
+        {
+          "title": "Speed",
+          "body": "1.1x–1.15x leans the track forward gently; 1.2x–1.35x is the classic sped up band; 1.5x is the slider's top, where the pace itself is the effect. The pitch rises with the rate automatically."
+        },
+        {
+          "title": "Reverb",
+          "body": "The slider starts at 0, and the classic sped up export stays dry. A little room (around 10–30% of the slider) softens a brightened vocal; past half, the edit drifts toward slowed-and-reverb territory."
+        },
+        {
+          "title": "Format",
+          "body": "MP3 320 kbps for posting and playlists, MP3 192 kbps when file size matters, WAV for lossless quality and further editing. Every export is written watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start your first sped up song",
+      "body": "Load a song, set the speed, listen, export — the three steps above are the whole job."
     }
   ],
   "faq": [
