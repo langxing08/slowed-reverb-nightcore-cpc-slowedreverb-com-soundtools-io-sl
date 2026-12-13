@@ -335,6 +335,17 @@
       "navLabel": "How to Slow & Reverb",
       "lastModified": "2026-12-10",
       "canonical": "/how-to-slow-and-reverb-songs/"
+    },
+    {
+      "path": "/slowed-and-reverb-studio/",
+      "contentKey": "slowed-and-reverb-studio",
+      "role": "tool_variant",
+      "title": "Slowed and Reverb Studio — Free, In-Browser, No Upload",
+      "description": "A slowed and reverb studio that loads your song instantly: studio preset tuned to ~0.8x speed with 35% reverb, then export watermark-free MP3 or WAV.",
+      "index": true,
+      "navLabel": "Slowed and Reverb Studio",
+      "lastModified": "2026-12-13",
+      "canonical": "/slowed-and-reverb-studio/"
     }
   ],
   "nav": [
@@ -366,6 +377,10 @@
         {
           "label": "Bass Boost",
           "href": "/bass-boost/"
+        },
+        {
+          "label": "Slowed and Reverb Studio",
+          "href": "/slowed-and-reverb-studio/"
         }
       ]
     }
@@ -2183,6 +2198,10 @@
         {
           "label": "Slow Reverb Generator",
           "href": "/slow-reverb-generator/"
+        },
+        {
+          "label": "Slowed and Reverb Studio",
+          "href": "/slowed-and-reverb-studio/"
         }
       ]
     },

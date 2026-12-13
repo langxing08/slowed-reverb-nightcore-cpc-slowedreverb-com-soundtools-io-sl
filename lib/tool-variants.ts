@@ -127,6 +127,31 @@ export const BASS_BOOST_VARIANT: ToolVariant = {
   },
 };
 
+/** The /slowed-and-reverb-studio/ page's variant: the studio combination —
+ *  around 0.8x speed with 35% reverb — locked as the preset, the same engine
+ *  under its studio name, with its own control prefix and file suffix. */
+export const SLOWED_STUDIO_VARIANT: ToolVariant = {
+  id: "slowed-reverb-studio",
+  fileInputId: "stfile",
+  controlPrefix: "st",
+  suffix: "-slowed-reverb-studio",
+  defaults: { speed: 0.8, reverb: 35, bass: 0 },
+  speedRange: { min: 0.5, max: 1.6, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: { min: 0, max: 15, step: 1 },
+  defaultFormat: "wav",
+  strings: {
+    toolTitle: "Slowed and reverb studio",
+    toolCardAria: "Slowed and reverb studio",
+    abSlowed: "Studio",
+    abGroupAria: "Compare the original with the studio version",
+    fileReadyLine: "Playing through the studio preset. Adjust below, then download.",
+    lineRendering: "Rendering the studio audio…",
+    resultLine:
+      "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
+  },
+};
+
 /** The /slow-reverb-generator/ page's variant: the same slowed + reverb maker
  *  under its generator name, with its own control prefix and file suffix. */
 export const SLOW_REVERB_VARIANT: ToolVariant = {
