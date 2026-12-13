@@ -138,6 +138,16 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 </section>
               ) : null}
             </div>
+            {/* The adjective-form query one click away from both guide
+                pages: the reader who has just read how the sound is made
+                wants the maker that does it in one click. */}
+            {route.path === "/slowed-and-reverb/" || route.path === "/how-to-slow-and-reverb-songs/" ? (
+              <p className="legal-return">
+                <a className="link-quiet" href="/slowed-and-reverbed/">
+                  Prefer the finished preset? Open the slowed and reverbed song maker.
+                </a>
+              </p>
+            ) : null}
             <p className="legal-return">
               <a className="link-quiet" href="/">
                 {t.legalBackToTool}

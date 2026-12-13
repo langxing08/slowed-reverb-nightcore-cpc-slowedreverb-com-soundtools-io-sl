@@ -1,0 +1,82 @@
+{
+  "title": "Slowed and Reverbed Maker — Free, In-Browser, No Upload",
+  "description": "Make a slowed and reverbed version of any song free in your browser: 0.8x speed, reverb, no upload, no watermark. Export MP3 or WAV in minutes.",
+  "h1": "Slowed and Reverbed Song Maker",
+  "heroText": "This page is the slowed and reverbed maker, preset locked to the signature sound: the song slowed to 0.8x with reverb washed over it. Drag an audio or video file into the tool above and you hear the result straight away — no account, no upload, no watermark on what you export. When the preset lands right, save it as an MP3 or WAV; when you want it a touch different, the depth controls for speed and reverb fine-tuning are free and open, no sign-up in the way.",
+  "ctas": [
+    {
+      "label": "Make my slowed and reverbed version",
+      "href": "/slowed-and-reverb/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-means",
+      "title": "What 'slowed and reverbed' means",
+      "body": "Slowed and reverbed is the style name people search for when they mean the dreamy, underwater version of a song that floods short-video feeds: the track plays slower than the original, and a reverb tail smears each note into the next. This page is preset-first — the 0.8x-plus-reverb setting is already chosen so you can hear the style in one drag — and the free depth controls underneath it stay unlocked for everyone: a speed curve if you want the slowdown to drift rather than sit still, and reverb fine-tuning if the preset's wash is too heavy or too thin for the song. No account is needed to touch either one."
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, and your file never leaves your device",
+      "body": "The maker costs nothing and asks for nothing. There is no sign-up step, no watermark stamped on your export, and no upload — the slowing, the reverb and the export all run locally in your browser, so the song stays on your device from the moment you load it until the finished file saves back to it.",
+      "items": [
+        {
+          "title": "No account, no watermark",
+          "body": "Every control on the page, including the depth controls, works without registering, and the file you export is clean audio — nothing added, nothing cut short."
+        },
+        {
+          "title": "Processing happens on your device",
+          "body": "Because the work runs in the browser rather than on a server, there is no upload bar to wait through and no copy of your song sitting anywhere but your own machine."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "Three steps to a slowed and reverbed track",
+      "body": "The whole job fits in three moves, and the first result is audible within seconds of opening the page.",
+      "items": [
+        {
+          "title": "Load your file",
+          "body": "Drag in an audio or video file from your device. A video is fine — the sound is extracted from it and the picture is left behind."
+        },
+        {
+          "title": "Preview the slowed and reverbed version",
+          "body": "Listen to the 0.8x preset as it plays. If the song wants something slightly different, nudge the speed or reverb controls while the preview runs."
+        },
+        {
+          "title": "Export MP3 or WAV",
+          "body": "Save the finished track in whichever format your project needs. It is built and stored on your device, watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "the-preset",
+      "title": "Why 0.8x plus reverb is the signature sound",
+      "body": "Slowing a song to 0.8x drops everything about a fifth — voices sit lower and rounder, drums swing heavier — and the reverb fills the space the tempo leaves behind, turning a familiar track into something hazy and half-remembered. That pair of moves is what the style has sounded like since its beginnings, which is why the preset is locked in before you touch anything. It is a starting point, not a rule: an already-slow ballad can sound muddy at 0.8x, so lift the speed a little; a fast track may want to sit lower. If a straight slowdown feels too static, draw a gentle speed curve so the song drifts, and thin or thicken the reverb to taste."
+    },
+    {
+      "id": "start",
+      "title": "Make your slowed and reverbed version now",
+      "body": "The maker is ready at the top of this page. Load a song, hear the 0.8x-plus-reverb version within seconds, and export it free. If you want to go deeper on the style first, the full guide to making slowed and reverbed songs walks through choices the preset makes for you — and when a different edit is the job, the same engine powers the site's [nightcore maker](/nightcore/), [sped up maker](/sped-up/), [daycore maker](/daycore/) and [bass booster](/bass-boost/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes — the whole tool, depth controls included, works free with no account and nothing stamped on your export."
+    },
+    {
+      "question": "Does my file leave my device?",
+      "answer": "No. All processing happens locally in your browser; there is no upload at any point, from loading the song to saving the finished file."
+    },
+    {
+      "question": "What formats can I export?",
+      "answer": "MP3 or WAV — pick whichever your project or platform needs, with no watermark on either."
+    },
+    {
+      "question": "Does it work on mobile, including iOS Safari?",
+      "answer": "Yes. The maker runs in the browser on phones as well as desktops, iOS Safari included — load a file from your device, preview it, and export."
+    }
+  ]
+}

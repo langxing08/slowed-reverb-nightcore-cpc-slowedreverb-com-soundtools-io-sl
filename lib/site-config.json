@@ -346,6 +346,17 @@
       "navLabel": "Slowed and Reverb Studio",
       "lastModified": "2026-12-13",
       "canonical": "/slowed-and-reverb-studio/"
+    },
+    {
+      "path": "/slowed-and-reverbed/",
+      "contentKey": "slowed-and-reverbed",
+      "role": "tool_variant",
+      "title": "Slowed and Reverbed Maker — Free, In-Browser, No Upload",
+      "description": "Make a slowed and reverbed version of any song free in your browser: 0.8x speed, reverb, no upload, no watermark. Export MP3 or WAV in minutes.",
+      "index": true,
+      "navLabel": "Slowed and Reverbed",
+      "lastModified": "2026-12-13",
+      "canonical": "/slowed-and-reverbed/"
     }
   ],
   "nav": [
@@ -377,6 +388,10 @@
         {
           "label": "Bass Boost",
           "href": "/bass-boost/"
+        },
+        {
+          "label": "Slowed and Reverbed",
+          "href": "/slowed-and-reverbed/"
         },
         {
           "label": "Slowed and Reverb Studio",
@@ -2198,6 +2213,10 @@
         {
           "label": "Slow Reverb Generator",
           "href": "/slow-reverb-generator/"
+        },
+        {
+          "label": "Slowed and Reverbed",
+          "href": "/slowed-and-reverbed/"
         },
         {
           "label": "Slowed and Reverb Studio",

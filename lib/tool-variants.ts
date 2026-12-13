@@ -166,3 +166,29 @@ export const SLOW_REVERB_VARIANT: ToolVariant = {
   defaultFormat: "wav",
   strings: {},
 };
+
+/** The /slowed-and-reverbed/ page's variant: the adjective-form query ("make
+ *  a slowed and reverbed version") — the same locked 0.8x + reverb preset as
+ *  the slowed + reverb maker, under its own name, control prefix and file
+ *  suffix. */
+export const SLOWED_REVERBED_VARIANT: ToolVariant = {
+  id: "slowed-and-reverbed-maker",
+  fileInputId: "rvfile",
+  controlPrefix: "rv",
+  suffix: "-slowed-and-reverbed",
+  defaults: { speed: 0.8, reverb: 40, bass: 0 },
+  speedRange: { min: 0.5, max: 1.6, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: { min: 0, max: 15, step: 1 },
+  defaultFormat: "wav",
+  strings: {
+    toolTitle: "Slowed and reverbed song maker",
+    toolCardAria: "Slowed and reverbed song maker",
+    abSlowed: "Slowed and reverbed",
+    abGroupAria: "Compare the original with the slowed and reverbed version",
+    fileReadyLine: "Playing the slowed and reverbed preset. Adjust below, then download.",
+    lineRendering: "Rendering the slowed and reverbed audio…",
+    resultLine:
+      "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
+  },
+};
