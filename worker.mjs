@@ -118,8 +118,62 @@ import { handlePayApi } from "./backend/pay.mjs";
 import { handleSiteApi } from "./backend/site.mjs";
 import { json } from "./backend/util.mjs";
 
+// A static public page reached on the canonical host's twin alias (www.<site>
+// when the canonical is the apex, or the apex when the canonical is www) is
+// moved to the canonical host, so one origin owns the content and the ranking.
+// Deliberately narrower than the workers.dev/www redirect at the top of the
+// handler: GET/HEAD only, only pathnames that look like static public pages,
+// never /api, auth, payment, billing or admin paths, never a URL that carries
+// an OAuth or checkout parameter, and production only — the preview never
+// redirects. Anything uncertain (no configured https canonical, a port, a
+// pages.dev/localhost canonical, an unrelated host) returns null and the
+// request is served where it came in.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Stylesheet recovery for the hashed public CSS. Every response still flows
+// through the header block below; this only (production, GET, no query) keeps
+// a copy of each served public hashed CSS in the edge cache and, when a
+// request misses (a propagation gap, a purged asset) while a copy is still
+// cached, serves that exact copy instead of the 404. Cache failures never
+// block asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
@@ -163,7 +217,23 @@ export default {
       }
       return api;
     }
-    const response = await env.ASSETS.fetch(request);
+    // Static public pages on the canonical host's twin alias move to the
+    // canonical host; custom routes above never reach this, and on the
+    // preview (and any host the helper is unsure about) it returns null.
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: hostRedirect,
+          "Cache-Control": "public, max-age=3600",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+    let response = await env.ASSETS.fetch(request);
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
