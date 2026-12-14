@@ -39,7 +39,21 @@
     {
       "id": "convert",
       "title": "Convert to slowed and reverb: drop your song in and it converts",
-      "body": "To convert to slowed and reverb you need nothing but the file. This slowed and reverb converter takes the song you already have, slows it to around 0.8x and adds the reverb wash the moment the file loads — and \"the moment\" is literal, because your own browser does the converting and nothing is uploaded anywhere. It works as an audio slowed and reverb maker for any track you have the right to edit; if you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number.",
+      "body": "To convert to slowed and reverb you need nothing but the file. If you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number.",
+      "items": [
+        {
+          "title": "The song you already have",
+          "body": "This slowed and reverb converter takes any track you have the right to edit, as is."
+        },
+        {
+          "title": "Slowed and washed on load",
+          "body": "Slowed to around 0.8x, with the reverb wash added the moment the file loads."
+        },
+        {
+          "title": "Nothing uploaded anywhere",
+          "body": "Your own browser does the converting — the file never leaves your device."
+        }
+      ],
       "table": {
         "caption": "Where the converting happens",
         "columns": [
@@ -75,7 +89,7 @@
       "items": [
         {
           "title": "What you can load",
-          "body": "MP3, WAV, M4A, FLAC and OGG files, plus video files — MP4, MOV and WebM — whose soundtrack is used. Whatever the container, the audio is read straight from your device."
+          "body": "Audio in the formats the dropzone above names, plus video files — MP4, MOV and WebM — whose soundtrack is used. Whatever the container, the audio is read straight from your device."
         },
         {
           "title": "What you get out",

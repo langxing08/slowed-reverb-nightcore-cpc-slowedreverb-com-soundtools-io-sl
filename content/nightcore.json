@@ -16,18 +16,45 @@
       "id": "how-it-works",
       "title": "How nightcore conversion works",
       "body": "Nightcore is built on one relationship: speed and pitch move together. Raise the speed and the song gets faster and higher at the same time, which is what gives the style its bright, energetic sound. The tool applies that in three steps.",
+      "table": {
+        "caption": "Speed and pitch move together",
+        "columns": [
+          "You set the slider to",
+          "The song becomes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1.1x",
+              "Slightly faster, the voice still recognisable"
+            ]
+          },
+          {
+            "cells": [
+              "1.25x",
+              "The classic nightcore: brighter, faster, energetic"
+            ]
+          },
+          {
+            "cells": [
+              "0.8x",
+              "Slower and lower — slowed and reverb territory instead"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Add your file",
-          "body": "Pick an audio or video file from your device. Common audio formats work, and a video is used for its sound, so a clip kept for its audio still converts cleanly."
+          "body": "Pick an audio or video file — a video is used for its sound, so a clip kept for its audio still converts cleanly."
         },
         {
           "title": "Set the speed and preview",
-          "body": "The nightcore preset starts near 1.25x. Listen before you commit: while the preview plays you can follow the audio waveform and hear exactly how fast and how high the song sits."
+          "body": "The nightcore preset starts near 1.25x. Follow the waveform while it plays and trust your ears."
         },
         {
           "title": "Export the finished track",
-          "body": "Export as MP3 or WAV with no watermark. The file is built on your device and saves straight to it, ready for your playlist or edit."
+          "body": "MP3 or WAV, watermark-free — built on your device, saved straight to it."
         }
       ],
       "image": {

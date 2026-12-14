@@ -115,7 +115,7 @@
     {
       "id": "reverb-or-not",
       "title": "Sped up with or without reverb: what changes",
-      "body": "The classic sped up sound is dry — no added space — which is why this page's reverb slider starts at 0 and a plain export sounds exactly like the sped up edits the format is known for. Raising it changes the character rather than the speed: a little reverb softens the brightened attack that faster rates bring, which helps brittle vocals, while a heavier wash blurs consonants and the sped up drive gets lost under the space. Preview both ways — the tool's compare toggle plays the original against your sped up version on the spot.",
+      "body": "The classic sped up sound is dry — no added space. Raising the reverb changes the character rather than the speed: a little reverb softens the brightened attack that faster rates bring, which helps brittle vocals, while a heavier wash blurs consonants and the sped up drive gets lost under the space. Preview both ways — the tool's compare toggle plays the original against your sped up version on the spot.",
       "items": [
         {
           "title": "Without reverb (slider at 0)",
