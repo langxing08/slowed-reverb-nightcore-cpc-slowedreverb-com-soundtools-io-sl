@@ -357,6 +357,17 @@
       "navLabel": "Slowed and Reverbed",
       "lastModified": "2026-12-13",
       "canonical": "/slowed-and-reverbed/"
+    },
+    {
+      "path": "/spotify-slowed-and-reverb-extension/",
+      "contentKey": "spotify-slowed-and-reverb-extension",
+      "role": "guide",
+      "title": "Slowed and Reverb on Spotify: Extension Truth + Free Tool",
+      "description": "No honest Spotify extension does slowed + reverb. See what they can and can't do, then make your own in-browser at 0.8x with reverb — no upload, MP3/WAV.",
+      "index": true,
+      "navLabel": "Spotify Extension Guide",
+      "lastModified": "2026-12-14",
+      "canonical": "/spotify-slowed-and-reverb-extension/"
     }
   ],
   "nav": [
@@ -396,6 +407,10 @@
         {
           "label": "Slowed and Reverb Studio",
           "href": "/slowed-and-reverb-studio/"
+        },
+        {
+          "label": "Spotify Extension Guide",
+          "href": "/spotify-slowed-and-reverb-extension/"
         }
       ]
     }
@@ -2234,6 +2249,10 @@
         {
           "label": "How to slow & reverb a song",
           "href": "/how-to-slow-and-reverb-songs/"
+        },
+        {
+          "label": "Spotify extension guide",
+          "href": "/spotify-slowed-and-reverb-extension/"
         },
         {
           "label": "Pricing",

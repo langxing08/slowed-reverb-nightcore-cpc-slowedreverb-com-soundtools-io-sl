@@ -162,7 +162,7 @@
     },
     {
       "question": "Do I need to install anything or sign up?",
-      "answer": "No. The generator on this site runs entirely in your browser: your file is never uploaded, there is no account, and the export is watermark-free."
+      "answer": "No. The generator on this site runs entirely in your browser: your file is never uploaded, there is no account, and the export is watermark-free. If you were hoping a Spotify browser extension could do it instead, the [Spotify extension guide](/spotify-slowed-and-reverb-extension/) explains what those extensions can and cannot actually do."
     }
   ]
 }
