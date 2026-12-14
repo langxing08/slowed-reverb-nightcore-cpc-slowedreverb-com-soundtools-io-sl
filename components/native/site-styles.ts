@@ -254,6 +254,7 @@ main { display: block; padding-bottom: 8px; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .data-table caption { text-align: left; color: var(--quiet); font-size: 0.9rem; margin-bottom: 8px; }
 .data-table th { text-align: left; padding: 10px 12px; vertical-align: top; color: var(--text); background: var(--surface); min-width: 128px; }
+.data-table th:first-child { min-width: 152px; }
 .data-table td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid rgba(107, 139, 176, 0.35); }
 .table-checked { color: var(--quiet); font-size: 0.85rem; margin-top: 8px; }
 

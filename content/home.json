@@ -24,22 +24,49 @@
       "steps": [
         {
           "title": "Add your song",
-          "body": "Drop in an audio file, or a video if that is what you have. The tool takes the sound from a video clip just as it takes an MP3, so a recording you already own becomes a video to audio conversion with no extra step. Nothing travels to a server while the file opens."
+          "body": "Drop in an audio file — or a video, whose soundtrack reads just like an MP3, with no extra step. Nothing travels to a server while the file opens."
         },
         {
           "title": "Slow it and add reverb",
-          "body": "Set the speed where you want it, around 0.8x for the classic feel, and raise the reverb until the room around the song grows. The pitch drops along with the speed, which is what gives the style its deep, hazy voice. Every adjustment can be heard while the song plays, so you shape by ear instead of by numbers."
+          "body": "Set the speed around 0.8x for the classic feel, then raise the reverb until the room grows. The pitch drops with the speed — that deep, hazy voice is the style — and every adjustment is audible while the song plays."
         },
         {
           "title": "Preview and export",
-          "body": "Listen to the full edit, trim or re-balance anything that bothers you, then export. You choose MP3 for a file that plays everywhere, or a WAV export when you plan to keep editing. The download carries no watermark, and it is yours to publish wherever you post."
+          "body": "Listen to the whole edit, trim or re-balance what bothers you, then export MP3 (plays anywhere) or WAV (for further editing). No watermark — publish it wherever you post."
         }
       ]
     },
     {
       "id": "convert",
       "title": "Convert to slowed and reverb: drop your song in and it converts",
-      "body": "To convert to slowed and reverb you need nothing but the file. This slowed and reverb converter takes the song you already have, slows it to around 0.8x and adds the reverb wash the moment the file loads — and \"the moment\" is literal, because your own browser does the converting and nothing is uploaded anywhere. It works as an audio slowed and reverb maker for any track you have the right to edit; if you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number."
+      "body": "To convert to slowed and reverb you need nothing but the file. This slowed and reverb converter takes the song you already have, slows it to around 0.8x and adds the reverb wash the moment the file loads — and \"the moment\" is literal, because your own browser does the converting and nothing is uploaded anywhere. It works as an audio slowed and reverb maker for any track you have the right to edit; if you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number.",
+      "table": {
+        "caption": "Where the converting happens",
+        "columns": [
+          "What",
+          "Where"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your song file",
+              "Read straight from your device — nothing is uploaded anywhere"
+            ]
+          },
+          {
+            "cells": [
+              "The slowdown to around 0.8x and the reverb wash",
+              "Added by your own browser the moment the file loads"
+            ]
+          },
+          {
+            "cells": [
+              "The finished edit",
+              "Written on your device as MP3 or WAV"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "file-formats",
@@ -52,32 +79,47 @@
         },
         {
           "title": "What you get out",
-          "body": "An MP3 at 320 or 192 kbps for posting, or a WAV for lossless quality and further editing. The export carries no watermark and saves straight to your device."
+          "body": "An MP3 for posting, or a WAV for lossless quality and further editing — the export-quality section below gives the exact quality of each. The export carries no watermark and saves straight to your device."
         }
       ]
     },
     {
       "id": "keep-vocals-clear",
       "title": "Keeping vocals clear while converting",
-      "body": "A slowed and reverb edit goes muddy for one of two reasons: too much slowdown, or too much reverb. Four habits keep the voice readable.",
-      "items": [
-        {
-          "title": "Don't overslow the vocal",
-          "body": "Around 0.8x keeps words intact; past 0.75x consonants start to smear and the lyric turns to texture."
-        },
-        {
-          "title": "Set speed first, reverb second",
-          "body": "Nail the pace while the track is still dry, then grow the room. Raising both dials at once means chasing two problems at the same time."
-        },
-        {
-          "title": "Stop before the words bury",
-          "body": "Enough reverb blurs the edges of the song; more than that buries the words. Judge it on the loudest chorus — that is where over-wetting shows first."
-        },
-        {
-          "title": "Trim dead air at the ends",
-          "body": "Reverb tails hang longest after quiet endings, so cutting silent lead-ins and outros before exporting keeps the result tight instead of echoing into nothing."
-        }
-      ]
+      "body": "A slowed and reverb edit goes muddy for one of two reasons: too much slowdown, or too much reverb. Match what you hear to the fix:",
+      "table": {
+        "caption": "Muddy voice, quick diagnosis",
+        "columns": [
+          "What you hear",
+          "What to change"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Words smear into texture",
+              "Bring the speed back up toward 0.8x — past 0.75x consonants start to go"
+            ]
+          },
+          {
+            "cells": [
+              "Two dials chasing at once",
+              "Set the speed first while the track is still dry, then grow the room"
+            ]
+          },
+          {
+            "cells": [
+              "Vocals buried in the room",
+              "Pull the reverb back, and judge the fix on the loudest chorus"
+            ]
+          },
+          {
+            "cells": [
+              "Echo hanging on after the song ends",
+              "Trim the silent outro before you export"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "style-notes",
@@ -106,39 +148,73 @@
       "id": "siblings",
       "title": "Four more ways to bend a song",
       "body": "The same in-browser engine drives four sibling tools, each on its own page with its own preset, and a dedicated [slow reverb generator](/slow-reverb-generator/) page for edits built entirely around the reverb itself.",
-      "items": [
-        {
-          "title": "Nightcore",
-          "body": "The opposite direction: around 1.25x speed with the pitch raised, bright and rushing. The [nightcore converter](/nightcore/) is built for that sound."
-        },
-        {
-          "title": "Sped up",
-          "body": "The light TikTok edit, a touch faster than the original at roughly 1.1–1.3x. The [sped up song maker](/sped-up/) keeps it subtle."
-        },
-        {
-          "title": "Daycore",
-          "body": "Slower still, from about 0.75x to 0.9x, with the pitch lowered into a softer, rounder tone. The [daycore maker](/daycore/) trades the reverb wash for pure softness."
-        },
-        {
-          "title": "Bass boost",
-          "body": "The low end pushed up while the speed stays normal, for tracks that should hit harder in a car or on headphones. The [bass booster](/bass-boost/) page is where that edit lives."
-        }
-      ]
+      "table": {
+        "caption": "The four sibling tools at a glance",
+        "columns": [
+          "Tool",
+          "The edit",
+          "Its page"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Nightcore",
+              "The opposite direction: around 1.25x speed with the pitch raised, bright and rushing.",
+              "[nightcore converter](/nightcore/)"
+            ]
+          },
+          {
+            "cells": [
+              "Sped up",
+              "The light TikTok edit, a touch faster than the original at roughly 1.1–1.3x.",
+              "[sped up song maker](/sped-up/)"
+            ]
+          },
+          {
+            "cells": [
+              "Daycore",
+              "Slower still, from about 0.75x to 0.9x, with the pitch lowered into a softer, rounder tone.",
+              "[daycore maker](/daycore/)"
+            ]
+          },
+          {
+            "cells": [
+              "Bass boost",
+              "The low end pushed up while the speed stays normal, for tracks that should hit harder in a car or on headphones.",
+              "[bass booster](/bass-boost/)"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "formats",
       "title": "MP3 or WAV for your export",
       "body": "Both formats come out of the same edit, so the choice is about what you do next.",
-      "items": [
-        {
-          "title": "Choose MP3 when sharing",
-          "body": "Smaller file, plays on every phone and editing app without fuss. Right for posting a clip or sending the track to a friend."
-        },
-        {
-          "title": "Choose WAV when editing further",
-          "body": "Lossless, so a second round of effects, trimming or video sync in another program starts from the full quality of your slowed edit rather than a compressed copy."
-        }
-      ]
+      "table": {
+        "caption": "MP3 or WAV, decided by what you do next",
+        "columns": [
+          "Format",
+          "Choose it when",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP3",
+              "Sharing",
+              "Smaller file, plays on every phone and editing app without fuss — right for posting a clip or sending the track to a friend."
+            ]
+          },
+          {
+            "cells": [
+              "WAV",
+              "Editing further",
+              "Lossless, so a second round of effects, trimming or video sync in another program starts from the full quality of your slowed edit rather than a compressed copy."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "three-steps-from-file",
@@ -162,41 +238,98 @@
     {
       "id": "formats-supported",
       "title": "Supports the common formats: MP3, WAV and more",
-      "body": "The input list is the one above, in the maker's file formats. On the way out you choose MP3 (320 or 192 kbps) or WAV. An unusual container does not need converting first: if your player can play it, the maker can almost always read its sound."
+      "body": "The input list is the one above, in the maker's file formats. On the way out you choose MP3 or WAV — the export section below spells out the quality you get. An unusual container does not need converting first: if your player can play it, the maker can almost always read its sound."
     },
     {
       "id": "adjustable-ranges",
       "title": "The adjustable range for speed and reverb",
-      "body": "Nothing is locked to a preset. Speed runs from 0.5x to 1.6x in steps of 0.01, so you can sit exactly on 0.82x if that is where a track wants to live. The reverb mix runs the full 0–100%, and a bass dial adds 0–15 dB of low-end lift for darker cuts. The slowed and reverb style lives in one corner of those ranges — speed under 1x, reverb between a fifth and half of the dial — but the rest is there when an edit calls for it."
+      "body": "Nothing is locked to a preset — you can sit exactly on 0.82x if that is where a track wants to live. The slowed and reverb style lives in one corner of those ranges — speed under 1x, reverb between a fifth and half of the dial — but the rest is there when an edit calls for it, and the bass dial's low-end lift is for darker cuts.",
+      "table": {
+        "caption": "The controls and their ranges",
+        "columns": [
+          "Control",
+          "Range",
+          "Step"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "0.5x – 1.6x",
+              "0.01"
+            ]
+          },
+          {
+            "cells": [
+              "Reverb mix",
+              "0 – 100%",
+              "slider"
+            ]
+          },
+          {
+            "cells": [
+              "Bass",
+              "0 – 15 dB of low-end lift",
+              "slider"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "export-quality-free",
       "title": "Export quality, and how much is free",
-      "body": "Exports are written at full quality: MP3 at 320 kbps when you want a large, clean file, 192 kbps when size matters for posting, or lossless WAV for further editing. Every export is free, carries no watermark, and needs no account — the processing runs on your device rather than a billable server."
-    },
-    {
-      "id": "faq-highlights",
-      "title": "FAQ: the short version",
-      "body": "The complete question list sits below the tool. The three that decide most visits:",
-      "items": [
-        {
-          "title": "Is it really free?",
-          "body": "Yes — exports are free, no account is needed, and no watermark is added."
-        },
-        {
-          "title": "Does a video work as input?",
-          "body": "Yes; its soundtrack is slowed and reverberated, and the export is audio."
-        },
-        {
-          "title": "Can I post the result?",
-          "body": "Yes. The file is a normal MP3 or WAV with nothing stamped on it; the rights to the song you edit stay your responsibility."
-        }
-      ]
+      "body": "Exports are written at full quality. Every export is free, carries no watermark, and needs no account — the processing runs on your device rather than a billable server.",
+      "table": {
+        "caption": "What each export format delivers",
+        "columns": [
+          "Format",
+          "Quality",
+          "Choose it for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP3, 320 kbps",
+              "Full-quality MP3, the larger file",
+              "A large, clean file to keep or archive"
+            ]
+          },
+          {
+            "cells": [
+              "MP3, 192 kbps",
+              "Still clean, noticeably smaller",
+              "Posting, when size matters"
+            ]
+          },
+          {
+            "cells": [
+              "WAV",
+              "Lossless",
+              "Further editing and video sync"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "maker-vs-generator",
       "title": "Maker or generator? Different names, the same tool",
-      "body": "Search for a slowed and reverb maker and you will land on pages called a slowed and reverb generator, and both deliver the same edit: a song slowed below its normal speed with reverb added. \"Maker\" is what people type when they think of the output — they want to make one. \"Generator\" is what people type when they think of the machine — they want it generated. This page answers to both words because the tool behind them is one and the same; there is no separate maker mode with different settings, and no version of the edit you can get under one name and not the other."
+      "body": "Search for a slowed and reverb maker and you will land on pages called a slowed and reverb generator. Both deliver the same edit: a song slowed below its normal speed with reverb added, and this page answers to both words because the tool behind them is one and the same.",
+      "items": [
+        {
+          "title": "“Maker”",
+          "body": "What people type when they think of the output — they want to make one."
+        },
+        {
+          "title": "“Generator”",
+          "body": "What people type when they think of the machine — they want it generated."
+        },
+        {
+          "title": "No separate maker mode",
+          "body": "There are no different settings under one name, and no version of the edit you can get under one name and not the other."
+        }
+      ]
     },
     {
       "id": "full-walkthrough",
@@ -225,35 +358,154 @@
       "id": "three-presets",
       "title": "Three common presets you can copy as they are",
       "body": "When a preset is all you want, these three cover most requests — set the pair of numbers, preview, and go.",
-      "items": [
-        {
-          "title": "The classic slowed and reverb",
-          "body": "0.80x speed, 35% reverb mix. The default late-night feel, safe on almost any pop or hip-hop track."
-        },
-        {
-          "title": "The deep night cut",
-          "body": "0.75x speed, 45% reverb mix, plus 3 dB of bass. Heavier and darker; check the vocal is still readable."
-        },
-        {
-          "title": "The clean vocal edit",
-          "body": "0.85x speed, 25% reverb mix. Closest to the original, for songs whose lyrics must stay sharp."
-        }
-      ]
+      "table": {
+        "caption": "Three presets, as numbers",
+        "columns": [
+          "Preset",
+          "Speed",
+          "Reverb mix",
+          "Bass",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The classic slowed and reverb",
+              "0.80x",
+              "35%",
+              "—",
+              "The default late-night feel, safe on almost any pop or hip-hop track"
+            ]
+          },
+          {
+            "cells": [
+              "The deep night cut",
+              "0.75x",
+              "45%",
+              "+3 dB",
+              "Heavier and darker; check the vocal is still readable"
+            ]
+          },
+          {
+            "cells": [
+              "The clean vocal edit",
+              "0.85x",
+              "25%",
+              "—",
+              "Closest to the original, for songs whose lyrics must stay sharp"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "maker-formats",
       "title": "Supported formats: MP3, WAV, M4A, FLAC",
-      "body": "Those four are the audio formats the maker reads without a complaint, and OGG works too, alongside video files whose soundtrack is used. The export side is deliberately short: MP3 or WAV, both watermark-free — MP3 because every platform takes it, WAV because further editing deserves a lossless start. You never convert a file just to load it; the browser decodes what you give it."
+      "body": "MP3, WAV, M4A and FLAC are read without a complaint, OGG works too, and video files come in through their soundtrack. MP3 out because every platform takes it, WAV because further editing deserves a lossless start. You never convert a file just to load it; the browser decodes what you give it.",
+      "table": {
+        "caption": "What the maker reads and writes",
+        "columns": [
+          "Direction",
+          "Formats"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "In",
+              "MP3, WAV, M4A, FLAC, OGG — plus video files (MP4, MOV, WebM), whose soundtrack is used"
+            ]
+          },
+          {
+            "cells": [
+              "Out",
+              "MP3 or WAV, both watermark-free"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "no-account-no-watermark",
       "title": "No account, no watermark, no export limit",
-      "body": "Nothing on this page asks you to sign in, and nothing on the export asks for something back later: no watermark stamped into the audio, no intro tone, no shortened preview posing as the result. There is no export counter either — make one version or twenty, in both formats, in one sitting. The maker keeps your decoded file and settings loaded after an export, so comparing an MP3 against a WAV of the same edit is two clicks, not two uploads."
+      "body": "Nothing on this page asks you to sign in, and the export never asks for something back later:",
+      "table": {
+        "caption": "What an export takes from you",
+        "columns": [
+          "What you might expect elsewhere",
+          "Here"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A watermark stamped into the audio",
+              "None — no watermark, no intro tone, no shortened preview posing as the result"
+            ]
+          },
+          {
+            "cells": [
+              "An export counter or quota",
+              "None — make one version or twenty, in both formats, in one sitting"
+            ]
+          },
+          {
+            "cells": [
+              "A fresh upload to compare formats",
+              "The decoded file and settings stay loaded after an export, so MP3 against WAV is two clicks, not two uploads"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mobile-too",
       "title": "It works on your phone too",
-      "body": "The maker runs in the mobile browser you already have — Chrome on Android, Safari on iPhone — with no app to install and no account to make on a small keyboard. The layout stacks for a phone screen: the dropzone, the sliders and the export sit in one column, and the whole slowed and reverb job from file to finished MP3 happens on the device in your hand. Long songs are the only caution, since a phone's memory is smaller than a laptop's; trim to the section you need if an export strains."
+      "body": "The maker runs entirely in the mobile browser you already have — no app to install and no account to make on a small keyboard:",
+      "table": {
+        "caption": "The same tool, in one phone column",
+        "columns": [
+          "On a phone",
+          "What that means for you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Chrome on Android, Safari on iPhone",
+              "Open the page and start — the whole job from file to finished MP3 happens on your device"
+            ]
+          },
+          {
+            "cells": [
+              "One-column layout",
+              "Dropzone, sliders and export stack top to bottom on a phone screen"
+            ]
+          },
+          {
+            "cells": [
+              "Less memory than a laptop",
+              "Trim to the section you need if a long export strains"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq-highlights",
+      "title": "FAQ: the short version",
+      "body": "The complete question list sits below the tool. The three that decide most visits:",
+      "items": [
+        {
+          "title": "Is it really free?",
+          "body": "Yes — exports are free, no account is needed, and no watermark is added."
+        },
+        {
+          "title": "Does a video work as input?",
+          "body": "Yes; its soundtrack is slowed and reverberated, and the export is audio."
+        },
+        {
+          "title": "Can I post the result?",
+          "body": "Yes. The file is a normal MP3 or WAV with nothing stamped on it; the rights to the song you edit stay your responsibility."
+        }
+      ]
     },
     {
       "id": "start",
@@ -284,7 +536,7 @@
     },
     {
       "question": "Does converting to slowed and reverb hurt the audio quality?",
-      "answer": "No more than the edit itself asks. The slowdown happens by resampling in your browser, and the export is written at full quality — MP3 320 kbps, MP3 192 kbps or lossless WAV — with no watermark. What can sound like quality loss in extreme edits is the pitch drop and heavy reverb of the style, not file damage: keep the speed near 0.8x and the reverb moderate, and the result stays clean."
+      "answer": "No more than the edit itself asks. The slowdown happens by resampling in your browser, and the export is written at full quality in the format you chose, with no watermark. What can sound like quality loss in extreme edits is the pitch drop and heavy reverb of the style, not file damage: keep the speed near 0.8x and the reverb moderate, and the result stays clean."
     },
     {
       "question": "Can I convert a video to slowed and reverb?",

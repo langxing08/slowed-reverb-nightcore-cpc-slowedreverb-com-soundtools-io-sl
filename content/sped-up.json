@@ -170,7 +170,7 @@
       "items": [
         {
           "title": "Speed",
-          "body": "1.1x–1.15x leans the track forward gently; 1.2x–1.35x is the classic sped up band; 1.5x is the slider's top, where the pace itself is the effect. The pitch rises with the rate automatically."
+          "body": "1.1x–1.15x leans the track forward gently; 1.2x–1.35x is the classic sped up band; the dial moves in 0.01 steps, so you can sit exactly on 1.2x. The pitch rises with the rate automatically."
         },
         {
           "title": "Reverb",
