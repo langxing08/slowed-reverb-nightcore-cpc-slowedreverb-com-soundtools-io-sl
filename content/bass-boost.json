@@ -126,7 +126,7 @@
   "faq": [
     {
       "question": "Does bass boost change the speed of the song?",
-      "answer": "No. Only the low frequencies gain, and the tempo, melody and vocals stay exactly as they were. If you want the song slowed down as well, process the speed first on the [slowed and reverb tool](/slow-reverb-generator/) and then bring the result here for the low end — the section above on stacking covers the order."
+      "answer": "No. Only the low frequencies gain, and the tempo, melody and vocals stay exactly as they were. If you want the song slowed down as well, process the speed first on the [slow reverb generator](/slow-reverb-generator/) and then bring the result here for the low end — the section above on stacking covers the order."
     },
     {
       "question": "How much bass gain should I use?",
