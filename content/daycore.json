@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "Speed",
-          "body": "0.9x is a gentle lean, close to a slowed and reverb edit; 0.8x is the classic daycore feel; 0.75x turns a song into a slow wash. Slower than that, vocals start to smear."
+          "body": "0.9x is a gentle lean, close to a slowed and reverb edit; 0.8x is the classic daycore feel; 0.75x turns a song into a slow wash. Slower than that, vocals start to smear. For that same slowed direction with the reverb wash layered on top, the [slow reverb generator](/slow-reverb-generator/) is the tool that does it."
         },
         {
           "title": "Pitch",
