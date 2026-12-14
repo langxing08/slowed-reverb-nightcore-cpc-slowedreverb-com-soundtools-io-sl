@@ -68,20 +68,39 @@
       "id": "settings-guide",
       "title": "Choosing your speed",
       "body": "1.25x is the classic nightcore setting, but it is a starting point, not a rule. The right speed depends on the song and where the track will end up. If you would rather slow a song down instead of lifting it, the site's [slow reverb generator](/slow-reverb-generator/) runs the same engine below 1x, with the pitch sinking along.",
-      "items": [
-        {
-          "title": "Stay near 1.25x for the classic sound",
-          "body": "Ballads and slow pop songs sit comfortably there. Faster material, like an already-energetic dance track, can sound shrill past 1.2x."
-        },
-        {
-          "title": "Go lower for a subtle lift",
-          "body": "Around 1.1x keeps the voice recognisable while adding pace. This lands close to what people usually mean by a sped up edit."
-        },
-        {
-          "title": "Judge by listening, not by the number",
-          "body": "Two songs at the same speed setting can land differently because their original tempos differ. Preview each track and trust your ears."
-        }
-      ],
+      "table": {
+        "caption": "Speed choices at a glance",
+        "columns": [
+          "Your song or goal",
+          "Speed to set"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ballad or slow pop track",
+              "Stay near 1.25x — the classic sound"
+            ]
+          },
+          {
+            "cells": [
+              "Already-energetic dance track",
+              "Keep at or below 1.2x, or it can sound shrill"
+            ]
+          },
+          {
+            "cells": [
+              "A subtle lift, voice still recognisable",
+              "Around 1.1x — close to a typical sped-up edit"
+            ]
+          },
+          {
+            "cells": [
+              "Still unsure",
+              "Judge by listening: same setting, different result — preview and trust your ears"
+            ]
+          }
+        ]
+      },
       "image": {
         "src": "/images/headphones-night.png",
         "alt": "Headphones resting beside a digital clock at night",
