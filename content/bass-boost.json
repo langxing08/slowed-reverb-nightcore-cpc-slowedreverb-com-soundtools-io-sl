@@ -39,7 +39,7 @@
     {
       "id": "bass-boost-scenarios",
       "title": "What bass boost solves: the car, headphones and small speakers",
-      "body": "A bass booster exists because most playback systems lose the low end before your ears do: the recording still has its bass, but the room it plays in eats it. This tool gives that end back with one gain dial from 0 to +15 dB, speed untouched, and where the boost earns its keep depends on what the track will play on.",
+      "body": "A bass booster exists because most playback systems lose the low end before your ears do: the recording still has its bass, but the room it plays in eats it. This tool gives that end back with one gain dial, and where the boost earns its keep depends on what the track will play on.",
       "items": [
         {
           "title": "In the car",
@@ -51,7 +51,7 @@
         },
         {
           "title": "On small speakers",
-          "body": "Phone and laptop speakers cannot reproduce much below 150 Hz, so a big gain only adds boom there. Keep it low, and expect the most from tracks whose bass sits in the part of the low end the speakers can actually reach."
+          "body": "Phone and laptop speakers cannot reproduce much of the low end at all, so a big gain only adds boom there. Keep it low, and expect the most from tracks whose bass sits in the part of the low end the speakers can actually reach."
         }
       ]
     },
