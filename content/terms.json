@@ -18,7 +18,34 @@
     {
       "id": "liability-limitation",
       "title": "Liability Limitation",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files.",
+      "table": {
+        "caption": "Where responsibility stops",
+        "columns": [
+          "If this happens",
+          "Where responsibility sits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Indirect, incidental or consequential loss from using or being unable to use the site",
+              "Not covered — to the extent the law allows, the operator is not liable for it"
+            ]
+          },
+          {
+            "cells": [
+              "Loss of data or files during an edit",
+              "Not covered — keep a copy of your original files before you start"
+            ]
+          },
+          {
+            "cells": [
+              "Accuracy or fitness of a finished result",
+              "No warranty — treat results as a starting point and check them"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "termination",

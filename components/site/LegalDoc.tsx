@@ -40,6 +40,33 @@ export function LegalDoc({ route, content, config }: LegalDocProps) {
                 <section key={s.id} id={s.id}>
                   <h2>{s.title}</h2>
                   <Rich text={s.body} />
+                  {s.table ? (
+                    <div className="data-table-wrap">
+                      <table className="data-table">
+                        {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {s.table.columns.map((column) => (
+                              <th key={column} scope="col">
+                                {column}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.table.rows.map((row, ri) => (
+                            <tr key={ri}>
+                              {row.cells.map((cell, ci) => (
+                                <td key={ci}>
+                                  <Rich text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </section>
               ))}
             </div>
