@@ -139,24 +139,35 @@
       "id": "style-notes",
       "title": "Why slowed and reverb sounds like late night",
       "body": "The style is one recipe, easy to learn by ear once you know what each part does — [how to make slowed and reverb songs](/slowed-and-reverb/) walks through the whole recipe in order, from the first slowdown to the export.",
-      "items": [
-        {
-          "title": "The sound",
-          "body": "A song played at roughly 80–90% speed, so the singer's voice sits lower and everything breathes slower, soaked in enough reverb to feel like a big empty room. Dreamy, nostalgic, a little sad."
-        },
-        {
-          "title": "Where it came from",
-          "body": "Slowed edits spread on YouTube around 2017 and became a default texture on TikTok, where short clips of familiar choruses at 85% speed regularly out-stream their originals."
-        },
-        {
-          "title": "Its older cousin",
-          "body": "The recipe descends from chopped and screwed, the Houston style of the 1990s that slowed records down and screwed the pitch for a heavy, dragging feel. The modern web version keeps the slowness and swaps the turntables for reverb."
-        },
-        {
-          "title": "Settings to start from",
-          "body": "85% speed with a moderate hall reverb is the safe first try. A small lift in the low end adds warmth; the site's separate bass boost tool does that without touching the speed, so you can run the two edits side by side."
-        }
-      ]
+      "table": {
+        "columns": ["Part of the style", "What it is"],
+        "rows": [
+          {
+            "cells": [
+              "The sound",
+              "A song played at roughly 80–90% speed, so the singer's voice sits lower and everything breathes slower, soaked in enough reverb to feel like a big empty room. Dreamy, nostalgic, a little sad."
+            ]
+          },
+          {
+            "cells": [
+              "Where it came from",
+              "Slowed edits spread on YouTube around 2017 and became a default texture on TikTok, where short clips of familiar choruses at 85% speed regularly out-stream their originals."
+            ]
+          },
+          {
+            "cells": [
+              "Its older cousin",
+              "The recipe descends from chopped and screwed, the Houston style of the 1990s that slowed records down and screwed the pitch for a heavy, dragging feel. The modern web version keeps the slowness and swaps the turntables for reverb."
+            ]
+          },
+          {
+            "cells": [
+              "Settings to start from",
+              "85% speed with a moderate hall reverb is the safe first try. A small lift in the low end adds warmth; the site's separate bass boost tool does that without touching the speed, so you can run the two edits side by side."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "siblings",
@@ -503,6 +514,11 @@
       }
     },
     {
+      "id": "start",
+      "title": "Ready when your song is",
+      "body": "Pick the file, set the speed, and the edit is a minute away."
+    },
+    {
       "id": "faq-highlights",
       "title": "FAQ: the short version",
       "body": "The complete question list sits below the tool. The three that decide most visits:",
@@ -520,11 +536,6 @@
           "body": "Yes. The file is a normal MP3 or WAV with nothing stamped on it; the rights to the song you edit stay your responsibility."
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Ready when your song is",
-      "body": "Pick the file, set the speed, and the edit is a minute away."
     }
   ],
   "faq": [
