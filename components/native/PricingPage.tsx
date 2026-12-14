@@ -80,7 +80,7 @@ function Section({
   const figure = section.image ? <Figure image={section.image} /> : null;
   return (
     <section id={section.id} className={"section container" + band}>
-      {figure && (section.body || section.items) ? (
+      {figure && section.items?.length ? (
         <div className="split">
           <div className="prose-side">
             <h2>{section.title}</h2>
