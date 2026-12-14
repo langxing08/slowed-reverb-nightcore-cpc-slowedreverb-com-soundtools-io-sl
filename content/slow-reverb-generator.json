@@ -236,7 +236,7 @@
     {
       "id": "what-is-slow-reverb",
       "title": "What is slow reverb?",
-      "body": "Slow reverb is the shorthand a lot of listeners use for the slowed and reverb style: a song played below its normal speed — around 0.8x — so the pitch sinks with the tempo, then wrapped in reverb so it sounds like it is drifting through a large, empty room. There is no separate effect chain behind the name. When someone asks for a slow reverb version of a track, they want the same two moves every slowed edit is built on: the slowdown first, the reverb wash second. This page's generator does both in one pass, in your browser."
+      "body": "Slow reverb is the shorthand a lot of listeners use for the slowed and reverb style: a song played below its normal speed — around 0.8x — so the pitch sinks with the tempo, then wrapped in reverb so it sounds like it is drifting through a large, empty room. There is no separate effect chain behind the name. When someone asks for a slow reverb version of a track, they want the same two moves every slowed edit is built on: the slowdown first, the reverb wash second. This page's generator does both in one pass, in your browser. If you arrived from a search for a slowed and reverb Spotify extension, the [Spotify extension guide](/spotify-slowed-and-reverb-extension/) explains what those extensions actually do — and why this tool is the part that works."
     },
     {
       "id": "slow-reverb-vs-slowed-and-reverb",
