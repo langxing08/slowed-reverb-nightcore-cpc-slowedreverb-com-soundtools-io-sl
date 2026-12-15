@@ -53,7 +53,16 @@
           "title": "On small speakers",
           "body": "Phone and laptop speakers cannot reproduce much of the low end at all, so a big gain only adds boom there. Keep it low, and expect the most from tracks whose bass sits in the part of the low end the speakers can actually reach."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where the boost earns its keep, by playback.",
+        "columns": ["Playback", "What the boost gives", "Gain that fits"],
+        "rows": [
+          { "cells": ["In the car", "The weight road noise masks — dance and hip-hop mixes take the strongest boost", "+6 to +9 dB"] },
+          { "cells": ["On headphones", "Physical feel without straining small drivers", "+3 to +6 dB"] },
+          { "cells": ["On small speakers", "Little — what they cannot reproduce turns to boom instead", "Keep it low"] }
+        ]
+      }
     },
     {
       "id": "frequency-regions",
@@ -72,7 +81,16 @@
           "title": "Mid-low: roughly 150–250 Hz",
           "body": "The warmth and body under the vocals. Too much here reads as mud rather than depth, which is why the everyday gains stay small."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three regions of the low end.",
+        "columns": ["Region", "Range", "What lives there", "Where a boost pays off"],
+        "rows": [
+          { "cells": ["Sub-bass", "20–60 Hz", "The rumble you feel rather than hear", "Car systems and headphones — phone speakers cannot reproduce it"] },
+          { "cells": ["Low", "60–150 Hz", "Kick drums and 808s — the song's punch", "Any system; the region a modest gain lifts most audibly"] },
+          { "cells": ["Mid-low", "150–250 Hz", "Warmth and body under the vocals", "Only gently — too much reads as mud, not depth"] }
+        ]
+      }
     },
     {
       "id": "gain-guide",
@@ -91,7 +109,16 @@
           "title": "+9 dB and beyond: real sub-bass systems",
           "body": "Reserve these for headphones, car systems and speakers with true low-end drivers; on anything smaller the extra gain turns to boom and then to distortion."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Gain ranges and where they belong.",
+        "columns": ["Gain", "What it suits", "Watch out"],
+        "rows": [
+          { "cells": ["+3 dB", "A typical song reads clearly fuller; the preview shows how much headroom the mix has", "Judge on the busiest chorus before going further"] },
+          { "cells": ["+6 dB", "The everyday maximum for phone and laptop playback", "Those speakers cannot reproduce much below 150 Hz anyway"] },
+          { "cells": ["+9 dB and beyond", "Headphones, car systems and speakers with true low-end drivers", "On anything smaller it turns to boom, then distortion"] }
+        ]
+      }
     },
     {
       "id": "stacking",
