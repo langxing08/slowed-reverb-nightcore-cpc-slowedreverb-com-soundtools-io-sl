@@ -363,19 +363,19 @@
       "steps": [
         {
           "title": "Open the page and pick your file",
-          "body": "A song you have the right to edit, as audio or video. It loads locally — no upload screen, no wait."
+          "body": "Audio or video, loaded locally — no upload, no wait."
         },
         {
           "title": "Dial the speed",
-          "body": "Below 1x is slowed territory; 0.8x is the classic anchor. The pitch follows the speed down automatically."
+          "body": "0.8x is the classic anchor; the pitch follows the speed down."
         },
         {
           "title": "Grow the reverb",
-          "body": "Raise the mix until the song sounds like it sits in a big room, checking the loudest chorus before you trust it."
+          "body": "Raise the mix until it sits in a big room; check the loudest chorus."
         },
         {
           "title": "Preview, then export",
-          "body": "Play the result, adjust anything that bothers you, and export MP3 or WAV. The session stays loaded, so a second export in the other format needs no re-upload."
+          "body": "Export MP3 or WAV — the session stays loaded, so the second format needs no re-upload."
         }
       ]
     },
