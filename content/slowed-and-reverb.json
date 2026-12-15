@@ -39,7 +39,17 @@
     {
       "id": "choosing-speed",
       "title": "Choosing the speed: where the slow range starts",
-      "body": "Start at 0.80x and treat 0.75x–0.85x as the fence. At 0.80x the mood flips while the singer still sounds human; 0.85x keeps vocals-forward songs natural; 0.75x gives the heaviest classic feel. Below 0.75x, words start to slump into texture — a sound some edits chase deliberately, but a bad default. Play the chorus at each candidate speed before deciding; two songs at the same number can land differently because their original tempos differ."
+      "body": "Start at 0.80x and treat 0.75x–0.85x as the fence. At 0.80x the mood flips while the singer still sounds human; 0.85x keeps vocals-forward songs natural; 0.75x gives the heaviest classic feel. Below 0.75x, words start to slump into texture — a sound some edits chase deliberately, but a bad default. Play the chorus at each candidate speed before deciding; two songs at the same number can land differently because their original tempos differ.",
+      "table": {
+        "caption": "The slow range at a glance.",
+        "columns": ["Speed", "What it does"],
+        "rows": [
+          { "cells": ["0.75x", "The heaviest classic feel"] },
+          { "cells": ["0.80x", "The start — the mood flips while the singer still sounds human"] },
+          { "cells": ["0.85x", "Keeps vocals-forward songs natural"] },
+          { "cells": ["Below 0.75x", "Words start to slump into texture — deliberate, not a default"] }
+        ]
+      }
     },
     {
       "id": "reverb-and-vocal-order",
@@ -49,7 +59,16 @@
     {
       "id": "bass-and-balance",
       "title": "Bass and the overall balance",
-      "body": "A slowed edit deepens its own low end as the pitch sinks, so most tracks need little help. A small bass lift — 2–4 dB on the tool's 0–15 dB dial — adds the warmth the style is known for; more than that and the low frequencies pile up under the reverb and the mix turns to fog. If the result sounds muddy after the reverb step, pull the bass back before touching the reverb, and preview on the speakers you will actually post from."
+      "body": "A slowed edit deepens its own low end as the pitch sinks, so most tracks need little help. A small bass lift — 2–4 dB on the tool's 0–15 dB dial — adds the warmth the style is known for; more than that and the low frequencies pile up under the reverb and the mix turns to fog. If the result sounds muddy after the reverb step, pull the bass back before touching the reverb, and preview on the speakers you will actually post from.",
+      "table": {
+        "caption": "The three settings, and the ranges this page argues for.",
+        "columns": ["Setting", "Range on the dial", "What it does"],
+        "rows": [
+          { "cells": ["Speed", "0.75x–0.85x, starting at 0.80x", "Slows the song and sinks the pitch with it"] },
+          { "cells": ["Reverb mix", "25%–35%, medium-to-large room", "Reads as space around the song; drop below 30% if lyrics stop saying their words"] },
+          { "cells": ["Bass", "2–4 dB of the 0–15 dB dial", "Adds the warmth the style is known for; more piles up under the reverb"] }
+        ]
+      }
     },
     {
       "id": "make-it-now",
@@ -120,7 +139,16 @@
     {
       "id": "common-mistakes",
       "title": "Common mistakes and how to fix them",
-      "body": "Slowing too far (below 0.7x) makes the song fall apart — go back to 0.8x. Reverb turned up too high smears the vocal — drop the mix below 30% and listen again. Bass that's too heavy turns muddy — trim the low end a little. One or two small adjustments usually bring it back."
+      "body": "Slowing too far (below 0.7x) makes the song fall apart — go back to 0.8x. Reverb turned up too high smears the vocal — drop the mix below 30% and listen again. Bass that's too heavy turns muddy — trim the low end a little. One or two small adjustments usually bring it back.",
+      "table": {
+        "caption": "What went wrong, and the one move that fixes it.",
+        "columns": ["Symptom", "Cause", "Fix"],
+        "rows": [
+          { "cells": ["The song falls apart", "Slowed below 0.7x", "Go back to 0.8x"] },
+          { "cells": ["The vocal smears", "Reverb turned up too high", "Drop the mix below 30% and listen again"] },
+          { "cells": ["The mix turns muddy", "Bass that's too heavy", "Trim the low end a little"] }
+        ]
+      }
     },
     {
       "id": "faq-quick-answers",
