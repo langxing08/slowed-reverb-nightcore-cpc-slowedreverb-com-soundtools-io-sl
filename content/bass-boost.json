@@ -43,15 +43,15 @@
       "items": [
         {
           "title": "In the car",
-          "body": "Road noise masks low frequencies, so a +6 to +9 dB lift restores the weight the cabin steals. Dance and hip-hop mixes take the strongest boost here, since their arrangements leave space for the low end to land."
+          "body": "Road noise eats the low end — dance and hip-hop mixes gain the most here."
         },
         {
           "title": "On headphones",
-          "body": "A moderate +3 to +6 dB adds physical feel without straining small drivers — the everyday setting for most tracks."
+          "body": "A moderate +3 to +6 dB adds physical feel without straining small drivers."
         },
         {
           "title": "On small speakers",
-          "body": "Phone and laptop speakers cannot reproduce much of the low end at all, so a big gain only adds boom there. Keep it low, and expect the most from tracks whose bass sits in the part of the low end the speakers can actually reach."
+          "body": "They cannot reproduce the low end, so a big gain only adds boom — keep it low."
         }
       ],
       "table": {

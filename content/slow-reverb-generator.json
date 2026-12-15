@@ -145,7 +145,7 @@
         },
         {
           "title": "Pick the format",
-          "body": "Choose MP3 192 kbps for posting — a small file that drops straight into any video editor or phone. Choose WAV to keep every sample intact for lossless storage or further editing."
+          "body": "Choose the MP3 for posting — a small file that drops straight into any video editor or phone. Choose WAV to keep every sample intact for lossless storage or further editing."
         },
         {
           "title": "Export and save",
@@ -179,7 +179,7 @@
     {
       "id": "export-formats",
       "title": "Export: MP3 or WAV",
-      "body": "The export is watermark-free and saves straight to your device, in the same three formats the choosing-the-export section above covers: MP3 320 kbps, MP3 192 kbps, or WAV for lossless editing.",
+      "body": "The export is watermark-free and saves straight to your device, in the same MP3 and WAV formats the choosing-the-export section above covers.",
       "image": {
         "src": "/images/night-listener.png",
         "alt": "A listener wearing headphones",
@@ -275,7 +275,7 @@
     {
       "id": "no-upload-export",
       "title": "No upload, and the export is a clean MP3 or WAV",
-      "body": "The whole slow reverb job runs in your browser: the file is read from your device, processed locally, and written back as a new file on the same device. No copy reaches a server, so there is no queue to wait in and no account to make. The export is watermark-free and comes in two shapes — MP3 at 320 or 192 kbps for posting and sharing, or lossless WAV when the track is headed for further editing. Either way what lands in your downloads is exactly what you previewed."
+      "body": "The whole slow reverb job runs in your browser: the file is read from your device, processed locally, and written back as a new file on the same device. No copy reaches a server, so there is no queue to wait in and no account to make. The export is watermark-free and comes in two shapes — MP3 for posting and sharing, or lossless WAV when the track is headed for further editing. Either way what lands in your downloads is exactly what you previewed."
     },
     {
       "id": "slow-reverb-faq",
