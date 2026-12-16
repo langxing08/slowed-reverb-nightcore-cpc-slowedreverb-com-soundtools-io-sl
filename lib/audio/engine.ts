@@ -120,9 +120,15 @@ export async function renderSlowed(
 ): Promise<AudioBuffer> {
   const speed = clamp(settings.speed, 0.25, 2.5);
   const sampleRate = input.sampleRate;
-  const trimStart = clamp(settings.trimStart ?? 0, 0, input.duration);
-  const trimEnd = clamp(settings.trimEnd ?? input.duration, trimStart + 0.05, input.duration);
-  const region = Math.max(0.05, trimEnd - trimStart);
+  // A zero-length buffer, or a trim pushed hard against the end of the
+  // file, must still render something: clamp against a floor the region
+  // can never fall below, so source.start always gets a playable window
+  // and the output keeps at least the MIN_EXPORT_SECONDS padded minimum.
+  const maxStart = Math.max(0, input.duration - 0.05);
+  const trimStart = clamp(settings.trimStart ?? 0, 0, maxStart);
+  const floor = Math.max(0.05, input.duration);
+  const trimEnd = clamp(settings.trimEnd ?? input.duration, Math.min(trimStart + 0.05, floor), floor);
+  const region = Math.max(0.05, Math.min(trimEnd - trimStart, floor));
   const outDuration = region / speed;
   const tailSeconds =
     settings.reverbPct > 0
