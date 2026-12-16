@@ -1089,10 +1089,30 @@ export default function SlowedReverbTool({
                 />
               );
             })}
+            {duration > 0 ? (
+              <line
+                className="playhead"
+                x1={Math.max(0, Math.min(600, (position / duration) * 600))}
+                x2={Math.max(0, Math.min(600, (position / duration) * 600))}
+                y1={0}
+                y2={72}
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+              />
+            ) : null}
           </svg>
 
           <div className="transport">
-            <button type="button" className="btn btn-secondary" onClick={togglePlay} aria-label={playing ? t.pause : t.preview}>
+            <button
+              type="button"
+              className={`btn ${playing ? "btn-primary" : "btn-secondary"}`}
+              onClick={togglePlay}
+              aria-label={playing ? t.pause : t.preview}
+              aria-pressed={playing}
+            >
+              <span className="btn-glyph" aria-hidden="true">
+                {playing ? "❚❚" : "▶"}
+              </span>
               {playing ? t.pause : t.preview}
             </button>
             <button type="button" className="btn btn-secondary" onClick={stopPlayback}>
@@ -1233,7 +1253,7 @@ export default function SlowedReverbTool({
 
           {hasFile ? (
             <>
-              <div className="slider-row">
+              <div className="slider-row has-num">
                 <label htmlFor={`${variant.controlPrefix}-trim-a`}>{t.trimStartLabel}</label>
                 <input
                   id={`${variant.controlPrefix}-trim-a`}
@@ -1251,9 +1271,28 @@ export default function SlowedReverbTool({
                   }}
                 />
                 <output htmlFor={`${variant.controlPrefix}-trim-a`}>{formatDuration(trimA)}</output>
+                <input
+                  id={`${variant.controlPrefix}-trim-a-seconds`}
+                  data-tool-input="trim-start-seconds"
+                  className="num-input"
+                  type="number"
+                  inputMode="decimal"
+                  aria-label={t.trimStartLabel}
+                  min={0}
+                  max={Math.max(0.5, fileDuration)}
+                  step={0.1}
+                  value={trimA.toFixed(1)}
+                  onFocus={(e) => e.currentTarget.select()}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    if (Number.isNaN(v)) return;
+                    setTrimA(Math.max(0, Math.min(v, trimB - 0.5)));
+                    setStale(true);
+                  }}
+                />
               </div>
 
-              <div className="slider-row">
+              <div className="slider-row has-num">
                 <label htmlFor={`${variant.controlPrefix}-trim-b`}>{t.trimEndLabel}</label>
                 <input
                   id={`${variant.controlPrefix}-trim-b`}
@@ -1271,6 +1310,25 @@ export default function SlowedReverbTool({
                   }}
                 />
                 <output htmlFor={`${variant.controlPrefix}-trim-b`}>{formatDuration(trimB)}</output>
+                <input
+                  id={`${variant.controlPrefix}-trim-b-seconds`}
+                  data-tool-input="trim-end-seconds"
+                  className="num-input"
+                  type="number"
+                  inputMode="decimal"
+                  aria-label={t.trimEndLabel}
+                  min={0}
+                  max={Math.max(0.5, fileDuration)}
+                  step={0.1}
+                  value={trimB.toFixed(1)}
+                  onFocus={(e) => e.currentTarget.select()}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    if (Number.isNaN(v)) return;
+                    setTrimB(Math.min(fileDuration || v, Math.max(v, trimA + 0.5)));
+                    setStale(true);
+                  }}
+                />
               </div>
             </>
           ) : null}
