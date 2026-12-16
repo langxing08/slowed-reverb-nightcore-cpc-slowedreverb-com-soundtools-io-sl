@@ -444,8 +444,18 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // The exact failed step behind the visible error, so the Retry button
+  // reruns that step rather than only reopening the picker.
+  const lastInputRef = useRef<File | null>(null);
+  const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | null>(null);
+  const [errorArea, setErrorArea] = useState<"input" | "export">("input");
+  const [autoRetrying, setAutoRetrying] = useState(false);
+
   const loadFile = useCallback(
     async (file: File, source: "own_file" | "sample" = "own_file") => {
+      // Remember the exact input so a decode failure's Retry re-reads this
+      // same file instead of asking the visitor to choose it again.
+      lastInputRef.current = file;
       // Another input while a job's report is still pending: the visitor
       // moved on (tool_job next: "another").
       flushJob("another");
@@ -524,7 +534,9 @@ export default function SlowedReverbTool({
         decodedRef.current = null;
         setStage(null);
         setPhase("error");
-        setErrorLine(t.errorDecode);
+        failStepRef.current = "decode";
+        setErrorArea("input");
+        setErrorLine(t.errorDecodeDetail);
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
@@ -537,7 +549,9 @@ export default function SlowedReverbTool({
       .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample"))
       .catch(() => {
         setPhase("error");
-        setErrorLine(t.errorDecode);
+        failStepRef.current = "sample";
+        setErrorArea("input");
+        setErrorLine(t.errorSampleDetail);
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "sample_load_failed", tool: planTool });
       });
   }, [loadFile, planTool, t]);
@@ -673,6 +687,8 @@ export default function SlowedReverbTool({
         // retry, never silently — the card keeps the old file's link and the
         // error names the format that was last asked for.
         setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        failStepRef.current = "switch";
+        setErrorArea("export");
         setErrorLine(
           formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
         );
@@ -682,6 +698,8 @@ export default function SlowedReverbTool({
         switchJobRef.current += 1; // a Retry starts a fresh job
         transcodeRef.current = false;
         setSwitching({ fmt: formatRef.current, pct: null, failed: true });
+        failStepRef.current = "switch";
+        setErrorArea("export");
         setErrorLine(
           formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }),
         );
@@ -719,19 +737,41 @@ export default function SlowedReverbTool({
       const prev = jobRef.current;
       flushJob(prev.outcome === "error" || (prev.speed === speed && prev.reverb === reverb && prev.bass === bass) ? "retry" : "adjust");
     }
+    setAutoRetrying(false); // a fresh export clears any auto-retry flag left over
     const jobDur = buffer.duration;
     const jobFmt = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
     const startedAt = performance.now();
     try {
-      const rendered = await renderSlowed(buffer, {
-        speed,
-        reverbPct: reverb,
-        bassDb: bass,
-        trimStart: trimA,
-        trimEnd: trimB > trimA ? trimB : buffer.duration,
-        fadeInS,
-        fadeOutS,
-      });
+      // One automatic retry for transient render failures: renderSlowed
+      // builds a fresh OfflineAudioContext and impulse on every call, so a
+      // single spaced-out second attempt self-heals the common hiccup
+      // without hiding a real failure — if it throws again, the error
+      // surfaces below with its Retry button.
+      let rendered: AudioBuffer;
+      try {
+        rendered = await renderSlowed(buffer, {
+          speed,
+          reverbPct: reverb,
+          bassDb: bass,
+          trimStart: trimA,
+          trimEnd: trimB > trimA ? trimB : buffer.duration,
+          fadeInS,
+          fadeOutS,
+        });
+      } catch {
+        setAutoRetrying(true);
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        setAutoRetrying(false);
+        rendered = await renderSlowed(buffer, {
+          speed,
+          reverbPct: reverb,
+          bassDb: bass,
+          trimStart: trimA,
+          trimEnd: trimB > trimA ? trimB : buffer.duration,
+          fadeInS,
+          fadeOutS,
+        });
+      }
       setStage("encode");
       // The visitor's format choice wins: the encode follows the select
       // until the two agree, so the one file handed off always matches the
@@ -762,6 +802,8 @@ export default function SlowedReverbTool({
         setPct(null);
         setPendingFmt(null);
         setPhase("error");
+        failStepRef.current = "render";
+        setErrorArea("export");
         setErrorLine(formatMessage(t.switchFailed, { format: formatRef.current === "wav" ? "WAV" : "MP3" }));
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "format_moved", tool: planTool });
         return;
@@ -844,7 +886,9 @@ export default function SlowedReverbTool({
       setPct(null);
       setPendingFmt(null);
       setPhase("error");
-      setErrorLine(t.errorExport);
+      failStepRef.current = "render";
+      setErrorArea("export");
+      setErrorLine(t.errorRenderDetail);
       jobRef.current = {
         outcome: "error",
         reason: "render_failed",
@@ -881,6 +925,40 @@ export default function SlowedReverbTool({
     }
     void runExport();
   }, [phase, runExport, t]);
+
+  // The Retry button in the error state reruns the exact step that failed:
+  // a decode failure re-reads the same file, a render or encode failure
+  // re-runs the export with the settings on screen, a failed sample fetch
+  // refetches the sample. With no known step (or settings already moved
+  // past the finished render) it falls back to the primary action.
+  const onRetry = useCallback(() => {
+    if (staleRef.current) {
+      onPrimary();
+      return;
+    }
+    switch (failStepRef.current) {
+      case "decode": {
+        const input = lastInputRef.current;
+        if (input) void loadFile(input);
+        else if (fileInputRef.current) {
+          fileInputRef.current.value = "";
+          fileInputRef.current.click();
+        }
+        return;
+      }
+      case "sample":
+        loadSample();
+        return;
+      case "render":
+        void runExport();
+        return;
+      case "switch":
+        void startFormatSwitch();
+        return;
+      default:
+        onPrimary();
+    }
+  }, [loadFile, loadSample, onPrimary, runExport, startFormatSwitch]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -964,11 +1042,27 @@ export default function SlowedReverbTool({
   const stageLine =
     stage === "decode"
       ? t.lineDecoding
-      : stage === "render"
-        ? t.lineRendering
-        : stage === "done"
-          ? t.lineDone
-          : formatMessage(t.lineEncoding, { format: format === "wav" ? "WAV" : "MP3" });
+      : stage === "render" && autoRetrying
+        ? t.retryingLine
+        : stage === "render"
+          ? t.lineRendering
+          : stage === "done"
+            ? t.lineDone
+            : formatMessage(t.lineEncoding, { format: format === "wav" ? "WAV" : "MP3" });
+
+  // The error line and its Retry stay inside the tool card, next to the
+  // control that failed: decode and sample failures render under the
+  // dropzone, render and encode failures under the export controls.
+  const errorRow = errorLine ? (
+    <div className="error-row" role="alert">
+      <p className="error-line" data-tool-error>
+        {errorLine}
+      </p>
+      <button type="button" className="btn btn-secondary btn-retry" data-tool-retry onClick={onRetry}>
+        {t.retryLabel}
+      </button>
+    </div>
+  ) : null;
 
   return (
     <section
@@ -1047,6 +1141,8 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       />
+
+      {errorLine && errorArea === "input" ? errorRow : null}
 
       {hasFile ? (
         <div className="player">
@@ -1358,20 +1454,7 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      {errorLine ? (
-        <div className="error-row" role="alert">
-          <p className="error-line" data-tool-error>
-            {errorLine}
-          </p>
-          <button
-            type="button"
-            className="btn btn-secondary btn-retry"
-            onClick={() => (phase === "error" || stale ? void onPrimary() : void startFormatSwitch())}
-          >
-            {t.retry}
-          </button>
-        </div>
-      ) : null}
+      {errorLine && errorArea === "export" ? errorRow : null}
 
       {phase === "success" && resultLine ? (
         <div className="result result-in">

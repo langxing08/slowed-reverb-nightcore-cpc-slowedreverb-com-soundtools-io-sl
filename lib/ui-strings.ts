@@ -64,6 +64,11 @@ export type UiStrings = {
   errorExport: string;
   switchFailed: string;
   retry: string;
+  retryLabel: string;
+  errorDecodeDetail: string;
+  errorRenderDetail: string;
+  errorSampleDetail: string;
+  retryingLine: string;
   allControlsFree: string;
   presetAria: string;
   resultLine: string;
@@ -180,6 +185,14 @@ const en: UiStrings = {
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",
+  retryLabel: "Retry",
+  errorDecodeDetail:
+    "That file could not be decoded — the format is likely unsupported or the file is damaged. Try an MP3, WAV or M4A file, or the audio track of a video.",
+  errorRenderDetail:
+    "The export failed — this device may have run out of memory. Try a shorter trim or a smaller file, then export again.",
+  errorSampleDetail:
+    "The sample song could not load — your connection may have dropped. Your own file works just as well: drop an audio or video file above.",
+  retryingLine: "The render hit a hiccup — trying once more…",
   allControlsFree: "All controls are free — no account, no watermark, no export limit.",
   presetAria: "This page's locked preset",
 
