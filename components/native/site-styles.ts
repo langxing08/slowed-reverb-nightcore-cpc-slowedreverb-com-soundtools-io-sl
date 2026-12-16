@@ -126,6 +126,8 @@ main { display: block; padding-bottom: 8px; }
 .fileline .file-dur { color: var(--quiet); font-variant-numeric: tabular-nums; }
 .waveform { width: 100%; height: 72px; display: block; border-radius: 8px; background: #0d1f36; cursor: pointer; touch-action: none; }
 .waveform:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.waveform .playhead { stroke: var(--accent); stroke-width: 2; }
+.transport .btn .btn-glyph { display: inline-block; margin-right: 8px; font-size: 0.82em; }
 .transport { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .transport .time { margin-left: auto; color: var(--quiet); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .abswitch { display: inline-flex; padding: 3px; gap: 2px; background: #0d1f36; border-radius: 999px; }
@@ -134,6 +136,9 @@ main { display: block; padding-bottom: 8px; }
 .abswitch button:hover:not(.on) { color: var(--text); }
 
 .slider-row { display: grid; grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 64px; align-items: center; gap: 10px; }
+.slider-row.has-num { grid-template-columns: minmax(86px, auto) minmax(0, 1fr) 64px 78px; }
+.num-input { width: 100%; min-width: 0; min-height: 40px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--background); color: var(--text); font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; text-align: right; }
+.num-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .slider-row label { font-size: 0.92rem; color: var(--text); }
 .slider-row output { font-variant-numeric: tabular-nums; text-align: right; color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 .tool-card input[type="range"] { margin: 0; }
@@ -401,7 +406,7 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .dropzone { padding: 8px 16px; gap: 4px; }
   .tool-card .dropzone.has-file .dz-note { display: none; }
   .tool-card .player { margin-top: 6px; gap: 4px; }
-  .tool-card .waveform { height: 36px; }
+  .tool-card .waveform { height: 48px; }
   .tool-card .more { margin-top: 6px; padding: 2px 12px; }
   .tool-card .more > .more-summary { display: none; }
   .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 0 0 6px; align-items: center; }
