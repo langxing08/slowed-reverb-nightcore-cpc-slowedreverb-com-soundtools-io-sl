@@ -1,6 +1,6 @@
 {
-  "title": "Slowed & Slow Reverb Generator — Free, No Upload MP3 & WAV",
-  "description": "Make slowed + reverb versions of any song right in your browser. Free, no upload needed, MP3 & WAV export.",
+  "title": "Slowed and Reverb Generator — Free, No Upload | MP3 & WAV",
+  "description": "Turn any song into a slowed + reverb edit in your browser: free, no upload, no sign-up. Preview first, export watermark-free MP3 or WAV.",
   "h1": "Slow Reverb Generator",
   "heroShort": "Slow any song to the speed you set, add reverb, and hear it before you export a watermark-free MP3 or WAV in your browser.",
   "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. A 3-minute chorus at 0.8x with the reverb near 35% is the classic first render — load your file, try it, and nudge the dials from there. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
@@ -276,6 +276,59 @@
       "id": "no-upload-export",
       "title": "No upload, and the export is a clean MP3 or WAV",
       "body": "The whole slow reverb job runs in your browser: the file is read from your device, processed locally, and written back as a new file on the same device. No copy reaches a server, so there is no queue to wait in and no account to make. The export is watermark-free and comes in two shapes — MP3 for posting and sharing, or lossless WAV when the track is headed for further editing. Either way what lands in your downloads is exactly what you previewed."
+    },
+    {
+      "id": "faq-free-upload-watermark",
+      "title": "Free? Upload? Watermark? — the three questions, answered",
+      "body": "Free: yes. Upload: no. Watermark: none. You use this site's slowed + reverb generator right on this page: set the speed, add reverb, preview, and export a watermark-free MP3 or WAV — and the whole job stays local in your browser.",
+      "items": [
+        {
+          "title": "Is it free?",
+          "body": "Yes — every export is free, with no account, no sign-up and nothing to install."
+        },
+        {
+          "title": "Does my file get uploaded?",
+          "body": "No. The song is read, slowed and reverberated on your own device; no copy ever reaches a server."
+        },
+        {
+          "title": "Is there a watermark?",
+          "body": "No. What you export is a clean MP3 or WAV file — exactly what you previewed."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a 3:00 chorus at 0.8x becomes 3:45",
+      "body": "The slowdown stretches the clock, and the arithmetic is checkable in one line. A chorus that runs 3:00 at normal speed is 180 seconds; 180 ÷ 0.8 = 225 seconds, which is 3 minutes 45 seconds.",
+      "items": [
+        {
+          "title": "Check the math",
+          "body": "Original length ÷ speed = slowed length: 180 ÷ 0.8 = 225 seconds, i.e. 3:45. Swap in any duration — a 4:00 song at 0.75x becomes 5:20 — and the same line holds."
+        },
+        {
+          "title": "Sense-check the reverb",
+          "body": "Reverb changes the sound, not the length. At a 30–40% mix the 3:45 file stays 3:45; only the tail rings a moment past the last note, and the export still ends where the preview ends."
+        },
+        {
+          "title": "Preview it before you export",
+          "body": "Load the chorus, set the speed to 0.8x, raise the reverb mix and press play — the preview runs at exactly the settings you export with, so the 3:45 you hear is the 3:45 you get."
+        }
+      ]
+    },
+    {
+      "id": "tiktok-reels-export",
+      "title": "Where the export goes: posting slowed + reverb clips to TikTok and reels",
+      "body": "The export is the last step of the edit, and the format picks itself by destination: MP3 for TikTok, Instagram Reels and YouTube Shorts posting; WAV when the clip goes into further editing.",
+      "items": [
+        {
+          "title": "Post with MP3",
+          "body": "MP3 is the file TikTok, Reels and Shorts take without a fuss: small enough to drop straight into the app's editor or sound picker, and watermark-free, so the platform's own overlays sit on your audio and not on a logo."
+        },
+        {
+          "title": "Edit with WAV",
+          "body": "When the slowed clip is one layer of a bigger edit — a video timeline, a mix, a sample in a DAW — take the WAV. It is lossless, so further speed, EQ or slicing moves happen on full-quality audio rather than on an MP3 that has already been compressed once."
+        }
+      ]
     },
     {
       "id": "slow-reverb-faq",
