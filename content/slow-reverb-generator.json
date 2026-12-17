@@ -314,12 +314,12 @@
     {
       "id": "start",
       "title": "Start with your file",
-      "body": "The generator waits at the top of the page: load a track, and let your own ears make the call."
+      "body": "The generator waits at the top of the page: load a track and start from any combo in the cheat sheet above."
     },
     {
       "id": "faq-free-upload-watermark",
       "title": "Free? Upload? Watermark? — the three questions, answered",
-      "body": "Free: yes. Upload: no. Watermark: none. Each answer below carries the reason behind it, and the tool at the top of this page is where all three get checked on a file of your own — the whole job stays local in your browser.",
+      "body": "Free: yes. Upload: no. Watermark: none. Each answer below carries the reason behind it, and the tool at the top of this page is where all three get checked on a file of your own.",
       "items": [
         {
           "title": "Is it free?",
