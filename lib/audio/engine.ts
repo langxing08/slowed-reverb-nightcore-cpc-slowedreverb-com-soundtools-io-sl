@@ -32,7 +32,7 @@ export function getAudioContext(): AudioContext {
 export async function decodeAudioFile(file: Blob): Promise<AudioBuffer> {
   const bytes = await file.arrayBuffer();
   const ctx = getAudioContext();
-  return await new Promise<AudioBuffer>((resolve, reject) => {
+  const decoding = new Promise<AudioBuffer>((resolve, reject) => {
     // callback form works everywhere; promise form rejects on Safari quirks
     ctx.decodeAudioData(
       bytes,
@@ -40,6 +40,30 @@ export async function decodeAudioFile(file: Blob): Promise<AudioBuffer> {
       (error) => reject(error ?? new Error("decode failed")),
     );
   });
+  // The callback form still returns a promise: a decode failure we handle
+  // through the error callback must not also surface as an unhandled
+  // promise rejection (a stray pageerror on exactly the failure path this
+  // tool reports inline). Its rejection is already handled via `decoding`.
+  void decoding.catch(() => {});
+  return await decoding;
+}
+
+/**
+ * Why a decode failed, so the tool can say the reason instead of one vague
+ * line: "unsupported" (a retry cannot succeed), "memory" (a smaller file or
+ * a shorter trim can), or a plain decode failure (often transient — worth
+ * one automatic retry).
+ */
+export function classifyDecodeFailure(
+  file: { name: string; type: string },
+  err: unknown,
+): "unsupported" | "memory" | "decode" {
+  const detail = err instanceof Error ? `${err.name} ${err.message}` : String(err ?? "");
+  if (/memory|alloc|quota|NotEnoughResources|RangeError/i.test(detail)) return "memory";
+  const mimeOk = !file.type || /^(audio|video)\//.test(file.type);
+  const extOk = /\.(mp3|wav|m4a|flac|ogg|oga|opus|aac|mp4|m4v|mov|webm|avi|mkv)$/i.test(file.name);
+  if (!mimeOk && !extOk) return "unsupported";
+  return "decode";
 }
 
 /** Peak envelope for the waveform display, normalized 0..1. */

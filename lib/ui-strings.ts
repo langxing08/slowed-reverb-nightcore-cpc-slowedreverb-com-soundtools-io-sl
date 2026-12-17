@@ -66,10 +66,13 @@ export type UiStrings = {
   retry: string;
   retryLabel: string;
   errorDecodeDetail: string;
+  errorUnsupportedDetail: string;
+  errorMemoryDetail: string;
   errorRenderDetail: string;
   errorPlaybackDetail: string;
   errorSampleDetail: string;
   retryingLine: string;
+  retryingDecodeLine: string;
   allControlsFree: string;
   presetAria: string;
   resultLine: string;
@@ -195,7 +198,12 @@ const en: UiStrings = {
     "Playback could not start on this device — its audio engine refused the preview. Tap Retry to try again; exporting your file still works.",
   errorSampleDetail:
     "The sample song could not load — your connection may have dropped. Your own file works just as well: drop an audio or video file above.",
+  errorUnsupportedDetail:
+    "That file format isn't supported here — pick an MP3, WAV, M4A, FLAC or OGG file, or the audio track of a video, then try again.",
+  errorMemoryDetail:
+    "This device ran out of memory decoding that file — try a smaller or shorter file, then tap Retry.",
   retryingLine: "The render hit a hiccup — trying once more…",
+  retryingDecodeLine: "The decode hit a hiccup — trying once more…",
   allControlsFree: "All controls are free — no account, no watermark, no export limit.",
   presetAria: "This page's locked preset",
 

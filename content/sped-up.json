@@ -15,17 +15,38 @@
     {
       "id": "what-is-sped-up",
       "title": "What is a sped up version, and where 1.1x–1.25x comes from",
-      "body": "A sped up song is the original played back faster, with the pitch rising along with the pace, so the track gains push and the vocal reads a touch brighter. The 1.1x to 1.25x band is not arbitrary: the sped up edits that turned the style into a format sit there, because a 10–25% lift is the most a song can take before it stops reading as the same track — and 1.25x also runs about a fifth shorter, which is exactly what a short clip wants. Faster rates exist, and this sped up songs maker goes to 1.5x for them, but 1.1x–1.25x is where the classic sped up version lives. It differs from nightcore, which speeds the track up too but wraps it in that style's higher, brighter treatment: reach for this sped up maker when you want extra drive without the nightcore gloss, and for the [nightcore converter](/nightcore/) when you do want it.",
-      "items": [
-        {
-          "title": "Sped up: a pace, chosen per track",
-          "body": "Speed up the song to whatever the edit calls for, commonly 1.1x–1.25x and up to 1.5x for a stronger push. The tone stays recognisably the original's — that is the point."
-        },
-        {
-          "title": "Nightcore: a styled genre",
-          "body": "Speeds up around 1.25x with the pitch and brightness pushed along with it, carrying a distinct scene sound rather than a neutral speed change."
-        }
-      ]
+      "body": "A sped up song is the original played back faster, with the pitch rising along with the pace, so the track gains push and the vocal reads a touch brighter. The 1.1x to 1.25x band is not arbitrary: the sped up edits that turned the style into a format sit there, because a 10–25% lift is the most a song can take before it stops reading as the same track — and 1.25x also runs about a fifth shorter, which is exactly what a short clip wants. Faster rates exist — this maker goes to 1.5x — but 1.1x–1.25x is where the classic sped up version lives.",
+      "table": {
+        "caption": "Sped up against nightcore",
+        "columns": [
+          "What differs",
+          "Sped up (this maker)",
+          "Nightcore"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What sets the pace",
+              "You do, track by track — commonly 1.1x–1.25x, up to 1.5x here for a stronger push",
+              "The style's convention, around 1.25x with the pitch and brightness pushed along"
+            ]
+          },
+          {
+            "cells": [
+              "The sound",
+              "The original's own tone, recognisably itself, brighter with the lift",
+              "A higher, brighter treatment carrying a distinct scene sound"
+            ]
+          },
+          {
+            "cells": [
+              "Reach for it when",
+              "You want extra drive without the gloss",
+              "You want the styled sound — the [nightcore converter](/nightcore/) is preset for it"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",
@@ -34,15 +55,15 @@
       "steps": [
         {
           "title": "Upload the song",
-          "body": "Pick an audio or video file from your device and drop it into the tool. The upload goes from your device into the page and never reaches a server, and a video contributes its soundtrack, so a clip works as well as a plain audio file."
+          "body": "Pick an audio or video file and drop it in. Nothing reaches a server, and a video contributes its soundtrack."
         },
         {
           "title": "Set the rate, add reverb if you want it",
-          "body": "Slide the speed to 1.1x–1.25x for the classic sound, or up to 1.5x when the edit needs more. Preview plays the result on the spot, the pitch follows automatically, and the reverb slider stays at 0 unless you choose to add space."
+          "body": "Slide the speed to 1.1x–1.25x — or to 1.5x for more push. Preview plays on the spot, the pitch follows automatically, and the reverb slider stays at 0 unless you add space."
         },
         {
           "title": "Export MP3 or WAV",
-          "body": "Save the finished version without a watermark, in either format. The export is written on your device; nothing is stored on a server."
+          "body": "Save the finished version watermark-free, in either format — written on your device, nothing stored on a server."
         }
       ],
       "image": {
@@ -90,19 +111,19 @@
       "items": [
         {
           "title": "Slightly faster: 1.1x–1.15x",
-          "body": "The right push for a track that is already upbeat, and the safe zone for fragile material: vocals-forward pop and R&B keep their tone, ballads and acoustic recordings stay intimate rather than turning brittle, and a fast, drum-driven song reads as sped up with barely any change in character."
+          "body": "The right push for an already upbeat track. Pop and R&B keep their tone, ballads stay intimate rather than brittle, and a drum-driven song barely changes character."
         },
         {
           "title": "Clearly faster: 1.2x–1.35x",
-          "body": "The band most sped up songs occupy, and the safe first try for a clip that should read instantly as the sped up version. Rap and hip-hop stay near 1.2x here so fast verses keep their intelligibility, pop hooks gain sparkle, and at 1.35x the song runs about a quarter shorter."
+          "body": "The band most sped up songs occupy, and the safe first try. Rap stays near 1.2x so fast verses keep their intelligibility; at 1.35x the song runs about a quarter shorter."
         },
         {
           "title": "Extreme: 1.4x–1.5x",
-          "body": "The slider's top, where the pace itself is the effect. Dance and EDM tolerate the whole range — at 1.5x the drop arrives earlier and hits harder, exactly what hyper edits are built on — but preview before exporting, since verses start to slur and some vocals turn brittle up here."
+          "body": "The pace itself is the effect. Dance and EDM tolerate the whole range — but preview before exporting, since verses start to slur and some vocals turn brittle up here."
         },
         {
           "title": "Match the speed to the video cut",
-          "body": "If the track backs an edit, preview it against the footage length. A sped up song also runs shorter, which can fix a clip that needs a tighter fit."
+          "body": "Preview the track against the footage length — the shorter run can fix a clip that needs a tighter fit."
         }
       ],
       "image": {
@@ -130,7 +151,21 @@
     {
       "id": "export-quality",
       "title": "Export formats and audio quality: MP3 or WAV",
-      "body": "The whole job runs in your browser, so the quality ceiling is your source file's, not the maker's: the export is rendered locally from the file you loaded and written watermark-free to your device. The file stays decoded on the page after a preview or an export, so you can take the same sped up version in the other format without picking the file again. For the slowed direction instead of the fast one, the [slow reverb generator](/slow-reverb-generator/) uses the same engine below 1x and adds the reverb wash on top.",
+      "body": "The whole job runs in your browser, so the quality ceiling is your source file's, not the maker's.",
+      "items": [
+        {
+          "title": "Rendered locally, watermark-free",
+          "body": "The export is rendered from the file you loaded and written watermark-free to your device."
+        },
+        {
+          "title": "The session stays loaded",
+          "body": "The file stays decoded on the page after a preview or an export, so you can take the same sped up version in the other format without picking the file again."
+        },
+        {
+          "title": "Going the other way?",
+          "body": "For the slowed direction instead of the fast one, the [slow reverb generator](/slow-reverb-generator/) uses the same engine below 1x and adds the reverb wash on top."
+        }
+      ],
       "table": {
         "caption": "Export formats at a glance",
         "columns": [
@@ -167,20 +202,33 @@
       "id": "settings-guide",
       "title": "Settings that shape the sped up sound",
       "body": "Three decisions turn a normal song into a sped up edit: the rate, whether to add space, and what you export.",
-      "items": [
-        {
-          "title": "Speed",
-          "body": "1.1x–1.15x leans the track forward gently; 1.2x–1.35x is the classic sped up band; the dial moves in 0.01 steps, so you can sit exactly on 1.2x. The pitch rises with the rate automatically."
-        },
-        {
-          "title": "Reverb",
-          "body": "The slider starts at 0, and the classic sped up export stays dry. A little room (around 10–30% of the slider) softens a brightened vocal; past half, the edit drifts toward slowed-and-reverb territory."
-        },
-        {
-          "title": "Format",
-          "body": "MP3 320 kbps for posting and playlists, MP3 192 kbps when file size matters, WAV for lossless quality and further editing. Every export is written watermark-free."
-        }
-      ]
+      "table": {
+        "caption": "The three settings, and what to set",
+        "columns": [
+          "Setting",
+          "What to set, and why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "1.1x–1.15x leans the track forward gently; 1.2x–1.35x is the classic sped up band. The dial moves in 0.01 steps, so you can sit exactly on 1.2x, and the pitch rises with the rate automatically."
+            ]
+          },
+          {
+            "cells": [
+              "Reverb",
+              "The slider starts at 0, and the classic sped up export stays dry. A little room (around 10–30% of the slider) softens a brightened vocal — the reverb section above covers where to stop."
+            ]
+          },
+          {
+            "cells": [
+              "Format",
+              "MP3 320 kbps for posting and playlists, MP3 192 kbps when file size matters, WAV for lossless quality and further editing. Every export is written watermark-free."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",
