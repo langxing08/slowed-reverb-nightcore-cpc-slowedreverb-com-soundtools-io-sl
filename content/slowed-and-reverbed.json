@@ -5,8 +5,8 @@
   "heroText": "This page is the slowed and reverbed maker, preset locked to the signature sound: the song slowed to 0.8x with reverb washed over it. Drag an audio or video file into the tool above and you hear the result straight away — no account, no upload, no watermark on what you export. When the preset lands right, save it as an MP3 or WAV; when you want it a touch different, the depth controls for speed and reverb fine-tuning are free and open, no sign-up in the way.",
   "ctas": [
     {
-      "label": "Make my slowed and reverbed version",
-      "href": "/slowed-and-reverb/",
+      "label": "Open the full generator",
+      "href": "/",
       "primary": true
     }
   ],
@@ -15,6 +15,44 @@
       "id": "what-it-means",
       "title": "What 'slowed and reverbed' means",
       "body": "Slowed and reverbed is the style name people search for when they mean the dreamy, underwater version of a song that floods short-video feeds: the track plays slower than the original, and a reverb tail smears each note into the next. This page is preset-first — the 0.8x-plus-reverb setting is already chosen so you can hear the style in one drag — and the free depth controls underneath it stay unlocked for everyone: a speed curve if you want the slowdown to drift rather than sit still, and reverb fine-tuning if the preset's wash is too heavy or too thin for the song. No account is needed to touch either one."
+    },
+    {
+      "id": "vs-slowed-and-reverb",
+      "title": "'Slowed and reverbed' vs. 'slowed and reverb'",
+      "body": "The two phrases are one word family, not two styles. 'Slowed and reverb' is the name of the style — how playlists, tags and edits label the sound. 'Slowed and reverbed' is the past-tense, adjective form people reach for when they talk about a finished track: a slowed and reverbed song is a song that has been slowed and reverbed. Any page claiming a different recipe for one phrase than the other is inventing a distinction — the recipe is identical, and the [style guide](/slowed-and-reverb/) and the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) cover it in full. The only real choice is how much control you want: this page locks the preset so one drag plays the finished sound, while the [generator on the home page](/) opens every dial.",
+      "table": {
+        "caption": "Same sound, two phrasings.",
+        "columns": ["Phrase", "What it refers to"],
+        "rows": [
+          { "cells": ["Slowed and reverb", "The style's name — the label playlists and edits use"] },
+          { "cells": ["Slowed and reverbed", "The finished track — a song that has been slowed and reverbed"] },
+          { "cells": ["The recipe", "The same for both: about 0.8x speed plus reverb"] }
+        ]
+      }
+    },
+    {
+      "id": "the-preset",
+      "title": "Why 0.8x plus reverb is the signature sound",
+      "body": "Slowing a song to 0.8x drops everything about a fifth — voices sit lower and rounder, drums swing heavier — and the reverb fills the space the tempo leaves behind, turning a familiar track into something hazy and half-remembered. That pair of moves is what the style has sounded like since its beginnings, which is why the preset is locked in before you touch anything. It is a starting point, not a rule: an already-slow ballad can sound muddy at 0.8x, so lift the speed a little; a fast track may want to sit lower. If a straight slowdown feels too static, draw a gentle speed curve so the song drifts, and thin or thicken the reverb to taste."
+    },
+    {
+      "id": "how-to",
+      "title": "How to make a slowed and reverbed song",
+      "body": "The whole job fits in three moves, and the first result is audible within seconds of opening the page. The tool at the top of this page does all three; the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) gives the same walk with every dial explained.",
+      "steps": [
+        {
+          "title": "Load your file",
+          "body": "Drag in an audio or video file from your device. A video is fine — the sound is extracted from it and the picture is left behind."
+        },
+        {
+          "title": "Preview the slowed and reverbed version",
+          "body": "Listen to the 0.8x preset as it plays. If the song wants something slightly different, nudge the speed or reverb controls while the preview runs."
+        },
+        {
+          "title": "Export MP3 or WAV",
+          "body": "Save the finished track in whichever format your project needs. It is built and stored on your device, watermark-free."
+        }
+      ]
     },
     {
       "id": "free-and-private",
@@ -32,36 +70,16 @@
       ]
     },
     {
-      "id": "how-to",
-      "title": "Three steps to a slowed and reverbed track",
-      "body": "The whole job fits in three moves, and the first result is audible within seconds of opening the page.",
-      "items": [
-        {
-          "title": "Load your file",
-          "body": "Drag in an audio or video file from your device. A video is fine — the sound is extracted from it and the picture is left behind."
-        },
-        {
-          "title": "Preview the slowed and reverbed version",
-          "body": "Listen to the 0.8x preset as it plays. If the song wants something slightly different, nudge the speed or reverb controls while the preview runs."
-        },
-        {
-          "title": "Export MP3 or WAV",
-          "body": "Save the finished track in whichever format your project needs. It is built and stored on your device, watermark-free."
-        }
-      ]
-    },
-    {
-      "id": "the-preset",
-      "title": "Why 0.8x plus reverb is the signature sound",
-      "body": "Slowing a song to 0.8x drops everything about a fifth — voices sit lower and rounder, drums swing heavier — and the reverb fills the space the tempo leaves behind, turning a familiar track into something hazy and half-remembered. That pair of moves is what the style has sounded like since its beginnings, which is why the preset is locked in before you touch anything. It is a starting point, not a rule: an already-slow ballad can sound muddy at 0.8x, so lift the speed a little; a fast track may want to sit lower. If a straight slowdown feels too static, draw a gentle speed curve so the song drifts, and thin or thicken the reverb to taste."
-    },
-    {
       "id": "start",
       "title": "Make your slowed and reverbed version now",
-      "body": "The maker is ready at the top of this page. Load a song, hear the 0.8x-plus-reverb version within seconds, and export it free. If you want to go deeper on the style first, the full guide to making slowed and reverbed songs walks through choices the preset makes for you — and when a different edit is the job, the same engine powers the site's [nightcore maker](/nightcore/), [sped up maker](/sped-up/), [daycore maker](/daycore/) and [bass booster](/bass-boost/)."
+      "body": "The maker is ready at the top of this page. Load a song, hear the 0.8x-plus-reverb version within seconds, and export it free. If you want more control than the preset, the [full generator](/) opens the same engine with every dial free. If you want to go deeper on the style first, the full guide to making slowed and reverbed songs walks through choices the preset makes for you — and when a different edit is the job, the same engine powers the site's [nightcore maker](/nightcore/), [sped up maker](/sped-up/), [daycore maker](/daycore/) and [bass booster](/bass-boost/)."
     }
   ],
   "faq": [
+    {
+      "question": "Is 'slowed and reverbed' the same as 'slowed and reverb'?",
+      "answer": "Yes — the two phrases name one style, not two. 'Slowed and reverb' is the style's name; 'slowed and reverbed' describes a finished track that has been slowed and reverbed. The recipe is identical in both cases: around 0.8x speed with reverb added, exactly what the tool on this page applies."
+    },
     {
       "question": "Is it really free?",
       "answer": "Yes — the whole tool, depth controls included, works free with no account and nothing stamped on your export."
