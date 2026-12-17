@@ -67,9 +67,11 @@ export default function ToolPage({
           </div>
         </section>
 
-        {content.sections.map((section) => (
-          <ToolSection key={section.id} section={section} />
-        ))}
+        {content.sections
+          .filter((section) => !section.afterFaq)
+          .map((section) => (
+            <ToolSection key={section.id} section={section} />
+          ))}
 
         {content.faq && content.faq.length > 0 ? (
           <section className="section container" id="faq">
@@ -86,6 +88,12 @@ export default function ToolPage({
             </div>
           </section>
         ) : null}
+
+        {content.sections
+          .filter((section) => section.afterFaq)
+          .map((section) => (
+            <ToolSection key={section.id} section={section} />
+          ))}
 
         {/* The page's last word (closing-entry rule): one line and one action
             in the tool's own verb, linking back to the tool section above. */}

@@ -64,6 +64,9 @@ export type PageSection = {
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
   ctas?: PageCta[];
+  // Rendered after the page's FAQ block instead of in the sections run
+  // (for a closing "what to try next" section that follows 常见问答).
+  afterFaq?: boolean;
 };
 
 export type PageContent = {

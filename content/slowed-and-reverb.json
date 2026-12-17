@@ -13,9 +13,9 @@
   ],
   "sections": [
     {
-      "id": "how-the-sound-works",
-      "title": "How the sound works",
-      "body": "Two changes make the whole style, and each one is audible in the first few seconds.",
+      "id": "what-is-slowed-and-reverb",
+      "title": "What is slowed and reverb? The definition and the sound",
+      "body": "What is slowed and reverb? The slowed and reverb meaning is easy to state: a finished song is played at around 0.8x of its normal speed — the pitch sinks with the speed, exactly the way a vinyl record's does on a slowed turntable — and a wash of reverb is laid over the result, so the song sounds like it is playing in a large, empty room. Two changes make the whole style, and each one is audible in the first few seconds.",
       "items": [
         {
           "title": "Speed and pitch travel together",
@@ -32,9 +32,29 @@
       ]
     },
     {
-      "id": "choosing-speed",
-      "title": "Choosing the speed: where the slow range starts",
-      "body": "Start at 0.80x and treat 0.75x–0.85x as the fence. At 0.80x the mood flips while the singer still sounds human; 0.85x keeps vocals-forward songs natural; 0.75x gives the heaviest classic feel. Below 0.75x, words start to slump into texture — a sound some edits chase deliberately, but a bad default. Play the chorus at each candidate speed before deciding; two songs at the same number can land differently because their original tempos differ.",
+      "id": "where-the-style-came-from",
+      "title": "Where the style came from: the short-video era",
+      "body": "The sound predates the feed that made it famous. Its roots reach back to Houston in the 1990s, where DJs built entire mixes by playing records slower than they were cut — the chopped and screwed tradition — and slowing a song until the pitch sank has been a remix staple ever since. What turned the trick into a worldwide style was the short-video era: through the late 2010s and early 2020s, slowed and reverb edits of pop, R&B and rap songs spread across TikTok, YouTube and streaming playlists, and the tag grew into a genre of its own, with entire channels and playlists posting nothing else. The formula survived the jump because it is cheap to make and instantly recognizable — one speed change, one effect, and a familiar song turns nocturnal."
+    },
+    {
+      "id": "nightcore-daycore-sped-up",
+      "title": "How it differs from nightcore, daycore and sped up",
+      "body": "All four names belong to one speed-and-pitch family, and the fastest way to tell them apart is which way the speed moves and whether reverb joins it. Slowed and reverb slows the song to roughly 0.75x–0.9x and leans on the reverb effect for its distant, roomy sound — the wash is the style's signature, not an optional extra. Daycore slows by about the same amount but stays dry: little or no reverb, a soft, hushed tone. Nightcore and sped up go the other way and raise the pitch with the speed — nightcore to around 1.25x for its bright, energetic sound, sped up edits to roughly 1.1x–1.25x so the hook arrives sooner. If an edit claims a different recipe for one name than the table below shows, speed direction first and reverb second are the two things to check.",
+      "table": {
+        "caption": "The speed-and-pitch family at a glance.",
+        "columns": ["Style", "Speed", "Pitch", "Sound"],
+        "rows": [
+          { "cells": ["Slowed and reverb", "0.75x–0.9x", "Sinks with the speed", "Distant and roomy — the reverb wash is the signature"] },
+          { "cells": ["Daycore", "0.75x–0.9x", "Sinks with the speed", "Soft and hushed, little or no reverb"] },
+          { "cells": ["Nightcore", "around 1.25x", "Rises with the speed", "Bright, fast, energetic"] },
+          { "cells": ["Sped up", "1.1x–1.25x", "Rises with the speed", "The hook arrives sooner"] }
+        ]
+      }
+    },
+    {
+      "id": "slowed-and-reverb-songs",
+      "title": "Slowed and reverb songs, and the speed ranges they use",
+      "body": "Search almost any popular song with \"slowed and reverb\" after the title and an edit already exists — the style has been applied to pop ballads, R&B, lo-fi, rap, even video-game soundtrack music. The songs that survive the slowdown best share a shape: a melodic vocal and space in the mix. Sparse beats and clear vocals keep their outline at 0.8x; dense wall-of-sound mixes turn to fog, so give them less reverb and don't slow them as far. The speed ranges below are the working convention across slowed and reverb songs — start at 0.80x and treat 0.75x–0.85x as the fence, and play the chorus at each candidate speed before deciding, because two songs at the same number can land differently when their original tempos differ.",
       "table": {
         "caption": "The slow range at a glance.",
         "columns": ["Speed", "What it does"],
@@ -47,28 +67,9 @@
       }
     },
     {
-      "id": "reverb-and-vocal-order",
-      "title": "The reverb amount, and the order: vocals stay readable",
-      "body": "Set the speed first and the reverb second, never both at once. Start the reverb mix at 25%–35% with a medium-to-large room feel: at that level the reverb reads as space around the song rather than a second sound on top of it. Judge it on the quiet verse, not only the chorus — a wash that sounds lush under a big hook can bury a whispered line. If the lyrics stop saying their words, drop the mix below 30% and listen again."
-    },
-    {
-      "id": "bass-and-balance",
-      "title": "Bass and the overall balance",
-      "body": "A slowed edit deepens its own low end as the pitch sinks, so most tracks need little help. A small bass lift — 2–4 dB on the tool's 0–15 dB dial — adds the warmth the style is known for; more than that and the low frequencies pile up under the reverb and the mix turns to fog. If the result sounds muddy after the reverb step, pull the bass back before touching the reverb, and preview on the speakers you will actually post from.",
-      "table": {
-        "caption": "The three settings, and the ranges this page argues for.",
-        "columns": ["Setting", "Range on the dial", "What it does"],
-        "rows": [
-          { "cells": ["Speed", "0.75x–0.85x, starting at 0.80x", "Slows the song and sinks the pitch with it"] },
-          { "cells": ["Reverb mix", "25%–35%, medium-to-large room", "Reads as space around the song; drop below 30% if lyrics stop saying their words"] },
-          { "cells": ["Bass", "2–4 dB of the 0–15 dB dial", "Adds the warmth the style is known for; more piles up under the reverb"] }
-        ]
-      }
-    },
-    {
-      "id": "how-to-make-one",
-      "title": "How to make slowed and reverb songs",
-      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. The steps below carry the key points for each; the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) takes the same walk at full length.",
+      "id": "make-one",
+      "title": "Want to make one? The tool and the how-to guide",
+      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. The [slowed and reverbed song maker](/slowered-and-reverbed/) on this site runs the style's preset — 0.8x plus reverb — so one drag plays the finished sound; the [generator on the home page](/) opens every dial if you would rather set them yourself. Both run in your browser, cost nothing, and never upload your file. The [step-by-step tutorial](/how-to-slow-and-reverb-songs/) takes the same walk at full length.",
       "steps": [
         {
           "title": "Pick the right song",
@@ -86,17 +87,7 @@
           "title": "Preview, then export",
           "body": "Listen to the loudest part of the song, then export a clean MP3 or WAV with no watermark."
         }
-      ]
-    },
-    {
-      "id": "what-songs-suit",
-      "title": "Which songs work best for slowed and reverb",
-      "body": "Songs with a melodic vocal and a beat that isn't too dense work best — ballads, R&B, lo-fi and pop ballads. Songs with dense drums or a heavily electronic sound turn muddy when slowed, so use less reverb and don't slow them as far."
-    },
-    {
-      "id": "make-it",
-      "title": "Make it now with the generator",
-      "body": "Everything above is dial settings, not homework: load your file into the [generator on the home page](/), set 0.8x and about 30% reverb, and you are already hearing the style. Preview the chorus, nudge within the ranges in the sections above, and export a watermark-free MP3 or WAV — free, no account, and nothing uploads. For the longer written version of the same walk-through, the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) continues from here. And if you want the classic sound without touching the dials at all, the [slowed and reverbed song maker](/slowed-and-reverbed/) runs the style's locked preset — 0.8x plus reverb — in one click.",
+      ],
       "ctas": [
         {
           "label": "Make a slowed + reverb version",
@@ -105,27 +96,12 @@
           "action": "link"
         }
       ]
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes and how to fix them",
-      "body": "Slowing too far (below 0.7x) makes the song fall apart — go back to 0.8x. Reverb turned up too high smears the vocal — drop the mix below 30% and listen again. Bass that's too heavy turns muddy — trim the low end a little. One or two small adjustments usually bring it back.",
-      "table": {
-        "caption": "What went wrong, and the one move that fixes it.",
-        "columns": ["Symptom", "Cause", "Fix"],
-        "rows": [
-          { "cells": ["The song falls apart", "Slowed below 0.7x", "Go back to 0.8x"] },
-          { "cells": ["The vocal smears", "Reverb turned up too high", "Drop the mix below 30% and listen again"] },
-          { "cells": ["The mix turns muddy", "Bass that's too heavy", "Trim the low end a little"] }
-        ]
-      }
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "What Is Slowed and Reverb? The Guide to the Style",
-    "url": "https://slowrv.com/slowed-and-reverb/",
     "author": {
       "@type": "Organization",
       "name": "Slowed and Reverb"
