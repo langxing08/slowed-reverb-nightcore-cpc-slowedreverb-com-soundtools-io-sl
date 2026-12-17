@@ -2,11 +2,11 @@
   "title": "What Is Slowed and Reverb? The Guide to the Style",
   "description": "Slowed and reverb means a song played around 0.8x with reverb added. Where the style came from, how it works, and how to make your own in the browser.",
   "h1": "What Is Slowed and Reverb?",
-  "heroText": "Slowed and reverb is a remix style that takes a finished song, plays it around 0.8x of its normal speed so the pitch drops with it, and adds reverb so the result sounds like it was recorded in a large, empty room. You can make one from your own file with the [slow reverb generator](/slow-reverb-generator/) on this site — it runs in your browser and never uploads the song.",
+  "heroText": "Slowed and reverb is a remix style that takes a finished song, plays it around 0.8x of its normal speed so the pitch drops with it, and adds reverb so the result sounds like it was recorded in a large, empty room. You can make one from your own file with the [generator on the home page](/) on this site — it runs in your browser and never uploads the song.",
   "ctas": [
     {
       "label": "Make a slowed + reverb version",
-      "href": "/slow-reverb-generator/",
+      "href": "/",
       "primary": true,
       "action": "link"
     }
@@ -30,11 +30,6 @@
           "body": "Around 0.8x is the convention because the voice still sounds human while the mood flips. Push much lower and speech-like vocals start to slump."
         }
       ]
-    },
-    {
-      "id": "quick-overview-page",
-      "title": "How to make slowed and reverb songs: the quick way, in this page's own steps",
-      "body": "The whole job is four moves, and every one happens on this site's tool: load a file, slow it to 0.8x, add a moderate reverb, export. The sections below take each move in the order you will actually do them — speed first, reverb second, bass last — because the order is the technique: reverb exaggerates the slowdown, so the pace must feel right before the room goes on. The overview further down this page gives the same steps in brief; here they come with the numbers filled in."
     },
     {
       "id": "choosing-speed",
@@ -71,14 +66,9 @@
       }
     },
     {
-      "id": "make-it-now",
-      "title": "Make it right now with this site's tool, using the parameters above",
-      "body": "Everything above is dial settings, not homework: load your file into the [slow reverb generator](/slow-reverb-generator/), set 0.80x and about 30% reverb, and you are already hearing the style. Preview the chorus, nudge within the ranges in the sections above, and export a watermark-free MP3 or WAV — free, no account, and nothing uploads. For the longer written version of the same walk-through, the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) continues from here. If you want a workbench that opens with a studio-grade combination already loaded, the [slowed and reverb studio](/slowed-and-reverb-studio/) starts at around 0.8x with 35% reverb — tweak straight away. And if you want the classic sound without touching the dials at all, the [slowed and reverbed song maker](/slowed-and-reverbed/) runs the style's locked preset — 0.8x plus reverb — in one click. If the song should move the other way instead, [sped up songs](/sped-up/) take that faster direction on their own page."
-    },
-    {
       "id": "how-to-make-one",
-      "title": "How to make one",
-      "body": "Three settings separate a good edit from a muddy one.",
+      "title": "How to make slowed and reverb songs",
+      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. The steps below carry the key points for each; the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) takes the same walk at full length.",
       "steps": [
         {
           "title": "Pick the right song",
@@ -99,42 +89,22 @@
       ]
     },
     {
-      "id": "make-yours",
-      "title": "Make your own",
-      "body": "Everything this page describes is one file away: the generator takes your audio or video file, applies the speed and reverb you set, and exports it without a watermark.",
-      "ctas": [
-        {
-          "label": "Try the generator",
-          "href": "/slow-reverb-generator/",
-          "primary": true,
-          "action": "link"
-        }
-      ]
-    },
-    {
-      "id": "how-to-make-slowed-and-reverb-songs-overview",
-      "title": "How to make slowed and reverb songs: overview",
-      "body": "Want to make your own slowed and reverb song? It comes down to four steps: pick a song, slow it to 0.75–0.85x, add a soft layer of reverb, and export MP3 or WAV. This page covers the key points and settings for each step, so you can run through it with the [slow reverb generator](/slow-reverb-generator/) right after reading; for step-by-step detail, see our [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
-    },
-    {
       "id": "what-songs-suit",
       "title": "Which songs work best for slowed and reverb",
       "body": "Songs with a melodic vocal and a beat that isn't too dense work best — ballads, R&B, lo-fi and pop ballads. Songs with dense drums or a heavily electronic sound turn muddy when slowed, so use less reverb and don't slow them as far."
     },
     {
-      "id": "slow-tempo-range",
-      "title": "How far to slow it (the 0.75–0.85 range)",
-      "body": "The mainstream range is 0.75–0.85x. 0.75x gives the strongest classic slowed feel; 0.85x stays closer to the original and suits vocal-heavy songs. Start at 0.8x and nudge either way."
-    },
-    {
-      "id": "reverb-space",
-      "title": "How to add reverb for a sense of space",
-      "body": "Pick a medium-to-large room or hall character and start the reverb mix at 25%–35% — paired with a speed around 0.8x that sounds most natural. Too much smears the mix; too little loses the atmosphere."
-    },
-    {
-      "id": "in-page-tool-try",
-      "title": "Try it and export with the in-page tool",
-      "body": "You can start now: upload a song in the [slow reverb generator](/slow-reverb-generator/), try it once with the settings above, and export when you're happy. For step-by-step detail, see the [step-by-step tutorial](/how-to-slow-and-reverb-songs/)."
+      "id": "make-it",
+      "title": "Make it now with the generator",
+      "body": "Everything above is dial settings, not homework: load your file into the [generator on the home page](/), set 0.8x and about 30% reverb, and you are already hearing the style. Preview the chorus, nudge within the ranges in the sections above, and export a watermark-free MP3 or WAV — free, no account, and nothing uploads. For the longer written version of the same walk-through, the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) continues from here. And if you want the classic sound without touching the dials at all, the [slowed and reverbed song maker](/slowed-and-reverbed/) runs the style's locked preset — 0.8x plus reverb — in one click.",
+      "ctas": [
+        {
+          "label": "Make a slowed + reverb version",
+          "href": "/",
+          "primary": true,
+          "action": "link"
+        }
+      ]
     },
     {
       "id": "common-mistakes",
@@ -149,11 +119,6 @@
           { "cells": ["The mix turns muddy", "Bass that's too heavy", "Trim the low end a little"] }
         ]
       }
-    },
-    {
-      "id": "faq-quick-answers",
-      "title": "FAQ",
-      "body": "Does the pitch change — you can keep the original pitch or let it follow the speed change. How long does it take — a few seconds after the file loads. Can you export — yes, MP3 or WAV. Do you need an account — no, it works without sign-in."
     }
   ],
   "schema": {
