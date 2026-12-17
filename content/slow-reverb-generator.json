@@ -278,25 +278,6 @@
       "body": "The whole slow reverb job runs in your browser: the file is read from your device, processed locally, and written back as a new file on the same device. No copy reaches a server, so there is no queue to wait in and no account to make. The export is watermark-free and comes in two shapes — MP3 for posting and sharing, or lossless WAV when the track is headed for further editing. Either way what lands in your downloads is exactly what you previewed."
     },
     {
-      "id": "faq-free-upload-watermark",
-      "title": "Free? Upload? Watermark? — the three questions, answered",
-      "body": "Free: yes. Upload: no. Watermark: none. You use this site's slowed + reverb generator right on this page: set the speed, add reverb, preview, and export a watermark-free MP3 or WAV — and the whole job stays local in your browser.",
-      "items": [
-        {
-          "title": "Is it free?",
-          "body": "Yes — every export is free, with no account, no sign-up and nothing to install."
-        },
-        {
-          "title": "Does my file get uploaded?",
-          "body": "No. The song is read, slowed and reverberated on your own device; no copy ever reaches a server."
-        },
-        {
-          "title": "Is there a watermark?",
-          "body": "No. What you export is a clean MP3 or WAV file — exactly what you previewed."
-        }
-      ]
-    },
-    {
       "id": "worked-example",
       "title": "A worked example: a 3:00 chorus at 0.8x becomes 3:45",
       "body": "The slowdown stretches the clock, and the arithmetic is checkable in one line. A chorus that runs 3:00 at normal speed is 180 seconds; 180 ÷ 0.8 = 225 seconds, which is 3 minutes 45 seconds.",
@@ -331,6 +312,30 @@
       ]
     },
     {
+      "id": "start",
+      "title": "Start with your file",
+      "body": "The generator waits at the top of the page: load a track, and let your own ears make the call."
+    },
+    {
+      "id": "faq-free-upload-watermark",
+      "title": "Free? Upload? Watermark? — the three questions, answered",
+      "body": "Free: yes. Upload: no. Watermark: none. Each answer below carries the reason behind it, and the tool at the top of this page is where all three get checked on a file of your own — the whole job stays local in your browser.",
+      "items": [
+        {
+          "title": "Is it free?",
+          "body": "Yes — every export is free, with no account, no sign-up and nothing to install."
+        },
+        {
+          "title": "Does my file get uploaded?",
+          "body": "No. The song is read, slowed and reverberated on your own device; no copy ever reaches a server."
+        },
+        {
+          "title": "Is there a watermark?",
+          "body": "No. What you export is a clean MP3 or WAV file — exactly what you previewed."
+        }
+      ]
+    },
+    {
       "id": "slow-reverb-faq",
       "title": "Slow reverb FAQ",
       "body": "Quick answers to the questions that come up most; the full list sits below the tool.",
@@ -352,11 +357,6 @@
           "body": "No. Free use needs no account, and nothing is watermarked."
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Start with your file",
-      "body": "Pick a track, set the speed, and hear it slowed before you export."
     }
   ],
   "faq": [
