@@ -247,8 +247,18 @@ export default function SlowedReverbTool({
     nodesRef.current = null;
   }, []);
 
+  // Preview-failure bookkeeping: where playback was attempted and which
+  // phase to return to once its Retry succeeds.
+  const playPosRef = useRef(0);
+  const playRestoreRef = useRef<Phase>("ready");
+
   const startAt = useCallback(
     (posOut: number) => {
+      // A device whose audio engine refuses the preview graph (restricted
+      // autoplay, no output device, a dead AudioContext) must land on the
+      // visible error state with its Retry, never throw a raw error at the
+      // visitor (mobile session 12-16).
+      try {
       const buffer = decodedRef.current;
       if (!buffer) return;
       const ctx = getAudioContext();
@@ -306,8 +316,22 @@ export default function SlowedReverbTool({
       setPosition(clamped);
       playingRef.current = true;
       setPlaying(true);
+      } catch {
+        stopSource();
+        playingRef.current = false;
+        setPlaying(false);
+        playPosRef.current = posOut;
+        if (failStepRef.current !== "play") {
+          playRestoreRef.current = phaseRef.current === "error" ? "ready" : phaseRef.current;
+        }
+        failStepRef.current = "play";
+        setErrorArea("input");
+        setPhase("error");
+        setErrorLine(t.errorPlaybackDetail);
+        trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "playback_failed", tool: planTool });
+      }
     },
-    [durationNow, stopSource],
+    [durationNow, stopSource, t, planTool],
   );
 
   const pausePlayback = useCallback(() => {
@@ -447,7 +471,7 @@ export default function SlowedReverbTool({
   // The exact failed step behind the visible error, so the Retry button
   // reruns that step rather than only reopening the picker.
   const lastInputRef = useRef<File | null>(null);
-  const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | null>(null);
+  const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | "play" | null>(null);
   const [errorArea, setErrorArea] = useState<"input" | "export">("input");
   const [autoRetrying, setAutoRetrying] = useState(false);
 
@@ -955,10 +979,15 @@ export default function SlowedReverbTool({
       case "switch":
         void startFormatSwitch();
         return;
+      case "play":
+        setErrorLine("");
+        setPhase(playRestoreRef.current);
+        startAt(Math.max(0, Math.min(playPosRef.current, Math.max(0, durationNow() - 0.05))));
+        return;
       default:
         onPrimary();
     }
-  }, [loadFile, loadSample, onPrimary, runExport, startFormatSwitch]);
+  }, [loadFile, loadSample, onPrimary, runExport, startFormatSwitch, startAt, durationNow]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -973,11 +1002,22 @@ export default function SlowedReverbTool({
   );
 
   const onWavePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    seekFromEvent(e.clientX);
+    // A pointer handler whose DOM read fails (the waveform half-mounted on a
+    // slow mobile device) must never throw — the playhead just stays put.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      seekFromEvent(e.clientX);
+    } catch {
+      /* swallow: a failed seek is not a page-breaking error */
+    }
   };
   const onWavePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (e.buttons & 1) seekFromEvent(e.clientX);
+    if (!(e.buttons & 1)) return;
+    try {
+      seekFromEvent(e.clientX);
+    } catch {
+      /* swallow: same as pointerdown */
+    }
   };
   const onWaveKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
     const dur = durationNow();

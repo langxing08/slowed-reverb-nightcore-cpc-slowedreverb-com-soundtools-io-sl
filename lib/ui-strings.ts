@@ -67,6 +67,7 @@ export type UiStrings = {
   retryLabel: string;
   errorDecodeDetail: string;
   errorRenderDetail: string;
+  errorPlaybackDetail: string;
   errorSampleDetail: string;
   retryingLine: string;
   allControlsFree: string;
@@ -190,6 +191,8 @@ const en: UiStrings = {
     "That file could not be decoded — the format is likely unsupported or the file is damaged. Try an MP3, WAV or M4A file, or the audio track of a video.",
   errorRenderDetail:
     "The export failed — this device may have run out of memory. Try a shorter trim or a smaller file, then export again.",
+  errorPlaybackDetail:
+    "Playback could not start on this device — its audio engine refused the preview. Tap Retry to try again; exporting your file still works.",
   errorSampleDetail:
     "The sample song could not load — your connection may have dropped. Your own file works just as well: drop an audio or video file above.",
   retryingLine: "The render hit a hiccup — trying once more…",
