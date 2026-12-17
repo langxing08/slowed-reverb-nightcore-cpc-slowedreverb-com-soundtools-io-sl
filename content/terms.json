@@ -50,7 +50,34 @@
     {
       "id": "termination",
       "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+      "body": "You can stop using the site at any time.",
+      "table": {
+        "caption": "How access to the site can end",
+        "columns": [
+          "Who",
+          "What happens"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "You",
+              "Stop using the site at any time; there is nothing to cancel and no one to notify."
+            ]
+          },
+          {
+            "cells": [
+              "The operator",
+              "May suspend or end access for use that breaks these terms."
+            ]
+          },
+          {
+            "cells": [
+              "The site itself",
+              "May change or close, or lose any feature; what happens to the remaining period of a paid plan is set out in the refund policy."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "acceptable-use-no-unlawful-content",

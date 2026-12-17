@@ -24,15 +24,15 @@
       "steps": [
         {
           "title": "Add your song",
-          "body": "Drop in an audio file — or a video, whose soundtrack reads just like an MP3, with no extra step. Nothing travels to a server while the file opens."
+          "body": "Drop in an audio file — or a video, whose soundtrack is used. Nothing travels to a server."
         },
         {
           "title": "Slow it and add reverb",
-          "body": "Set the speed around 0.8x for the classic feel, then raise the reverb until the room grows. The pitch drops with the speed — that deep, hazy voice is the style — and every adjustment is audible while the song plays."
+          "body": "Set the speed around 0.8x, raise the reverb until the room grows, and adjust by ear while the preview plays — the pitch drops with the speed."
         },
         {
           "title": "Preview and export",
-          "body": "Listen to the whole edit, trim or re-balance what bothers you, then export MP3 (plays anywhere) or WAV (for further editing). No watermark — publish it wherever you post."
+          "body": "Listen to the whole edit, trim or re-balance what bothers you, then export MP3 or WAV — watermark-free, publish it wherever you post."
         }
       ]
     },
@@ -516,7 +516,37 @@
     {
       "id": "start",
       "title": "Ready when your song is",
-      "body": "Pick the file, set the speed, and the edit is a minute away."
+      "body": "Pick the file, set the speed, and the edit is a minute away.",
+      "table": {
+        "caption": "The whole job at a glance",
+        "columns": ["Step", "What you do"],
+        "rows": [
+          {
+            "cells": [
+              "Load",
+              "Drop in an audio or video file — it is read on your device, nothing uploads"
+            ]
+          },
+          {
+            "cells": [
+              "Set",
+              "Slow the speed to around 0.8x and raise the reverb until the room appears"
+            ]
+          },
+          {
+            "cells": [
+              "Listen",
+              "Play the preview and adjust by ear before you commit"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "A watermark-free MP3 or WAV, free, in seconds"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq-highlights",
