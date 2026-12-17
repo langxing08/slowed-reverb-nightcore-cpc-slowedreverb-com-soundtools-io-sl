@@ -15,6 +15,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import {
   MAX_INPUT_BYTES,
+  classifyDecodeFailure,
   decodeAudioFile,
   encodeMp3,
   encodeWav,
@@ -471,6 +472,11 @@ export default function SlowedReverbTool({
   // The exact failed step behind the visible error, so the Retry button
   // reruns that step rather than only reopening the picker.
   const lastInputRef = useRef<File | null>(null);
+  // One silent decode retry per file selection: a transient decode failure
+  // (a busy audio engine, a momentary allocation failure) is retried before
+  // the visitor ever sees an error; a second failure surfaces with its
+  // specific reason and the Retry button. Reset on every new selection.
+  const decodeRetryRef = useRef(false);
   const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | "play" | null>(null);
   const [errorArea, setErrorArea] = useState<"input" | "export">("input");
   const [autoRetrying, setAutoRetrying] = useState(false);
@@ -480,6 +486,7 @@ export default function SlowedReverbTool({
       // Remember the exact input so a decode failure's Retry re-reads this
       // same file instead of asking the visitor to choose it again.
       lastInputRef.current = file;
+      decodeRetryRef.current = false;
       // Another input while a job's report is still pending: the visitor
       // moved on (tool_job next: "another").
       flushJob("another");
@@ -532,8 +539,9 @@ export default function SlowedReverbTool({
       setPhase("decoding");
       setStage("decode");
       setPct(null);
-      try {
-        const buffer = await decodeAudioFile(file);
+      // One shared tail for a successful decode, so the silent retry below
+      // lands in exactly the same ready state as a first-try success.
+      const finishDecode = (buffer: AudioBuffer) => {
         decodedRef.current = buffer;
         // A new file invalidates the previous render and its download.
         renderedRef.current = null;
@@ -554,13 +562,41 @@ export default function SlowedReverbTool({
         setPeaks(peaksOf(buffer, BUCKETS));
         setStage(null);
         setPhase("ready");
-      } catch {
+      };
+      try {
+        finishDecode(await decodeAudioFile(file));
+      } catch (err) {
         decodedRef.current = null;
+        // Say the specific reason, not one vague line: an unsupported
+        // format (no retry can fix it), out of memory (a smaller or
+        // shorter file can), or a decode failure.
+        const kind = classifyDecodeFailure(file, err);
+        // A transient failure gets one silent retry before the visitor
+        // ever sees an error; an unsupported format fails straight
+        // through, because a second identical attempt cannot succeed.
+        if (kind !== "unsupported" && !decodeRetryRef.current) {
+          decodeRetryRef.current = true;
+          setAutoRetrying(true);
+          trackEvent("task_start", { attempt_id: attemptIdRef.current, retry: true, source, tool: planTool });
+          try {
+            finishDecode(await decodeAudioFile(file));
+            setAutoRetrying(false);
+            return;
+          } catch {
+            setAutoRetrying(false);
+          }
+        }
         setStage(null);
         setPhase("error");
         failStepRef.current = "decode";
         setErrorArea("input");
-        setErrorLine(t.errorDecodeDetail);
+        setErrorLine(
+          kind === "unsupported"
+            ? t.errorUnsupportedDetail
+            : kind === "memory"
+              ? t.errorMemoryDetail
+              : t.errorDecodeDetail,
+        );
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
@@ -1081,7 +1117,9 @@ export default function SlowedReverbTool({
   const barWidth = pct === null ? undefined : `${Math.max(2, pct)}%`;
   const stageLine =
     stage === "decode"
-      ? t.lineDecoding
+      ? autoRetrying
+        ? t.retryingDecodeLine
+        : t.lineDecoding
       : stage === "render" && autoRetrying
         ? t.retryingLine
         : stage === "render"
@@ -1098,7 +1136,7 @@ export default function SlowedReverbTool({
       <p className="error-line" data-tool-error>
         {errorLine}
       </p>
-      <button type="button" className="btn btn-secondary btn-retry" data-tool-retry onClick={onRetry}>
+      <button type="button" className="btn btn-primary btn-retry" data-tool-retry onClick={onRetry}>
         {t.retryLabel}
       </button>
     </div>
@@ -1134,6 +1172,17 @@ export default function SlowedReverbTool({
         ) : null}
       </ul>
 
+      {/* The platform's local file pre-check intercepts file picks and drops,
+          then appends its message (and an audio preview) straight into the
+          scope it resolves — not through React. A stable wrapper keeps those
+          foreign nodes out of every child list React reconciles: appended
+          among this card's re-rendered children they broke React's
+          insertBefore on mobile right after every pick. data-instrument is
+          the kit's scope anchor (it wins over this section's
+          data-capability); data-costly-task keeps the pre-check enabled. The
+          dropzone and the input are both always mounted and never re-created,
+          so React never inserts or removes a child inside this wrapper. */}
+      <div data-instrument="file-picker" data-costly-task="">
       <div
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
         onClick={() => {
@@ -1168,19 +1217,22 @@ export default function SlowedReverbTool({
         </button>
         <p className="dz-note">{t.dropzoneText}</p>
       </div>
-      <input
-        ref={fileInputRef}
-        type="file"
-        id={variant.fileInputId}
-        data-tool-input="audio-file"
-        accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-        className="sr-file-input"
-        aria-label={t.dropzoneAria}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void loadFile(file);
-        }}
-      />
+      {/* The kit's non-React status node lands here; this input is the only
+          child of this wrapper that React owns. */}
+        <input
+          ref={fileInputRef}
+          type="file"
+          id={variant.fileInputId}
+          data-tool-input="audio-file"
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
+          className="sr-file-input"
+          aria-label={t.dropzoneAria}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void loadFile(file);
+          }}
+        />
+      </div>
 
       {errorLine && errorArea === "input" ? errorRow : null}
 
