@@ -374,6 +374,46 @@
     {
       "label": "Slowed + Reverb",
       "href": "/"
+    },
+    {
+      "label": "Nightcore",
+      "href": "/nightcore/"
+    },
+    {
+      "label": "Sped Up",
+      "href": "/sped-up/"
+    },
+    {
+      "label": "Daycore",
+      "href": "/daycore/"
+    },
+    {
+      "label": "Bass Boost",
+      "href": "/bass-boost/"
+    },
+    {
+      "label": "Slow Reverb",
+      "href": "/slow-reverb-generator/"
+    },
+    {
+      "label": "Slowed and Reverbed",
+      "href": "/slowed-and-reverbed/"
+    },
+    {
+      "label": "Slowed and Reverb Studio",
+      "href": "/slowed-and-reverb-studio/"
+    },
+    {
+      "label": "Guides",
+      "href": "/how-to-slow-and-reverb-songs/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
     }
   ],
   "navGroups": [

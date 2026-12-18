@@ -616,6 +616,40 @@ export default function SlowedReverbTool({
       });
   }, [loadFile, planTool, t]);
 
+  // WebKit delivery backstop (blocked two QA rounds): the platform's local
+  // pre-check intercepts the file input's native change, inspects the file
+  // (~2 s for a real-length song), then re-dispatches synthetic input and
+  // change events for the tool. In WebKit that re-dispatch does not
+  // reliably reach React's delegated root listener, so the tool stayed in
+  // its waiting state with the file still sitting on the input. Receive
+  // the selection directly on the element, and watch the pre-check's own
+  // status node (data-file-check flips to ready/unknown the moment its
+  // inspection is done) for the case where the re-dispatch is skipped
+  // entirely. Dedup by File identity — loadFile records the exact file it
+  // is loading synchronously — so the file is loaded exactly once on
+  // whatever path delivers it, and Chromium's single delivery is unchanged.
+  useEffect(() => {
+    const input = fileInputRef.current;
+    const scope = input?.closest("[data-instrument]");
+    if (!input || !scope) return;
+    const pick = () => {
+      const file = input.files?.[0];
+      if (file && lastInputRef.current !== file) void loadFile(file);
+    };
+    input.addEventListener("change", pick);
+    input.addEventListener("input", pick);
+    const mo = new MutationObserver(() => {
+      const done = scope.querySelector('[data-file-check="ready"],[data-file-check="unknown"]');
+      if (done && input.files?.length) pick();
+    });
+    mo.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-file-check"] });
+    return () => {
+      input.removeEventListener("change", pick);
+      input.removeEventListener("input", pick);
+      mo.disconnect();
+    };
+  }, [loadFile]);
+
   // A format change after a finished render re-encodes that render in
   // place: the DSP never runs again, only the encoder changes. The QA
   // finding (run_26a35bc5: every tool, real-length songs, both engines)
