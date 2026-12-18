@@ -140,7 +140,10 @@
       "title": "Why slowed and reverb sounds like late night",
       "body": "The style is one recipe, easy to learn by ear once you know what each part does — [how to make slowed and reverb songs](/slowed-and-reverb/) walks through the whole recipe in order, from the first slowdown to the export.",
       "table": {
-        "columns": ["Part of the style", "What it is"],
+        "columns": [
+          "Part of the style",
+          "What it is"
+        ],
         "rows": [
           {
             "cells": [
@@ -341,20 +344,33 @@
       "id": "maker-vs-generator",
       "title": "Maker or generator? Different names, the same tool",
       "body": "Search for a slowed and reverb maker and you will land on pages called a slowed and reverb generator. Both deliver the same edit: a song slowed below its normal speed with reverb added, and this page answers to both words because the tool behind them is one and the same.",
-      "items": [
-        {
-          "title": "“Maker”",
-          "body": "What people type when they think of the output — they want to make one."
-        },
-        {
-          "title": "“Generator”",
-          "body": "What people type when they think of the machine — they want it generated."
-        },
-        {
-          "title": "No separate maker mode",
-          "body": "There are no different settings under one name, and no version of the edit you can get under one name and not the other."
-        }
-      ]
+      "table": {
+        "caption": "Maker and generator, sorted",
+        "columns": [
+          "The word",
+          "What people mean by it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "“Maker”",
+              "What people type when they think of the output — they want to make one."
+            ]
+          },
+          {
+            "cells": [
+              "“Generator”",
+              "What people type when they think of the machine — they want it generated."
+            ]
+          },
+          {
+            "cells": [
+              "No separate maker mode",
+              "There are no different settings under one name, and no version of the edit you can get under one name and not the other."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "full-walkthrough",
@@ -519,7 +535,10 @@
       "body": "Pick the file, set the speed, and the edit is a minute away.",
       "table": {
         "caption": "The whole job at a glance",
-        "columns": ["Step", "What you do"],
+        "columns": [
+          "Step",
+          "What you do"
+        ],
         "rows": [
           {
             "cells": [
