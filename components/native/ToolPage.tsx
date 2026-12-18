@@ -8,7 +8,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import SlowedReverbTool from "@/components/native/SlowedReverbTool";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageContent, PageSection, Route } from "@/lib/content";
+import type { PageContent, PageImage, PageSection, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import type { ToolVariant } from "@/lib/tool-variants";
 
@@ -163,8 +163,30 @@ function ToolSection({ section }: { section: PageSection }) {
             ))}
           </ul>
         ) : null}
+        {section.image ? <Figure image={section.image} /> : null}
       </div>
     </section>
+  );
+}
+
+function Figure({ image }: { image?: PageImage }) {
+  if (!image) return null;
+  return (
+    <figure className="figure">
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      <figcaption>
+        {image.caption ? image.caption + " " : ""}
+        {image.credit && image.sourceUrl ? (
+          <>
+            (<a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {image.credit}
+            </a>)
+          </>
+        ) : image.credit ? (
+          image.credit
+        ) : null}
+      </figcaption>
+    </figure>
   );
 }
 

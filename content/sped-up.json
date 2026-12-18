@@ -15,7 +15,7 @@
     {
       "id": "what-is-sped-up",
       "title": "What is a sped up version, and where 1.1x–1.25x comes from",
-      "body": "A sped up song is the original played back faster, with the pitch rising along with the pace, so the track gains push and the vocal reads a touch brighter. The 1.1x to 1.25x band is not arbitrary: the sped up edits that turned the style into a format sit there, because a 10–25% lift is the most a song can take before it stops reading as the same track — and 1.25x also runs about a fifth shorter, which is exactly what a short clip wants. Faster rates exist — this maker goes to 1.5x — but 1.1x–1.25x is where the classic sped up version lives.",
+      "body": "A sped up song is the original played back faster, with the pitch rising along with the pace, so the track gains push and the vocal reads a touch brighter. Why the band sits at 1.1x–1.25x:",
       "table": {
         "caption": "Sped up against nightcore",
         "columns": [
@@ -46,7 +46,21 @@
             ]
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "The band is not arbitrary",
+          "body": "The sped up edits that turned the style into a format sit at 1.1x–1.25x, because a 10–25% lift is the most a song can take before it stops reading as the same track."
+        },
+        {
+          "title": "1.25x also runs about a fifth shorter",
+          "body": "Which is exactly what a short clip wants."
+        },
+        {
+          "title": "Faster rates exist",
+          "body": "This maker goes to 1.5x — but 1.1x–1.25x is where the classic sped up version lives."
+        }
+      ]
     },
     {
       "id": "how-it-works",

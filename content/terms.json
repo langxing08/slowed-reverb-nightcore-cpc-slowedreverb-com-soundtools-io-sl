@@ -82,7 +82,34 @@
     {
       "id": "acceptable-use-no-unlawful-content",
       "title": "Acceptable Use (No Unlawful Content)",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "body": "Use the site lawfully. Use that breaks these rules may be blocked.",
+      "table": {
+        "columns": [
+          "Rule"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Only process files and content you have the right to use."
+            ]
+          },
+          {
+            "cells": [
+              "Do not use the site to infringe anyone else's copyright or other rights."
+            ]
+          },
+          {
+            "cells": [
+              "Do not try to disrupt, overload or get around how the site works."
+            ]
+          },
+          {
+            "cells": [
+              "Do not scrape the site at volume with automated tools."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "terms",

@@ -472,6 +472,29 @@ export default function SlowedReverbTool({
   // The exact failed step behind the visible error, so the Retry button
   // reruns that step rather than only reopening the picker.
   const lastInputRef = useRef<File | null>(null);
+  // B1 (WebKit): the platform's local pre-check cancels the file input's
+  // native change at window capture, and WebKit answers a cancelled change
+  // by reverting the input — by the time the pre-check re-dispatches its
+  // synthetic input/change (~2 s later, after inspection) input.files is
+  // empty again, so the delivery below found nothing and the tool stayed
+  // in its waiting state with the picker emptied. The listener registered
+  // just below runs during render — always before the pre-check installs
+  // its own window-capture listener (a mount effect) — so it sees the
+  // selection first and only remembers the File objects the re-dispatch
+  // would have carried; it never stops or alters the event. The WeakMap
+  // holds the same File identities, so the dedup below is untouched.
+  const pickedFilesRef = useRef(new WeakMap<HTMLInputElement, readonly File[]>());
+  const pickSnapshotGuardRef = useRef(false);
+  if (typeof window !== "undefined" && !pickSnapshotGuardRef.current) {
+    pickSnapshotGuardRef.current = true;
+    const snapshotPicked = (event: Event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === "file" && target.files?.length)
+        pickedFilesRef.current.set(target, Array.from(target.files));
+    };
+    window.addEventListener("change", snapshotPicked, true);
+    window.addEventListener("input", snapshotPicked, true);
+  }
   // One silent decode retry per file selection: a transient decode failure
   // (a busy audio engine, a momentary allocation failure) is retried before
   // the visitor ever sees an error; a second failure surfaces with its
@@ -486,6 +509,10 @@ export default function SlowedReverbTool({
       // Remember the exact input so a decode failure's Retry re-reads this
       // same file instead of asking the visitor to choose it again.
       lastInputRef.current = file;
+      // Any load from any path retires the B1 snapshot, so a pre-check
+      // status flip for a different delivery (e.g. a drop that just loaded)
+      // can never resurrect an earlier picker selection.
+      pickedFilesRef.current.delete(fileInputRef.current as HTMLInputElement);
       decodeRetryRef.current = false;
       // Another input while a job's report is still pending: the visitor
       // moved on (tool_job next: "another").
@@ -633,14 +660,24 @@ export default function SlowedReverbTool({
     const scope = input?.closest("[data-instrument]");
     if (!input || !scope) return;
     const pick = () => {
-      const file = input.files?.[0];
+      const direct = input.files?.[0];
+      const file = direct ?? pickedFilesRef.current.get(input)?.[0];
       if (file && lastInputRef.current !== file) void loadFile(file);
+      // The snapshot is consumed once: WebKit reverted the input, so the
+      // remembered file is the only copy of this selection — a later
+      // ready/unknown flip (or a picker cancel reported as an empty change)
+      // must not load it again.
+      if (!direct) pickedFilesRef.current.delete(input);
     };
     input.addEventListener("change", pick);
     input.addEventListener("input", pick);
     const mo = new MutationObserver(() => {
+      // A verdict the tool must not load: forget the snapshot so a later
+      // picker cancel (WebKit reports one as a change with no files)
+      // cannot resurrect a file the pre-check rejected.
+      if (scope.querySelector('[data-file-check="invalid"]')) pickedFilesRef.current.delete(input);
       const done = scope.querySelector('[data-file-check="ready"],[data-file-check="unknown"]');
-      if (done && input.files?.length) pick();
+      if (done) pick();
     });
     mo.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-file-check"] });
     return () => {
