@@ -143,6 +143,19 @@ export default function SlowedReverbTool({
   // file behind the download link.
   const [stale, setStale] = useState(false);
 
+  // chg_ux_1697b4d9490830bb: the card's controls render server-side before
+  // the client bundle attaches their handlers, so a click in that window is
+  // silently dead. `hydrated` flips in a mount effect — the earliest
+  // reliable signal that handlers are live. Until then every interactive
+  // control in the engine panel carries aria-disabled + .pending-hydration
+  // (cursor: progress, dimmed) for honest feedback instead of a dead click.
+  // Handlers are never removed; hydration just clears the pending markers.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const pending = !hydrated;
+  const pendingAria = pending || undefined;
+  const cls = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ") || undefined;
+
   // Audio graph + mirrors of the values the graph needs right now.
   const fileInputRef = useRef<HTMLInputElement>(null);
   const downloadUrlRef = useRef<string | null>(null);
@@ -1227,7 +1240,7 @@ export default function SlowedReverbTool({
 
       {/* The page's locked preset, rendered straight on the card so it is
           visible at and after file load without opening any accordion. */}
-      <ul className="preset-pills" aria-label={t.presetAria}>
+      <ul className={cls("preset-pills", pending && "pending-hydration")} aria-label={t.presetAria} aria-disabled={pendingAria}>
         <li>
           <span className="pill">{variant.defaults.speed.toFixed(2)}x</span>
         </li>
@@ -1255,7 +1268,8 @@ export default function SlowedReverbTool({
           so React never inserts or removes a child inside this wrapper. */}
       <div data-instrument="file-picker" data-costly-task="">
       <div
-        className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
+        className={cls(`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`, pending && "pending-hydration")}
+        aria-disabled={pendingAria}
         onClick={() => {
           if (fileInputRef.current) fileInputRef.current.value = "";
           fileInputRef.current?.click();
@@ -1274,7 +1288,8 @@ export default function SlowedReverbTool({
       >
         <button
           type="button"
-          className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
+          className={cls(`btn ${hasFile ? "btn-secondary" : "btn-primary"}`, pending && "pending-hydration")}
+          aria-disabled={pendingAria}
           data-tool-primary={hasFile ? undefined : ""}
           data-jtbd-action={hasFile ? undefined : ""}
           data-idle={hasFile ? undefined : "true"}
@@ -1296,7 +1311,8 @@ export default function SlowedReverbTool({
           id={variant.fileInputId}
           data-tool-input="audio-file"
           accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-          className="sr-file-input"
+          className={cls("sr-file-input", pending && "pending-hydration")}
+          aria-disabled={pendingAria}
           aria-label={t.dropzoneAria}
           onChange={(e) => {
             const file = e.target.files?.[0];
@@ -1316,7 +1332,8 @@ export default function SlowedReverbTool({
 
           <svg
             ref={waveRef}
-            className="waveform"
+            className={cls("waveform", pending && "pending-hydration")}
+            aria-disabled={pendingAria}
             viewBox="0 0 600 72"
             preserveAspectRatio="none"
             role="slider"
@@ -1364,7 +1381,8 @@ export default function SlowedReverbTool({
           <div className="transport">
             <button
               type="button"
-              className={`btn ${playing ? "btn-primary" : "btn-secondary"}`}
+              className={cls(`btn ${playing ? "btn-primary" : "btn-secondary"}`, pending && "pending-hydration")}
+              aria-disabled={pendingAria}
               onClick={togglePlay}
               aria-label={playing ? t.pause : t.preview}
               aria-pressed={playing}
@@ -1374,13 +1392,14 @@ export default function SlowedReverbTool({
               </span>
               {playing ? t.pause : t.preview}
             </button>
-            <button type="button" className="btn btn-secondary" onClick={stopPlayback}>
+            <button type="button" className={cls("btn btn-secondary", pending && "pending-hydration")} aria-disabled={pendingAria} onClick={stopPlayback}>
               {t.stop}
             </button>
-            <span className="abswitch" role="group" aria-label={t.abGroupAria}>
+            <span className="abswitch" role="group" aria-label={t.abGroupAria} aria-disabled={pendingAria}>
               <button
                 type="button"
-                className={mode === "original" ? "on" : undefined}
+                className={cls(mode === "original" ? "on" : undefined, pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 aria-pressed={mode === "original"}
                 onClick={() => switchMode("original")}
               >
@@ -1388,7 +1407,8 @@ export default function SlowedReverbTool({
               </button>
               <button
                 type="button"
-                className={mode === "slowed" ? "on" : undefined}
+                className={cls(mode === "slowed" ? "on" : undefined, pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 aria-pressed={mode === "slowed"}
                 onClick={() => switchMode("slowed")}
               >
@@ -1403,7 +1423,7 @@ export default function SlowedReverbTool({
       ) : null}
 
       <details className="more" open={hasFile || wide || undefined}>
-        <summary className="more-summary">{t.moreOptions}</summary>
+        <summary className={cls("more-summary", pending && "pending-hydration")} aria-disabled={pendingAria}>{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
           {variant.speedRange ? (
@@ -1412,7 +1432,8 @@ export default function SlowedReverbTool({
             <input
               id={`${variant.controlPrefix}-speed`}
               data-tool-input="speed"
-              className="slider"
+              className={cls("slider", pending && "pending-hydration")}
+              aria-disabled={pendingAria}
               type="range"
               min={variant.speedRange.min}
               max={variant.speedRange.max}
@@ -1436,7 +1457,8 @@ export default function SlowedReverbTool({
               <input
                 id={`${variant.controlPrefix}-reverb`}
                 data-tool-input="reverb-mix"
-                className="slider"
+                className={cls("slider", pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 type="range"
                 min={variant.reverbRange.min}
                 max={variant.reverbRange.max}
@@ -1457,7 +1479,8 @@ export default function SlowedReverbTool({
               <input
                 id={`${variant.controlPrefix}-bass`}
                 data-tool-input="bass-gain"
-                className="slider"
+                className={cls("slider", pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 type="range"
                 min={variant.bassRange.min}
                 max={variant.bassRange.max}
@@ -1477,7 +1500,8 @@ export default function SlowedReverbTool({
             <input
               id={`${variant.controlPrefix}-fade-in`}
               data-tool-input="fade-in"
-              className="slider"
+              className={cls("slider", pending && "pending-hydration")}
+              aria-disabled={pendingAria}
               type="range"
               min={0}
               max={5}
@@ -1496,7 +1520,8 @@ export default function SlowedReverbTool({
             <input
               id={`${variant.controlPrefix}-fade-out`}
               data-tool-input="fade-out"
-              className="slider"
+              className={cls("slider", pending && "pending-hydration")}
+              aria-disabled={pendingAria}
               type="range"
               min={0}
               max={5}
@@ -1517,7 +1542,8 @@ export default function SlowedReverbTool({
                 <input
                   id={`${variant.controlPrefix}-trim-a`}
                   data-tool-input="trim-start"
-                  className="slider"
+                  className={cls("slider", pending && "pending-hydration")}
+                  aria-disabled={pendingAria}
                   type="range"
                   min={0}
                   max={Math.max(0.5, fileDuration)}
@@ -1533,7 +1559,8 @@ export default function SlowedReverbTool({
                 <input
                   id={`${variant.controlPrefix}-trim-a-seconds`}
                   data-tool-input="trim-start-seconds"
-                  className="num-input"
+                  className={cls("num-input", pending && "pending-hydration")}
+                  aria-disabled={pendingAria}
                   type="number"
                   inputMode="decimal"
                   aria-label={t.trimStartLabel}
@@ -1556,7 +1583,8 @@ export default function SlowedReverbTool({
                 <input
                   id={`${variant.controlPrefix}-trim-b`}
                   data-tool-input="trim-end"
-                  className="slider"
+                  className={cls("slider", pending && "pending-hydration")}
+                  aria-disabled={pendingAria}
                   type="range"
                   min={0}
                   max={Math.max(0.5, fileDuration)}
@@ -1572,7 +1600,8 @@ export default function SlowedReverbTool({
                 <input
                   id={`${variant.controlPrefix}-trim-b-seconds`}
                   data-tool-input="trim-end-seconds"
-                  className="num-input"
+                  className={cls("num-input", pending && "pending-hydration")}
+                  aria-disabled={pendingAria}
                   type="number"
                   inputMode="decimal"
                   aria-label={t.trimEndLabel}
@@ -1641,10 +1670,11 @@ export default function SlowedReverbTool({
             </div>
           ) : null}
           <div className="result-ab">
-            <span className="abswitch" role="group" aria-label={t.abGroupAria}>
+            <span className="abswitch" role="group" aria-label={t.abGroupAria} aria-disabled={pendingAria}>
               <button
                 type="button"
-                className={mode === "original" ? "on" : undefined}
+                className={cls(mode === "original" ? "on" : undefined, pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 aria-pressed={mode === "original"}
                 onClick={() => switchMode("original")}
               >
@@ -1652,7 +1682,8 @@ export default function SlowedReverbTool({
               </button>
               <button
                 type="button"
-                className={mode === "slowed" ? "on" : undefined}
+                className={cls(mode === "slowed" ? "on" : undefined, pending && "pending-hydration")}
+                aria-disabled={pendingAria}
                 aria-pressed={mode === "slowed"}
                 onClick={() => switchMode("slowed")}
               >
@@ -1685,6 +1716,8 @@ export default function SlowedReverbTool({
           <span className="field-label">{t.formatLabel}</span>
           <select
             data-tool-input="export-format"
+            className={pending ? "pending-hydration" : undefined}
+            aria-disabled={pendingAria}
             value={format}
             onChange={(e) => {
               const next = e.target.value as ExportFormat;
@@ -1801,7 +1834,7 @@ export default function SlowedReverbTool({
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className={cls("btn-sample", pending && "pending-hydration")} aria-disabled={pendingAria} data-shipsite-example="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
         </div>

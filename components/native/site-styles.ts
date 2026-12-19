@@ -380,6 +380,13 @@ main { display: block; padding-bottom: 8px; }
   .result-ab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
   .result-num { font-size: 0.85rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
   .error-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* chg_ux_1697b4d9490830bb: the tool card's controls render server-side
+   before the client bundle attaches their handlers, so a click in that
+   window is silently dead. .pending-hydration mirrors the platform's
+   .ss-primary disabled look (app/frame.css: opacity + a blocking cursor)
+   with cursor: progress so the visitor gets honest feedback instead of a
+   dead click. Handlers are never removed; hydration clears the class. */
+.pending-hydration { cursor: progress; opacity: 0.55; }
   .error-row .error-line { margin: 0; }
   .btn-retry { flex: none; }
   .progress-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--quiet); }
