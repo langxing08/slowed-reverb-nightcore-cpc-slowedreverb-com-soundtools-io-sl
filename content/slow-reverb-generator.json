@@ -2,7 +2,7 @@
   "title": "Slowed and Reverb Generator — Free, No Upload | MP3 & WAV",
   "description": "Turn any song into a slowed + reverb edit in your browser: free, no upload, no sign-up. Preview first, export watermark-free MP3 or WAV.",
   "h1": "Slow Reverb Generator",
-  "heroShort": "Slow any song to the speed you set, add reverb, and hear it before you export a watermark-free MP3 or WAV in your browser.",
+  "heroShort": "This site's in-browser engine: set your song's speed and reverb, preview first, then export a watermark-free MP3 or WAV — the file never uploads.",
   "heroText": "A slow reverb generator that works as your slow and reverb generator and slowed and reverb maker online: it turns any audio or video file into a slowed + reverb edit. A 3-minute chorus at 0.8x with the reverb near 35% is the classic first render — load your file, try it, and nudge the dials from there. It runs entirely in your browser, so the file never leaves your device and there is no account to make.",
   "ctas": [
     {
@@ -17,6 +17,90 @@
     }
   ],
   "sections": [
+    {
+      "id": "answers-first",
+      "title": "Answer first: what this tool does and how to use it",
+      "body": "In one line: it takes any audio or video file, slows it to the speed you pick, adds the reverb you set, and hands you a watermark-free MP3 or WAV. Everything happens in your browser, so the file never uploads and there is no account to make.",
+      "items": [
+        {
+          "title": "1. Add a file",
+          "body": "Drop a song or video into the panel up top, browse for one, or click the sample-song link to hear the style first."
+        },
+        {
+          "title": "2. Set speed and reverb",
+          "body": "Slide speed anywhere in 0.75x–0.9x for the slow style, then bring the reverb up until the room sounds right."
+        },
+        {
+          "title": "3. Preview before you commit",
+          "body": "The preview plays exactly what the export will contain, so judge it by ear before spending a second on the render."
+        },
+        {
+          "title": "4. Export and keep it",
+          "body": "Pick MP3 or WAV and the finished, watermark-free file saves straight to your device."
+        }
+      ]
+    },
+    {
+      "id": "speed-numbers",
+      "title": "The numbers you can check: semitones per speed, and how much longer the song gets",
+      "body": "Two formulas produce every number on this page, so any claim here can be checked with a calculator. Pitch: semitones = 12 × log₂(speed). Length: new length = original length ÷ speed. The reverb dial touches neither number — a 35% reverb changes the room around the song, not its running time.",
+      "items": [
+        {
+          "title": "0.9x",
+          "body": "Pitch sits 1.8 semitones down. The song runs ×1.11 — a 3:00 file becomes about 3:20."
+        },
+        {
+          "title": "0.85x",
+          "body": "Pitch sits 2.9 semitones down. The song runs ×1.18 — 3:00 becomes about 3:32."
+        },
+        {
+          "title": "0.8x",
+          "body": "Pitch sits 3.9 semitones down. The song runs ×1.25 — 3:00 becomes 3:45 exactly."
+        },
+        {
+          "title": "0.75x",
+          "body": "Pitch sits 5.0 semitones down. The song runs ×1.33 — 3:00 becomes 4:00 exactly."
+        }
+      ]
+    },
+    {
+      "id": "check-the-example",
+      "title": "Check it: the public-domain sample at 0.8x and 35% reverb, before and after",
+      "body": "The sample song is “Maple Leaf Rag”, a 1907 recording that is in the public domain, so you can run this comparison on it without any rights question. Load it with the sample-song link, note its length in the tool's readout, set speed to 0.8x and reverb to 35%, and export WAV twice: once at speed 1.00x with reverb 0% (the before), once at your settings (the after).",
+      "items": [
+        {
+          "title": "Before vs after: pitch",
+          "body": "The after file's melody sits about 3.9 semitones below the before file — hum the first note of each back to back and the gap is just under four piano keys."
+        },
+        {
+          "title": "Before vs after: length",
+          "body": "The after file runs exactly ×1.25 the before file: the sample's original length times 1.25, to the second. The sample's 2:40 before becomes about 3:20 after."
+        },
+        {
+          "title": "Before vs after: reverb",
+          "body": "Export a third file at 0.8x with reverb 0% and compare lengths with the 35% version: identical, to the sample frame. The reverb fills the room; it does not add time."
+        }
+      ]
+    },
+    {
+      "id": "verify-yourself",
+      "title": "Check yourself: verify the three numbers with a song of your own",
+      "body": "The three numbers worth trusting on any slowed and reverb tool are the pitch shift, the length change and the reverb's non-effect. Here is how to confirm all three on your own file in one pass.",
+      "items": [
+        {
+          "title": "Pitch: count the keys",
+          "body": "Play your chorus at 1.00x, then at your chosen speed, and match the after version's first note on a piano app or tuner. At 0.8x you should land roughly 3.9 semitones — just under 4 keys — below where you started."
+        },
+        {
+          "title": "Length: divide the two times",
+          "body": "Read both exported files' durations and divide the slowed one by the original. At 0.8x the quotient should read 1.25 (±1 frame); at 0.75x, 1.33."
+        },
+        {
+          "title": "Reverb: export twice",
+          "body": "Render the same speed once with reverb 0% and once at your mix, then compare durations. They match exactly — if a tool's reverb lengthens the file, that length came from somewhere you did not ask for."
+        }
+      ]
+    },
     {
       "id": "what-it-does",
       "title": "What the generator does",
