@@ -36,7 +36,7 @@ _(none yet)_
 - 2026-11-29 · Slowed and Reverb 首屏工具的布局决定：手机端 lede/tagline 移到工具卡下方、文件载入前滑杆与格式选择器收进「More options」，保证 390px 首动作在上半屏、主按钮在首屏内；桌面端压缩工具卡（上传区 20px 内边距、波形 72px、滑杆行距 10px）使闭环含主按钮在 1440x900 内。 — why: draft-render 实测手机首动作 485px、主按钮 1515px、桌面按钮 905px 出屏，均判 tool-states 阻断。 (from run_e816705e-5e2-design)
 
 ## Open issues
-- 2026-12-18 · QA keeps finding: real-use-run:slowed-reverb-maker: the tool returned to its waiting state 2.1 s after the start with come-up-for-air.mp3 (5.4 MB, 224.1 s); the file input is empty again, in WebKit — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_cc008a17-e53-infra-qa)
+- 2026-12-19 · QA keeps finding: real-use-run:slowed-reverb-maker: the tool returned to its waiting state 2.1 s after the start with come-up-for-air.mp3 (5.4 MB, 224.1 s); the file input is empty again, in WebKit — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_8084343d-bec-infra-qa)
 
 ## Lessons
 - 2026-12-15 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并在正式站核验：HTTP 200，标题含「How to Slow and Reverb Songs」，2026-12-15 确认，无需再续跑规划通道。 — why: 此前规划通道两次停止的收尾项实际早已上线，避免重复重试。 (from dijiang:turn_f63245c822f64f8c92b1)

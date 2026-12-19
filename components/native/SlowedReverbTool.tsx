@@ -142,6 +142,9 @@ export default function SlowedReverbTool({
   // the primary becomes a render button again instead of re-serving the old
   // file behind the download link.
   const [stale, setStale] = useState(false);
+  // chg_ux_deb9674bda1955b7: true for the short moment between a finished
+  // decode and the auto-started preview, shown in the shared progress UI.
+  const [previewPreparing, setPreviewPreparing] = useState(false);
 
   // Audio graph + mirrors of the values the graph needs right now.
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -252,9 +255,13 @@ export default function SlowedReverbTool({
   // phase to return to once its Retry succeeds.
   const playPosRef = useRef(0);
   const playRestoreRef = useRef<Phase>("ready");
+  // chg_ux_deb9674bda1955b7: the decode auto-advance's timer and the preview
+  // panel it scrolls and focuses into view.
+  const previewPanelRef = useRef<HTMLDivElement | null>(null);
+  const previewBootRef = useRef<number | null>(null);
 
   const startAt = useCallback(
-    (posOut: number) => {
+    (posOut: number, opts?: { auto?: boolean }) => {
       // A device whose audio engine refuses the preview graph (restricted
       // autoplay, no output device, a dead AudioContext) must land on the
       // visible error state with its Retry, never throw a raw error at the
@@ -321,6 +328,10 @@ export default function SlowedReverbTool({
         stopSource();
         playingRef.current = false;
         setPlaying(false);
+        // The decode auto-advance's own attempt: a refused autoplay here is
+        // not a visitor failure — the labelled "Hear the result" button
+        // rendered below is the fallback, so it raises no error state.
+        if (opts?.auto) return;
         playPosRef.current = posOut;
         if (failStepRef.current !== "play") {
           playRestoreRef.current = phaseRef.current === "error" ? "ready" : phaseRef.current;
@@ -378,6 +389,32 @@ export default function SlowedReverbTool({
     posRef.current = 0;
     setPosition(0);
   }, [pausePlayback]);
+
+  // chg_ux_deb9674bda1955b7 (experience inspection: two real sessions
+  // uploaded and then left): once a decode lands the tool advances itself to
+  // the preview moment with no extra click — a short indicator in the shared
+  // stage/pct progress UI, the preview panel scrolled and focused into view,
+  // then playback started. The prominent labelled CTA rendered in the ready
+  // state covers the path where autoplay is refused. The decode-error path
+  // is untouched: this runs only on a successful decode.
+  const beginAutoPreview = useCallback(() => {
+    if (previewBootRef.current !== null) window.clearTimeout(previewBootRef.current);
+    setPreviewPreparing(true);
+    previewBootRef.current = window.setTimeout(() => {
+      previewBootRef.current = null;
+      setPreviewPreparing(false);
+      const panel = previewPanelRef.current;
+      if (panel) {
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        panel.focus({ preventScroll: true });
+      }
+      const act = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+      // The pick or drop handed the page real user activation, so the
+      // preview starts on its own; without activation the highlighted
+      // "Hear the result" button is the obvious next step.
+      if (!act || act.hasBeenActive) startAt(0, { auto: true });
+    }, 650);
+  }, [startAt]);
 
   const switchMode = useCallback(
     (next: Mode) => {
@@ -566,6 +603,12 @@ export default function SlowedReverbTool({
       setPhase("decoding");
       setStage("decode");
       setPct(null);
+      // A newly picked file retires any pending decode auto-advance.
+      if (previewBootRef.current !== null) {
+        window.clearTimeout(previewBootRef.current);
+        previewBootRef.current = null;
+      }
+      setPreviewPreparing(false);
       // One shared tail for a successful decode, so the silent retry below
       // lands in exactly the same ready state as a first-try success.
       const finishDecode = (buffer: AudioBuffer) => {
@@ -589,6 +632,9 @@ export default function SlowedReverbTool({
         setPeaks(peaksOf(buffer, BUCKETS));
         setStage(null);
         setPhase("ready");
+        // chg_ux_deb9674bda1955b7: never leave the visitor on an idle ready
+        // state — advance to the preview moment automatically.
+        beginAutoPreview();
       };
       try {
         finishDecode(await decodeAudioFile(file));
@@ -739,6 +785,13 @@ export default function SlowedReverbTool({
     window.addEventListener("pagehide", onHide);
     return () => window.removeEventListener("pagehide", onHide);
   }, [flushJob]);
+  // The decode auto-advance never outlives the component.
+  useEffect(
+    () => () => {
+      if (previewBootRef.current !== null) window.clearTimeout(previewBootRef.current);
+    },
+    [],
+  );
 
   const startFormatSwitch = useCallback(async () => {
     const rendered = renderedRef.current;
@@ -1308,11 +1361,20 @@ export default function SlowedReverbTool({
       {errorLine && errorArea === "input" ? errorRow : null}
 
       {hasFile ? (
-        <div className="player">
+        <div className="player" ref={previewPanelRef} tabIndex={-1}>
           <div className="fileline">
             <span className="file-name">{fileName}</span>
             <span className="file-dur">{formatDuration(fileDuration)}</span>
           </div>
+
+          {phase === "ready" && !playing && !previewPreparing ? (
+            <button type="button" className="btn btn-primary preview-cta" onClick={togglePlay}>
+              <span className="btn-glyph" aria-hidden="true">
+                ▶
+              </span>
+              {t.previewCta}
+            </button>
+          ) : null}
 
           <svg
             ref={waveRef}
@@ -1398,6 +1460,15 @@ export default function SlowedReverbTool({
             <span className="time">
               {formatDuration(position)} / {formatDuration(duration)}
             </span>
+          </div>
+        </div>
+      ) : null}
+
+      {previewPreparing && phase === "ready" ? (
+        <div className="progress preview-boot">
+          <p className="stage-line">{t.previewPrepareLine}</p>
+          <div className="bar" role="progressbar" aria-label={t.progressAria} aria-valuemin={0} aria-valuemax={100}>
+            <div className="bar-fill indeterminate" />
           </div>
         </div>
       ) : null}

@@ -121,6 +121,15 @@ main { display: block; padding-bottom: 8px; }
 .sample-credit { display: block; font-size: 0.78rem; color: var(--quiet); margin: 10px 0 0; max-width: 640px; }
 
 .player { margin-top: 14px; display: grid; gap: 10px; }
+/* The panel is focused programmatically when the preview moment arrives;
+   the focus ring would just flash on a div. */
+.player:focus { outline: none; }
+/* The ready state's one primary next step (chg_ux_deb9674bda1955b7):
+   auto-advance starts the preview itself, and this button is the obvious
+   labelled path when autoplay is refused. */
+.preview-cta { width: 100%; min-height: 48px; padding: 12px 20px; font-size: 1.05rem; }
+.preview-cta .btn-glyph { font-size: 0.9em; }
+.preview-boot { margin-top: 0; }
 .fileline { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; font-size: 0.92rem; color: var(--text); }
 .fileline .file-name { overflow-wrap: anywhere; min-width: 0; }
 .fileline .file-dur { color: var(--quiet); font-variant-numeric: tabular-nums; }

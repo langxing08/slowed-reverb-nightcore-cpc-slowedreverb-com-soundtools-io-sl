@@ -27,6 +27,8 @@ export type UiStrings = {
   preview: string;
   pause: string;
   stop: string;
+  previewCta: string;
+  previewPrepareLine: string;
   abGroupAria: string;
   abOriginal: string;
   abSlowed: string;
@@ -142,6 +144,8 @@ const en: UiStrings = {
   preview: "Play preview",
   pause: "Pause",
   stop: "Stop",
+  previewCta: "Hear the result",
+  previewPrepareLine: "Preparing your preview…",
   abGroupAria: "Compare the original with the slowed version",
   abOriginal: "Original",
   abSlowed: "Slowed + reverb",
