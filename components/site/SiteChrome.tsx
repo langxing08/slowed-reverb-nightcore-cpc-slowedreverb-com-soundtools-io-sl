@@ -24,19 +24,24 @@ function normalizePath(p: string): string {
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
   const pathname = usePathname();
-  // Phones open the menu through a native <details>. This closes it again
-  // when the visitor taps elsewhere or presses Escape, the way an app menu
-  // behaves; at desktop widths the toggle never renders, so this only ever
-  // fires on the phone header.
+  // Phones open the menu through a native <details>, desktop folds the links
+  // past the first six into the More dropdown (also a native <details>). This
+  // closes either one when the visitor taps or clicks elsewhere or presses
+  // Escape, the way an app menu behaves.
   const menuRef = useRef<HTMLDetailsElement>(null);
+  const moreRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const details = menuRef.current;
-    if (!details) return;
+    const openMenus = () => [menuRef.current, moreRef.current].filter((d): d is HTMLDetailsElement => d !== null);
     const onPointerDown = (event: PointerEvent) => {
-      if (details.open && !details.contains(event.target as Node)) details.open = false;
+      for (const details of openMenus()) {
+        if (details.open && !details.contains(event.target as Node)) details.open = false;
+      }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && details.open) details.open = false;
+      if (event.key !== "Escape") return;
+      for (const details of openMenus()) {
+        if (details.open) details.open = false;
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -46,6 +51,13 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     };
   }, []);
   const current = normalizePath(pathname ?? currentPath ?? "");
+  // One link rendering for the inline row, the More panel and the phone menu.
+  const renderLinks = (links: SiteConfig["nav"]) =>
+    links.map((link) => (
+      <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+        {link.label}
+      </a>
+    ));
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -61,17 +73,26 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span>{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={t.navAria}>
-          {config.nav.map((link) => (
-            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
-              {link.label}
-            </a>
-          ))}
+          {renderLinks(config.nav.slice(0, 6))}
         </nav>
+        {/* Desktop-only dropdown for the links the inline row leaves out: a
+            native <details>, so it opens and closes with no script; hidden
+            on phones, where the Menu toggle below carries every link. */}
+        <details className="nav-more" ref={moreRef}>
+          <summary>More</summary>
+          <nav className="nav-more-panel" aria-label={t.navAria}>
+            {renderLinks(config.nav.slice(6))}
+          </nav>
+        </details>
+        {/* The header's right group: the account area, then the phone menu
+            toggle, held together on one row at every width. The account area
+            sits first, so "Sign in" leads and "Menu" trails on phones. */}
+        <div className="header-right">
         {/* The account area sits at the header's right end, after the nav:
             one Sign in with Google control signed out (data-shipsite-google-
             login), the account menu signed in. Sign-in reads its readiness
             from GET /api/auth/config on the Worker. */}
-        <AccountArea />
+        <AccountArea className="header-account" />
         {/* Phones carry the same links behind one Menu toggle: a native
             <details>, so it opens and closes with no script. Desktop hides the
             toggle and shows the inline row above. The account area rides in
@@ -79,14 +100,11 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <details className="mobile-nav" ref={menuRef}>
           <summary>{t.mobileMenuLabel}</summary>
           <nav className="mobile-nav-panel" aria-label={t.navAria}>
-            {config.nav.map((link) => (
-              <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
-                {link.label}
-              </a>
-            ))}
+            {renderLinks(config.nav)}
             <AccountArea layout="list" />
           </nav>
         </details>
+        </div>
       </div>
     </header>
   );

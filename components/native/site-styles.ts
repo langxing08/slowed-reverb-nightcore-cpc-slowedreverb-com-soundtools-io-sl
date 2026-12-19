@@ -20,17 +20,47 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .skip-link:focus { top: 12px; }
 
 .site-header { background: var(--surface); }
-.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.06rem; padding: 8px 0; }
+/* One header row at every width (owner request): the row never wraps. The
+   inline nav carries the first six config links, the More dropdown folds the
+   rest, and .header-right keeps the account area + phone menu together on
+   the same row; spacing tightens instead of links dropping to a second line. */
+.header-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px 10px; min-height: 64px; }
+.brand { flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.06rem; padding: 8px 0; }
 .brand img { width: 28px; height: 28px; display: block; }
-.site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
-.site-nav a { display: inline-flex; align-items: center; padding: 10px 14px; min-height: 44px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
+.site-nav { margin-left: auto; display: flex; flex-wrap: nowrap; white-space: nowrap; gap: 2px; }
+.site-nav a { display: inline-flex; align-items: center; white-space: nowrap; padding: 8px 10px; min-height: 40px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.9rem; }
 .site-nav a:hover { color: var(--text); background: #1d3d63; }
 .site-nav a:active { background: #0d1f36; }
 .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+/* The header's right group: account first, phone menu second, pushed to the
+   right end on phones (where the nav above is hidden). The account area
+   sets its own inline margin-inline-start:auto — inline styles beat a
+   stylesheet rule, so .header-account neutralizes it with !important. */
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.header-account { margin-inline-start: 0 !important; }
 /* Phones: the same links behind one Menu toggle (a native <details>, no JS).
    The toggle is hidden on desktop, where the inline row above shows. */
 .mobile-nav { display: none; }
+
+/* More dropdown: desktop only (phones use the Menu toggle below). A native
+   <details>, styled like the inline links; its panel is the same card the
+   phone menu uses. */
+.nav-more { display: none; }
+@media (min-width: 561px) {
+  .nav-more { display: block; position: relative; }
+  .nav-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--quiet); font-size: 0.9rem; white-space: nowrap; }
+  .nav-more summary::-webkit-details-marker { display: none; }
+  .nav-more[open] summary, .nav-more summary:hover { color: var(--text); background: #1d3d63; }
+  .nav-more-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 220px; display: grid; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+  .nav-more-panel a { display: flex; align-items: center; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
+  .nav-more-panel a:hover { color: var(--text); background: #1d3d63; }
+  .nav-more-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  /* The nav's auto margin already pushes nav + More + the right group to the
+     header's right end; a second auto margin on the group would split the
+     free space and float the nav to the middle, so here the group leans on
+     the nav's margin. Phones keep the group's own auto margin (above). */
+  .header-right { margin-left: 0; }
+}
 
 .site-footer { background: #0a2036; margin-top: var(--space-section); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); padding-block: 42px 26px; }
@@ -334,7 +364,7 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .dropzone .dz-choose { width: 100%; }
   .display { font-size: 2.05rem; }
   .site-nav { display: none; }
-  .mobile-nav { display: block; margin-left: auto; position: relative; }
+  .mobile-nav { display: block; margin: 0; position: relative; }
   .mobile-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--quiet); font-size: 0.95rem; }
   .mobile-nav summary::-webkit-details-marker { display: none; }
   .mobile-nav[open] summary, .mobile-nav summary:hover { color: var(--text); background: #1d3d63; }
