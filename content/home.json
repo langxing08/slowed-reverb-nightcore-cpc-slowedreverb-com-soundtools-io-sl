@@ -14,6 +14,11 @@
       "label": "Read what slowed + reverb is",
       "href": "/slowed-and-reverb/",
       "primary": false
+    },
+    {
+      "label": "How to Slow and Reverb Songs",
+      "href": "/how-to-slow-and-reverb-songs/",
+      "primary": false
     }
   ],
   "sections": [
@@ -39,7 +44,7 @@
     {
       "id": "convert",
       "title": "Convert to slowed and reverb: drop your song in and it converts",
-      "body": "To convert to slowed and reverb you need nothing but the file. If you would rather see the settings spelled out first, the guide to [how to make slowed and reverb songs](/how-to-slow-and-reverb-songs/) walks through each number.",
+      "body": "To convert to slowed and reverb you need nothing but the file. If you would rather see the settings spelled out first, the [How to Slow and Reverb Songs](/how-to-slow-and-reverb-songs/) guide walks through each number.",
       "items": [
         {
           "title": "The song you already have",
@@ -175,7 +180,7 @@
     {
       "id": "siblings",
       "title": "Four more ways to bend a song",
-      "body": "The same in-browser engine drives four sibling tools, each on its own page with its own preset, and a dedicated [slow reverb generator](/slow-reverb-generator/) page for edits built entirely around the reverb itself.",
+      "body": "The same in-browser engine drives four sibling tools, each on its own page with its own preset, and a dedicated [Slow Reverb Generator](/slow-reverb-generator/) page for edits built entirely around the reverb itself.",
       "table": {
         "caption": "The four sibling tools at a glance",
         "columns": [
