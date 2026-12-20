@@ -37,8 +37,11 @@ p, li, figcaption, dd { text-wrap: pretty; }
    the nav never wrap; the links sit at their tighter desktop size so the
    content fits the nav box instead of being clipped by it. */
 @media (min-width: 981px) {
-  .site-nav { flex-wrap: nowrap; min-width: 0; flex: 0 1 auto; gap: 0; }
-  .site-nav a { padding: 8px 8px; min-height: 44px; font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .site-nav { flex-wrap: nowrap; min-width: 0; flex: 0 1 auto; gap: 0 11px; }
+  .site-nav a { padding: 8px 8px; min-height: 44px; font-size: 0.9rem; white-space: nowrap; letter-spacing: -0.01em; }
+  /* Hover: underline under the label plus the existing hover background.
+     The padding around the label keeps the whole 44px block the target. */
+  .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   /* 6px column gap: at the 1024px breakpoint the row's content needs its
      last 2px back, and this is the shared rule that gives it without
      shrinking the nav below its content. */
@@ -50,11 +53,11 @@ p, li, figcaption, dd { text-wrap: pretty; }
      in a dropdown when it does not). No overflow clipping here — the open
      panel escapes the row. */
   .nav-more { display: block; position: relative; min-width: 0; }
-  .nav-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 8px; min-height: 44px; border-radius: 8px; color: var(--quiet); font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .nav-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 8px; min-height: 44px; border-radius: 8px; color: var(--quiet); font-size: 0.9rem; white-space: nowrap; letter-spacing: -0.01em; }
   .nav-more summary::-webkit-details-marker { display: none; }
   .nav-more summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 140ms ease; }
   .nav-more[open] summary::after { transform: rotate(225deg); }
-  .nav-more summary:hover, .nav-more[open] summary { color: var(--text); background: #1d3d63; }
+  .nav-more summary:hover, .nav-more[open] summary { color: var(--text); background: #1d3d63; text-decoration: underline; text-underline-offset: 4px; }
   .nav-more.has-current summary { color: var(--accent); font-weight: 700; }
   .nav-more-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 230px; display: grid; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
   .nav-more-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
