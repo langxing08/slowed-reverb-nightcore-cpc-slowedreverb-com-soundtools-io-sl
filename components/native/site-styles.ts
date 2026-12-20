@@ -10,14 +10,14 @@ export const siteStyles: string = `
 
 .container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
 .btn { min-height: 44px; padding: 0 20px; border-radius: var(--r-ctl); border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s cubic-bezier(.3, 0, .2, 1), transform .1s; }
-.btn { background: var(--surface-alt); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn, a.btn.btn { background: var(--surface-alt); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .btn:hover { background: #232d3f; }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary, a.btn.btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-bright); }
 .btn-primary:active { background: #cf8f3a; }
-.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
-.btn-secondary:hover { background: transparent; border-color: var(--accent-bright); color: var(--accent-bright); }
+.btn-secondary, a.btn.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
+.btn-secondary:hover, a.btn.btn-secondary:hover { background: transparent; border-color: var(--accent-bright); color: var(--accent-bright); }
 a { color: var(--link); }
 :root { --accent-bright: #f4bd6e; --danger: #ff9f96; --link: #e8a34c; --container: 1200px; --space-related: 10px; --space-group: 28px; --space-section: 64px; }
 h1, h2, h3 { text-wrap: balance; }
@@ -329,8 +329,11 @@ main { display: block; padding-bottom: 8px; }
 .legal p, .legal li { margin: 0 0 10px; }
 .legal ul, .legal ol { padding-left: 22px; margin: 0 0 12px; }
 .legal a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.legal a.btn, .legal a.btn:hover { color: var(--accent-ink, #1c1204); text-decoration: none; }
 .lede a, .section-body a, .prose a, .prose-side a, .item-card a, .step a, .faq-a a, .help-body a, .contact-help a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+/* The billing-portal link keeps the shared link ink; the underline is what
+   distinguishes it from the text around it (link-in-text-block). */
+a[data-shipsite-billing-portal] { text-decoration: underline; text-underline-offset: 3px; }
+a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .legal a:hover { color: var(--accent); }
 
 .plan-card { background: var(--surface); border-radius: var(--r-card); padding: 26px; max-width: 560px; }
