@@ -29,14 +29,27 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   // behaves; at desktop widths the toggle never renders, so this only ever
   // fires on the phone header.
   const menuRef = useRef<HTMLDetailsElement>(null);
+  // The desktop "More" dropdown is the same native <details> pattern: it
+  // closes when the visitor clicks elsewhere or presses Escape, together
+  // with the phone menu (only one can be visible per width, but both share
+  // the one listener).
+  const navMoreRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const details = menuRef.current;
-    if (!details) return;
+    const details = [menuRef.current, navMoreRef.current].filter(
+      (d): d is HTMLDetailsElement => d !== null,
+    );
+    if (details.length === 0) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (details.open && !details.contains(event.target as Node)) details.open = false;
+      for (const d of details) {
+        if (d.open && !d.contains(event.target as Node)) d.open = false;
+      }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && details.open) details.open = false;
+      if (event.key === "Escape") {
+        for (const d of details) {
+          if (d.open) d.open = false;
+        }
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -46,6 +59,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     };
   }, []);
   const current = normalizePath(pathname ?? currentPath ?? "");
+  const moreLinks = config.navMore ?? [];
+  const hasMoreCurrent = moreLinks.some((link) => normalizePath(link.href) === current);
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -66,6 +81,27 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               {link.label}
             </a>
           ))}
+          {/* The niche tool routes and Contact fold into a "More" dropdown
+              so the whole row still fits without clipping anything: the
+              owner's rule is every item on one line when the width holds
+              it, secondary items folded into a dropdown when it does not.
+              Every destination stays one click away; when the page itself
+              is one of these routes the toggle carries the current look. */}
+          {moreLinks.length > 0 ? (
+            <details
+              className={hasMoreCurrent ? "nav-more has-current" : "nav-more"}
+              ref={navMoreRef}
+            >
+              <summary>{t.navMoreLabel}</summary>
+              <div className="nav-more-panel">
+                {moreLinks.map((link) => (
+                  <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ) : null}
         </nav>
         {/* The account area sits at the header's right end, after the nav:
             one Sign in with Google control signed out (data-shipsite-google-
@@ -79,7 +115,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <details className="mobile-nav" ref={menuRef}>
           <summary>{t.mobileMenuLabel}</summary>
           <nav className="mobile-nav-panel" aria-label={t.navAria}>
-            {config.nav.map((link) => (
+            {[...config.nav, ...moreLinks].map((link) => (
               <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
                 {link.label}
               </a>
