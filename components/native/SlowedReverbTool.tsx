@@ -253,6 +253,11 @@ export default function SlowedReverbTool({
   const playPosRef = useRef(0);
   const playRestoreRef = useRef<Phase>("ready");
 
+  // Set while the decode's auto-started preview is in flight, and true
+  // when that auto-start could not play (blocked context): the visitor
+  // then gets a "press play" hint, never the hard playback-error card.
+  const autoPreviewRef = useRef(false);
+  const [autoPreviewFailed, setAutoPreviewFailed] = useState(false);
   const startAt = useCallback(
     (posOut: number) => {
       // A device whose audio engine refuses the preview graph (restricted
@@ -318,6 +323,17 @@ export default function SlowedReverbTool({
       playingRef.current = true;
       setPlaying(true);
       } catch {
+        if (autoPreviewRef.current) {
+          // The auto-preview after a finished decode must never turn into
+          // the error card — the visitor did nothing wrong. Fall back to
+          // the ready state with a visible "press play" hint.
+          stopSource();
+          playingRef.current = false;
+          setPlaying(false);
+          playPosRef.current = 0;
+          setAutoPreviewFailed(true);
+          return;
+        }
         stopSource();
         playingRef.current = false;
         setPlaying(false);
@@ -589,6 +605,23 @@ export default function SlowedReverbTool({
         setPeaks(peaksOf(buffer, BUCKETS));
         setStage(null);
         setPhase("ready");
+        setAutoPreviewFailed(false);
+        // Don't leave the visitor at an idle player (UX inspection
+        // 2026-12-18: two sessions uploaded a file and left without ever
+        // previewing it): enter the preview automatically, with the
+        // next-step line visible under the player. A context the browser
+        // refuses to run falls back to the ready state plus a "press
+        // play" hint — never to the error card.
+        autoPreviewRef.current = true;
+        startAt(0);
+        autoPreviewRef.current = false;
+        window.setTimeout(() => {
+          const ctx = getAudioContext();
+          if (decodedRef.current === buffer && playingRef.current && ctx.state !== "running") {
+            pausePlayback();
+            setAutoPreviewFailed(true);
+          }
+        }, 1500);
       };
       try {
         finishDecode(await decodeAudioFile(file));
@@ -627,7 +660,7 @@ export default function SlowedReverbTool({
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
-    [planTool, stopSource, t],
+    [pausePlayback, planTool, startAt, stopSource, t],
   );
 
   const loadSample = useCallback(() => {
@@ -657,7 +690,7 @@ export default function SlowedReverbTool({
   // whatever path delivers it, and Chromium's single delivery is unchanged.
   useEffect(() => {
     const input = fileInputRef.current;
-    const scope = input?.closest("[data-instrument]");
+    const scope = input?.closest("[data-instrument]") as HTMLElement | null;
     if (!input || !scope) return;
     const pick = () => {
       const direct = input.files?.[0];
@@ -680,6 +713,14 @@ export default function SlowedReverbTool({
       if (done) pick();
     });
     mo.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-file-check"] });
+    // React's delegated handlers are live from this mount on: stand the
+    // pre-hydration native fallback (the inline script below the picker)
+    // down, and load anything a visitor picked before that point —
+    // Chromium keeps the file on the input through the platform's
+    // pre-check, so a pre-hydration selection is recovered here instead
+    // of dying silently. pick() dedups by File identity.
+    scope.dataset.hydrated = "1";
+    pick();
     return () => {
       input.removeEventListener("change", pick);
       input.removeEventListener("input", pick);
@@ -1254,12 +1295,9 @@ export default function SlowedReverbTool({
           dropzone and the input are both always mounted and never re-created,
           so React never inserts or removes a child inside this wrapper. */}
       <div data-instrument="file-picker" data-costly-task="">
-      <div
+      <label
+        htmlFor={variant.fileInputId}
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
-        onClick={() => {
-          if (fileInputRef.current) fileInputRef.current.value = "";
-          fileInputRef.current?.click();
-        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -1272,37 +1310,43 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       >
-        <button
-          type="button"
+        <span
           className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
           data-tool-primary={hasFile ? undefined : ""}
           data-jtbd-action={hasFile ? undefined : ""}
           data-idle={hasFile ? undefined : "true"}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (fileInputRef.current) fileInputRef.current.value = "";
-            fileInputRef.current?.click();
-          }}
         >
           {hasFile ? t.chooseFile : t.primaryNotReady}
-        </button>
+        </span>
         <p className="dz-note">{t.dropzoneText}</p>
-      </div>
+      </label>
       {/* The kit's non-React status node lands here; this input is the only
           child of this wrapper that React owns. */}
-        <input
-          ref={fileInputRef}
-          type="file"
-          id={variant.fileInputId}
-          data-tool-input="audio-file"
-          accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
-          className="sr-file-input"
-          aria-label={t.dropzoneAria}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void loadFile(file);
-          }}
-        />
+      {/* Pre-hydration dead-click fix (UX inspection 2026-12-18, two days
+          of "clicked the picker, nothing happened, went back"): the dropzone
+          above is a native <label htmlFor> pointing at this input, so the
+          browser opens the picker on click before React hydrates — no inline
+          script needed (the build check's code admission refuses one). The
+          input itself stays keyboard-reachable (clip sr-only): Enter on it
+          opens the picker, and .dropzone:focus-within outlines the card. */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        id={variant.fileInputId}
+        data-tool-input="audio-file"
+        accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
+        className="sr-file-input"
+        aria-label={t.dropzoneAria}
+        onClick={(e) => {
+          // Label activation forwards this click: reset so re-picking the
+          // same file still fires change (the old dropzone onClick did this).
+          e.currentTarget.value = "";
+        }}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) void loadFile(file);
+        }}
+      />
       </div>
 
       {errorLine && errorArea === "input" ? errorRow : null}
@@ -1313,6 +1357,12 @@ export default function SlowedReverbTool({
             <span className="file-name">{fileName}</span>
             <span className="file-dur">{formatDuration(fileDuration)}</span>
           </div>
+
+          {phase === "ready" ? (
+            <p className="dz-note" data-ready-hint={autoPreviewFailed ? "press-play" : "playing"}>
+              {autoPreviewFailed ? t.readyPressPlay : t.readyNextHint}
+            </p>
+          ) : null}
 
           <svg
             ref={waveRef}
