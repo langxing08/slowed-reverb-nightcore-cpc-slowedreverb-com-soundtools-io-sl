@@ -576,20 +576,33 @@
       "id": "faq-highlights",
       "title": "FAQ: the short version",
       "body": "The complete question list sits below the tool. The three that decide most visits:",
-      "items": [
-        {
-          "title": "Is it really free?",
-          "body": "Yes — exports are free, no account is needed, and no watermark is added."
-        },
-        {
-          "title": "Does a video work as input?",
-          "body": "Yes; its soundtrack is slowed and reverberated, and the export is audio."
-        },
-        {
-          "title": "Can I post the result?",
-          "body": "Yes. The file is a normal MP3 or WAV with nothing stamped on it; the rights to the song you edit stay your responsibility."
-        }
-      ]
+      "table": {
+        "caption": "The short version",
+        "columns": [
+          "Question",
+          "Short answer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Is it really free?",
+              "Yes — exports are free, no account is needed, and no watermark is added."
+            ]
+          },
+          {
+            "cells": [
+              "Does a video work as input?",
+              "Yes; its soundtrack is slowed and reverberated, and the export is audio."
+            ]
+          },
+          {
+            "cells": [
+              "Can I post the result?",
+              "Yes. The file is a normal MP3 or WAV with nothing stamped on it; the rights to the song you edit stay your responsibility."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
