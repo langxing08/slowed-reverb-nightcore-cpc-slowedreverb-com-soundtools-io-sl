@@ -1592,7 +1592,7 @@ export default function SlowedReverbTool({
         ref={fileInputRef}
         type="file"
         id={variant.fileInputId}
-        data-tool-input="audio-file"
+        data-tool-input="source"
         accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.webm"
         className="sr-file-input"
         aria-label={t.dropzoneAria}

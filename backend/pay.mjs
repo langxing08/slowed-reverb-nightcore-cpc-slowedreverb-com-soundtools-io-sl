@@ -180,9 +180,10 @@ export async function handlePayApi(request, env, url) {
     return payReturn(request, env, url);
   }
   if (url.pathname === "/api/pay/portal") {
-    // No subscription portal: Pro is a licence, managed by its key, not an
-    // account. A visitor who opens this address gets a page, not an error JSON.
-    return errorPage(request, 404, "no_portal");
+    // The billing portal: the buyer's own place to see their Pro orders, get
+    // the licence key back and cancel the subscription — the place the
+    // pricing FAQ and the terms name.
+    return handlePayPortal(request, env);
   }
   if (!url.pathname.startsWith("/api/pay/webhook")) {
     return json({ error: "not_found", message: "Unknown payment route." }, 404);
@@ -362,6 +363,7 @@ async function payReturn(request, env, url) {
 
   const granted = await grantPaidOrder(env, row, {
     providerPayment: firstString(settled.paymentId, settled.id),
+    providerOrder: firstString(settled.orderId),
     now: new Date().toISOString(),
     via: "return",
   });
@@ -392,9 +394,10 @@ async function grantPaidOrder(env, row, refs) {
     const results = await env.DB.batch([
       env.DB.prepare(
         `UPDATE shipsite_orders
-         SET status = 'paid', licence_key = ?2, provider_payment = ?3, updated_at = ?4
+         SET status = 'paid', licence_key = ?2, provider_payment = ?3,
+             provider_subscription = COALESCE(?4, provider_subscription), updated_at = ?5
          WHERE id = ?1 AND status = 'pending'`,
-      ).bind(row.id, key, refs.providerPayment ?? null, now),
+      ).bind(row.id, key, refs.providerPayment ?? null, refs.providerOrder ?? null, now),
       env.DB.prepare(
         `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
          VALUES (?1, 'purchase', NULL, ?2, ?3)
@@ -546,6 +549,7 @@ async function handleWebhook(request, env) {
 
   const granted = await grantPaidOrder(env, row, {
     providerPayment: firstString(data.paymentId, data.orderId),
+    providerOrder: firstString(data.orderId, data.subscriptionId),
     now,
     via: "webhook",
   });
@@ -689,4 +693,176 @@ function confirmingPage(request, url) {
     </div>
     <meta http-equiv="refresh" content="5">`;
   return pageShell("Confirming your payment", body, 200);
+}
+
+// ---- The billing portal ----
+//
+// Purchases are guest checkouts: each order is bound to the buyer token this
+// browser was given at checkout. The portal lists this browser's orders, shows
+// the licence key again (a lost key is recovered here), lets a buyer with a
+// pending order back into their checkout, and cancels the subscription with
+// the provider — the same place the pricing FAQ and the terms name.
+
+function readBuyerToken(request) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    if (part.slice(0, eq).trim() === BUYER_COOKIE) return part.slice(eq + 1).trim();
+  }
+  return "";
+}
+
+async function portalCancelToken(orderId, buyerToken) {
+  return (await sha256Hex(`portal-cancel:${orderId}:${buyerToken}`)).slice(0, 32);
+}
+
+async function handlePayPortal(request, env) {
+  if (!env.DB) return errorPage(request, 503, "db_unavailable");
+  await ensureSchema(env.DB);
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test";
+  const buyerToken = readBuyerToken(request);
+
+  if (request.method === "POST") {
+    let form;
+    try {
+      form = await request.formData();
+    } catch {
+      return errorPage(request, 400, "bad_request");
+    }
+    const orderId = String(form.get("order") || "").trim();
+    const token = String(form.get("token") || "").trim();
+    if (!/^ord_[0-9a-f]{16}$/.test(orderId) || !buyerToken) {
+      return errorPage(request, 404, "order_not_found");
+    }
+    if (token !== (await portalCancelToken(orderId, buyerToken))) {
+      return errorPage(request, 403, "portal_forbidden");
+    }
+    const row = await env.DB
+      .prepare(
+        `SELECT id, status, provider_subscription FROM shipsite_orders
+         WHERE id = ?1 AND buyer_token = ?2 AND mode = ?3`,
+      )
+      .bind(orderId, buyerToken, mode)
+      .first();
+    if (!row) return errorPage(request, 404, "order_not_found");
+    if (row.status === "paid" && row.provider_subscription) {
+      const client = clientFor(env);
+      let providerOk = false;
+      if (client) {
+        try {
+          await client.customer.cancelSubscription({ orderId: row.provider_subscription });
+          providerOk = true;
+        } catch (err) {
+          console.error("pay portal: provider cancel by order failed", String(err));
+          try {
+            await client.customer.cancelSubscription({ subscriptionId: row.provider_subscription });
+            providerOk = true;
+          } catch (err2) {
+            console.error("pay portal: provider cancel by subscription failed", String(err2));
+          }
+        }
+      }
+      if (providerOk) {
+        const eventId = `evs_${(await sha256Hex(`portal-cancel:${orderId}`)).slice(0, 16)}`;
+        await env.DB
+          .prepare(
+            `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
+             VALUES (?1, 'subscription_cancel_requested', NULL, ?2, ?3)
+             ON CONFLICT (id) DO NOTHING`,
+          )
+          .bind(
+            eventId,
+            JSON.stringify({ order_id: await orderDigest(orderId) }),
+            new Date().toISOString(),
+          );
+        return portalPage(request, env, mode, "cancelled");
+      }
+      return portalPage(request, env, mode, "cancel-failed");
+    }
+    return portalPage(request, env, mode, "nothing-to-cancel");
+  }
+
+  if (request.method !== "GET") return errorPage(request, 405, "method_not_allowed");
+  return portalPage(request, env, mode, "");
+}
+
+async function portalOrderCard(row, buyerToken) {
+  const period = row.period === "annual" ? "yearly" : "monthly";
+  const paid = row.status === "paid";
+  const status = paid
+    ? "Paid and active"
+    : "Waiting for payment — you can <a href=\"/api/pay/return?order=" + row.id + "\">go back to the checkout</a>";
+  let action = "";
+  if (paid) {
+    if (row.provider_subscription) {
+      const cancelled = await env.DB.prepare(
+        `SELECT id FROM shipsite_events WHERE id = ?1`,
+      )
+        .bind(`evs_${(await sha256Hex(`portal-cancel:${row.id}`)).slice(0, 16)}`)
+        .first();
+      action = cancelled
+        ? '<p class="keynote">Cancellation requested — nothing more will be charged after your paid period ends, and the licence stays active until then.</p>'
+        : `<form method="post" action="/api/pay/portal">
+             <input type="hidden" name="order" value="${row.id}">
+             <input type="hidden" name="token" value="${await portalCancelToken(row.id, buyerToken)}">
+             <button type="submit">Cancel this subscription</button>
+           </form>`;
+    } else {
+      action =
+        '<p class="keynote">No renewal is on file for this order. To stop a renewal or ask for a refund, write through the <a href="/contact/">contact page</a> with your licence key.</p>';
+    }
+  }
+  return `<div class="keybox">
+    <p class="keyline"><strong>Pro · ${period}</strong> · ${row.amount_usd} ${row.currency} · ${status}</p>
+    ${paid ? `<p class="keyline">Licence key: <code>${row.licence_key ?? ""}</code> (valid on up to 3 devices)</p>` : ""}
+    ${action}
+  </div>`;
+}
+
+async function portalPage(request, env, mode, banner) {
+  const buyerToken = readBuyerToken(request);
+  let rows = [];
+  if (buyerToken) {
+    try {
+      rows =
+        (
+          await env.DB
+            .prepare(
+              `SELECT id, period, amount_usd, currency, status, licence_key, provider_subscription, created_at
+               FROM shipsite_orders WHERE buyer_token = ?1 AND mode = ?2
+               ORDER BY created_at DESC LIMIT 20`,
+            )
+            .bind(buyerToken, mode)
+            .all()
+        ).results ?? [];
+    } catch (err) {
+      console.error("pay portal: order lookup failed", String(err));
+    }
+  }
+  let bannerHtml = "";
+  if (banner === "cancelled") {
+    bannerHtml =
+      '<p>The cancellation was requested — nothing more will be charged after your paid period ends. Your licence stays active until then.</p>';
+  } else if (banner === "cancel-failed") {
+    bannerHtml =
+      '<p>The cancellation could not be completed just now. Please try again in a moment, or write through the <a href="/contact/">contact page</a> with your licence key.</p>';
+  }
+  let cardsHtml = "";
+  if (rows.length) {
+    const cards = [];
+    for (const row of rows) cards.push(await portalOrderCard(row, buyerToken));
+    cardsHtml = cards.join("\n");
+  } else {
+    cardsHtml = `<p>No Pro order is saved in this browser. Orders are tied to the browser you paid on — open this page there to see your order, get your licence key back or cancel. If you no longer have that browser, write through the <a href="/contact/">contact page</a> with your licence key and the order can be found for you.</p>`;
+  }
+  const body = `<div class="brand"><strong>Slowed and Reverb</strong> · Billing portal</div>
+    <h1>Manage your Pro plan</h1>
+    ${bannerHtml}
+    ${cardsHtml}
+    <div class="actions">
+      <a class="primary" href="/pricing/">Back to pricing</a>
+      <a class="ghost" href="/contact/">Contact</a>
+    </div>`;
+  return pageShell("Manage your Pro plan", body, 200);
 }

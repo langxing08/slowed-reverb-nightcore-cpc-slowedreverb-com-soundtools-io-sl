@@ -21,6 +21,11 @@
       ]
     },
     {
+      "id": "paid-plans",
+      "title": "Paid plans and cancelling",
+      "body": "Pro is a subscription billed through the checkout on the [Pricing page](/pricing/). You can see your orders, get your licence key back, and cancel the subscription at any time in the billing portal — the link marked \"billing portal\" on the Pricing page. It works in the browser you bought from, with no extra sign-in, so you always have a way to stop the next renewal. If something looks wrong with a charge, write to us through the [Contact page](/contact/) and we will sort it out."
+    },
+    {
       "id": "service-as-is",
       "title": "The service, as it is",
       "body": "The tools are offered as they are, without a warranty of fitness for a particular purpose. Audio processing results depend on the file you start from, so listen to the preview before you rely on an export.",
