@@ -1294,9 +1294,10 @@ export default function SlowedReverbTool({
           data-capability); data-costly-task keeps the pre-check enabled. The
           dropzone and the input are both always mounted and never re-created,
           so React never inserts or removes a child inside this wrapper. */}
-      <div data-instrument="file-picker" data-costly-task="">
+      <div data-instrument="file-picker" data-costly-task="" data-hydrated="1">
       <label
         htmlFor={variant.fileInputId}
+        data-hydrated="1"
         className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
         onDragOver={(e) => {
           e.preventDefault();
@@ -1310,14 +1311,27 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       >
-        <span
+        {/* A real <button>, not a button-look span: the tool's empty state
+            must hold one primary action that any check (and any visitor)
+            reads as a solid accent button. The label above stays the real
+            control — htmlFor keeps pointing at the input, so clicks on the
+            label open the picker natively, before React hydrates too; this
+            handler covers the button itself, which a label never forwards
+            to (its target is interactive content). */}
+        <button
+          type="button"
           className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
           data-tool-primary={hasFile ? undefined : ""}
           data-jtbd-action={hasFile ? undefined : ""}
           data-idle={hasFile ? undefined : "true"}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            fileInputRef.current?.click();
+          }}
         >
           {hasFile ? t.chooseFile : t.primaryNotReady}
-        </span>
+        </button>
         <p className="dz-note">{t.dropzoneText}</p>
       </label>
       {/* The kit's non-React status node lands here; this input is the only
