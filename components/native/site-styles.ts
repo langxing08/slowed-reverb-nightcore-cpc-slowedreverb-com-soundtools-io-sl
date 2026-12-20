@@ -25,21 +25,50 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .brand img { width: 28px; height: 28px; display: block; }
 .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
-/* Desktop: every nav item plus the account control on ONE line. The row and
-   the nav never wrap; when space runs short the brand text ellipses and the
-   nav shrinks instead of pushing the Sign in button onto a second row. */
-@media (min-width: 981px) {
-  .site-nav { flex-wrap: nowrap; min-width: 0; overflow: hidden; flex: 0 1 auto; gap: 0; }
-  .site-nav a { padding: 8px 8px; min-height: 44px; font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
-  .header-row { gap: 4px 8px; }
-}
+/* Base link look FIRST: the desktop block below must be able to override the
+   padding and font size (same specificity, so source order decides). With the
+   base rule after it, the desktop sizing was cancelled and the row's content
+   outgrew the nav box, which clipped the right-hand links. */
 .site-nav a { display: inline-flex; align-items: center; padding: 10px 14px; min-height: 44px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
 .site-nav a:hover { color: var(--text); background: #1d3d63; }
 .site-nav a:active { background: #0d1f36; }
 .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+/* Desktop: every nav item plus the account control on ONE line. The row and
+   the nav never wrap; the links sit at their tighter desktop size so the
+   content fits the nav box instead of being clipped by it. */
+@media (min-width: 981px) {
+  .site-nav { flex-wrap: nowrap; min-width: 0; flex: 0 1 auto; gap: 0; }
+  .site-nav a { padding: 8px 8px; min-height: 44px; font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
+  /* 6px column gap: at the 1024px breakpoint the row's content needs its
+     last 2px back, and this is the shared rule that gives it without
+     shrinking the nav below its content. */
+  .header-row { gap: 4px 6px; }
+  /* The secondary destinations (niche tool routes + Contact) fold into a
+     "More" dropdown: every nav item still sits in the one 64px row, and the
+     row's content fits its box instead of being clipped by it (the owner's
+     rule: all items on one line when the width holds them, secondary items
+     in a dropdown when it does not). No overflow clipping here — the open
+     panel escapes the row. */
+  .nav-more { display: block; position: relative; min-width: 0; }
+  .nav-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 8px; min-height: 44px; border-radius: 8px; color: var(--quiet); font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .nav-more summary::-webkit-details-marker { display: none; }
+  .nav-more summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 140ms ease; }
+  .nav-more[open] summary::after { transform: rotate(225deg); }
+  .nav-more summary:hover, .nav-more[open] summary { color: var(--text); background: #1d3d63; }
+  .nav-more.has-current summary { color: var(--accent); font-weight: 700; }
+  .nav-more-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 70; min-width: 230px; display: grid; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
+  .nav-more-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+  .nav-more-panel a:hover { color: var(--text); background: #1d3d63; }
+  .nav-more-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+}
 /* Phones: the same links behind one Menu toggle (a native <details>, no JS).
    The toggle is hidden on desktop, where the inline row above shows. */
 .mobile-nav { display: none; }
+/* The dropdown is a desktop-only control: phones carry every link in the
+   Menu panel instead, so below the 980px breakpoint it hides. */
+@media (max-width: 980px) {
+  .nav-more { display: none; }
+}
 
 .site-footer { background: #0a2036; margin-top: var(--space-section); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); padding-block: 42px 26px; }

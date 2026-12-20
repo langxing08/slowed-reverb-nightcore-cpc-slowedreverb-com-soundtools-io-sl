@@ -384,24 +384,8 @@
       "href": "/sped-up/"
     },
     {
-      "label": "Daycore",
-      "href": "/daycore/"
-    },
-    {
-      "label": "Bass Boost",
-      "href": "/bass-boost/"
-    },
-    {
       "label": "Slow Reverb",
       "href": "/slow-reverb-generator/"
-    },
-    {
-      "label": "Slowed and Reverbed",
-      "href": "/slowed-and-reverbed/"
-    },
-    {
-      "label": "Slowed and Reverb Studio",
-      "href": "/slowed-and-reverb-studio/"
     },
     {
       "label": "Guides",
@@ -410,10 +394,6 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
     }
   ],
   "navGroups": [
@@ -455,7 +435,28 @@
       ]
     }
   ],
-  "navMore": [],
+  "navMore": [
+    {
+      "label": "Daycore",
+      "href": "/daycore/"
+    },
+    {
+      "label": "Bass Boost",
+      "href": "/bass-boost/"
+    },
+    {
+      "label": "Slowed and Reverbed",
+      "href": "/slowed-and-reverbed/"
+    },
+    {
+      "label": "Slowed and Reverb Studio",
+      "href": "/slowed-and-reverb-studio/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "design": {
     "background": "#081a2c",
     "surface": "#10263e",
