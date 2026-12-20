@@ -29,24 +29,16 @@ export default function HomePage({
       <SiteHeader config={config} currentPath={route.path ?? "/"} />
       <main id="main">
         <section className="home-first container">
-          <div className="intro">
-            <h1 className="display">{content.h1}</h1>
-            <p className="lede">
-              <Rich text={content.heroShort ?? content.heroText} />
-            </p>
-          </div>
+          {/* The approved first screen: one compact centred headline line,
+              then the tool. The lede renders below the tool as the intro. */}
+          <h1 className="display home-title">{content.h1}</h1>
           <div className="card-col">
             <SlowedReverbTool strings={base} variant={SLOWED_VARIANT} />
           </div>
           <div className="follow">
-            {/* The full intro paragraph and the licence/privacy smallprint
-                live under the tool (first-screen-text): the lede above the
-                panel stays one short line. */}
-            {content.heroText ? (
-              <p className="lede">
+            <p className="lede follow-lede">
               <Rich text={content.heroText} />
             </p>
-            ) : null}
             <ul className="facts">
               <li>{base.factFormats}</li>
               <li>{base.factWatermark}</li>

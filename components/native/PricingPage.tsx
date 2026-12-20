@@ -1,13 +1,16 @@
-// /pricing/ — "Free forever, paid plans coming soon". This page has one job:
-// a buyer-shaped visitor must see in five seconds that everything is free,
-// that there is no account and no quota, and where the paid plans will live.
-// It sells nothing: no checkout, no countdown, no toggle — the pricing
-// contract for this site is ad-supported free (monetization/1.2).
+// /pricing/ — Free is the product, Pro is the plan. On the first screen both
+// plans sit side by side with their big figures and their calls to action,
+// and a billing toggle (a CSS-only pair of radios, no JavaScript) switches
+// Pro's figure and its checkout between monthly and yearly — both states stay
+// in the page's HTML so the shared plan renders once. The comparison table,
+// the trust note and the billing questions follow. Every price on the page is
+// the pricing contract's price, and every buy button goes straight to that
+// tier's checkout — never back to this page.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import type { PageContent, PageSection, PageImage, PageTable, Route } from "@/lib/content";
+import type { PageContent, PageCta, PageSection, PageTable, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
 export default function PricingPage({
@@ -28,39 +31,14 @@ export default function PricingPage({
       <main id="main">
         <section className="page-head container">
           <h1>{content.h1}</h1>
-          <p className="page-lede">
+          <p className="page-lede pricing-lede">
             <Rich text={content.heroText} />
           </p>
-          {content.ctas?.length ? (
-            <div className="ctas">
-              {content.ctas.map((cta) => (
-                <a key={cta.href} className="cta-link" href={cta.href}>
-                  {cta.label}
-                </a>
-              ))}
-            </div>
-          ) : null}
         </section>
 
         {content.sections.map((section, index) => (
-          <Section key={section.id ?? index} section={section} index={index} strings={t} />
+          <Section key={section.id ?? index} section={section} index={index} ctas={content.ctas} faq={content.faq} strings={t} />
         ))}
-
-        {content.faq?.length ? (
-          <section className="section container" id="faq">
-            <h2>{t.faqHeading}</h2>
-            <div className="faq-list">
-              {content.faq.map((item, i) => (
-                <details key={i}>
-                  <summary>{item.question}</summary>
-                  <p className="faq-a">
-                    <Rich text={item.answer} />
-                  </p>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
@@ -70,76 +48,218 @@ export default function PricingPage({
 function Section({
   section,
   index,
+  ctas,
+  faq,
   strings: t,
 }: {
   section: PageSection;
   index: number;
+  ctas: PageCta[];
+  faq?: { question: string; answer: string }[];
   strings: ReturnType<typeof uiStringsFor>;
 }) {
   const band = index % 2 === 1 ? " band" : "";
-  const figure = section.image ? <Figure image={section.image} /> : null;
+  if (section.id === "plans") {
+    return (
+      <section id="plans" className="section container">
+        <h2>{section.title}</h2>
+        {section.body ? (
+          <p className="section-body">
+            <Rich text={section.body} />
+          </p>
+        ) : null}
+        <PlanBoard items={section.items} ctas={ctas} />
+      </section>
+    );
+  }
+  if (section.id === "compare") {
+    return (
+      <section id="compare" className="section container">
+        <h2>{section.title}</h2>
+        {section.body ? (
+          <p className="section-body">
+            <Rich text={section.body} />
+          </p>
+        ) : null}
+        <Table table={section.table} strings={t} pro />
+      </section>
+    );
+  }
+  if (section.id === "faq") {
+    // The FAQ renders once, under the section's own heading; the chrome's
+    // generic "Questions, answered" heading would duplicate it here.
+    return (
+      <section id="faq" className="section container">
+        <h2>{section.title}</h2>
+        {section.body ? (
+          <p className="section-body">
+            <Rich text={section.body} />
+          </p>
+        ) : null}
+        {faq?.length ? (
+          <div className="faq-list">
+            {faq.map((item, i) => (
+              <details key={i}>
+                <summary>{item.question}</summary>
+                <p className="faq-a">
+                  <Rich text={item.answer} />
+                </p>
+              </details>
+            ))}
+          </div>
+        ) : null}
+      </section>
+    );
+  }
+  // Any other section keeps the site's standard composition.
   return (
     <section id={section.id} className={"section container" + band}>
-      {figure && section.items?.length ? (
-        <div className="split">
-          <div className="prose-side">
-            <h2>{section.title}</h2>
-            {section.body ? (
+      <h2>{section.title}</h2>
+      {section.body ? (
+        <p className="section-body">
+          <Rich text={section.body} />
+        </p>
+      ) : null}
+      {section.items?.length ? (
+        <ul className="items-grid">
+          {section.items.map((item, i) => (
+            <li key={i} className="item-card">
+              <h3>{item.title}</h3>
               <p>
-                <Rich text={section.body} />
+                <Rich text={item.body} />
               </p>
-            ) : null}
-            <Items items={section.items} />
-            <Table table={section.table} strings={t} />
-          </div>
-          {figure}
-        </div>
-      ) : (
-        <>
-          <h2>{section.title}</h2>
-          {section.body ? (
-            <p className="section-body">
-              <Rich text={section.body} />
-            </p>
-          ) : null}
-          <Items items={section.items} />
-          <Table table={section.table} strings={t} />
-          {figure}
-        </>
-      )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }
 
-function Items({ items }: { items?: { title: string; body: string }[] }) {
-  if (!items?.length) return null;
+
+
+// A plan card's name/figure/terms come from the approved item title
+// ("Pro — $4 /mo, cancel anytime"): split, never reworded.
+function splitTitle(title: string): { name: string; price: string; period: string; terms: string } | null {
+  const dash = title.split(/ — | — /);
+  if (dash.length < 2) return null;
+  const name = dash[0];
+  const rest = dash.slice(1).join(" — ");
+  const parts = rest.split(/, /);
+  const pricePart = parts[0] ?? "";
+  const terms = parts.slice(1).join(", ");
+  const match = pricePart.match(/^(\$[\d.]+)\s*(.*)$/);
+  if (!match) return null;
+  return { name, price: match[1], period: match[2], terms };
+}
+
+function PlanBoard({ items, ctas }: { items?: { title: string; body: string }[]; ctas: PageCta[] }) {
+  if (!items || items.length < 3) return null;
+  const [freeItem, proItem, yearlyItem] = items;
+  const freeCta = ctas.find((c) => c.action !== "checkout") ?? ctas[0];
+  const monthlyCta = ctas.find((c) => c.product === "pro");
+  const yearlyCta = ctas.find((c) => c.product === "pro-annual");
+  const freeSplit = splitTitle(freeItem.title) ?? { name: freeItem.title, price: "$0", period: "forever", terms: "" };
+  const monthlySplit = splitTitle(proItem.title) ?? { name: proItem.title, price: "$4", period: "/mo", terms: "" };
+  const yearlySplit = splitTitle(yearlyItem.title) ?? { name: yearlyItem.title, price: "$3.33", period: "/mo", terms: "" };
   return (
-    <ul className="items-grid">
-      {items.map((item, i) => (
-        <li key={i} className="item-card">
-          <h3>{item.title}</h3>
-          <p>
-            <Rich text={item.body} />
+    <div className="plan-board">
+      <div className="billing-toggle" role="group" aria-label="Billing period">
+        <label className="billing-opt">
+          <input type="radio" name="billing" id="billing-monthly" defaultChecked />
+          Monthly
+        </label>
+        <label className="billing-opt">
+          <input type="radio" name="billing" id="billing-yearly" />
+          Yearly <span className="billing-save">save 17%</span>
+        </label>
+      </div>
+      <div className="plans-grid">
+        <article className="plan-card plan-free">
+          <h3>{freeSplit.name}</h3>
+          <p className="plan-figure">
+            <span className="plan-price">{freeSplit.price}</span>
+            <span className="plan-period">{freeSplit.period}</span>
           </p>
-        </li>
-      ))}
-    </ul>
+          <p className="plan-body">
+            <Rich text={freeItem.body} />
+          </p>
+          {freeCta ? (
+            <a className="plan-cta plan-cta-secondary" href={freeCta.href}>
+              {freeCta.label}
+            </a>
+          ) : null}
+        </article>
+        <article className="plan-card plan-pro">
+          <div className="plan-state on-monthly">
+            <h3>{monthlySplit.name}</h3>
+            <p className="plan-figure">
+              <span className="plan-price">{monthlySplit.price}</span>
+              <span className="plan-period">{monthlySplit.period}</span>
+            </p>
+            <p className="plan-body">
+              <Rich text={proItem.body} />
+            </p>
+            {monthlyCta ? (
+              <a
+                className="plan-cta plan-cta-primary"
+                href={`/api/pay/checkout?plan=${monthlyCta.product}`}
+                data-shipsite-checkout
+                data-product={monthlyCta.product}
+                data-shipsite-cta
+                data-shipsite-moment="page"
+                data-shipsite-offer={monthlyCta.product}
+              >
+                {monthlyCta.label}
+              </a>
+            ) : null}
+            {monthlySplit.terms ? <p className="plan-terms">{monthlySplit.terms}</p> : null}
+          </div>
+          <div className="plan-state on-yearly">
+            <h3>{yearlySplit.name}</h3>
+            <p className="plan-figure">
+              <span className="plan-price">{yearlySplit.price}</span>
+              <span className="plan-period">{yearlySplit.period}</span>
+            </p>
+            <p className="plan-body">
+              <Rich text={yearlyItem.body} />
+            </p>
+            {yearlyCta ? (
+              <a
+                className="plan-cta plan-cta-primary"
+                href={`/api/pay/checkout?plan=${yearlyCta.product}`}
+                data-shipsite-checkout
+                data-product={yearlyCta.product}
+                data-shipsite-cta
+                data-shipsite-moment="page"
+                data-shipsite-offer={yearlyCta.product}
+              >
+                {yearlyCta.label}
+              </a>
+            ) : null}
+            {yearlySplit.terms ? <p className="plan-terms">{yearlySplit.terms}</p> : null}
+          </div>
+        </article>
+      </div>
+    </div>
   );
 }
 
 function Table({
   table,
   strings: t,
+  pro,
 }: {
   table?: PageTable;
   strings: ReturnType<typeof uiStringsFor>;
+  pro?: boolean;
 }) {
   if (!table) return null;
   const checked = table.lastCheckedAt ? new Date(table.lastCheckedAt) : null;
   return (
     <>
       <div className="data-table-wrap">
-        <table className="data-table">
+        <table className={"data-table" + (pro ? " pricing-table" : "")}>
           {table.caption ? <caption>{table.caption}</caption> : null}
           <thead>
             <tr>
@@ -165,37 +285,17 @@ function Table({
       </div>
       {checked ? (
         <p className="table-checked">
-          {formatMessage(t.lastCheckedLabel, {
-            date: checked.toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            }),
-          })}
+          <time dateTime={table.lastCheckedAt}>
+            {formatMessage(t.lastCheckedLabel, {
+              date: checked.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              }),
+            })}
+          </time>
         </p>
       ) : null}
     </>
-  );
-}
-
-function Figure({ image }: { image?: PageImage }) {
-  if (!image) return null;
-  const caption: string | undefined = image.caption;
-  return (
-    <figure className="figure">
-      <img src={image.src} alt={image.alt} loading="lazy" />
-      <figcaption>
-        {caption ? caption + " " : ""}
-        {image.credit && image.sourceUrl ? (
-          <>
-            (<a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {image.credit}
-            </a>)
-          </>
-        ) : image.credit ? (
-          image.credit
-        ) : null}
-      </figcaption>
-    </figure>
   );
 }

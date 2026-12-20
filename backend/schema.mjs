@@ -34,6 +34,9 @@ export function ensureSchema(db) {
           mode TEXT NOT NULL,
           checkout_id TEXT NOT NULL UNIQUE,
           plan TEXT,
+          period TEXT,
+          licence_key TEXT,
+          buyer_token TEXT,
           amount_usd REAL,
           currency TEXT,
           status TEXT NOT NULL,
@@ -45,6 +48,8 @@ export function ensureSchema(db) {
           created_at TEXT NOT NULL,
           updated_at TEXT NOT NULL
         )`),
+        db.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_licence ON shipsite_orders (licence_key)`),
+        db.prepare(`CREATE INDEX IF NOT EXISTS idx_orders_buyer_token ON shipsite_orders (buyer_token, status)`),
       ])
       .catch((err) => {
         ready = null;

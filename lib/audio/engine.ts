@@ -12,6 +12,12 @@ export type SlowedSettings = {
   /** Fade in/out, in output (result) seconds. Default: none. */
   fadeInS?: number;
   fadeOutS?: number;
+  /** Pro: slow the tempo while keeping the source pitch (time-stretch pre-pass). Default: off. */
+  pitchPreserve?: boolean;
+  /** Pro: play the intro at full speed, then drop into the slowed rate. Default: off. */
+  halfTimeDrop?: boolean;
+  /** The drop point in source seconds from the kept region's start. Default: 3. */
+  dropAtIn?: number;
 };
 
 export const MIN_EXPORT_SECONDS = 1;
@@ -113,6 +119,120 @@ export function slowedDuration(duration: number, speed: number): number {
   return duration / speed;
 }
 
+/**
+ * A copy of the kept region [startSec, endSec) as its own AudioBuffer, so the
+ * Pro passes (pitch-true stretch, half-time drop) work on the region the
+ * trim sliders kept without touching the decoded original.
+ */
+export function sliceBuffer(input: AudioBuffer, startSec: number, endSec: number): AudioBuffer {
+  const rate = input.sampleRate;
+  const start = Math.max(0, Math.min(input.length - 1, Math.floor(startSec * rate)));
+  const end = Math.min(input.length, Math.max(start + 1, Math.floor(endSec * rate)));
+  const len = end - start;
+  const out = new OfflineAudioContext(1, 1, rate).createBuffer(input.numberOfChannels, len, rate);
+  for (let ch = 0; ch < input.numberOfChannels; ch++) {
+    out.getChannelData(ch).set(input.getChannelData(ch).subarray(start, end));
+  }
+  return out;
+}
+
+/**
+ * Pro pitch-preserve pre-pass: time-stretch a buffer so it lasts
+ * length/speed seconds while keeping the original pitch. A self-contained
+ * WSOLA (the SoundTouch family algorithm): a fixed synthesis hop, an
+ * analysis hop of hop×speed, and before each copied frame a short search
+ * for the offset whose frame best continues the overlap tail already in
+ * the output — that search is what keeps transients aligned and the pitch
+ * unchanged. Chunked with yields so a full song keeps the page responsive
+ * (P27) and a progress fraction can be shown.
+ */
+export async function stretchPreservePitch(
+  input: AudioBuffer,
+  speed: number,
+  onProgress?: (fraction: number) => void,
+): Promise<AudioBuffer> {
+  const tempo = clamp(speed, 0.25, 2.5);
+  const sr = input.sampleRate;
+  const chans = Math.min(2, input.numberOfChannels);
+  const frames = input.length;
+  const outFrames = Math.max(1, Math.ceil(frames / tempo));
+  const out = new OfflineAudioContext(1, 1, sr).createBuffer(chans, outFrames, sr);
+
+  const N = Math.max(256, Math.round(0.046 * sr) & ~1); // ~46 ms analysis frame
+  const Hs = N >> 1; // synthesis hop
+  const Ha = Math.max(1, Math.round(Hs * tempo)); // analysis hop
+  const dMax = Math.round(0.008 * sr); // ±8 ms similarity search
+  const dStep = Math.max(2, Math.round(dMax / 22)); // ~44 candidates
+
+  // A mono copy drives the similarity search; the windowed frame itself is
+  // placed on every channel with the same offset.
+  const a0 = input.getChannelData(0);
+  const a1 = chans > 1 ? input.getChannelData(1) : null;
+  const mono = new Float32Array(frames);
+  for (let i = 0; i < frames; i++) mono[i] = a1 ? (a0[i] + a1[i]) * 0.5 : a0[i];
+
+  // Hann window, precomputed once.
+  const win = new Float32Array(N);
+  for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (N - 1));
+
+  const out0 = out.getChannelData(0);
+  const out1 = chans > 1 ? out.getChannelData(1) : null;
+  const tail = new Float32Array(Hs); // the overlap tail the next frame must continue
+  let haveTail = false;
+  let nominal = 0; // this synthesis frame's analysis position
+  let outPos = 0;
+
+  while (nominal + N + dMax < frames && outPos < outFrames) {
+    // Search: the candidate whose first Hs samples best continue the tail.
+    let bestDelta = 0;
+    if (haveTail) {
+      let bestScore = -Infinity;
+      for (let d = -dMax; d <= dMax; d += dStep) {
+        const s = nominal + d;
+        if (s < 0 || s + Hs > frames) continue;
+        let dot = 0;
+        let e1 = 0;
+        let e2 = 0;
+        for (let i = 0; i < Hs; i += 2) {
+          const x = mono[s + i];
+          const y = tail[i];
+          dot += x * y;
+          e1 += x * x;
+          e2 += y * y;
+        }
+        const score = dot / Math.sqrt(e1 * e2 + 1e-9);
+        if (score > bestScore) {
+          bestScore = score;
+          bestDelta = d;
+        }
+      }
+    }
+    const start = Math.max(0, Math.min(frames - N, nominal + bestDelta));
+    // Overlap-add the windowed frame at outPos; the final frame clips.
+    const room = Math.min(N, outFrames - outPos);
+    for (let ch = 0; ch < chans; ch++) {
+      const src = ch === 0 ? a0 : a1!;
+      const dst = ch === 0 ? out0 : out1!;
+      for (let i = 0; i < room; i++) dst[outPos + i] += src[start + i] * win[i];
+    }
+    // Remember the tail the next candidate must continue: the second half
+    // of what this frame just wrote.
+    if (outPos + 2 * Hs <= outFrames) {
+      for (let i = 0; i < Hs; i++) tail[i] = out0[outPos + Hs + i];
+      haveTail = true;
+    }
+    outPos += Hs;
+    nominal += Ha;
+    if (outPos % (Hs * 48) < Hs) {
+      if (onProgress) onProgress(Math.min(1, outPos / outFrames));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  if (onProgress) onProgress(1);
+  return out;
+}
+
+
 function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));
 }
@@ -141,6 +261,7 @@ export function fadeGainAt(
 export async function renderSlowed(
   input: AudioBuffer,
   settings: SlowedSettings,
+  onProgress?: (fraction: number) => void,
 ): Promise<AudioBuffer> {
   const speed = clamp(settings.speed, 0.25, 2.5);
   const sampleRate = input.sampleRate;
@@ -153,7 +274,15 @@ export async function renderSlowed(
   const floor = Math.max(0.05, input.duration);
   const trimEnd = clamp(settings.trimEnd ?? input.duration, Math.min(trimStart + 0.05, floor), floor);
   const region = Math.max(0.05, Math.min(trimEnd - trimStart, floor));
-  const outDuration = region / speed;
+  // Pro passes: the pitch-true stretch and/or the Half-time Drop transition
+  // — the intro plays at full speed up to the drop point, then the slowed
+  // edit takes over from there.
+  const advanced = !!(settings.pitchPreserve || settings.halfTimeDrop);
+  const introSec =
+    advanced && settings.halfTimeDrop ? clamp(settings.dropAtIn ?? 3, 0, region * 0.9) : 0;
+  const outDuration = advanced
+    ? introSec + (region - introSec) / speed
+    : region / speed;
   const tailSeconds =
     settings.reverbPct > 0
       ? clamp(outDuration * 0.1, 1.2, IMPULSE_SECONDS)
@@ -199,7 +328,29 @@ export async function renderSlowed(
   }
 
   out.connect(ctx.destination);
-  source.start(0, trimStart, region);
+  if (advanced) {
+    if (introSec > 0.01) {
+      // The intro at full speed — the original take up to the drop point.
+      source.playbackRate.value = 1;
+      source.start(0, trimStart, introSec);
+    }
+    const edit = ctx.createBufferSource();
+    edit.connect(shelf);
+    if (settings.pitchPreserve) {
+      // Pitch-true: pre-stretch the post-drop region, play it at rate 1.
+      const slice = sliceBuffer(input, trimStart + introSec, trimEnd);
+      const stretched = await stretchPreservePitch(slice, speed, onProgress);
+      edit.buffer = stretched;
+      edit.playbackRate.value = 1;
+      edit.start(introSec, 0);
+    } else {
+      edit.buffer = input;
+      edit.playbackRate.value = speed;
+      edit.start(introSec, trimStart + introSec, region - introSec);
+    }
+  } else {
+    source.start(0, trimStart, region);
+  }
 
   // Fade in/out on the render's master gain, in output seconds — the same
   // envelope fadeGainAt gives the live preview.

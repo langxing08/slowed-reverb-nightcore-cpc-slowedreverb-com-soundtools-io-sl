@@ -65,6 +65,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const current = normalizePath(pathname ?? currentPath ?? "");
   const navGroups = config.navGroups ?? [];
   const moreLinks = config.navMore ?? [];
+  // The owner's approved row: the main links, then the group dropdowns, then
+  // the last main link (Pricing) closes the row. With no groups the links
+  // render in config order as before.
+  const groupsFirst = navGroups.length > 0 && config.nav.length > 1;
+  const headLinks = groupsFirst ? config.nav.slice(0, -1) : config.nav;
+  const tailLinks = groupsFirst ? config.nav.slice(-1) : [];
   const hasMoreCurrent = moreLinks.some((link) => normalizePath(link.href) === current);
   // Phones carry every destination in one Menu panel, deduped by route.
   const mobileLinks: { href: string; label: string }[] = [];
@@ -96,7 +102,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span>{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={t.navAria}>
-          {config.nav.map((link) => (
+          {headLinks.map((link) => (
             <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
               {link.label}
             </a>
@@ -133,6 +139,11 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </details>
             );
           })}
+          {tailLinks.map((link) => (
+            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
           {moreLinks.length > 0 ? (
             <details
               className={hasMoreCurrent ? "nav-more has-current" : "nav-more"}

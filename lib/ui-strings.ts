@@ -80,11 +80,45 @@ export type UiStrings = {
   presetAria: string;
   resultLine: string;
   resultHint: string;
-  // the result moment's paid-plans-coming-soon card (free-first: no price,
-  // no date, no feature list while the pricing contract has no paid tier)
-  resultOfferTitle: string;
-  resultOfferBody: string;
-  resultOfferCta: string;
+  // the paywall cards' words (lib/offers.ts builds the cards from these keys
+  // plus the pricing contract's entry offer — no price typed in a component)
+  offerButton: string;
+  offerTerms: string;
+  offerResultTitle: string;
+  offerResultBullets: readonly string[];
+  offerResultWorkaround: string;
+  offerExportTitle: string;
+  offerExportBullets: readonly string[];
+  offerExportWorkaround: string;
+  offerBatchTitle: string;
+  offerBatchBullets: readonly string[];
+  offerBatchWorkaround: string;
+  // pro features: the pitch-preserve switch, Half-time Drop, batch, licence
+  pitchPreserve: string;
+  pitchPreserveHint: string;
+  halfTimeDrop: string;
+  halfTimeDropHint: string;
+  dropPoint: string;
+  batchEntry: string;
+  batchHint: string;
+  batchAdd: string;
+  batchFreeLimit: string;
+  batchRender: string;
+  batchBusy: string;
+  batchItemDone: string;
+  batchItemError: string;
+  batchZip: string;
+  batchCancel: string;
+  licencePanel: string;
+  licenceLabel: string;
+  licencePlaceholder: string;
+  licenceApply: string;
+  licenceOk: string;
+  licenceBad: string;
+  licenceDevicesLeft: string;
+  proBadge: string;
+  switchOn: string;
+  switchOff: string;
   // contact form
   contactFormAria: string;
   contactNameLabel: string;
@@ -188,10 +222,54 @@ const en: UiStrings = {
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
-  resultOfferTitle: "Paid plans are coming soon",
-  resultOfferBody:
-    "Everything you just made is free — yours to keep, no watermark, no account. When paid plans open, they'll show up right here.",
-  resultOfferCta: "See pricing",
+  offerButton: "Get Pro — $4/month",
+  offerTerms: "Then $4/month. Cancel anytime. One licence key, up to 3 devices.",
+  offerResultTitle: "Keep the original pitch while it slows",
+  offerResultBullets: [
+    "Pitch-preserving slow — the voice stays at its recorded pitch",
+    "Half-time Drop and batch: up to 50 files in one job",
+    "One licence key, up to 3 devices — works offline in your browser",
+  ],
+  offerResultWorkaround: "Your download is already saved — the free path never blocks exports.",
+  offerExportTitle: "Keep original pitch is a Pro feature",
+  offerExportBullets: [
+    "Slow to 0.8x while the voice keeps its recorded pitch",
+    "Half-time Drop: start at full speed, drop into the slowed edit",
+    "Batch up to 50 files with these same settings",
+  ],
+  offerExportWorkaround: "Free still slows and reverbs normally — exports stay open.",
+  offerBatchTitle: "Batch 50 files into one job",
+  offerBatchBullets: [
+    "Each file renders with your current settings",
+    "One ZIP with every export, named after its source",
+    "Pitch-preserving slow and Half-time Drop included",
+  ],
+  offerBatchWorkaround: "Free: 1 file per job — run the rest one at a time.",
+  pitchPreserve: "Keep original pitch",
+  pitchPreserveHint: "Slows the tempo, keeps the pitch. Pro licence.",
+  halfTimeDrop: "Half-time Drop",
+  halfTimeDropHint: "Plays the intro at full speed, then drops into the slowed edit.",
+  dropPoint: "Drop at",
+  batchEntry: "Batch files",
+  batchHint: "Pro: up to 50 files per job, one ZIP of every export.",
+  batchAdd: "Add files",
+  batchFreeLimit: "Free covers 1 file per job.",
+  batchRender: "Render {n} files",
+  batchBusy: "Rendering {done} of {n}…",
+  batchItemDone: "Done",
+  batchItemError: "Failed",
+  batchZip: "Download ZIP",
+  batchCancel: "Cancel batch",
+  licencePanel: "Have a licence key?",
+  licenceLabel: "Licence key",
+  licencePlaceholder: "SRV-XXXXX-XXXXX-XXXXX-XXXXX",
+  licenceApply: "Unlock Pro",
+  licenceOk: "Pro unlocked on this device — the pitch-preserving slow, the Half-time Drop and the 50-file batch are on.",
+  licenceBad: "That key was not recognised — check it and try again.",
+  licenceDevicesLeft: "{left} of {max} devices left",
+  proBadge: "Pro",
+  switchOn: "On",
+  switchOff: "Off",
   switchFailed:
     "The {format} encode did not finish — your previous download still works. Try again or pick the other format.",
   retry: "Retry",
