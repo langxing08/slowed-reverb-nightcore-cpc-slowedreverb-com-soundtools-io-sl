@@ -24,6 +24,8 @@ export type UiStrings = {
   sampleCredit: string;
   decodingLine: string;
   fileReadyLine: string;
+  readyNextHint: string;
+  readyPressPlay: string;
   preview: string;
   pause: string;
   stop: string;
@@ -139,6 +141,8 @@ const en: UiStrings = {
   closingCta: "Choose an audio file",
   decodingLine: "Decoding your file…",
   fileReadyLine: "Ready to slow. Preview below, then download.",
+  readyNextHint: "Playing now — happy with the sound? Pick your format and press the export button below.",
+  readyPressPlay: "Press play to hear your file — happy with the sound? Export below.",
   preview: "Play preview",
   pause: "Pause",
   stop: "Stop",
