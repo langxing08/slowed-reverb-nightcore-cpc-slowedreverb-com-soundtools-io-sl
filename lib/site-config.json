@@ -368,6 +368,17 @@
       "navLabel": "Spotify Extension Guide",
       "lastModified": "2026-12-14",
       "canonical": "/spotify-slowed-and-reverb-extension/"
+    },
+    {
+      "path": "/slowed-and-reverb-converter/",
+      "contentKey": "slowed-and-reverb-converter",
+      "role": "tool_variant",
+      "title": "Slowed and Reverb Converter — Free MP3 & WAV, No Upload",
+      "description": "Convert any MP3 or WAV into a slowed and reverb version in your browser. Set speed and reverb, preview, and export a watermark-free MP3 or WAV — free, no upload.",
+      "index": true,
+      "navLabel": "Slowed + Reverb Converter",
+      "lastModified": "2026-12-20",
+      "canonical": "/slowed-and-reverb-converter/"
     }
   ],
   "nav": [
@@ -431,6 +442,10 @@
         {
           "label": "Spotify Extension Guide",
           "href": "/spotify-slowed-and-reverb-extension/"
+        },
+        {
+          "label": "Slowed + Reverb Converter",
+          "href": "/slowed-and-reverb-converter/"
         }
       ]
     }
@@ -451,6 +466,10 @@
     {
       "label": "Slowed and Reverb Studio",
       "href": "/slowed-and-reverb-studio/"
+    },
+    {
+      "label": "Slowed + Reverb Converter",
+      "href": "/slowed-and-reverb-converter/"
     },
     {
       "label": "Contact",
@@ -2277,6 +2296,10 @@
         {
           "label": "Slowed and Reverb Studio",
           "href": "/slowed-and-reverb-studio/"
+        },
+        {
+          "label": "Slowed and Reverb Converter",
+          "href": "/slowed-and-reverb-converter/"
         }
       ]
     },
