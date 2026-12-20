@@ -1,93 +1,145 @@
 {
-  "title": "How to Slow and Reverb Songs — Step-by-Step Free Guide",
-  "description": "Learn how to slow and reverb any song step by step: pick a file, slow the tempo, dial in reverb, avoid common mistakes, then export free in your browser.",
-  "h1": "How to Slow and Reverb Songs: Step-by-Step",
-  "heroText": "Slowing a song and adding reverb takes three moves: load a file, drop the speed to around 0.8x so the pitch sinks with it, then blend in reverb until it sounds distant but not buried. This page walks through each move with settings that work on the first try, and the generator on this site's home page does all of it in your browser — nothing uploads, nothing signs in, nothing watermarks the result.",
+  "title": "How to Slow and Reverb Songs (Free, No Upload) | Slowed and Reverb",
+  "description": "Learn how to slow a song and add reverb in your browser: choose the speed, set the reverb, preview, and export MP3 or WAV free. Step-by-step, no upload.",
+  "h1": "How to Slow and Reverb Songs",
+  "heroText": "Slowing a song and adding reverb takes one file and two settings. This guide walks through the whole job in the browser — no upload, no software — so you end with a finished slowed and reverb track you exported yourself.",
   "ctas": [
     {
-      "label": "Open the generator and try it",
-      "href": "/",
+      "label": "Try it as you read",
+      "href": "/slow-reverb-generator/",
       "primary": true
+    },
+    {
+      "label": "Understand the effect first",
+      "href": "/slowed-and-reverb/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-it-is",
-      "title": "What you're making",
-      "body": "A slowed and reverb edit is a finished song played below its normal speed — with the pitch dropping along with it, the way a vinyl record does on a slow turntable — then wrapped in reverb so it feels like it's playing in a large, empty room. The slowdown gives it warmth and weight; the reverb gives it distance. Together they turn a bright radio single into something that sounds like 2 a.m. If you want the full history of the style and why around 0.8x became the convention, [the guide to slowed and reverb](/slowed-and-reverb/) covers it — this page stays on the practical work of making one."
-    },
-    {
-      "id": "step-by-step",
-      "title": "Step by step",
-      "body": "Open the generator, then follow the three steps in order. Doing them in this order matters: reverb exaggerates whatever the slowdown did, so the speed should feel right before you touch the wetness.",
-      "items": [
+      "id": "steps",
+      "title": "The whole job in five steps",
+      "body": "Follow the steps in order; each one takes under a minute.",
+      "steps": [
         {
-          "title": "Step 1 — Pick your song file",
-          "body": "Drag an audio file into the generator. Choose a track you have permission to modify, and favor mixes with space in them — a clear vocal over a sparse beat survives the slowdown far better than a dense wall of sound. Listen to the chorus once at normal speed so you have a reference in your ear."
+          "title": "1. Get a file you may edit",
+          "body": "Use a song you own, a royalty-free track, or audio you have the rights to. The tool does not check, but publishing a slowed version of someone else's song is your call to make lawfully."
         },
         {
-          "title": "Step 2 — Slow it down",
-          "body": "Set the speed below 1x. In this style the tempo and the pitch move together: drop to 0.8x and the beat drapes while every voice sinks a few tones, exactly like a record slowed by hand. Start at 0.8x, play the chorus, then nudge — lower toward 0.75x for something heavier, up toward 0.9x to keep the vocal more natural. Stop where the singer still sounds like a person."
+          "title": "2. Open the tool and load it",
+          "body": "Open the [slowed reverb generator](/slow-reverb-generator/) and load your audio or video file. A video works too — its audio track is what gets processed."
         },
         {
-          "title": "Step 3 — Add reverb and set the wetness",
-          "body": "Reverb blends two signals: the dry original and the wet, smeared reflection of it. The wetness mix decides how much of each you hear. Raise it until the song starts to feel distant and roomy, then check the verse, not just the chorus — reverb that sounds lush under a big chorus can bury a quiet verse. If the lyrics stop saying their words, you've gone past it."
+          "title": "3. Set the speed near 0.8x",
+          "body": "0.8x is where the classic slowed sound sits: noticeably slower, vocals dropped, still musical. Lower for heavier drag, higher to stay subtle."
+        },
+        {
+          "title": "4. Add reverb and listen",
+          "body": "Start with a moderate reverb and raise it while the preview plays. Stop when the tail fills the space without smearing the words."
+        },
+        {
+          "title": "5. Export MP3 or WAV",
+          "body": "Preview the full track once, then export MP3 for sharing or WAV for editing. Both are free and watermark-free."
         }
       ]
     },
     {
-      "id": "starting-settings",
-      "title": "Starting settings that work",
-      "body": "If you'd rather not hunt for the sound, these two numbers are a reliable first draft. Load your file into the [slow reverb generator](/slow-reverb-generator/), dial them in, and listen — most tracks need at most a small nudge from here. Or skip the dialing: the [slowed and reverb studio](/slowed-and-reverb-studio/) opens with the studio combination pre-set, so you start from 0.8x and 35% reverb and tweak from there.",
+      "id": "settings-matter",
+      "title": "Why 0.8x and not 0.5x",
+      "body": "Slowing far below 0.8x drags the tempo so far that the rhythm stops tracking, and the reverb tail overlaps whole phrases. Around 0.8x, the speed and pitch relationship is what gives the sound its weight: pitch follows speed, so vocals sink without turning to mush. That is also the range the [daycore](/daycore/) preset lives in, which trades brightness for a softer, rounder tone."
+    },
+    {
+      "id": "mistakes",
+      "title": "Three mistakes to avoid",
+      "body": "Each of these is common on a first edit, and all are fixable in the preview before you export.",
       "items": [
         {
-          "title": "Speed: 0.80x–0.85x",
-          "body": "This is the range where the mood clearly flips but the vocal stays human. Use 0.8x as your anchor and only leave the range if you're after a deliberately heavier or lighter take."
+          "title": "Too much reverb",
+          "body": "Reverb buries consonants first. If lyrics matter, pull it back until the words cut through."
         },
         {
-          "title": "Reverb wetness: roughly 30–40%",
-          "body": "At this mix the reverb reads as space around the song rather than a second sound on top of it. Above that range you start hearing the reverb itself; below it the edit barely sounds different from the original."
+          "title": "Exporting too early",
+          "body": "Listen past the intro. A setting that sounds great on the first verse can crowd the chorus."
+        },
+        {
+          "title": "Forgetting the loud parts",
+          "body": "Slowed audio plays longer, so check the loudest chorus at full volume before you keep the file."
         }
       ]
     },
     {
-      "id": "export-and-save",
-      "title": "Export and save the finished audio",
-      "body": "When the preview sounds right on both the chorus and the quietest verse, export the file. The generator renders the result on your own device and saves it as an MP3 or a WAV — pick MP3 for posting and sharing, WAV if you're handing the audio to another editor. The export carries no watermark, so what you save is exactly what you heard."
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes to avoid",
-      "body": "Three things account for nearly every bad slowed + reverb edit. All three are easy to hear for once you know what to listen for.",
-      "items": [
-        {
-          "title": "Too much slowdown causing clipping",
-          "body": "Push the speed far below the working range and the stretched low frequencies pile up, clipping the loudest passages into crackle. If the chorus distorts, raise the speed before you touch anything else."
-        },
-        {
-          "title": "Muddy reverb",
-          "body": "Wetness set past the point where lyrics stay intelligible turns the whole mix to fog. The fix is almost always lowering the wet mix, not lowering the reverb elsewhere — clarity comes from the balance of dry and wet, and you already control that with one dial."
-        },
-        {
-          "title": "Wrong file formats",
-          "body": "Two ways this goes wrong: feeding the generator a source it can't read, and exporting a format that doesn't match where the audio is going. Work from a normal audio file, and match the export to the destination — MP3 for posting, WAV for further editing."
-        }
-      ]
-    },
-    {
-      "id": "do-it-free",
-      "title": "Do it free, right now",
-      "body": "Everything on this page is a job for the slowed + reverb generator on the home page. It runs entirely in your browser: your song is never uploaded, there's no sign-up, and there's no watermark on the export — so the first version you make from the settings above costs you nothing but a couple of listens. When you want the style itself — its history and why 0.8x stuck — [how to make slowed and reverb songs](/slowed-and-reverb/) picks up where this page stops. And once you know the numbers and would rather not dial them in by hand, the [slowed and reverbed song maker](/slowed-and-reverbed/) runs the preset for you: 0.8x with reverb, locked and ready."
+      "id": "next",
+      "title": "Where to go from a finished export",
+      "body": "A slowed track is often one half of a pair: the same song [sped up](/sped-up/) to around 1.25x is the [nightcore](/nightcore/) direction, and posting both together is a common way the two styles travel. For what the effect is and where it came from, the [explained](/slowed-and-reverb/) page has the background."
     }
   ],
   "faq": [
     {
-      "question": "Can I slow a song without lowering the pitch?",
-      "answer": "Technically yes, but not for this style. Pitch-preserving time stretch is what produces the smeared, artifact-heavy sound of video edits. Slowed and reverb depends on the pitch sinking with the tempo — that linked drop is the whole character of the effect."
+      "question": "Can I slow and reverb a song for free?",
+      "answer": "Yes, entirely. The tool on this site processes the song in your browser, and the MP3 or WAV export is free with no watermark."
     },
     {
-      "question": "Can I post the version I make?",
-      "answer": "The file is yours, watermark-free, and slowed edits are common on short-video platforms — but modifying a song doesn't change who owns it. Use audio you have permission to remix, and expect platforms to enforce a rights holder's claim if there is one."
+      "question": "Do I have to upload my song to a server?",
+      "answer": "No. All processing happens locally in your browser, which is also why the tool is fast — there is no upload or download wait."
+    },
+    {
+      "question": "What speed is slowed and reverb?",
+      "answer": "Around 0.8x with moderate reverb is the standard sound. 0.75x leans toward the chopped and screwed feel; 0.9x stays subtle."
+    },
+    {
+      "question": "Can I do this on my phone?",
+      "answer": "Yes, if the browser is recent. The processing runs on the device, so a phone does the same job a laptop does, just on its own limits."
+    },
+    {
+      "question": "How long does one song take?",
+      "answer": "Usually seconds. The work happens locally at roughly the length of the preview you listen to, so a four-minute song converts in under a minute on most machines."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Slow and Reverb Songs",
+        "author": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I slow and reverb a song for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, entirely. The tool processes the song in your browser and the export is free with no watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What speed is slowed and reverb?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Around 0.8x with moderate reverb is the standard sound."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to upload my song to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All processing happens locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

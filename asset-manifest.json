@@ -9,10 +9,23 @@
     "/images/night-walk-headphones.png",
     "/images/pricing-night-window.png",
     "/images/vision-manifest.json",
-    "/images/entities/style-slowed-reverb.svg",
-    "/images/entities/style-sped-up.svg",
-    "/images/entities/style-daycore.svg",
-    "/images/entities/style-nightcore.svg"
+    "/images/entities/spedup-1-1x.svg",
+    "/images/entities/spedup-1-2x.svg",
+    "/images/entities/spedup-1-3x.svg",
+    "/images/entities/daycore-0-9x.svg",
+    "/images/entities/daycore-0-8x.svg",
+    "/images/entities/daycore-0-75x.svg",
+    "/images/entities/keep-the-original-pitch-while-slowing.svg",
+    "/images/entities/transition-effects-half-time-drop.svg",
+    "/images/entities/batch-files-per-job.svg",
+    "/images/entities/devices-per-licence.svg",
+    "/images/entities/cmp-converter.svg",
+    "/images/entities/cmp-studio.svg",
+    "/images/entities/cmp-guide.svg",
+    "/images/entities/preset-classic.svg",
+    "/images/entities/preset-cs.svg",
+    "/images/entities/preset-light.svg",
+    "/images/entities/preset-nightcore.svg"
   ],
   "missing": []
 }

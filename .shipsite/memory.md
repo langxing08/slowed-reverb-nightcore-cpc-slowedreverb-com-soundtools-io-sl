@@ -39,6 +39,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-20 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并上线（2026-12-20 实测 HTTP 200，标题/描述/关键词正确），其规划通道无需再刷新市场证据或续跑，避免重复建页。 — why: 上一轮 FOLLOW-UP 要求先 run_research 再 resume_lane，但目标页已上线核验通过，续跑只会重复劳动。 (from dijiang:turn_cd1d89c05ba94941a1aa)
 - 2026-12-15 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并在正式站核验：HTTP 200，标题含「How to Slow and Reverb Songs」，2026-12-15 确认，无需再续跑规划通道。 — why: 此前规划通道两次停止的收尾项实际早已上线，避免重复重试。 (from dijiang:turn_f63245c822f64f8c92b1)
 - 2026-12-11 · page_view/entrance events come from SiteEvents mounted once in app/layout.tsx; do not remove or double-mount it. On this run record_fix rejects the platform re-check's numeric finding ids (1–5) — evidence goes through se — why: Post-launch re-check found no visit event (only export/paywall/task events) because SiteEvents was mounted only by components/Layout.tsx, which app/layout.tsx does not render; the fix shipped in commit 6e76f2b and was verified in D1 (page_view {"entrance":true (from run_a81be68a-561)
 - 2026-12-11 · The shared --line token is #64809f, not the original #3c5674: darkened in components/native/recipe-styles.ts and lib/site-config.json for WCAG 1.4.11 (field borders need 3:1 on #10263e; #3c5674 gave 2.03:1, #64809f gives — why: Post-launch contrast finding B2 on 390px field selects; verified 3.75:1 on the deployed preview. (from run_638c7804-196)
