@@ -21,43 +21,71 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "Four steps from file to finished track, all on this page.",
-      "steps": [
-        {
-          "title": "Pick your file",
-          "body": "Choose an audio or video file from your device. The song opens and is read right on your screen, because the processing is local to your browser; no server receives a copy of your music."
-        },
-        {
-          "title": "Set the speed below normal",
-          "body": "Daycore lives below normal speed, typically 0.75x to 0.9x. Set the rate you want and the pitch lowers together with it, which is what gives the vocal its deep, relaxed colour."
-        },
-        {
-          "title": "Preview before you commit",
-          "body": "Listen to the slowed result at full length or spot-check the verse and the drop. Adjust the speed and preview again until the feel is right, then move on to the export."
-        },
-        {
-          "title": "Export MP3 or WAV",
-          "body": "Save the finished track as a watermark-free MP3 or WAV. The file lands in your downloads like any other file, ready for your playlist, your edit, or your next render."
-        }
-      ]
+      "table": {
+        "caption": "From file to finished track",
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pick your file",
+              "Choose an audio or video file from your device. The song opens and is read right on your screen, because the processing is local to your browser; no server receives a copy of your music."
+            ]
+          },
+          {
+            "cells": [
+              "Set the speed below normal",
+              "Daycore lives below normal speed, typically 0.75x to 0.9x. Set the rate you want and the pitch lowers together with it, which is what gives the vocal its deep, relaxed colour."
+            ]
+          },
+          {
+            "cells": [
+              "Preview before you commit",
+              "Listen to the slowed result at full length or spot-check the verse and the drop. Adjust the speed and preview again until the feel is right, then move on to the export."
+            ]
+          },
+          {
+            "cells": [
+              "Export MP3 or WAV",
+              "Save the finished track as a watermark-free MP3 or WAV. The file lands in your downloads like any other file, ready for your playlist, your edit, or your next render."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "settings-guide",
       "title": "Settings that shape the sound",
       "body": "Daycore has two decisions: how far to slow, and what you export. A small move changes a lot.",
-      "items": [
-        {
-          "title": "Speed",
-          "body": "0.9x is a gentle lean, close to a slowed and reverb edit; 0.8x is the classic daycore feel; 0.75x turns a song into a slow wash. Slower than that, vocals start to smear. For that same slowed direction with the reverb wash layered on top, the [slow reverb generator](/slow-reverb-generator/) is the tool that does it."
-        },
-        {
-          "title": "Pitch",
-          "body": "Pitch follows the speed automatically and cannot be separated here. That coupling is the style: the deepened vocal is the sound, not a side effect. If you want slower with the pitch kept, [the generator on the home page](/) is the different job."
-        },
-        {
-          "title": "Format",
-          "body": "MP3 for anything you will share or load into another app; WAV when you want the lossless original for further editing. Both export without a watermark."
-        }
-      ]
+      "table": {
+        "caption": "The two decisions, and what each does",
+        "columns": [
+          "Setting",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "0.9x is a gentle lean, close to a slowed and reverb edit; 0.8x is the classic daycore feel; 0.75x turns a song into a slow wash. Slower than that, vocals start to smear. For that same slowed direction with the reverb wash layered on top, the [slow reverb generator](/slow-reverb-generator/) is the tool that does it."
+            ]
+          },
+          {
+            "cells": [
+              "Pitch",
+              "Pitch follows the speed automatically and cannot be separated here. That coupling is the style: the deepened vocal is the sound, not a side effect. If you want slower with the pitch kept, [the generator on the home page](/) is the different job."
+            ]
+          },
+          {
+            "cells": [
+              "Format",
+              "MP3 for anything you will share or load into another app; WAV when you want the lossless original for further editing. Both export without a watermark."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",
