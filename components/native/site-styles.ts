@@ -20,10 +20,19 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .skip-link:focus { top: 12px; }
 
 .site-header { background: var(--surface); }
-.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.06rem; padding: 8px 0; }
+.header-row { display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; gap: 4px 10px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; color: var(--text); text-decoration: none; font-family: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.06rem; padding: 8px 0; }
 .brand img { width: 28px; height: 28px; display: block; }
+.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+/* Desktop: every nav item plus the account control on ONE line. The row and
+   the nav never wrap; when space runs short the brand text ellipses and the
+   nav shrinks instead of pushing the Sign in button onto a second row. */
+@media (min-width: 981px) {
+  .site-nav { flex-wrap: nowrap; min-width: 0; overflow: hidden; flex: 0 1 auto; gap: 0; }
+  .site-nav a { padding: 8px 8px; min-height: 44px; font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .header-row { gap: 4px 8px; }
+}
 .site-nav a { display: inline-flex; align-items: center; padding: 10px 14px; min-height: 44px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
 .site-nav a:hover { color: var(--text); background: #1d3d63; }
 .site-nav a:active { background: #0d1f36; }
@@ -318,6 +327,19 @@ main { display: block; padding-bottom: 8px; }
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Below the desktop breakpoint the header stays ONE line: the inline nav
+     hides, the same links ride behind the Menu <details>, and the remaining
+     row — brand, account control, Menu toggle — never stacks. */
+  .header-row { flex-wrap: nowrap; }
+  .site-nav { display: none; }
+  .mobile-nav { display: block; margin-left: auto; flex: none; position: relative; }
+  .mobile-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--quiet); font-size: 0.95rem; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav[open] summary, .mobile-nav summary:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; max-width: calc(100vw - 32px); display: grid; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
+  .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
+  .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
+  .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 }
 @media (max-width: 860px) {
   .home-first { grid-template-columns: minmax(0, 1fr); }
@@ -333,15 +355,8 @@ main { display: block; padding-bottom: 8px; }
   .tool-card .foot .btn-primary { width: 100%; min-width: 0; }
   .tool-card .dropzone .dz-choose { width: 100%; }
   .display { font-size: 2.05rem; }
-  .site-nav { display: none; }
-  .mobile-nav { display: block; margin-left: auto; position: relative; }
-  .mobile-nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--quiet); font-size: 0.95rem; }
-  .mobile-nav summary::-webkit-details-marker { display: none; }
-  .mobile-nav[open] summary, .mobile-nav summary:hover { color: var(--text); background: #1d3d63; }
-  .mobile-nav-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; max-width: calc(100vw - 32px); display: grid; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 16px 34px rgba(2, 10, 22, 0.5); }
-  .mobile-nav-panel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--quiet); text-decoration: none; font-size: 0.95rem; }
-  .mobile-nav-panel a:hover { color: var(--text); background: #1d3d63; }
-  .mobile-nav-panel a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  .brand { font-size: 0.92rem; min-width: 30px; }
+  .brand img { width: 22px; height: 22px; flex: none; }
   /* Touch targets on phones (mobile-compatibility round): the A/B switch
      buttons, the legal TOC and the footer credit reach the 44px thumb
      minimum (the footer nav links already do at every width). Everything
@@ -350,6 +365,13 @@ main { display: block; padding-bottom: 8px; }
   .abswitch button { min-height: 44px; }
   .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
   .legal-toc a { min-height: 44px; padding: 10px 2px; }
+}
+/* Very narrow phones: trim the row gap and the sign-in control's inline
+   padding so brand + Sign in + Menu still share one 64px row at 320px. */
+@media (max-width: 380px) {
+  .header-row { gap: 4px 6px; }
+  [data-shipsite-account] { min-width: 0; }
+  [data-shipsite-google-login] { padding: 8px 10px; max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
 }
 
 @media (prefers-reduced-motion: reduce) {
