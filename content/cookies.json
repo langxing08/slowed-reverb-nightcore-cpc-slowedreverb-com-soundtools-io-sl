@@ -1,31 +1,25 @@
 {
-  "title": "Cookies Policy – Slowed and Reverb",
-  "description": "How the Slowed and Reverb site uses cookies and local browser storage. The tools process files locally; this page explains what the site itself stores.",
-  "h1": "Cookies Policy",
-  "heroText": "This page explains what this site stores in your browser and why. The audio tools run entirely on your device and your files are never uploaded, so there is nothing to track about what you process.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Slowed and Reverb",
+  "description": "Cookie Policy for Slowed and Reverb: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Slowed and Reverb. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "The site uses the minimum browser storage needed to run: remembering your preferences on the tool pages and keeping the site working between visits. No advertising cookies, no cross-site tracking, and no profile is built about you.",
-      "image": {
-        "src": "/images/contact-desk.png",
-        "alt": "A person writing notes in a small notebook",
-        "credit": "Artem Podrez via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/"
-      }
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "your-control",
-      "title": "Your control",
-      "body": "You can clear this site's storage at any time in your browser settings; the tools will work normally afterwards, since they do not depend on anything stored. Questions about storage on this site go through the form on the [contact page](/contact/), and the [terms of use](/terms/) govern use of the site as a whole."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-20"
+  }
 }

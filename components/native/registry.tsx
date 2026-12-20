@@ -7,15 +7,16 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import { BassBoostRoute } from "./ToolPage";
 import ContactPage from "./ContactPage";
+import CookiesPage from "./CookiesPage";
 import { DaycoreRoute } from "./ToolPage";
+import GuidePage from "./GuidePage";
 import { NightcoreRoute } from "./ToolPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import { SlowReverbRoute } from "./ToolPage";
-import { SlowReverbedRoute } from "./ToolPage";
 import { SlowReverbConverterRoute } from "./ToolPage";
 import { StudioRoute } from "./ToolPage";
-import GuidePage from "./GuidePage";
+import { SlowReverbedRoute } from "./ToolPage";
 import { SpedUpRoute } from "./ToolPage";
 import TermsPage from "./TermsPage";
 
@@ -33,18 +34,19 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/bass-boost/": BassBoostRoute,
   "/contact/": ContactPage,
+  "/cookies/": CookiesPage,
   "/daycore/": DaycoreRoute,
   "/how-to-slow-and-reverb-songs/": GuidePage,
   "/nightcore/": NightcoreRoute,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/slow-reverb-generator/": SlowReverbRoute,
-  "/slowed-and-reverb/": GuidePage,
-  "/slowed-and-reverb-studio/": StudioRoute,
-  "/slowed-and-reverbed/": SlowReverbedRoute,
   "/slowed-and-reverb-converter/": SlowReverbConverterRoute,
-  "/spotify-slowed-and-reverb-extension/": GuidePage,
+  "/slowed-and-reverb-studio/": StudioRoute,
+  "/slowed-and-reverb/": GuidePage,
+  "/slowed-and-reverbed/": SlowReverbedRoute,
   "/sped-up/": SpedUpRoute,
+  "/spotify-slowed-and-reverb-extension/": GuidePage,
   "/terms/": TermsPage,
 };
 
