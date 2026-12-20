@@ -192,3 +192,29 @@ export const SLOWED_REVERBED_VARIANT: ToolVariant = {
       "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   },
 };
+
+/** The /slowed-and-reverb-converter/ page's variant: the converter-phrased
+ *  query ("turn my MP3 into slowed and reverb") — the same locked 0.8x +
+ *  reverb preset as the maker, under the converter's name, control prefix and
+ *  file suffix. */
+export const SLOWED_CONVERTER_VARIANT: ToolVariant = {
+  id: "slowed-reverb-converter",
+  fileInputId: "cvfile",
+  controlPrefix: "cv",
+  suffix: "-slowed-reverb-converter",
+  defaults: { speed: 0.8, reverb: 40, bass: 0 },
+  speedRange: { min: 0.5, max: 1.6, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: { min: 0, max: 15, step: 1 },
+  defaultFormat: "wav",
+  strings: {
+    toolTitle: "Slowed and reverb converter",
+    toolCardAria: "Slowed and reverb converter",
+    abSlowed: "Slowed and reverb",
+    abGroupAria: "Compare the original with the slowed and reverb version",
+    fileReadyLine: "Playing the slowed and reverb preset. Adjust below, then download.",
+    lineRendering: "Converting to slowed and reverb…",
+    resultLine:
+      "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
+  },
+};

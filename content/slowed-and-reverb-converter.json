@@ -1,0 +1,97 @@
+{
+  "title": "Slowed and Reverb Converter — Free MP3 & WAV, No Upload",
+  "description": "Convert any MP3 or WAV into a slowed and reverb version in your browser. Set speed and reverb, preview, and export a watermark-free MP3 or WAV — free, no upload.",
+  "h1": "Slowed and Reverb Converter",
+  "heroText": "This converter turns MP3 into slowed + reverb the moment you drop a file in: the track is slowed to around 0.8x with reverb mixed in — the classic sound — and you can also hand it a WAV or a video file. Listen to the full edit, nudge the speed and reverb until it sits right, then export a watermark-free MP3 or WAV. Everything runs in your browser, so the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Convert my file now",
+      "href": "/slowed-and-reverb-converter/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the slowed and reverb conversion works",
+      "body": "Slowed and reverb is two moves stacked: the song is played slower, so its pitch sinks with it, and a reverb wash is laid over the result. The converter applies both as soon as your file loads, and the whole edit stays previewable while you work.",
+      "items": [
+        {
+          "title": "Add your file",
+          "body": "Drop in an MP3 or a WAV, or pick a video file — conversion starts on load, with the preset already at the classic setting."
+        },
+        {
+          "title": "Preview by ear",
+          "body": "The slowed and reverb version plays right away. Adjust the speed and the reverb mix while it runs; anything beyond those two controls sits collapsed behind one clearly labelled toggle."
+        },
+        {
+          "title": "Export the finished track",
+          "body": "Save the result as MP3 or WAV — watermark-free, built on your device and saved straight to it."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Convert WAV to slowed and reverb — formats in and out",
+      "body": "The converter takes the common file types creators actually have on hand and returns a finished audio file in the two formats that matter for posting.",
+      "items": [
+        {
+          "title": "MP3 and WAV in",
+          "body": "Both convert the same way, so you can convert a WAV to slowed and reverb or work from an MP3 without converting formats first."
+        },
+        {
+          "title": "Video files in",
+          "body": "A video's soundtrack is read straight and used for the conversion; the picture itself is discarded — the result is audio only."
+        },
+        {
+          "title": "MP3 or WAV out",
+          "body": "Export as MP3 at 192 or 320 kbps, or as WAV if you want the lossless file for further editing."
+        }
+      ]
+    },
+    {
+      "id": "settings-guide",
+      "title": "Setting speed and reverb",
+      "body": "The preset on load is the classic combination — around 0.8x speed with reverb mixed in — but it is a starting point, not a rule. Two sliders cover most edits:",
+      "items": [
+        {
+          "title": "Speed",
+          "body": "0.8x is where the style lives: slower and lower, the voice still recognisable. Ballads can take a touch slower; busy tracks often sound better a touch faster. Judge by listening."
+        },
+        {
+          "title": "Reverb mix",
+          "body": "Low for a subtle room around the song, higher for the dreamy, washed-out feel the style is known for."
+        },
+        {
+          "title": "Deeper controls",
+          "body": "Anything beyond these two sits behind a single collapsed toggle, so the main job stays simple."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Convert your file now",
+      "body": "The converter is ready at the top of this page. Load a track, hear the slowed and reverb version within seconds, and export when it sounds right — free, with no account and no limit on exports. If you arrived from the [home generator](/), this is the same engine with the slowed + reverb preset locked in; the [slow reverb generator](/slow-reverb-generator/) is the generator-flavoured phrasing of the same job. For other edits, the site's tool family covers [nightcore](/nightcore/), [sped up](/sped-up/), [daycore](/daycore/) and [bass boost](/bass-boost/). If you are new to the style itself, the [slowed and reverb guide](/slowed-and-reverb/) explains where it comes from and how the settings shape it.",
+      "items": [
+        {
+          "title": "One step to take",
+          "body": "Scroll back to the converter above, drop in your MP3 or WAV, and convert it — the result plays before you export."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I turn an MP3 into slowed + reverb?",
+      "answer": "Drag the MP3 onto the tool at the top of this page. The conversion applies on load at the preset setting — around 0.8x with reverb — so you hear the result immediately and can adjust the two sliders before exporting."
+    },
+    {
+      "question": "Why does my song sound lower after converting?",
+      "answer": "Because speed and pitch are tied together in this style. When the track is slowed down, the pitch sinks along with it, which is what gives slowed and reverb its soft, low, dreamy character — the opposite of edits that keep the pitch while changing tempo."
+    },
+    {
+      "question": "Does the reverb apply to the whole track?",
+      "answer": "Yes. The whole mix passes through one reverb, and the reverb mix slider sets how much of that wash you hear over the dry song. There is no separate vocal or instrument processing to worry about."
+    }
+  ]
+}

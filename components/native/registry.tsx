@@ -13,6 +13,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import { SlowReverbRoute } from "./ToolPage";
 import { SlowReverbedRoute } from "./ToolPage";
+import { SlowReverbConverterRoute } from "./ToolPage";
 import { StudioRoute } from "./ToolPage";
 import GuidePage from "./GuidePage";
 import { SpedUpRoute } from "./ToolPage";
@@ -41,6 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/slowed-and-reverb/": GuidePage,
   "/slowed-and-reverb-studio/": StudioRoute,
   "/slowed-and-reverbed/": SlowReverbedRoute,
+  "/slowed-and-reverb-converter/": SlowReverbConverterRoute,
   "/spotify-slowed-and-reverb-extension/": GuidePage,
   "/sped-up/": SpedUpRoute,
   "/terms/": TermsPage,
