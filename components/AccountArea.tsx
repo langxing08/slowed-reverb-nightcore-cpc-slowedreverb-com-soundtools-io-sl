@@ -140,7 +140,13 @@ const look: Record<string, CSSProperties> = {
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
+  /* Header pill (owner-approved 2026-12): the signed-in trigger hugs a 24px avatar —
+     a compact pill inside the 64px header row, avatar centred by the pill's align-items.
+     The menu-entry avatar stays at the 32px `avatar` size. */
+  triggerCompact: { minHeight: "36px", padding: "3px 10px 3px 3px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
+  /* The 24px header avatar: a subtle ring keeps the circle legible at the small size. */
+  avatarCompact: { width: "24px", height: "24px", fontSize: "0.6875rem", boxShadow: "0 0 0 1px var(--line, rgba(127, 127, 127, 0.45))" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
@@ -152,12 +158,12 @@ export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
 }
 
-function Avatar({ user }: { user: AccountUser }) {
+function Avatar({ user, compact = false }: { user: AccountUser; compact?: boolean }) {
   const [broken, setBroken] = useState(false);
   return (
-    <span aria-hidden="true" style={look.avatar}>
+    <span aria-hidden="true" style={compact ? { ...look.avatar, ...look.avatarCompact } : look.avatar}>
       {user.picture && !broken
-        ? <img src={user.picture} alt="" width={32} height={32} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ? <img src={user.picture} alt="" width={compact ? 24 : 32} height={compact ? 24 : 32} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         : displayName(user).charAt(0).toUpperCase()}
     </span>
   );
@@ -218,8 +224,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }
   return (
     <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
-      <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
-        <Avatar user={user} />
+      <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={{ ...look.trigger, ...look.triggerCompact }}>
+        <Avatar user={user} compact />
         <span style={look.name}>{displayName(user)}</span>
       </button>
       {open ? <div id={menuId} style={look.menu}>{items}</div> : null}
