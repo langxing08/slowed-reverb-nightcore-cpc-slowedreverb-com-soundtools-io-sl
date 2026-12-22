@@ -336,7 +336,7 @@ async function payReturn(request, env, url) {
       const answer = await client.graphql.query({
         query:
           "query($ref: String!) { payments(filter: { orderMerchantExternalId: { eq: $ref } }) " +
-          "{ id orderId status currency createdAt amount { amount } total { amount } } }",
+          "{ id orderId status createdAt amount { amount currency } orderMerchantExternalId } }",
         variables: { ref: orderId },
       });
       const payments = Array.isArray(answer?.data?.payments) ? answer.data.payments : [];
@@ -355,9 +355,22 @@ async function payReturn(request, env, url) {
     return confirmingPage(request, url);
   }
 
-  const paid = toAmount(settled.amount?.amount ?? settled.total?.amount);
-  if (row.amount_usd !== null && paid !== null && Math.abs(paid - row.amount_usd) > 0.005) {
-    console.error("pay return: amount mismatch", { orderId, paid, expected: row.amount_usd });
+  // Payment.amount is a Money block: the GraphQL API reads it in minor units
+  // (a $4.00 charge reads "400"), while price/webhook blocks use display
+  // strings ("4.00"). Compare in the order row's cents, accepting both shapes.
+  const paidMinor = toMinorUnits(settled.amount?.amount);
+  const currency = String(settled.amount?.currency ?? CURRENCY).toUpperCase();
+  const expectedMinor = row.amount_usd === null ? null : Math.round(row.amount_usd * 100);
+  if (currency !== CURRENCY) {
+    console.error("pay return: currency mismatch", { orderId, currency, expected: CURRENCY });
+    return errorPage(request, 409, "amount_mismatch");
+  }
+  if (expectedMinor !== null && paidMinor !== null && paidMinor !== expectedMinor) {
+    console.error("pay return: amount mismatch", {
+      orderId,
+      paid: settled.amount?.amount,
+      expected: row.amount_usd,
+    });
     return errorPage(request, 409, "amount_mismatch");
   }
 
@@ -582,6 +595,15 @@ function firstString(...values) {
     if (typeof value === "string" && value.trim()) return value.trim();
   }
   return null;
+}
+
+// An amount string in minor units ("400" for $4.00) or a display string
+// ("4.00"): returns the value in minor units, null when it is not an amount.
+function toMinorUnits(value) {
+  const raw = typeof value === "string" ? value.trim() : "";
+  if (!raw || !/^\d+(\.\d+)?$/.test(raw)) return null;
+  const n = Number(raw);
+  return Math.round(raw.includes(".") ? n * 100 : n);
 }
 
 function toAmount(value) {

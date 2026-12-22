@@ -2,12 +2,13 @@
 import { json, readJson, sha256Hex, validEmail, rateLimit, visitorKey, errorPage, safeEqualHex } from "./util.mjs";
 import { ensureSchema } from "./schema.mjs";
 
-// The four money events are the Worker's own knowledge (owner-accounts.md,
-// "Events"): a browser can send anything, and a payment the page reported is
-// no payment. They are written only by backend/pay.mjs — straight into
-// shipsite_events with "evs_" ids — so this public endpoint refuses them and
-// stores nothing.
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// The money events — and trial_task, the per-job measurement row — are the
+// Worker's own knowledge (owner-accounts.md, "Events"): a browser can send
+// anything, and a payment or a job the page reported is no payment or job.
+// They are written only by the backend modules (pay.mjs, trial-task.mjs) —
+// straight into shipsite_events with "evs_" ids — so this public endpoint
+// refuses them and stores nothing.
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 const EMAIL_RE = validEmail;
 
