@@ -660,9 +660,12 @@ export default function SlowedReverbTool({
       // Remember the exact input so a decode failure's Retry re-reads this
       // same file instead of asking the visitor to choose it again.
       lastInputRef.current = file;
-      // Any load from any path retires the B1 snapshot, so a pre-check
-      // status flip for a different delivery (e.g. a drop that just loaded)
-      // can never resurrect an earlier picker selection.
+      // A load from a non-picker path (a drop, the sample, a Retry) retires
+      // the B1 snapshot, so a pre-check status flip for a different delivery
+      // can never resurrect an earlier picker selection. The picker paths
+      // themselves have already consumed or superseded the snapshot by the
+      // time handleFileSelection calls in here — never before that
+      // fallback decision.
       pickedFilesRef.current.delete(fileInputRef.current as HTMLInputElement);
       decodeRetryRef.current = false;
       // Another input while a job's report is still pending: the visitor
@@ -815,6 +818,52 @@ export default function SlowedReverbTool({
       });
   }, [loadFile, planTool, t]);
 
+  // One decision for every delivery of a file-picker selection — React's
+  // onChange, the element-level change/input listeners (the platform's
+  // pre-check re-dispatch does not reach React's delegated root in WebKit),
+  // the ready-flip backstop and the mount recovery all land here:
+  //   1. Standard path: the files the input itself reports drive the load,
+  //      exactly as before the WebKit workaround — normal and programmatic
+  //      selections alike. The recorded snapshot is superseded only after
+  //      this decision.
+  //   2. Fallback only: the event reports no files but this same input's
+  //      picker interaction recorded one (WebKit reverts input.files
+  //      between a native change and the pre-check's re-dispatch) — load
+  //      the recorded file and complete the load. A genuine cancel reports
+  //      an empty change with no recording and no pre-check rejection
+  //      marker, so it loads nothing.
+  // Dedup by File identity — loadFile records the exact file it is loading
+  // synchronously — so the file is loaded exactly once on whatever path
+  // delivers it, including when React's delegated change fires alongside
+  // the element listeners on one delivery.
+  const handleFileSelection = useCallback(
+    (input: HTMLInputElement) => {
+      const direct = input.files?.[0];
+      if (direct) {
+        pickedFilesRef.current.delete(input);
+        if (lastInputRef.current !== direct) void loadFile(direct);
+        return;
+      }
+      const scope = input.closest("[data-instrument]") as HTMLElement | null;
+      if (scope?.querySelector('[data-file-check="invalid"]')) {
+        // The pre-check rejected this selection: forget the recording so a
+        // later flip or empty change cannot resurrect it.
+        pickedFilesRef.current.delete(input);
+        return;
+      }
+      const recorded = pickedFilesRef.current.get(input)?.[0];
+      if (recorded) {
+        // The snapshot is consumed once: WebKit reverted the input, so the
+        // remembered file is the only copy of this selection — a later
+        // ready/unknown flip (or a picker cancel reported as an empty
+        // change) must not load it again.
+        pickedFilesRef.current.delete(input);
+        if (lastInputRef.current !== recorded) void loadFile(recorded);
+      }
+    },
+    [loadFile],
+  );
+
   // WebKit delivery backstop (blocked two QA rounds): the platform's local
   // pre-check intercepts the file input's native change, inspects the file
   // (~2 s for a real-length song), then re-dispatches synthetic input and
@@ -831,16 +880,7 @@ export default function SlowedReverbTool({
     const input = fileInputRef.current;
     const scope = input?.closest("[data-instrument]") as HTMLElement | null;
     if (!input || !scope) return;
-    const pick = () => {
-      const direct = input.files?.[0];
-      const file = direct ?? pickedFilesRef.current.get(input)?.[0];
-      if (file && lastInputRef.current !== file) void loadFile(file);
-      // The snapshot is consumed once: WebKit reverted the input, so the
-      // remembered file is the only copy of this selection — a later
-      // ready/unknown flip (or a picker cancel reported as an empty change)
-      // must not load it again.
-      if (!direct) pickedFilesRef.current.delete(input);
-    };
+    const pick = () => handleFileSelection(input);
     input.addEventListener("change", pick);
     input.addEventListener("input", pick);
     const mo = new MutationObserver(() => {
@@ -865,7 +905,7 @@ export default function SlowedReverbTool({
       input.removeEventListener("input", pick);
       mo.disconnect();
     };
-  }, [loadFile]);
+  }, [handleFileSelection]);
 
   // A format change after a finished render re-encodes that render in
   // place: the DSP never runs again, only the encoder changes. The QA
@@ -1601,10 +1641,7 @@ export default function SlowedReverbTool({
           // same file still fires change (the old dropzone onClick did this).
           e.currentTarget.value = "";
         }}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) void loadFile(file);
-        }}
+        onChange={(e) => handleFileSelection(e.currentTarget)}
       />
       </div>
 
