@@ -214,3 +214,11 @@ export async function handleAuthApi(request, env, url) {
 
   return json({ error: "not_found", message: "Unknown auth route." }, 404);
 }
+
+// The verified session payload, or null: read by the payment module so a
+// paid order can be matched to the buyer's verified Google email
+// server-side (restore purchase), never by anything the visitor wrote.
+export async function readSession(request, env) {
+  const session = await readToken(env, getCookie(request, "srv_session"));
+  return session && typeof session.email === "string" && Number(session.e) > Date.now() ? session : null;
+}

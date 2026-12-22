@@ -34,7 +34,8 @@
 // POST /api/_site/events refuses the money names, so a browser can only
 // ever ask for them — never write them.
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
-import { json, randomHex, sha256Hex, errorPage } from "./util.mjs";
+import { json, randomHex, sha256Hex, errorPage, getCookie } from "./util.mjs";
+import { readSession } from "./auth.mjs";
 import { ensureSchema } from "./schema.mjs";
 
 const PROVIDER = "waffo";
@@ -115,6 +116,10 @@ const CHECKOUT_PLANS = {
 };
 
 function clientFor(env) {
+  // Offline test seam only (scripts/offline-checkout-test.mjs): a local test
+  // injects a mock provider so no request leaves the machine. Nothing in
+  // wrangler.toml, the deploy or production ever sets it.
+  if (env.__offlinePayProvider) return env.__offlinePayProvider;
   const production = env.SHIPSITE_ENVIRONMENT === "production";
   const merchantId = production ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = production ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
@@ -159,6 +164,46 @@ function buyerCookie(token) {
   return `${BUYER_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${COOKIE_MAX_AGE}`;
 }
 
+// One paid order for a verified identity, or null. The column is one of two
+// literals from this module — never anything request-shaped.
+async function paidOrderFor(env, column, value) {
+  if (!env.DB) return null;
+  try {
+    await ensureSchema(env.DB);
+    const row = await env.DB
+      .prepare(
+        `SELECT plan, licence_key FROM shipsite_orders WHERE ${column} = ? AND status = 'paid' ORDER BY updated_at DESC LIMIT 1`,
+      )
+      .bind(value)
+      .first();
+    return row || null;
+  } catch {
+    return null; // not migrated yet: no grant, never a false one
+  }
+}
+
+// The verified buyer, or null — the only way a private grant is ever read:
+// the browser's own buyer token, or a signed-in Google session whose verified
+// email matches a paid order (restore purchase on another device). Never from
+// a return URL and never from anything the visitor wrote.
+async function verifiedBuyer(request, env) {
+  const token = getCookie(request, BUYER_COOKIE);
+  if (token) {
+    const row = await paidOrderFor(env, "buyer_token", token);
+    if (row) return toBuyer(row);
+  }
+  const session = await readSession(request, env);
+  if (session && session.email) {
+    const row = await paidOrderFor(env, "buyer_email", String(session.email).toLowerCase());
+    if (row) return toBuyer(row);
+  }
+  return null;
+}
+
+function toBuyer(row) {
+  return { plan: row.plan === "pro-annual" ? "pro" : row.plan || "pro", licenceKey: row.licence_key };
+}
+
 export async function handlePayApi(request, env, url) {
   // Selling report (owner-accounts.md, "Payments"): what the Worker holds
   // and would charge with.
@@ -167,9 +212,19 @@ export async function handlePayApi(request, env, url) {
   }
   // The tiers and their entitlements (the QA plan contract): per tier, from
   // PLANS above — the free tier's answer differs from Pro's because the
-  // contract says so.
+  // contract says so. A cookie-free visitor gets only the free plan and the
+  // public limits; Pro's tiers, checkout entries and any private grant come
+  // back only to a verified buyer (buyer cookie or signed-in session).
   if (url.pathname === "/api/pay/plan") {
-    return json({ provider: env.PAYMENT_PROVIDER || PROVIDER, currency: CURRENCY, tiers: PLANS }, 200);
+    const buyer = await verifiedBuyer(request, env);
+    const out = {
+      provider: env.PAYMENT_PROVIDER || PROVIDER,
+      currency: CURRENCY,
+      limits: PLANS.free.limits,
+      tiers: buyer ? PLANS : { free: PLANS.free },
+    };
+    if (buyer) out.entitlement = buyer;
+    return json(out, 200);
   }
   if (url.pathname === "/api/pay/checkout") {
     if (request.method !== "GET") return errorPage(request, 405, "method_not_allowed");
@@ -228,6 +283,14 @@ async function startCheckout(request, env, url) {
   const orderId = `ord_${randomHex(8)}`;
   const buyerToken = randomHex(24);
   const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test";
+  // A signed-in buyer's Google email is bound to the order now, so the same
+  // verified identity can be matched to the entitlement on another device
+  // (POST /api/pay/restore). Guest buyers keep the opaque token only.
+  let buyerEmail = "";
+  try {
+    const identity = await readSession(request, env);
+    if (identity?.email) buyerEmail = String(identity.email).trim().toLowerCase();
+  } catch {}
   let session;
   try {
     session = await client.checkout.anonymous.create({
@@ -263,13 +326,14 @@ async function startCheckout(request, env, url) {
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO shipsite_orders
-        (id, provider, mode, checkout_id, plan, period, buyer_token,
+        (id, provider, mode, checkout_id, plan, period, buyer_token, buyer_email,
          amount_usd, currency, status, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, 'pending', ?10, ?10)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'pending', ?11, ?11)
        ON CONFLICT (checkout_id) DO NOTHING`,
     ).bind(
       orderId, PROVIDER, mode, session.sessionId ?? checkoutUrl,
-      spec.tier, spec.period, buyerToken, spec.amountUsd, CURRENCY, now,
+      spec.tier, spec.period, buyerToken, buyerEmail || null,
+      spec.amountUsd, CURRENCY, now,
     ),
     env.DB.prepare(
       `INSERT INTO shipsite_events (id, name, path, props, occurred_at)

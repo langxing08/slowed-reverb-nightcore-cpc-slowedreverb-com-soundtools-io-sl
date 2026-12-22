@@ -80,6 +80,15 @@ function Section({
           to see your orders, get your licence key back, or cancel your
           subscription — any time, from this browser.
         </p>
+        <p className="portal-line">
+          Pro on another device?{" "}
+          <a href="/api/auth/google/start?returnTo=%2Fpricing%2F" data-shipsite-restore-purchase="true">
+            Restore your purchase
+          </a>{" "}
+          — sign in with the same Google account you paid with and this site
+          matches your paid order server-side, so your licence key and Pro
+          features come back on this device.
+        </p>
       </section>
     );
   }

@@ -19,7 +19,7 @@ export const siteStyles: string = `
 .btn-secondary, a.btn.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
 .btn-secondary:hover, a.btn.btn-secondary:hover { background: transparent; border-color: var(--accent-bright); color: var(--accent-bright); }
 a { color: var(--link); }
-:root { --accent-bright: #f4bd6e; --danger: #ff9f96; --link: #e8a34c; --container: 1200px; --space-related: 10px; --space-group: 28px; --space-section: 64px; }
+:root { --accent-bright: #f4bd6e; --danger: #ff9f96; --link: #e8a34c; --container: 1200px; --space-related: 10px; --space-group: 28px; --space-section: 64px; --r-ctl: var(--radius-ctl); --r-card: var(--radius); }
 h1, h2, h3 { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
 
@@ -145,7 +145,8 @@ main { display: block; padding-bottom: 8px; }
 .card { background: var(--surface); border-radius: var(--r-card); }
 .tool-card { padding: 22px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
-.tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
+.tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; border: 2px dashed var(--line, rgba(232, 163, 76, 0.45)); border-radius: var(--r-card); }
+.tool-card .dropzone:hover, .tool-card .dropzone.dragover { border-color: var(--accent); }
 .dz-note { margin: 0; color: var(--quiet); font-size: 0.92rem; max-width: 30em; }
   /* The picker's visible press-target (QA control-affordance, both widths):
      the label is the real control; this is its button-look affordance.
@@ -513,7 +514,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 
 /* ---------- pricing: one billing toggle, two plan cards ---------- */
 .billing-toggle { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: #10151d; border: 1px solid var(--line); border-radius: 12px; margin-top: 18px; }
-.billing-opt { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: var(--quiet); cursor: pointer; }
+.billing-opt { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px; border-radius: var(--r-ctl); font-weight: 600; color: var(--quiet); cursor: pointer; }
 .billing-opt input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
 .billing-opt:has(input:checked) { color: var(--text); background: #1b2230; }
 .billing-opt:hover { color: var(--text); }

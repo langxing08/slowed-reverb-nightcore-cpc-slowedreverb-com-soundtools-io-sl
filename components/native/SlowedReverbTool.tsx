@@ -250,6 +250,10 @@ export default function SlowedReverbTool({
   // first start already happened, which decides task_start's retry flag.
   const attemptIdRef = useRef(`sr-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36)}`);
   const startedOnceRef = useRef(false);
+  // Whether the running attempt's input came from the sample button, so its
+  // export, completion and download events can be told apart from a
+  // customer's own totals in analytics.
+  const attemptSourceRef = useRef<"own_file" | "sample">("own_file");
   // The plan names the tool prop without the surface prefix: slowed-reverb,
   // nightcore, sped-up, daycore, bass-boost (prd.md §5).
   const planTool = variant.id.replace(/^sr-/, "");
@@ -716,6 +720,7 @@ export default function SlowedReverbTool({
         return;
       }
       setFileName(file.name);
+      attemptSourceRef.current = source;
       // The plan's task_start: the visitor's file (chosen or the sample) is
       // in and local decoding begins, at the moment it happens. The attempt's
       // first start fires plain; any later start is a retry and says so.
@@ -1184,6 +1189,7 @@ export default function SlowedReverbTool({
         attempt_id: attemptIdRef.current,
         duration_seconds: Math.round(rendered.duration * 10) / 10,
         format: fmt === "wav" ? "wav" : fmt === "mp3-192" ? "mp3-192" : "mp3-320",
+        sample: attemptSourceRef.current === "sample" ? true : undefined,
         tool: planTool,
       });
       setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
@@ -1230,11 +1236,13 @@ export default function SlowedReverbTool({
       trackEvent("task_complete", {
         attempt_id: attemptIdRef.current,
         custom_tweaks: speed !== variant.defaults.speed || reverb !== variant.defaults.reverb || bass !== variant.defaults.bass,
+        sample: attemptSourceRef.current === "sample" ? true : undefined,
         tool: planTool,
       });
       trackEvent("sr-export", {
         format: ext,
         kbps: fmt === "wav" ? undefined : fmt === "mp3-192" ? 192 : 320,
+        sample: attemptSourceRef.current === "sample" ? true : undefined,
         tool: variant.id,
         seconds: Math.round((performance.now() - startedAt) / 1000),
       });
@@ -2195,6 +2203,7 @@ export default function SlowedReverbTool({
               trackEvent("export", {
                 attempt_id: attemptIdRef.current,
                 duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
+                sample: attemptSourceRef.current === "sample" ? true : undefined,
                 format:
                   downloadFmtRef.current === "wav"
                     ? "wav"
@@ -2326,7 +2335,7 @@ export default function SlowedReverbTool({
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className="btn-sample" data-shipsite-example="" data-shipsite-sample="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
         </div>
