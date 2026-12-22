@@ -20,53 +20,84 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "The whole edit happens on your own device, in four short moves. Nothing is sent anywhere, so even a long track finishes without waiting on an upload.",
+      "table": {
+        "caption": "The two dials that make the edit",
+        "columns": [
+          "Setting",
+          "Range",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "0.5x–1.6x",
+              "The classic slowed feel sits at 0.80x–0.85x; the pitch drops with the pace"
+            ]
+          },
+          {
+            "cells": [
+              "Reverb",
+              "0–100",
+              "From none to a wide, roomy haze — the dreamy, washed-out texture"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "MP3 or WAV",
+              "Watermark-free, straight from your browser"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Pick your file",
-          "body": "Load an audio file, or a video — the sound is pulled out of the picture automatically, so the tool doubles as a video to audio extractor. A clip works as well as an MP3, and the file stays on your machine the whole time."
+          "body": "Load audio or video — the sound is pulled out of the picture automatically, and the file never leaves your machine."
         },
         {
           "title": "Set the speed near 0.8x",
-          "body": "The classic slowed and reverb feel sits around 0.8x to 0.85x. Pick the exact rate you want; the track slows down and the pitch drops with it, the way the style sounds."
+          "body": "The classic feel sits around 0.8x to 0.85x; pick your exact rate and the pitch drops with it."
         },
         {
           "title": "Add reverb",
-          "body": "Turn the reverb up from none to a wide, roomy haze. Low amounts keep the vocals clear; bigger amounts give the dreamy, washed-out texture most slowed edits carry."
+          "body": "Turn it up from none to a wide, roomy haze — low keeps vocals clear, bigger gives the dreamy wash."
         },
         {
           "title": "Preview before you commit",
-          "body": "Listen to the slowed version while the track's waveform shows on screen, so you can hear exactly where the drop and the chorus land at the new pace."
+          "body": "Listen while the waveform shows on screen, and hear where the drop and the chorus land at the new pace."
         },
         {
           "title": "Export your edit",
-          "body": "Save the result as a watermark-free MP3 for posting, or a WAV when you want the full quality for further editing. Both come straight from the browser."
+          "body": "Save a watermark-free MP3, or a WAV for full quality — both export straight from the browser."
         }
       ]
     },
     {
       "id": "style-notes",
       "title": "What makes a slowed edit sound right",
-      "body": "Two settings carry the whole style: how far the speed drops, and how much reverb sits on top. These notes separate a listenable edit from a muddy one.",
+      "body": "Two settings carry the style: how far the speed drops, and how much reverb sits on top.",
       "items": [
         {
           "title": "The speed sweet spot",
-          "body": "Below about 0.78x, vocals start to drag and the low end turns sluggish. Between 0.80x and 0.85x the track keeps its groove while gaining that late-night weight."
+          "body": "Below about 0.78x vocals start to drag; between 0.80x and 0.85x the track keeps its groove and gains that late-night weight."
         },
         {
           "title": "Reverb in moderation",
-          "body": "A little reverb makes vocals feel intimate and big at once. Too much buries the words — pull it back until you can still follow the lyrics without effort."
+          "body": "A little makes vocals feel intimate and big; pull it back before it buries the lyrics."
         },
         {
           "title": "Pair it with bass boost",
-          "body": "Many makers add a [bass boost](/bass-boost/) pass after slowing, because lower playback exposes thinner low end. Run the boosted file back through the tool if you want both."
+          "body": "Many makers add a [bass boost](/bass-boost/) pass after slowing, since slower playback exposes thinner low end — run it back through for both."
         },
         {
           "title": "The style behind it",
-          "body": "Slowed edits descend from chopped and screwed mixes, and today they mostly live as short clips on TikTok and Reels — which is why a clean MP3 export matters more than any studio setup."
+          "body": "Slowed edits descend from chopped and screwed mixes and live today as short TikTok and Reels clips — so a clean MP3 export matters most."
         },
         {
           "title": "Variations on the same engine",
-          "body": "Speed it up instead for [nightcore](/nightcore/) or the [sped up](/sped-up/) trend, go softer with [daycore](/daycore/), or read what the effect actually is in the [slowed and reverb explainer](/slowed-and-reverb/)."
+          "body": "Speed up for [nightcore](/nightcore/) or the [sped up](/sped-up/) trend, go softer with [daycore](/daycore/), or read the [slowed and reverb explainer](/slowed-and-reverb/)."
         }
       ]
     },

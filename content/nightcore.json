@@ -2,6 +2,7 @@
   "title": "Nightcore Maker – Free, No Upload | Slowed and Reverb",
   "description": "Make nightcore in your browser: this free nightcore maker speeds any song to the classic 1.25x pace with the pitch lifted, then exports watermark-free MP3 or WAV.",
   "h1": "Nightcore Maker",
+  "heroShort": "Sped to nightcore pace in seconds — about 1.25x with the pitch lifted, right in your browser.",
   "heroText": "Drop in a track and hear it sped to nightcore pace in seconds — around 1.25x with the pitch lifted, the way the genre sounds. Everything runs in your browser, nothing uploads, no account is needed, and the finished track exports as a watermark-free MP3 or WAV.",
   "ctas": [
     {
@@ -23,19 +24,19 @@
       "steps": [
         {
           "title": "Load a song",
-          "body": "Take an audio file straight from your computer or phone, or a video — its sound is used and the picture is left behind. The file never leaves your device."
+          "body": "Load audio from your computer or phone, or a video — its sound is used and the picture left behind, and the file never leaves your device."
         },
         {
           "title": "Set the nightcore pace",
-          "body": "Classic nightcore sits around 1.25x. Nudge the rate up or down; the pitch rises with the speed, which is what gives the genre its bright, breathless voice."
+          "body": "Classic nightcore sits around 1.25x; nudge the rate and the pitch rises with it — the genre's bright, breathless voice."
         },
         {
           "title": "Preview it",
-          "body": "Play the result back before saving anything. If the vocals turn too thin, drop the rate a step and listen again until it sits right."
+          "body": "Play the result back before saving; if the vocals turn too thin, drop the rate a step and listen again."
         },
         {
           "title": "Export",
-          "body": "Save a watermark-free MP3 for posting, or a WAV for further edits. The export happens in the browser, with no queue and no waiting on a server."
+          "body": "Save a watermark-free MP3 for posting, or a WAV for further edits — exported in the browser, no queue, no server."
         }
       ]
     },
@@ -46,19 +47,19 @@
       "items": [
         {
           "title": "Around 1.25x is the classic sound",
-          "body": "Original nightcore edits ran fast and bright. Start at 1.25x; if the vocal feels rushed, 1.15x keeps the energy with more room to breathe."
+          "body": "Start at 1.25x; if the vocal feels rushed, 1.15x keeps the energy with more room to breathe."
         },
         {
           "title": "How high is too high",
-          "body": "Above roughly 1.3x, voices turn chipmunk-thin and the lyrics stop reading. Push higher only for instrumentals or short hype clips."
+          "body": "Above roughly 1.3x, voices turn chipmunk-thin and lyrics stop reading — push higher only for instrumentals or short hype clips."
         },
         {
           "title": "Nightcore vs sped up",
-          "body": "They share one engine: speed above normal with the pitch following. [Sped up](/sped-up/) songs are the TikTok trend at gentler rates; nightcore is the genre at its full bright pace. [Daycore](/daycore/) is the slowed, softer counterpart."
+          "body": "One engine — speed up, pitch follows. [Sped up](/sped-up/) is the gentler TikTok trend; nightcore runs the full bright pace; [daycore](/daycore/) is the slowed, softer counterpart."
         },
         {
           "title": "Work from the slowed side",
-          "body": "If you make both versions of a track, the [slowed and reverb home tool](/) and this page run the same export path, so your MP3 and WAV settings match either way."
+          "body": "The [slowed and reverb home tool](/) and this page run the same export path, so your MP3 and WAV settings match either way."
         }
       ]
     },
