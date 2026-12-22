@@ -1,173 +1,50 @@
 {
-  "title": "Terms of Service — Slowed and Reverb",
-  "description": "Terms of Service for Slowed and Reverb: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for Slowed and Reverb. Practices change only after this page is updated.",
+  "title": "Terms of Use – Slowed and Reverb",
+  "description": "The terms for using Slowed and Reverb: use the tools freely, respect the copyright of the songs you process, and know what the service does and does not promise.",
+  "h1": "Terms of Use",
+  "heroText": "Short terms for a simple site: the tools are free, your files stay yours, and so does the responsibility for what you do with them.",
   "ctas": [],
   "sections": [
     {
-      "id": "site-does-not-license-clear-or-broker-music-righ",
-      "title": "Site Does Not License, Clear Or Broker Music Rights; User Bears Responsibility For Publishing Derivative Edits",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may use every tool on this site for free, for personal projects. You agree not to use it to break the law, to distribute malware, or to interfere with the site's operation.",
+      "items": [
+        {
+          "title": "Your files and rights",
+          "body": "The tools process whatever audio you give them, on your own device. You keep all rights in your files and in your exported results, and you are responsible for holding the rights to any copyrighted song you process."
+        },
+        {
+          "title": "No affiliation",
+          "body": "This site is an independent project. It is not affiliated with, endorsed by, or connected to any music label, streaming platform, or artist named on these pages."
+        }
+      ]
     },
     {
-      "id": "service-provided-as-is-no-warranty-on-output",
-      "title": "Service Provided As-Is, No Warranty On Output",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "id": "paid-plans",
+      "title": "Paid plans and cancelling",
+      "body": "Pro is a subscription billed through the checkout on the [Pricing page](/pricing/). You can see your orders, get your licence key back, and cancel the subscription at any time in the billing portal — the link marked \"billing portal\" on the Pricing page. It works in the browser you bought from, with no extra sign-in, so you always have a way to stop the next renewal. If something looks wrong with a charge, write to us through the [Contact page](/contact/) and we will sort it out."
     },
     {
-      "id": "liability-limitation",
-      "title": "Liability Limitation",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files.",
-      "table": {
-        "caption": "Where responsibility stops",
-        "columns": [
-          "If this happens",
-          "Where responsibility sits"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Indirect, incidental or consequential loss from using or being unable to use the site",
-              "Not covered — to the extent the law allows, the operator is not liable for it"
-            ]
-          },
-          {
-            "cells": [
-              "Loss of data or files during an edit",
-              "Not covered — keep a copy of your original files before you start"
-            ]
-          },
-          {
-            "cells": [
-              "Accuracy or fitness of a finished result",
-              "No warranty — treat results as a starting point and check them"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time.",
-      "table": {
-        "caption": "How access to the site can end",
-        "columns": [
-          "Who",
-          "What happens"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "You",
-              "Stop using the site at any time; there is nothing to cancel and no one to notify."
-            ]
-          },
-          {
-            "cells": [
-              "The operator",
-              "May suspend or end access for use that breaks these terms."
-            ]
-          },
-          {
-            "cells": [
-              "The site itself",
-              "May change or close, or lose any feature; what happens to the remaining period of a paid plan is set out in the refund policy."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "acceptable-use-no-unlawful-content",
-      "title": "Acceptable Use (No Unlawful Content)",
-      "body": "Use the site lawfully. Use that breaks these rules may be blocked.",
-      "table": {
-        "columns": [
-          "Rule"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Only process files and content you have the right to use."
-            ]
-          },
-          {
-            "cells": [
-              "Do not use the site to infringe anyone else's copyright or other rights."
-            ]
-          },
-          {
-            "cells": [
-              "Do not try to disrupt, overload or get around how the site works."
-            ]
-          },
-          {
-            "cells": [
-              "Do not scrape the site at volume with automated tools."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using Slowed and Reverb you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
-    },
-    {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours, and the responsibilities around them are set out below.",
-      "table": {
-        "caption": "Your content, and how it is treated",
-        "columns": [
-          "Situation",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Files, text and settings you provide",
-              "Stay yours — the site uses them only to do the processing you asked for."
-            ]
-          },
-          {
-            "cells": [
-              "Processing that runs in your browser",
-              "Does not send your content to the operator."
-            ]
-          },
-          {
-            "cells": [
-              "The content you provide and the results",
-              "Your responsibility — you decide how you use them."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Slowed and Reverb or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "service-as-is",
+      "title": "The service, as it is",
+      "body": "The tools are offered as they are, without a warranty of fitness for a particular purpose. Audio processing results depend on the file you start from, so listen to the preview before you rely on an export.",
+      "items": [
+        {
+          "title": "Liability",
+          "body": "To the extent the law allows, the site's operator is not liable for lost files, lost time, or any indirect loss that follows from using the tools."
+        },
+        {
+          "title": "Changes",
+          "body": "The site, its tools and these terms can change. Material changes to the terms are dated on this page."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-10"
+    "name": "Terms of Use – Slowed and Reverb",
+    "url": "https://slowrv.com/terms/"
   }
 }

@@ -1,97 +1,171 @@
 {
-  "title": "Slowed and Reverb Studio — Free, In-Browser, No Upload",
-  "description": "A slowed and reverb studio that loads your song instantly: studio preset tuned to ~0.8x speed with 35% reverb, then export watermark-free MP3 or WAV.",
+  "title": "Slowed and Reverb Studio – Free Online | Slowed and Reverb",
+  "description": "A free slowed and reverb studio in your browser. Fine-tune speed and reverb, preview as you go, and export MP3 or WAV. No upload, no sign-up.",
   "h1": "Slowed and Reverb Studio",
-  "heroText": "This is the slowed and reverb studio itself, not a page about one. Drop a song in above and the studio version starts immediately: the preset is already locked at around 0.8x speed with 35% reverb, so the sound you hear on arrival is the sound the style is known for. Everything is processed in your browser — no sign-in, no upload, no watermark on what you export.",
+  "heroText": "A slowed and reverb studio for the details: set the speed precisely where you want it, shape the reverb while you listen, and export MP3 or WAV when it is right. It runs in your browser on your own file — no upload, no account, free.",
   "ctas": [
     {
-      "label": "Drop in a song and hear it",
+      "label": "Open the studio",
       "href": "/slowed-and-reverb-studio/",
       "primary": true
+    },
+    {
+      "label": "Just convert a song quickly",
+      "href": "/slowed-and-reverb-converter/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "studio-preset",
-      "title": "The studio preset is already set before you touch anything",
-      "body": "Most results for a slowed and reverb studio online take you to a landing page that describes a workbench you still have to configure, or to a separate studio site one click away from the tool. This page skips that distance. The moment a track loads, it plays through the studio combination — roughly 0.8x speed with 35% reverb — which is the pairing behind the late-night edit sound: the tempo sinks just enough for the song to drift, and the reverb fills the space the tempo leaves open. You arrive at a working studio, and the default is the answer to the search that brought you here.",
+      "id": "presets",
+      "title": "Starting points",
+      "body": "Good slowed edits sit in a narrow band. These starting points are where most of them land.",
+      "table": {
+        "caption": "Slowed settings that work",
+        "columns": [
+          "Sound you want",
+          "Speed",
+          "Reverb"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Classic slowed + reverb",
+              "0.80x",
+              "moderate"
+            ],
+            "status": "working",
+            "recordKey": "preset-classic",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Dragging, chopped and screwed feel",
+              "0.75x",
+              "heavy"
+            ],
+            "status": "working",
+            "recordKey": "preset-cs",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Barely slowed, more space",
+              "0.90x",
+              "light"
+            ],
+            "status": "working",
+            "recordKey": "preset-light",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Nightcore direction instead",
+              "1.25x",
+              "none"
+            ],
+            "status": "working",
+            "recordKey": "preset-nightcore",
+            "observedAt": "2026-12-19"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "controls",
+      "title": "What you can fine-tune",
+      "body": "The studio gives you the same engine as the other pages with the settings in front of you, so each decision is an audible one.",
       "items": [
         {
-          "title": "Why 0.8x and 35% sit right",
-          "body": "At 0.8x a typical song keeps its shape while losing its hurry, and at 35% the reverb is present without smearing the vocals into mud. Together they produce the recognizable slowed version without a single adjustment — and the sliders are right there if you want it to lean another way."
+          "title": "Speed, exactly",
+          "body": "Move the rate in small steps around 0.8x. A tenth of a point changes the character — 0.85x feels lazy, 0.75x feels underwater."
+        },
+        {
+          "title": "Reverb, while listening",
+          "body": "Adjust the reverb amount and hear the change immediately in the preview, instead of exporting to check."
+        },
+        {
+          "title": "Formats at the end",
+          "body": "When the mix is right, export MP3 or WAV, watermark-free. MP3 suits sharing; WAV suits further editing."
         }
       ]
     },
     {
-      "id": "preset-panel",
-      "title": "Start from the studio combination, then fine-tune for free",
-      "body": "The preset panel gives you the studio combination as the starting line, plus two named directions the style has always used. Low-slow pulls the speed further down for that heavy, dragging feel. Deep-hall pushes the reverb higher so the track sounds like it was played in an empty venue at 2 a.m. From any of these, the speed and reverb sliders are fully open — the deep control that some other slowed reverb studio sites gate behind a Premium tier is simply part of this one, at no cost and with no account.",
-      "items": [
-        {
-          "title": "Low-slow",
-          "body": "Slow the song past the studio default until it lumbers. Works well on tracks with a strong, simple vocal line that can carry the extra weight."
-        },
-        {
-          "title": "Deep-hall",
-          "body": "Keep the tempo near the preset and raise the reverb toward the top of its range. The song stops sounding like a recording and starts sounding like a room."
-        }
-      ]
+      "id": "workflow",
+      "title": "A studio pass, start to finish",
+      "body": "Load the song, start from the classic row above, and nudge speed until the vocal sits where you want it. Then raise the reverb until the tail fills the gaps without burying the words. Preview the whole track once at the end — the first ten seconds can mislead — and export.",
+      "image": {
+        "src": "/images/headphones-night.png",
+        "alt": "Headphones on a nightstand at night",
+        "credit": "Julien Bachelet via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/"
+      }
     },
     {
-      "id": "recipe",
-      "title": "The 2 a.m. version in three steps",
-      "body": "The whole edit fits in a short recipe. If you would rather understand what each control does to the sound before touching it, the site's walkthrough on [how to slow and reverb songs](/how-to-slow-and-reverb-songs/) covers the reasoning — but the studio on this page is built so you can skip it.",
-      "items": [
-        {
-          "title": "Load the track",
-          "body": "Drop an audio file into the studio. It decodes on your device and starts playing through the studio preset straight away — you hear the slowed and reverb version before you have adjusted anything."
-        },
-        {
-          "title": "Nudge speed and reverb to taste",
-          "body": "Start from the studio combination and move the sliders until the mood matches the song. Small moves go a long way: a few points slower or a little more reverb changes the whole feel."
-        },
-        {
-          "title": "Export the result",
-          "body": "When the preview sounds like the version you had in your head, export it. The file saves straight to your device, ready for your video or playlist."
-        }
-      ]
-    },
-    {
-      "id": "preview-export",
-      "title": "Audition it, then download it clean",
-      "body": "Preview is part of the same loop as editing: play the track, move a slider, hear the change live. When it lands, export the finished version as an MP3 or WAV with no watermark stamped anywhere on it — what you hear is what you save. The download happens locally, there is no account to make, and there is no upgrade offer waiting at the export button on this page."
-    },
-    {
-      "id": "batch-session",
-      "title": "Swap songs without leaving the studio",
-      "body": "Loading the next track does not reset your settings. The speed and reverb you settled on stay in place, so auditioning three or four songs against the same sound is one continuous session: drop in a song, listen, drop in the next. That makes it easy to compare candidates for a video back to back, and to keep the exact sound you chose across all of them."
-    },
-    {
-      "id": "start",
-      "title": "Open the slowed and reverb studio and drop in a song",
-      "body": "The studio is waiting at the top of this page with its preset loaded. Drop your song in, listen to the slowed and reverb version within seconds, and export it when it sounds right. If you want a different shape of edit afterwards, the site's [slow reverb generator](/slow-reverb-generator/) runs the same engine with its own starting point."
+      "id": "honest-limits",
+      "title": "What the studio does not do",
+      "body": "It shapes speed and reverb of the whole track, not individual instruments, and it cannot recover quality a low-quality source never had. For the [explained](/slowed-and-reverb/) background on the effect itself, that page covers what it is and where it came from."
     }
   ],
   "faq": [
     {
-      "question": "What exactly does the studio preset do on arrival?",
-      "answer": "It loads the studio combination as the default: speed at around 0.8x and reverb at 35%. Any song you drop in plays through that setting immediately, before you adjust anything. From there the sliders, the low-slow direction and the deep-hall direction let you move away from it as far as you like."
+      "question": "Is the studio different from the converter?",
+      "answer": "Same tool, different starting point. The studio page is for adjusting and comparing settings; the [converter](/slowed-and-reverb-converter/) is for taking a song to its slowed version with standard settings."
     },
     {
-      "question": "Does my song leave my device at any point?",
-      "answer": "No. The studio runs entirely in your browser: the file is decoded, slowed, reverbed and exported locally, and no upload happens at any stage — there is not even a sign-in step to pass first."
+      "question": "Can I hear my changes without exporting?",
+      "answer": "Yes. The preview plays your file with the current speed and reverb, so you tune by ear and export only when it sounds right."
     },
     {
-      "question": "What formats does it take, and how large a file can it handle?",
-      "answer": "Common audio files work, and large files are handled comfortably — long tracks are not a problem because the processing happens on your own machine rather than on a server with size limits. Exports come out as MP3 or WAV."
+      "question": "Does the studio work offline?",
+      "answer": "Once the page has loaded, the processing itself runs on your device. You need the connection to open the page, not to convert."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The studio is built to run in a mobile browser the same as on a desktop: load a track, adjust the sliders, and export. Everything from listening to saving the file works on the device in your hand."
-    },
-    {
-      "question": "How is this different from the site's main slow and reverb studio generator?",
-      "answer": "The [main generator](/slow-reverb-generator/) is the site's general-purpose page for slowing a song and adding reverb, starting from its own defaults. This page is the studio variant: it opens with the studio combination — around 0.8x speed and 35% reverb — already locked, so a slowed and reverb studio online search lands directly on the sound the style is named for, with the same free fine-tuning on top."
+      "question": "Is there a watermark on the export?",
+      "answer": "No. Both MP3 and WAV exports are clean audio, free, with nothing added."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Slowed and Reverb Studio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the studio different from the converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Same tool, different starting point. The studio page is for adjusting and comparing settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I hear my changes without exporting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The preview plays your file with the current speed and reverb applied."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

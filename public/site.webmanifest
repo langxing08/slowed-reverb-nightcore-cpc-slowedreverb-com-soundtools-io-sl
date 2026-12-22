@@ -1,11 +1,11 @@
 {
   "name": "Slowed and Reverb",
   "short_name": "Slowed and Reverb",
-  "description": "Free browser audio tools: make a slowed + reverb, nightcore, sped up, daycore or bass boost version of any song. No upload, no sign-up, watermark-free MP3 or WAV export.",
+  "description": "Turn any song into a slowed + reverb version in your browser. Adjustable speed and reverb, instant preview, free MP3/WAV export, no upload, no watermark.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#081a2c",
-  "theme_color": "#081a2c",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
   "icons": [
     {
       "src": "/favicon.svg",

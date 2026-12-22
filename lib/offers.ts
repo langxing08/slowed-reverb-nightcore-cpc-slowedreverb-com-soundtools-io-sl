@@ -1,18 +1,17 @@
 // The paywall moments' offer source: the pricing contract's entry offer.
 //
-// The contract (the approved pricing) sells no plans while the site launches
-// free first — the tool is entirely free, the browser does all the work, and
-// there is no paid tier to name. So the entry offer is null today and every
-// standard card (components/Paywall.tsx's OfferCard, WaitCompare, LimitCard)
-// renders nothing: no checkout control, no /api/pay link, no invented price.
+// The contract (pricing.md) sells one paid tier: Pro — $4/month (or $40/year
+// for the same entitlements). The free tier keeps the whole core job: slow,
+// reverb, bass, fades, export, no watermark, no limits, exports never
+// blocked. Pro adds pitch-preserving slow, the Half-time Drop transition and
+// 50-file batch, unlocked by the licence key the checkout grants.
 //
-// When payments open, this is the one file to change: return the contract's
-// entry offer (its id, tier id, button words with the real price, terms line
-// and /api/pay/checkout href) with the card's words, and the result-moment
-// card registered on every tool route (moment="result", mounted right after
-// task_complete's success state) goes live unchanged — one card, one offer,
-// the standard components, never a hand-built paywall.
+// This file is the one place the offer's identity lives (id, tier, checkout
+// href). Its words come from lib/ui-strings.ts; its numbers from the
+// contract. If the pricing contract ever sells nothing again, entryOffer
+// returns null and every standard card renders nothing — no invented price.
 import type { PaywallOffer } from "@/components/Paywall";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 export type EntryOfferCard = {
   /** The entry offer, every field from the pricing contract. */
@@ -25,10 +24,38 @@ export type EntryOfferCard = {
   workaround?: string | null;
 };
 
+const t = uiStringsFor("en");
+
+// The entry offer the pricing contract gives: Pro monthly at $4/month. Every
+// paid call to action leads with this one and goes straight to its checkout;
+// the annual tier ($40/year) stays on the pricing page as the comparison.
+const ENTRY: PaywallOffer = {
+  id: "pro-monthly",
+  tierId: "pro",
+  button: t.offerButton,
+  terms: t.offerTerms,
+  href: "/api/pay/checkout?plan=pro",
+};
+
+function card(title: string, bullets: readonly string[], workaround: string): EntryOfferCard {
+  return { offer: ENTRY, title, bullets, workaround };
+}
+
+// The result-moment card, mounted right after task_complete's success state.
 export function entryOffer(tool: string): EntryOfferCard | null {
-  // Free-first launch: no tier to sell, so no offer. `tool` is the id of the
-  // surface the offer would be shown on (slowed-reverb-maker, …) — a paid
-  // tier would carry the same entry offer on every surface.
   void tool;
-  return null;
+  return card(t.offerResultTitle, t.offerResultBullets, t.offerResultWorkaround);
+}
+
+// The card when the free path meets the pitch-preserve switch (moment: export).
+export function pitchOffer(tool: string): EntryOfferCard | null {
+  void tool;
+  return card(t.offerExportTitle, t.offerExportBullets, t.offerExportWorkaround);
+}
+
+// The card when the free path meets the batch limit (moment: result, at the
+// batch entry itself — it replaces the after-result card for that moment).
+export function batchOffer(tool: string): EntryOfferCard | null {
+  void tool;
+  return card(t.offerBatchTitle, t.offerBatchBullets, t.offerBatchWorkaround);
 }

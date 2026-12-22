@@ -28,16 +28,20 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   // when the visitor taps elsewhere or presses Escape, the way an app menu
   // behaves; at desktop widths the toggle never renders, so this only ever
   // fires on the phone header.
-  const menuRef = useRef<HTMLDetailsElement>(null);
-  // The desktop "More" dropdown is the same native <details> pattern: it
-  // closes when the visitor clicks elsewhere or presses Escape, together
-  // with the phone menu (only one can be visible per width, but both share
-  // the one listener).
-  const navMoreRef = useRef<HTMLDetailsElement>(null);
+  // The phone menu and the desktop dropdowns (config nav groups + "More")
+  // are native <details> elements. One listener closes whichever is open
+  // when the visitor clicks elsewhere or presses Escape, the way an app
+  // menu behaves; only the visible ones ever fire, since each width shows
+  // just one kind.
+  const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const details = [menuRef.current, navMoreRef.current].filter(
-      (d): d is HTMLDetailsElement => d !== null,
-    );
+    const details = headerRef.current
+      ? Array.from(
+          headerRef.current.querySelectorAll<HTMLDetailsElement>(
+            "details.mobile-nav, details.nav-more",
+          ),
+        )
+      : [];
     if (details.length === 0) return;
     const onPointerDown = (event: PointerEvent) => {
       for (const d of details) {
@@ -59,10 +63,32 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     };
   }, []);
   const current = normalizePath(pathname ?? currentPath ?? "");
+  const navGroups = config.navGroups ?? [];
   const moreLinks = config.navMore ?? [];
+  // The owner's approved row: the main links, then the group dropdowns, then
+  // the last main link (Pricing) closes the row. With no groups the links
+  // render in config order as before.
+  const groupsFirst = navGroups.length > 0 && config.nav.length > 1;
+  const headLinks = groupsFirst ? config.nav.slice(0, -1) : config.nav;
+  const tailLinks = groupsFirst ? config.nav.slice(-1) : [];
   const hasMoreCurrent = moreLinks.some((link) => normalizePath(link.href) === current);
+  // Phones carry every destination in one Menu panel, deduped by route.
+  const mobileLinks: { href: string; label: string }[] = [];
+  {
+    const seen = new Set<string>();
+    for (const link of [
+      ...config.nav,
+      ...navGroups.flatMap((group) => group.items),
+      ...moreLinks,
+    ]) {
+      const key = normalizePath(link.href);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      mobileLinks.push(link);
+    }
+  }
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="container header-row">
         <a className="skip-link" href="#main">
           {t.skipLabel}
@@ -76,21 +102,51 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span>{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={t.navAria}>
-          {config.nav.map((link) => (
+          {headLinks.map((link) => (
             <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
               {link.label}
             </a>
           ))}
-          {/* The niche tool routes and Contact fold into a "More" dropdown
-              so the whole row still fits without clipping anything: the
-              owner's rule is every item on one line when the width holds
-              it, secondary items folded into a dropdown when it does not.
-              Every destination stays one click away; when the page itself
-              is one of these routes the toggle carries the current look. */}
+          {/* Config-declared nav groups (e.g. "Guides") render as their own
+              dropdowns in the same row; the niche tool routes and Contact
+              fold into a "More" dropdown the same way. Every destination
+              stays one click away, the row still fits without clipping,
+              and when the page itself is in a group its toggle carries the
+              current look. */}
+          {navGroups.map((group) => {
+            const hasCurrent = group.items.some(
+              (link) => normalizePath(link.href) === current,
+            );
+            return (
+              <details
+                key={group.label}
+                className={hasCurrent ? "nav-more has-current" : "nav-more"}
+              >
+                <summary>{group.label}</summary>
+                <div className="nav-more-panel">
+                  {group.items.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={
+                        normalizePath(link.href) === current ? "page" : undefined
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
+          {tailLinks.map((link) => (
+            <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
           {moreLinks.length > 0 ? (
             <details
               className={hasMoreCurrent ? "nav-more has-current" : "nav-more"}
-              ref={navMoreRef}
             >
               <summary>{t.navMoreLabel}</summary>
               <div className="nav-more-panel">
@@ -112,10 +168,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <details>, so it opens and closes with no script. Desktop hides the
             toggle and shows the inline row above. The account area rides in
             the same menu as a column. */}
-        <details className="mobile-nav" ref={menuRef}>
+        <details className="mobile-nav">
           <summary>{t.mobileMenuLabel}</summary>
           <nav className="mobile-nav-panel" aria-label={t.navAria}>
-            {[...config.nav, ...moreLinks].map((link) => (
+            {mobileLinks.map((link) => (
               <a key={link.href} href={link.href} aria-current={normalizePath(link.href) === current ? "page" : undefined}>
                 {link.label}
               </a>

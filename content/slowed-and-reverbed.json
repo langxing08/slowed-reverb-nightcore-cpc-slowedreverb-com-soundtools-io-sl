@@ -1,100 +1,120 @@
 {
-  "title": "Slowed and Reverbed Maker — Free, In-Browser, No Upload",
-  "description": "Make a slowed and reverbed version of any song free in your browser: 0.8x speed, reverb, no upload, no watermark. Export MP3 or WAV in minutes.",
-  "h1": "Slowed and Reverbed Song Maker",
-  "heroText": "This page is the slowed and reverbed maker, preset locked to the signature sound: the song slowed to 0.8x with reverb washed over it. Drag an audio or video file into the tool above and you hear the result straight away — no account, no upload, no watermark on what you export. When the preset lands right, save it as an MP3 or WAV; when you want it a touch different, the depth controls for speed and reverb fine-tuning are free and open, no sign-up in the way.",
+  "title": "Slowed and Reverbed: What It Means & How to Make It",
+  "description": "What \"slowed and reverbed\" actually means, where the sound came from, and how to make a slowed and reverbed version of any song free in your browser.",
+  "h1": "Slowed and Reverbed: What It Means",
+  "heroText": "\"Slowed and reverbed\" describes a song that has been played slower than recorded — usually around 0.8x — with reverb added over it. The result drops the vocals, drags the tempo and wraps the track in space. This page covers what the phrase means, where it came from, and how to make a slowed and reverbed version of a song yourself.",
   "ctas": [
     {
-      "label": "Open the full generator",
-      "href": "/",
+      "label": "Make a slowed and reverbed song",
+      "href": "/slow-reverb-generator/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-it-means",
-      "title": "What 'slowed and reverbed' means",
-      "body": "Slowed and reverbed is the style name people search for when they mean the dreamy, underwater version of a song that floods short-video feeds: the track plays slower than the original, and a reverb tail smears each note into the next. This page is preset-first — the 0.8x-plus-reverb setting is already chosen so you can hear the style in one drag — and the free depth controls underneath it stay unlocked for everyone: a speed curve if you want the slowdown to drift rather than sit still, and reverb fine-tuning if the preset's wash is too heavy or too thin for the song. No account is needed to touch either one."
-    },
-    {
-      "id": "vs-slowed-and-reverb",
-      "title": "'Slowed and reverbed' vs. 'slowed and reverb'",
-      "body": "The two phrases are one word family, not two styles. 'Slowed and reverb' is the name of the style — how playlists, tags and edits label the sound. 'Slowed and reverbed' is the past-tense, adjective form people reach for when they talk about a finished track: a slowed and reverbed song is a song that has been slowed and reverbed. Any page claiming a different recipe for one phrase than the other is inventing a distinction — the recipe is identical, and the [style guide](/slowed-and-reverb/) and the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) cover it in full. The only real choice is how much control you want: this page locks the preset so one drag plays the finished sound, while the [generator on the home page](/) opens every dial.",
-      "table": {
-        "caption": "Same sound, two phrasings.",
-        "columns": ["Phrase", "What it refers to"],
-        "rows": [
-          { "cells": ["Slowed and reverb", "The style's name — the label playlists and edits use"] },
-          { "cells": ["Slowed and reverbed", "The finished track — a song that has been slowed and reverbed"] },
-          { "cells": ["The recipe", "The same for both: about 0.8x speed plus reverb"] }
-        ]
-      }
-    },
-    {
-      "id": "the-preset",
-      "title": "Why 0.8x plus reverb is the signature sound",
-      "body": "Slowing a song to 0.8x drops everything about a fifth — voices sit lower and rounder, drums swing heavier — and the reverb fills the space the tempo leaves behind, turning a familiar track into something hazy and half-remembered. That pair of moves is what the style has sounded like since its beginnings, which is why the preset is locked in before you touch anything. It is a starting point, not a rule: an already-slow ballad can sound muddy at 0.8x, so lift the speed a little; a fast track may want to sit lower. If a straight slowdown feels too static, draw a gentle speed curve so the song drifts, and thin or thicken the reverb to taste."
-    },
-    {
-      "id": "how-to",
-      "title": "How to make a slowed and reverbed song",
-      "body": "The whole job fits in three moves, and the first result is audible within seconds of opening the page. The tool at the top of this page does all three; the [step-by-step tutorial](/how-to-slow-and-reverb-songs/) gives the same walk with every dial explained.",
-      "steps": [
-        {
-          "title": "Load your file",
-          "body": "Drag in an audio or video file from your device. A video is fine — the sound is extracted from it and the picture is left behind."
-        },
-        {
-          "title": "Preview the slowed and reverbed version",
-          "body": "Listen to the 0.8x preset as it plays. If the song wants something slightly different, nudge the speed or reverb controls while the preview runs."
-        },
-        {
-          "title": "Export MP3 or WAV",
-          "body": "Save the finished track in whichever format your project needs. It is built and stored on your device, watermark-free."
-        }
-      ]
-    },
-    {
-      "id": "free-and-private",
-      "title": "Free, and your file never leaves your device",
-      "body": "The maker costs nothing and asks for nothing. There is no sign-up step, no watermark stamped on your export, and no upload — the slowing, the reverb and the export all run locally in your browser, so the song stays on your device from the moment you load it until the finished file saves back to it.",
+      "id": "meaning",
+      "title": "The two halves of the phrase",
+      "body": "Each word names one change made to the recording, and together they define the style.",
       "items": [
         {
-          "title": "No account, no watermark",
-          "body": "Every control on the page, including the depth controls, works without registering, and the file you export is clean audio — nothing added, nothing cut short."
+          "title": "Slowed",
+          "body": "The track plays at a reduced speed, typically near 0.8x. Because pitch follows speed, the vocals drop lower and the tempo drags — that deepened voice is the most recognizable mark of the style."
         },
         {
-          "title": "Processing happens on your device",
-          "body": "Because the work runs in the browser rather than on a server, there is no upload bar to wait through and no copy of your song sitting anywhere but your own machine."
+          "title": "Reverbed",
+          "body": "Reverb is added, so each sound leaves an audible trail. It fills the gaps the slowdown opens up and gives the track its washed-out, roomy character."
+        },
+        {
+          "title": "The full phrase",
+          "body": "People write it as \"slowed and reverbed\", \"slowed + reverb\", or say a song has been \"slowed and reverbed\" — past tense, as a description of the file or the version, which is the usage this page's name captures."
         }
       ]
     },
     {
-      "id": "start",
-      "title": "Make your slowed and reverbed version now",
-      "body": "The maker is ready at the top of this page. Load a song, hear the 0.8x-plus-reverb version within seconds, and export it free. If you want more control than the preset, the [full generator](/) opens the same engine with every dial free. If you want to go deeper on the style first, the full guide to making slowed and reverbed songs walks through choices the preset makes for you — and when a different edit is the job, the same engine powers the site's [nightcore maker](/nightcore/), [sped up maker](/sped-up/), [daycore maker](/daycore/) and [bass booster](/bass-boost/). And for the reverb-heavier cut of the same sound, the site's [Slow Reverb Generator](/slow-reverb-generator/) runs the engine with the wash dialed up."
+      "id": "origin",
+      "title": "Where the sound came from",
+      "body": "The ingredients are older than the internet. The slowed-and-dragged approach traces back to chopped and screwed, the Houston style of the 1990s where DJs played records at reduced speed and repeated phrases by hand. The bedroom-pop wave of the late 2010s carried a softened, reverbed guitar sound into mainstream playlists, and slowed edits fused the two: a pop song given the drag and the space at once, shared as files and playlist tracks rather than live mixes."
+    },
+    {
+      "id": "recognize",
+      "title": "How to tell a good one",
+      "body": "A slowed and reverbed edit that works keeps three things true at once.",
+      "items": [
+        {
+          "title": "Lyrics stay legible",
+          "body": "The words survive the slowdown and the reverb. If you cannot follow the verse, the reverb is too heavy or the speed too low."
+        },
+        {
+          "title": "The groove survives",
+          "body": "The track still has a pulse. Slowing to the point the beat loses its grid turns a song into ambience."
+        },
+        {
+          "title": "The tail serves the song",
+          "body": "Reverb tails fill pauses between phrases. When tails spill over the next line, the edit sounds accidental."
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "title": "Make one yourself",
+      "body": "Any audio or video file becomes slowed and reverbed in the browser tool: load it, set the speed near 0.8x, add reverb to taste, and export MP3 or WAV, free and watermark-free. For the setting-by-setting version of the same job, the [how-to guide](/how-to-slow-and-reverb-songs/) walks through it step by step, and the opposite direction — [sped up](/sped-up/) and brightened — lives on the nightcore side of the family."
     }
   ],
   "faq": [
     {
-      "question": "Is 'slowed and reverbed' the same as 'slowed and reverb'?",
-      "answer": "Yes — the two phrases name one style, not two. 'Slowed and reverb' is the style's name; 'slowed and reverbed' describes a finished track that has been slowed and reverbed. The recipe is identical in both cases: around 0.8x speed with reverb added, exactly what the tool on this page applies."
+      "question": "What does slowed and reverbed mean?",
+      "answer": "It means a recording has been played at a reduced speed, usually around 0.8x, with reverb mixed over it. The vocals drop in pitch, the tempo drags, and the track gains a spacious, washed-out character."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes — the whole tool, depth controls included, works free with no account and nothing stamped on your export."
+      "question": "Is slowed and reverb the same as daycore?",
+      "answer": "They overlap. Daycore is the name for the slowed style as a deliberate genre with softened tone, while slowed and reverb is the broader description of the edit. See the [daycore page](/daycore/) for the distinction in practice."
     },
     {
-      "question": "Does my file leave my device?",
-      "answer": "No. All processing happens locally in your browser; there is no upload at any point, from loading the song to saving the finished file."
+      "question": "Where did slowed and reverb start?",
+      "answer": "Its slow-and-drag technique descends from chopped and screwed, the 1990s Houston style, and its soft reverbed texture from late-2010s bedroom pop. The fusion spread through playlists and short-video soundtracks."
     },
     {
-      "question": "What formats can I export?",
-      "answer": "MP3 or WAV — pick whichever your project or platform needs, with no watermark on either."
-    },
-    {
-      "question": "Does it work on mobile, including iOS Safari?",
-      "answer": "Yes. The maker runs in the browser on phones as well as desktops, iOS Safari included — load a file from your device, preview it, and export."
+      "question": "Can I make a slowed and reverbed song free?",
+      "answer": "Yes. The browser tool on this site does the whole job — speed, reverb, preview and export — free, without uploading your file anywhere."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Slowed and Reverbed: What It Means",
+        "author": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does slowed and reverbed mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A recording played at reduced speed, usually around 0.8x, with reverb mixed over it. Vocals drop in pitch, tempo drags, and the track gains a spacious character."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is slowed and reverb the same as daycore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They overlap. Daycore names the slowed style as a deliberate genre; slowed and reverb describes the edit itself."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,17 +1,16 @@
 {
-  "title": "Daycore Maker — Free, In-Browser, No Upload | Slowed and Reverb",
-  "description": "Make daycore in your browser: slow a song below normal speed, pitch drops with it, preview and export watermark-free MP3 or WAV. Nothing uploads.",
+  "title": "Free Daycore Maker – Slow Songs with Softer Pitch Online",
+  "description": "Make a daycore version of any song in your browser. Slow it to 0.75x–0.9x, let the pitch soften with the speed, add reverb if you want it, and export MP3 or WAV free.",
   "h1": "Daycore Maker",
-  "heroShort": "Slow any song below its normal speed with the pitch falling too — preview it, then export a watermark-free MP3 or WAV in your browser.",
-  "heroText": "This daycore maker takes the song or video you choose, slows it to a speed you set below normal, and lets the pitch fall with it, so the whole track drops into that soft, heavy calm the style is known for. You hear the result before you export, and you export a watermark-free MP3 or WAV, free. Everything runs as local audio processing in your browser, so nothing is uploaded and no account is needed.",
+  "heroText": "This tool slows a song to the rate you set below normal speed, with the pitch lowering along with it for that soft, hazy daycore tone, and adds an adjustable reverb effect if you want one. Everything runs in your browser, the file never leaves your device, and the export is a watermark-free MP3 or WAV. Free, with no account needed.",
   "ctas": [
     {
-      "label": "Make a daycore track",
+      "label": "Make My Daycore Version",
       "href": "/daycore/",
       "primary": true
     },
     {
-      "label": "Read the style guide",
+      "label": "Add Slowed and Reverb Instead",
       "href": "/slowed-and-reverb/",
       "primary": false
     }
@@ -19,119 +18,131 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps from file to finished track, all on this page.",
-      "table": {
-        "caption": "From file to finished track",
-        "columns": [
-          "Step",
-          "What you do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pick your file",
-              "Choose an audio or video file from your device. The song opens and is read right on your screen, because the processing is local to your browser; no server receives a copy of your music."
-            ]
-          },
-          {
-            "cells": [
-              "Set the speed below normal",
-              "Daycore lives below normal speed, typically 0.75x to 0.9x. Set the rate you want and the pitch lowers together with it, which is what gives the vocal its deep, relaxed colour."
-            ]
-          },
-          {
-            "cells": [
-              "Preview before you commit",
-              "Listen to the slowed result at full length or spot-check the verse and the drop. Adjust the speed and preview again until the feel is right, then move on to the export."
-            ]
-          },
-          {
-            "cells": [
-              "Export MP3 or WAV",
-              "Save the finished track as a watermark-free MP3 or WAV. The file lands in your downloads like any other file, ready for your playlist, your edit, or your next render."
-            ]
-          }
-        ]
-      }
+      "title": "How to make a daycore song",
+      "body": "Four steps, all on your device: nothing uploads, nothing is kept.",
+      "steps": [
+        {
+          "title": "Choose your file",
+          "body": "Pick an MP3, WAV, M4A or video file. From a video, the tool takes the sound track and works on that."
+        },
+        {
+          "title": "Set the speed",
+          "body": "Daycore usually sits between 0.75x and 0.9x. The pitch drops with the speed, so vocals sit lower and softer than the original, the opposite direction of a sped up or nightcore edit."
+        },
+        {
+          "title": "Add reverb if you want it",
+          "body": "A touch of the reverb effect blurs the edges and adds room sound. Keep it low on vocals-heavy tracks, higher on instrumentals where the haze is the point. Preview until it sits right."
+        },
+        {
+          "title": "Export MP3 or WAV",
+          "body": "Download the finished track as a watermark-free MP3 or WAV, with no account and no cap on how many versions you make."
+        }
+      ]
     },
     {
       "id": "settings-guide",
-      "title": "Settings that shape the sound",
-      "body": "Daycore has two decisions: how far to slow, and what you export. A small move changes a lot.",
+      "title": "Settings explained",
+      "body": "Three values shape a daycore edit: speed, the pitch that follows it, and the reverb amount. You can try all of them on the homepage tool or keep this page's daycore preset, and add weight afterwards with the [bass booster](/bass-boost/).",
+      "items": [
+        {
+          "title": "Speed and pitch together",
+          "body": "As with a tape slowed down, speed and pitch move together: at 0.8x a four-minute song runs five minutes and the key drops. Slower than about 0.75x, vocals can turn muddy."
+        },
+        {
+          "title": "How it differs from slowed and reverb",
+          "body": "Slowed and reverb keeps the pitch natural while the song slows — the [effect explained here](/slowed-and-reverb/). Daycore lets the pitch fall with the speed, the darker, softer version of the sound."
+        },
+        {
+          "title": "Reverb effect amount",
+          "body": "The reverb control sets how much room the track sits in. Small amounts sound like a quiet bedroom mix; large amounts wash the track out. The audio waveform stays the same either way, so judge it by ear."
+        },
+        {
+          "title": "Export format",
+          "body": "MP3 for phones and sharing, WAV for editing. Both leave the tool watermark-free."
+        }
+      ],
       "table": {
-        "caption": "The two decisions, and what each does",
+        "caption": "Daycore speed choices and what they do to a 4-minute song",
         "columns": [
-          "Setting",
-          "What it does"
+          "Speed",
+          "New length",
+          "Sound"
         ],
         "rows": [
           {
             "cells": [
-              "Speed",
-              "0.9x is a gentle lean, close to a slowed and reverb edit; 0.8x is the classic daycore feel; 0.75x turns a song into a slow wash. Slower than that, vocals start to smear. For that same slowed direction with the reverb wash layered on top, the [slow reverb generator](/slow-reverb-generator/) is the tool that does it."
-            ]
+              "0.9x",
+              "4:27",
+              "Barely slowed, gentle warmth"
+            ],
+            "status": "working",
+            "recordKey": "daycore-0-9x"
           },
           {
             "cells": [
-              "Pitch",
-              "Pitch follows the speed automatically and cannot be separated here. That coupling is the style: the deepened vocal is the sound, not a side effect. If you want slower with the pitch kept, [the generator on the home page](/) is the different job."
-            ]
+              "0.8x",
+              "5:00",
+              "The common daycore setting"
+            ],
+            "status": "working",
+            "recordKey": "daycore-0-8x"
           },
           {
             "cells": [
-              "Format",
-              "MP3 for anything you will share or load into another app; WAV when you want the lossless original for further editing. Both export without a watermark."
-            ]
+              "0.75x",
+              "5:20",
+              "Deep and hazy, clearly edited"
+            ],
+            "status": "working",
+            "recordKey": "daycore-0-75x"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-19"
       }
     },
     {
-      "id": "start",
-      "title": "Start your first daycore track",
-      "body": "Load a song, set the speed, listen, export."
-    },
-    {
       "id": "faq",
-      "title": "Daycore questions",
+      "title": "Daycore FAQ",
       "body": "Short answers to what people ask before their first daycore edit."
     }
   ],
   "faq": [
     {
-      "question": "What is the difference between daycore and slowed and reverb?",
-      "answer": "Slowed and reverb [slows a track and adds echo and space around it](/slowed-and-reverb/). Daycore slows it further and lets the pitch drop with the speed, so vocals sit lower and the tone softens. Think of daycore as the deeper, sleepier sibling, and [the nightcore preset](/nightcore/) as its fast counterpart."
+      "question": "What does daycore mean?",
+      "answer": "Daycore is a song slowed below its normal speed with the pitch lowered along with it, giving a soft, dreamy tone. It is the opposite of nightcore, which speeds a song up and raises the pitch."
     },
     {
-      "question": "Does the pitch change when I make a daycore edit?",
-      "answer": "Yes, and that is intended. The pitch lowers in step with the speed you set, which is what defines the daycore sound. If you want a slower track that keeps its original pitch, that is a different task and a different tool setting than this page is built for."
+      "question": "What speed is best for daycore?",
+      "answer": "Most daycore versions sit between 0.75x and 0.9x, with 0.8x the usual pick. Preview two settings; below 0.75x vocals often turn muddy rather than soft."
     },
     {
-      "question": "Can I use a video file instead of audio?",
-      "answer": "Yes. Choose a video from your device and the tool reads its sound track, slows it, and exports the result as MP3 or WAV. The picture is not kept, because the output is an audio file; use the original video in your editor if you also need the frames."
+      "question": "Do I need reverb for daycore?",
+      "answer": "No, the pitch drop alone makes it daycore. A little reverb effect adds the hazy room sound many daycore tracks carry, and the amount is yours to set."
     },
     {
-      "question": "Where do my files go when I use this tool?",
-      "answer": "Nowhere. The work happens as local audio processing inside your browser, on your own device, and no upload ever starts. Close the tab and the session is gone. That is also why the tool is free: there is no server paying for storage or conversion."
+      "question": "Can I turn a video into a daycore song?",
+      "answer": "Yes. Choose the video file and the tool takes its sound track, slows it with the pitch drop, and exports your MP3 or WAV. The video file itself is not changed."
     },
     {
-      "question": "Will it work on my phone?",
-      "answer": "A current browser on a modern phone can run it, though a long file takes longer to process on a small device than on a laptop. If a track stalls, close other tabs or try a shorter file. Nothing about the tool needs an install or an account on any device."
+      "question": "Does anything upload to a server?",
+      "answer": "No. The slowing, the reverb and the export all run in your browser on your device, and nothing is stored once you close the page. If something here looks wrong, [write to us](/contact/) and say what you expected."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Daycore Maker by Slowed and Reverb",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "url": "https://slowrv.com/daycore/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Free in-browser daycore maker: slow a song below normal with the pitch lowered, preview it, and export a watermark-free MP3 or WAV without uploading."
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Daycore Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://slowrv.com/daycore/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   }
 }

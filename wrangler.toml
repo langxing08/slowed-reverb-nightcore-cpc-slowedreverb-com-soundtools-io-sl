@@ -25,6 +25,14 @@ SHIPSITE_ENVIRONMENT = "production"
 # (never a literal), and /api/pay/status reports the project.
 SHIPSITE_PROJECT_ID = "prj_c8076862-926"
 PAYMENT_PROVIDER = "waffo"
+# This site's own Waffo store (found or made only by the store command in
+# owner-accounts.md; 2026-12-20: STO_5BzuQML8Iw3ETSaq1RSZF5).
+WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
+# Subscription products (contract pricing.md, tiers pro / pro-annual):
+# $4 monthly + $40 yearly, created test-first then published to production,
+# metadata shipsite_project_id + shipsite_tier_id (2026-12-20).
+WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
 
 [env.preview]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n-preview"
@@ -43,10 +51,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-c8076862-926-slowed-reverb-n.shipsite-preview.dev"
+# The verified preview origin (workers.dev): checkout return URLs point here,
+# never at a shipsite-preview.dev placeholder (dead DNS, 2026-12-20).
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-c8076862-926-slowed-reverb-n-preview.dennis-donght.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_c8076862-926"
 PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
+WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
 
 [env.production]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n"
@@ -71,6 +84,9 @@ NEXT_PUBLIC_SITE_URL = "https://slowrv.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_c8076862-926"
 PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
+WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
 
 # Contact inbox + page events, one database per environment so QA's rows
 # never reach visitor data. Schema: migrations/0001_init.sql.
