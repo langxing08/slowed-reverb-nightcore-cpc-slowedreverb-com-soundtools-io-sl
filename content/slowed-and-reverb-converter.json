@@ -36,7 +36,7 @@
         },
         {
           "title": "Sign-in at export only",
-          "body": "Everything up to the export button is free without an account. Google sign-in happens once, when the file is ready."
+          "body": "Everything up to the export button is free to use. Google sign-in happens once, when the file is ready."
         }
       ]
     },
@@ -95,7 +95,7 @@
     },
     {
       "question": "Is the conversion free?",
-      "answer": "Loading, setting and previewing cost nothing and need no account. The one account step is Google sign-in when you export."
+      "answer": "Loading, setting and previewing cost nothing. The one account step is Google sign-in when you export."
     },
     {
       "question": "How slow can I go?",

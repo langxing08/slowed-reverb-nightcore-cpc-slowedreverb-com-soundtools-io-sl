@@ -1,37 +1,13 @@
 {
   "title": "Pricing – Slowed and Reverb",
-  "description": "Slowed and Reverb is free in your browser. Support the site with Pro at $4 a month, Pro yearly at $40 a year, or a $39 Pro Lifetime plan. Export needs Google sign-in.",
+  "description": "Slowed and Reverb is free in your browser: every preset, watermark-free MP3 and WAV export, no paid tiers and nothing to buy. Exporting asks for a free Google sign-in, nothing more.",
   "h1": "Pricing",
-  "heroText": "The slowed and reverb tool is free: pick a file, set the speed and reverb, preview, and sign in with Google when you export. If you want to back the site, the Pro plans below do that and nothing else changes in how the tool works.",
+  "heroText": "The slowed and reverb tool is free: pick a file, set the speed and reverb, preview, and sign in with Google when you export. There is no paid plan and nothing to buy — this page says plainly what you get and what is asked of you.",
   "ctas": [
     {
       "label": "Make a slowed and reverb song free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro – $4/month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro – $3.33/month billed yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro Lifetime – $39 once",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-lifetime",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -55,114 +31,51 @@
       ]
     },
     {
+      "id": "included",
+      "title": "Every control included, nothing locked",
+      "body": "Every control in the tool is on for every visitor: the pitch-preserving slow, the Half-time Drop transition, batch export of up to 20 files per job, all presets, and watermark-free MP3 and WAV export.",
+      "items": [
+        {
+          "title": "Pitch-preserving slow",
+          "body": "Keep the original pitch while the tempo drops — a switch in the tool, not an upgrade."
+        },
+        {
+          "title": "Half-time Drop",
+          "body": "The transition that dips into the slow section — settable from the start, part of every export."
+        },
+        {
+          "title": "Batch export",
+          "body": "Queue up to 20 files per job and take one ZIP with every export inside."
+        }
+      ]
+    },
+    {
       "id": "signing-in",
       "title": "The one thing asked of you",
       "body": "Exporting a finished file asks you to sign in with Google. That sign-in is free, takes one click, and exists to keep the tool sustainable, not to sell you anything. Choosing files, adjusting settings and previewing never require an account."
     },
     {
-      "id": "plans",
-      "title": "The plans",
-      "body": "One paid plan, three ways to pay for it. Every plan carries the same tool: all presets, watermark-free MP3 and WAV export, and audio that stays in your browser.",
-      "items": [
-        {
-          "title": "Pro – $4/month",
-          "body": "The monthly plan. Full tool, every preset, watermark-free MP3 and WAV export. Billed monthly, cancel whenever you like."
-        },
-        {
-          "title": "Pro – $3.33/month, billed $40 yearly",
-          "body": "The same Pro plan on yearly billing. That works out to $3.33 a month, about two months cheaper than paying monthly, charged as $40 once a year."
-        },
-        {
-          "title": "Pro Lifetime – $39 once",
-          "body": "One payment of $39 and Pro is yours for good. No renewals, no yearly bill, no expiry."
-        }
-      ],
-      "table": {
-        "caption": "How the three ways to pay differ",
-        "columns": [
-          "Plan",
-          "What you pay",
-          "Billing",
-          "Best for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pro monthly",
-              "$4 a month",
-              "Every month, cancel anytime",
-              "Trying Pro without a commitment"
-            ],
-            "status": "working",
-            "recordKey": "pro-monthly",
-            "observedAt": "2026-12-19",
-            "sourceUrl": "https://slowrv.com/pricing/"
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "$40 a year ($3.33 a month, save 17%)",
-              "Once a year",
-              "Staying a while"
-            ],
-            "status": "working",
-            "recordKey": "pro-yearly",
-            "observedAt": "2026-12-19",
-            "sourceUrl": "https://slowrv.com/pricing/"
-          },
-          {
-            "cells": [
-              "Pro Lifetime",
-              "$39 once",
-              "Never again",
-              "Not wanting another subscription"
-            ],
-            "status": "working",
-            "recordKey": "pro-lifetime",
-            "observedAt": "2026-12-19",
-            "sourceUrl": "https://slowrv.com/pricing/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-19"
-      }
+      "id": "nothing-to-buy",
+      "title": "Nothing to buy, nothing to cancel",
+      "body": "There is no store, no checkout and no card form anywhere on this site, and no subscription to cancel. If the site helped you make something you like, sharing it with a friend is the support that matters."
     },
     {
-      "id": "free-vs-pro",
-      "title": "Free, and what Pro adds",
-      "body": "The tool itself is free with no export cap and no watermark on any plan or on none. What Pro adds is processing the free plan does not have: the pitch-preserving slow, the Half-time Drop transition, batch export of up to 20 files per job, and presets and history that follow your account to every device.",
-      "items": [
-        {
-          "title": "Free",
-          "body": "Choose files, adjust speed and reverb, preview, and export MP3 or WAV after a Google sign-in. Nothing here is locked."
-        },
-        {
-          "title": "Pro",
-          "body": "Everything in Free, plus the knowledge the site keeps running: your $4, $40 or $39 covers the hosting and upkeep behind it."
-        }
-      ]
-    },
-    {
-      "id": "billing-notes",
-      "title": "Payments and cancelling",
-      "body": "Checkout runs on Stripe, and Pro renews on its schedule until you cancel; Lifetime never renews. Cancelling keeps your access to the end of the period you already paid for, and you can always ask about a payment through the contact form."
+      "id": "faq",
+      "title": "Questions, answered"
     }
   ],
   "faq": [
     {
       "question": "Is the tool itself paid?",
-      "answer": "No. The slowed and reverb tool on the home page is free: all presets, preview, and watermark-free MP3 and WAV export, with a Google sign-in asked only at export. The Pro plans are optional support for the site, not a key to features."
+      "answer": "No. The slowed and reverb tool on the home page is free: all presets, the pitch-preserve switch, Half-time Drop, batch export, preview, and watermark-free MP3 and WAV export. A Google sign-in is asked only at the export step."
     },
     {
-      "question": "How do I cancel the Pro subscription?",
-      "answer": "Cancel from your account or by writing to us through the contact form, and billing stops at the end of the period you paid for. You keep Pro until that date; the Lifetime plan has nothing to cancel because it never renews."
+      "question": "Why does exporting ask me to sign in?",
+      "answer": "The sign-in keeps the tool sustainable and ties your exports to you, and it is free and takes one click. Choosing files, adjusting settings and previewing never require an account."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "If a payment went wrong, or the site did not work for you, write through the contact form with the email on the payment and we will sort it out. Lifetime purchases are refundable within 14 days."
-    },
-    {
-      "question": "Does Pro change my exports in any way?",
-      "answer": "No. Free and Pro exports are the same watermark-free MP3 or WAV files. Pro exists so people who use the site a lot can keep it funded."
+      "question": "Will there ever be a paid plan?",
+      "answer": "Nothing is for sale on this site today: there is no checkout and no store. If that ever changes, this page is where it will be announced first."
     }
   ],
   "schema": {

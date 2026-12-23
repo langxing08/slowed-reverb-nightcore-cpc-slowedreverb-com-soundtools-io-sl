@@ -113,7 +113,6 @@ export type AccountAreaLabels = {
   comingSoon: string;
   signOut: string;
   manage: string;
-  upgrade: string;
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
@@ -121,7 +120,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -131,7 +130,6 @@ export type AccountAreaProps = {
   labels?: Partial<AccountAreaLabels>;
   /** The plan's name for its id (the pricing contract's tier names); "free" → "Free" when absent. */
   planName?: (planId: string) => string;
-  pricingHref?: string;
   portalHref?: string;
   className?: string;
 };
@@ -177,7 +175,7 @@ export function AccountArea(props: AccountAreaProps) {
 }
 
 /** The account area for a given account (what AccountArea renders; a page that already holds the account may use it). */
-export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
+export function AccountAreaView({ account, layout = "menu", labels, planName, portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
@@ -212,7 +210,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

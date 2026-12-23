@@ -86,20 +86,7 @@ export type UiStrings = {
   signInHint: string;
   signInResuming: string;
   resultLineSignedOut: string;
-  // the paywall cards' words (lib/offers.ts builds the cards from these keys
-  // plus the pricing contract's entry offer — no price typed in a component)
-  offerButton: string;
-  offerTerms: string;
-  offerResultTitle: string;
-  offerResultBullets: readonly string[];
-  offerResultWorkaround: string;
-  offerExportTitle: string;
-  offerExportBullets: readonly string[];
-  offerExportWorkaround: string;
-  offerBatchTitle: string;
-  offerBatchBullets: readonly string[];
-  offerBatchWorkaround: string;
-  // pro features: the pitch-preserve switch, Half-time Drop, batch, the export sign-in gate
+  // extra controls: the pitch-preserve switch, Half-time Drop, batch, and the export sign-in gate
   pitchPreserve: string;
   pitchPreserveHint: string;
   halfTimeDrop: string;
@@ -108,14 +95,12 @@ export type UiStrings = {
   batchEntry: string;
   batchHint: string;
   batchAdd: string;
-  batchFreeLimit: string;
   batchRender: string;
   batchBusy: string;
   batchItemDone: string;
   batchItemError: string;
   batchZip: string;
   batchCancel: string;
-  proBadge: string;
   signInGateTitle: string;
   signInGateLine: string;
   signInGateLinePlain: string;
@@ -234,45 +219,20 @@ const en: UiStrings = {
   signInResuming: "Signed in — finishing your export…",
   resultLineSignedOut:
     "Rendered {file} — {speed}x speed, {reverb}% reverb, {duration}. Sign in with Google to save it as {format}.",
-  offerButton: "Get Pro — $4/month",
-  offerTerms: "Then $4/month. Cancel anytime.",
-  offerResultTitle: "Keep the original pitch while it slows",
-  offerResultBullets: [
-    "Pitch-preserving slow — the voice stays at its recorded pitch",
-    "Half-time Drop and batch: up to 20 files in one job",
-    "Presets and history follow your account to every device",
-  ],
-  offerResultWorkaround: "Your download is already saved — the free path never blocks exports.",
-  offerExportTitle: "Keep original pitch is a Pro feature",
-  offerExportBullets: [
-    "Slow to 0.8x while the voice keeps its recorded pitch",
-    "Half-time Drop: start at full speed, drop into the slowed edit",
-    "Batch up to 20 files with these same settings",
-  ],
-  offerExportWorkaround: "Free still slows and reverbs normally — exports stay open.",
-  offerBatchTitle: "Batch 20 files into one job",
-  offerBatchBullets: [
-    "Each file renders with your current settings",
-    "One ZIP with every export, named after its source",
-    "Pitch-preserving slow and Half-time Drop included",
-  ],
-  offerBatchWorkaround: "Free: 1 file per job — run the rest one at a time.",
   pitchPreserve: "Keep original pitch",
-  pitchPreserveHint: "Slows the tempo, keeps the pitch — part of Pro.",
+  pitchPreserveHint: "Slows the tempo, keeps the pitch.",
   halfTimeDrop: "Half-time Drop",
   halfTimeDropHint: "Plays the intro at full speed, then drops into the slowed edit.",
   dropPoint: "Drop at",
   batchEntry: "Batch files",
-  batchHint: "Pro: up to 20 files per job, one ZIP of every export.",
+  batchHint: "Up to 20 files per job — one ZIP of every export.",
   batchAdd: "Add files",
-  batchFreeLimit: "Free covers 1 file per job.",
   batchRender: "Render {n} files",
   batchBusy: "Rendering {done} of {n}…",
   batchItemDone: "Done",
   batchItemError: "Failed",
   batchZip: "Download ZIP",
   batchCancel: "Cancel batch",
-  proBadge: "Pro",
   signInGateTitle: "Sign in to export",
   signInGateLine:
     "One Google click brings you straight back — your file and every setting are kept while you're away.",
@@ -301,7 +261,7 @@ const en: UiStrings = {
     "This device ran out of memory decoding that file — try a smaller or shorter file, then tap Retry.",
   retryingLine: "The render hit a hiccup — trying once more…",
   retryingDecodeLine: "The decode hit a hiccup — trying once more…",
-  allControlsFree: "Everything runs in this browser — no watermark, no export limit. Google sign-in only at the export step.",
+  allControlsFree: "Everything runs in this browser — load, adjust and preview for free. Google sign-in is asked at the export step.",
   presetAria: "This page's locked preset",
 
   contactFormAria: "Contact form",

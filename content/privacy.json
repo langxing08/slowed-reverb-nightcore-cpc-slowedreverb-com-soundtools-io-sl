@@ -33,7 +33,7 @@
     {
       "id": "rights",
       "title": "Your rights",
-      "body": "Ask through the contact form to see or delete the data connected to your account or messages, and we will act on it. Card details are not stored on this site: Pro payments run on Stripe's checkout, so we never see or keep your card number."
+      "body": "Ask through the contact form to see or delete the data connected to your account or messages, and we will act on it."
     }
   ],
   "schema": {

@@ -53,71 +53,13 @@ import { pickedFilesStore } from "@/lib/pick-snapshot";
  * the pre-hydration recovery in the mount effect). */
 const pickedFiles = pickedFilesStore();
 
-import { batchOffer, entryOffer, pitchOffer } from "@/lib/offers";
 import { resumeDel, resumeGet, resumePut, type ResumeSnapshot } from "@/lib/resume-store";
-import { BottomSheet, OfferCard } from "@/components/Paywall";
 import { reportEvent } from "@/lib/measure";
 import { refreshAccount, useAccount } from "@/components/AccountArea";
 import { makeZip, type ZipEntry } from "@/lib/audio/zip";
 
-/* The pricing contract's two paywall moments (pricing.md): moment "export" is
- * the pitch-preserve switch's Pro card, moment "result" is the batch entry's
- * Pro card. Both are click-triggered at their own control — no always-on card
- * after a result (the two cards never show at once, and free export is never
- * blocked). Their words come from lib/offers.ts + lib/ui-strings.ts. */
-
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
   reportEvent(name, props);
-}
-
-/** The result moment's one card: the entry offer (Pro), from lib/offers.ts —
- *  never a hand-built paywall. It renders nothing while the batch gate holds
- *  the result moment, so the page never shows two paid choices at once. */
-function ResultOffer({ variantId }: { variantId: string }) {
-  const card = entryOffer(variantId);
-  if (!card) return null;
-  return (
-    <OfferCard
-      moment="result"
-      offer={card.offer}
-      title={card.title}
-      bullets={card.bullets}
-      workaround={card.workaround}
-    />
-  );
-}
-
-/** The pitch settings' card, moment "export": shown while a free visitor
- *  touches the Keep-original-pitch switch or the Half-time Drop select. The
- *  standard OfferCard with the contract's pitchOffer — never hand-built. */
-function PitchOfferCard({ variantId }: { variantId: string }) {
-  const card = pitchOffer(variantId);
-  if (!card) return null;
-  return (
-    <OfferCard
-      moment="export"
-      offer={card.offer}
-      title={card.title}
-      bullets={card.bullets}
-      workaround={card.workaround}
-    />
-  );
-}
-
-/** The batch entry's card, moment "result": while this gate holds that
- *  moment the after-result card stands down (one paid choice per moment). */
-function BatchGateCard({ variantId }: { variantId: string }) {
-  const card = batchOffer(variantId);
-  if (!card) return null;
-  return (
-    <OfferCard
-      moment="result"
-      offer={card.offer}
-      title={card.title}
-      bullets={card.bullets}
-      workaround={card.workaround}
-    />
-  );
 }
 
 export default function SlowedReverbTool({
@@ -194,10 +136,10 @@ export default function SlowedReverbTool({
   const switchWatchRef = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("empty");
   const staleRef = useRef(stale);
-  // Pro state: the pitch-preserving slow, the Half-time Drop and the 20-file
-  // batch. `pro` travels with the signed-in account (D07): a paid order
-  // granted to the buyer's email lights Pro up on every device that signs
-  // in. The two Pro settings stay settable from the start (P26).
+  // Deep controls: the pitch-preserving slow, the Half-time Drop and the
+  // 20-file batch. The site is free, so every one of them runs for every
+  // visitor (no plan, no paywall — owner decision 2026-12-16). The
+  // settings stay settable from the start (P26).
   const account = useAccount();
   // Signed-in state seen inside async callbacks (runExport, the format
   // switch) without re-creating them on every account change.
@@ -208,15 +150,14 @@ export default function SlowedReverbTool({
   // The empty-state run press answered: the prompt line shows in the result
   // area while the picker is open (the press never dead-ends).
   const [filePrompt, setFilePrompt] = useState(false);
-  const pro = account.status === "signed-in" && account.plan === "pro";
+  // The site has no paid plan (owner decision 2026-12-16): every control
+  // runs for everyone, and nothing on the page is gated on a plan.
   const [pitchOn, setPitchOn] = useState(false);
   const [dropAt, setDropAt] = useState("");
-  const [pitchCard, setPitchCard] = useState(false);
   const [pitchPreparing, setPitchPreparing] = useState(false);
   const [pitchPct, setPitchPct] = useState<number | null>(null);
   const [batchOpen, setBatchOpen] = useState(false);
   const [batchFiles, setBatchFiles] = useState<File[]>([]);
-  const [batchGate, setBatchGate] = useState(false);
   const [batchJob, setBatchJob] = useState<{ index: number; total: number; name: string } | null>(null);
   const [batchZip, setBatchZip] = useState<DownloadItem | null>(null);
   const [batchError, setBatchError] = useState("");
@@ -235,7 +176,6 @@ export default function SlowedReverbTool({
   const pitchBufRef = useRef<AudioBuffer | null>(null);
   const pitchKeyRef = useRef("");
   const pitchJobRef = useRef(0);
-  const proRef = useRef(false);
   const pitchOnRef = useRef(false);
   const batchJobIdRef = useRef(0);
   const batchUrlRef = useRef("");
@@ -287,7 +227,6 @@ export default function SlowedReverbTool({
     staleRef.current = stale;
     formatRef.current = format;
     fileNameRef.current = fileName;
-    proRef.current = pro;
     pitchOnRef.current = pitchOn;
     dropAtRef.current = dropAt;
   });
@@ -316,11 +255,6 @@ export default function SlowedReverbTool({
   useEffect(() => {
     if (account.status === "signed-in") setSignInGate(false);
   }, [account.status]);
-
-  // A Pro visitor never sees the pitch paywall again.
-  useEffect(() => {
-    if (pro) setPitchCard(false);
-  }, [pro]);
 
   const durationNow = useCallback(() => {
     const fd = fileDurationRef.current;
@@ -372,11 +306,11 @@ export default function SlowedReverbTool({
       const ctx = getAudioContext();
       void ctx.resume();
       stopSource();
-      // Pro pitch-preserve: once the stretched render is ready the preview
-      // plays that buffer at rate 1 — original pitch, the export's own
-      // render path. Until it lands (or for a free visitor) the preview is
-      // the pitched playbackRate like every other setting.
-      const preserved = proRef.current && pitchOnRef.current && pitchBufRef.current;
+      // Pitch-preserve: once the stretched render is ready the preview plays
+      // that buffer at rate 1 — original pitch, the export's own render
+      // path. Until it lands the preview is the pitched playbackRate like
+      // every other setting.
+      const preserved = pitchOnRef.current && pitchBufRef.current;
       const buffer = preserved ? pitchBufRef.current! : decoded;
       const rate = modeRef.current === "slowed" ? (preserved ? 1 : speedRef.current) : 1;
       const src = ctx.createBufferSource();
@@ -583,7 +517,7 @@ export default function SlowedReverbTool({
   // the pitched playbackRate, then swaps without moving the playhead. The
   // Half-time Drop is an export-time transition and is not previewed.
   useEffect(() => {
-    const key = pro && pitchOn ? `${fileName}|${fileDuration}|${speed}|${trimA}|${trimB}` : "";
+    const key = pitchOn ? `${fileName}|${fileDuration}|${speed}|${trimA}|${trimB}` : "";
     if (key === pitchKeyRef.current) return;
     pitchKeyRef.current = key;
     const source = decodedRef.current;
@@ -613,21 +547,14 @@ export default function SlowedReverbTool({
         setPitchPreparing(false);
         setPitchPct(null);
       });
-  }, [pro, pitchOn, fileName, fileDuration, speed, trimA, trimB, startAt]);
+  }, [pitchOn, fileName, fileDuration, speed, trimA, trimB, startAt]);
 
-  // Changing a Pro setting after a finished render marks the result stale —
-  // the export must be re-rendered to include it, exactly like a slider.
-  // The pitch offer belongs to the export moment; once a job starts (and
-  // once the result lands with its own result-moment card) it stands down.
+  // Changing the pitch or drop setting after a finished render marks the
+  // result stale — the export must be re-rendered to include it, exactly
+  // like a slider.
   useEffect(() => {
-    if (pro && phaseRef.current === "success") setStale(true);
-  }, [pro, pitchOn, dropAt]);
-  useEffect(() => {
-    if (phase === "working" || phase === "success") setPitchCard(false);
-    // The batch gate belongs to the result moment too: a new job takes it
-    // away, the same way the after-result card stands down.
-    if (phase !== "success") setBatchGate(false);
-  }, [phase]);
+    if (phaseRef.current === "success") setStale(true);
+  }, [pitchOn, dropAt]);
 
   // Playhead ticker while the preview runs.
   useEffect(() => {
@@ -1115,8 +1042,8 @@ export default function SlowedReverbTool({
           trimEnd: trimB > trimA ? trimB : buffer.duration,
           fadeInS,
           fadeOutS,
-          pitchPreserve: pro && pitchOn,
-          halfTimeDrop: pro && dropAt !== "",
+          pitchPreserve: pitchOn,
+          halfTimeDrop: dropAt !== "",
           dropAtIn: dropAt === "" ? undefined : Number(dropAt),
         });
       } catch {
@@ -1131,8 +1058,8 @@ export default function SlowedReverbTool({
           trimEnd: trimB > trimA ? trimB : buffer.duration,
           fadeInS,
           fadeOutS,
-          pitchPreserve: pro && pitchOn,
-          halfTimeDrop: pro && dropAt !== "",
+          pitchPreserve: pitchOn,
+          halfTimeDrop: dropAt !== "",
           dropAtIn: dropAt === "" ? undefined : Number(dropAt),
         });
       }
@@ -1565,11 +1492,10 @@ export default function SlowedReverbTool({
     </div>
   ) : null;
 
-  // The Pro batch (pricing contract): every selected file renders with the
-  // settings on screen, and one ZIP carries every export. The free path
-  // never reaches this flow — its entry opens the result-moment card.
+  // Batch export: every selected file renders with the settings on
+  // screen, and one ZIP carries every export.
   const runBatch = useCallback(async () => {
-    if (!pro || batchFiles.length === 0) return;
+    if (batchFiles.length === 0) return;
     const jobId = ++batchJobIdRef.current;
     setBatchZip(null);
     setBatchError("");
@@ -1624,7 +1550,6 @@ export default function SlowedReverbTool({
     batchUrlRef.current = url;
     setBatchZip({ url, name: "slowed-reverb-batch.zip", label: t.batchZip });
   }, [
-    pro,
     batchFiles,
     format,
     speed,
@@ -2009,10 +1934,8 @@ export default function SlowedReverbTool({
             <output htmlFor={`${variant.controlPrefix}-fade-out`}>{fadeOutS.toFixed(1)} s</output>
           </div>
 
-          {/* The Pro settings (pricing contract): settable from the start
-              (P26) — a free visitor's touch opens the export-moment card and
-              the value stays put; a signed-in Pro account lights both
-              controls up in place. */}
+          {/* The pitch and drop settings: settable from the start (P26) and
+              on for everyone — the site has no paid plan. */}
           <div className="pro-zone">
             <div className="slider-row pro-row">
               <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchPreserve}</label>
@@ -2021,21 +1944,17 @@ export default function SlowedReverbTool({
                 id={`${variant.controlPrefix}-pitch`}
                 data-tool-input="pitch-preserve"
                 role="switch"
-                aria-checked={pro && pitchOn}
+                aria-checked={pitchOn}
                 aria-label={t.pitchPreserve}
                 className="switch"
                 onClick={() => {
-                  if (!pro) {
-                    setPitchCard(true);
-                    return;
-                  }
                   setPitchOn(!pitchOn);
                   setStale(true);
                 }}
               >
                 <span aria-hidden="true" className="switch-knob" />
               </button>
-              <output htmlFor={`${variant.controlPrefix}-pitch`}>{pro && pitchOn ? t.switchOn : t.switchOff}</output>
+              <output htmlFor={`${variant.controlPrefix}-pitch`}>{pitchOn ? t.switchOn : t.switchOff}</output>
             </div>
             <p className="pro-hint">{t.pitchPreserveHint}</p>
 
@@ -2045,12 +1964,8 @@ export default function SlowedReverbTool({
                 id={`${variant.controlPrefix}-drop`}
                 data-tool-input="half-time-drop"
                 className="pro-select"
-                value={pro ? dropAt : ""}
+                value={dropAt}
                 onChange={(e) => {
-                  if (!pro) {
-                    setPitchCard(true);
-                    return;
-                  }
                   setDropAt(e.target.value);
                   setStale(true);
                 }}
@@ -2064,7 +1979,6 @@ export default function SlowedReverbTool({
             </div>
             <p className="pro-hint">{t.halfTimeDropHint}</p>
 
-            {pitchCard ? <PitchOfferCard variantId={variant.id} /> : null}
           </div>
 
           {hasFile ? (
@@ -2240,9 +2154,6 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      {/* The result moment's one card (orq_rkf6fzt1to): the standard OfferCard, mounted only in the success phase, so it appears exactly when the result does; the batch gate's own card stands alone while that gate holds. */}
-      {phase === "success" && !batchGate ? <ResultOffer variantId={variant.id} /> : null}
-
       <div className="foot">
         {/* The export format lives on the same row as the download button:
             choose the format on the left, export on the right (owner,
@@ -2329,18 +2240,13 @@ export default function SlowedReverbTool({
             type="button"
             className="btn btn-secondary batch-entry-btn"
             data-jtbd-action
-            aria-expanded={pro && batchOpen}
-            aria-controls={pro && batchOpen ? `${variant.controlPrefix}-batch-panel` : undefined}
-            onClick={() => {
-              if (pro) setBatchOpen(!batchOpen);
-              else setBatchGate(true);
-            }}
+            aria-expanded={batchOpen}
+            aria-controls={batchOpen ? `${variant.controlPrefix}-batch-panel` : undefined}
+            onClick={() => setBatchOpen(!batchOpen)}
           >
             {t.batchEntry}
-            {!pro ? <span className="pro-tag">{t.proBadge}</span> : null}
           </button>
-          <p className="pro-hint">{pro ? t.batchHint : t.batchFreeLimit}</p>
-          {!pro && batchGate ? <BatchGateCard variantId={variant.id} /> : null}
+          <p className="pro-hint">{t.batchHint}</p>
         </div>
       ) : null}
 

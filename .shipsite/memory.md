@@ -39,6 +39,7 @@ _(none yet)_
 - 2026-12-23 · 设计阶段 render/browse 通道被站长浏览器额度挡住（owner_browser_unavailable:cloud_browser_held），本站本轮以静态自检+check_design 收尾，首页草稿已存档未渲染。 — why: 站长选择不开额外 Cloudflare 浏览器成本；后续建站/质检如需渲染需先由站长或平台恢复浏览器。 (from run_b96c3d39-651-design)
 
 ## Lessons
+- 2026-12-23 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线（2026-12-23 实测 200、标题/H1/关键词正确，免登录选文件+导出引导登录口径已呈现）；市场证据刷新已完成留作后续建页，无需再续跑规划。 — why: 避免后续 FOLLOW-UP 对已上线页面重复刷新证据或续跑规划。 (from dijiang:turn_4b6a0ca35b3e4c85aa86)
 - 2026-12-23 · Tool inputs' data-tool-input values must equal their tool-specs.json input ids (source, speed, reverb, bass, format) or the sample probe treats the control as optional and skips it, so the sample runs at defaults and fai — why: Three tool samples (nightcore/sped-up/bass-boost) failed for two rounds on exactly this: probe sets [data-tool-input="<spec id>"], skips silently when the name differs; renaming fixed all in one pass. (from run_af6cd274-6a5)
 - 2026-12-20 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并上线（2026-12-20 实测 HTTP 200，标题/描述/关键词正确），其规划通道无需再刷新市场证据或续跑，避免重复建页。 — why: 上一轮 FOLLOW-UP 要求先 run_research 再 resume_lane，但目标页已上线核验通过，续跑只会重复劳动。 (from dijiang:turn_cd1d89c05ba94941a1aa)
 - 2026-12-15 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并在正式站核验：HTTP 200，标题含「How to Slow and Reverb Songs」，2026-12-15 确认，无需再续跑规划通道。 — why: 此前规划通道两次停止的收尾项实际早已上线，避免重复重试。 (from dijiang:turn_f63245c822f64f8c92b1)
