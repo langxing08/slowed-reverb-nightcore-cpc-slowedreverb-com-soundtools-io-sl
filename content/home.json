@@ -78,6 +78,37 @@
       "id": "style-notes",
       "title": "What makes a slowed edit sound right",
       "body": "Two settings carry the style: how far the speed drops, and how much reverb sits on top.",
+      "table": {
+        "caption": "Quick picks for the two dials",
+        "columns": [
+          "Goal",
+          "Speed",
+          "Reverb"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The classic late-night weight",
+              "0.80x–0.85x",
+              "Low — vocals stay clear and intimate"
+            ]
+          },
+          {
+            "cells": [
+              "The dreamy, washed-out texture",
+              "0.80x–0.85x",
+              "Bigger — the wide, roomy haze"
+            ]
+          },
+          {
+            "cells": [
+              "Keep the groove",
+              "Never below 0.78x",
+              "Pull it back before it buries the lyrics"
+            ]
+          }
+        ]
+      },
       "items": [
         {
           "title": "The speed sweet spot",

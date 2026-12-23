@@ -142,10 +142,16 @@ main { display: block; padding-bottom: 8px; }
 .cta-link:hover { color: var(--accent-bright); }
 
 /* ---------- tool card ---------- */
-.card { background: var(--surface); border-radius: var(--r-card); }
+/* A 1px edge so a card keeps a visible boundary where its surface meets the
+   page background (390px phones included). */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .tool-card { padding: 22px; }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
-.tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; }
+/* The upload area is a box a visitor can see at every width (QA
+   control-affordance, 390px included): a dashed edge in a tone that clears
+   3:1 against the card surface, plus the drag-over and focus states. */
+.tool-card .dropzone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; cursor: pointer; padding: 20px 18px; border: 1px dashed #6b7689; border-radius: var(--r-card); transition: border-color .15s ease, background-color .15s ease; }
+.tool-card .dropzone.dragover { border-color: var(--accent); background: rgba(232, 163, 76, 0.06); }
 .dz-note { margin: 0; color: var(--quiet); font-size: 0.92rem; max-width: 30em; }
   /* The picker's visible press-target (QA control-affordance, both widths):
      the label is the real control; this is its button-look affordance.
@@ -206,7 +212,9 @@ main { display: block; padding-bottom: 8px; }
 .core-controls { display: grid; gap: 12px; margin-top: 4px; }
 .field { display: grid; gap: 6px; }
 .field-label { font-size: 0.92rem; color: var(--text); }
-.tool-card select { width: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa4b5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; font-size: 0.95rem; }
+/* Selects keep a bordered, filled control so the edge reads against the
+   card (≥3:1) instead of vanishing into it. */
+.tool-card select { width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; background-color: var(--surface-alt); color: var(--text); border: 1px solid #6b7689; border-radius: var(--r-ctl); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa4b5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; font-size: 0.95rem; }
 
 .progress { margin-top: 14px; display: grid; gap: 8px; }
 .stage-line { margin: 0; font-size: 0.92rem; color: var(--text); }

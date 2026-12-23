@@ -41,30 +41,17 @@ const BUCKETS = 56;
 const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
-/* B1 (WebKit), fixed at module scope: the platform's local pre-check
- * intercepts a file input's native change at window capture and cancels it
- * (stopImmediatePropagation), and WebKit answers a cancelled change by
- * reverting the input — so any File record taken later, or any re-read of
- * input.files, sees an empty input and a real selection is lost (the tool
- * fell back to its waiting state ~2.7 s after the pick; real-use
- * regression). The pre-check installs its capture listener from a mount
- * effect, which can register before a render-time listener of this panel,
- * so the recording has to happen before any effect on the page can install
- * a competing listener: this module body evaluates when the chunk loads.
- * The WeakMap holds the same File identities the picker reported;
- * handleFileSelection below drives the load from it alone and never
- * re-queries input.files (the one other read is the pre-hydration
- * recovery in the mount effect). */
-const pickedFiles = new WeakMap<HTMLInputElement, readonly File[]>();
-if (typeof window !== "undefined") {
-  const snapshotPicked = (event: Event) => {
-    const target = event.target;
-    if (target instanceof HTMLInputElement && target.type === "file" && target.files?.length)
-      pickedFiles.set(target, Array.from(target.files));
-  };
-  window.addEventListener("change", snapshotPicked, true);
-  window.addEventListener("input", snapshotPicked, true);
-}
+import { pickedFilesStore } from "@/lib/pick-snapshot";
+
+/* B1 (WebKit): the recording of a picker selection happens in a
+ * window-capture listener that must register BEFORE the platform pre-check's
+ * own (it cancels the native change with stopImmediatePropagation, and
+ * WebKit answers a cancelled change by reverting the input — the recording
+ * is the only copy left). The listener is installed from the layout's
+ * PickSnapshotGate chunk; this module asks the shared store for the same
+ * window-level map and never re-queries input.files (the one other read is
+ * the pre-hydration recovery in the mount effect). */
+const pickedFiles = pickedFilesStore();
 
 import { batchOffer, entryOffer, pitchOffer } from "@/lib/offers";
 import { BottomSheet, OfferCard } from "@/components/Paywall";
