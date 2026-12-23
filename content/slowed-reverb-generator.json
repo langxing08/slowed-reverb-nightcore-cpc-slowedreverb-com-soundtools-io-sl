@@ -1,8 +1,8 @@
 {
-  "title": "Slowed Reverb Generator – Free Online, No Upload | Slowed and Reverb",
-  "description": "Generate a slowed and reverb version of any song in your browser. Set the speed near 0.8x, add reverb, preview free, export watermark-free MP3 or WAV.",
-  "h1": "Slowed Reverb Generator",
-  "heroText": "This slowed reverb generator turns any song or video into that late-night slowed version: tempo pulled down around 0.8x with space added behind it. You pick the speed and the reverb, hear the result instantly, and sign in with Google only when you export the finished MP3 or WAV. Everything runs on your device, so nothing uploads.",
+  "title": "Slow Reverb – Free Slow Reverb Generator Online | Slowed and Reverb",
+  "description": "Make a slow reverb version of any song free in your browser: slow it down around 0.8x, add reverb, and export MP3 or WAV with Google sign-in at export.",
+  "h1": "Slow Reverb Generator",
+  "heroText": "Slow reverb is that late-night sound: a song slowed down to around 0.8x with space added behind it. This free slow reverb generator turns any song or video into a slow and reverb version in your browser. You pick the speed and the reverb, hear the result instantly, and sign in with Google only when you export the finished MP3 or WAV. Everything runs on your device, so nothing uploads.",
   "ctas": [
     {
       "label": "Generate my slowed version",
@@ -20,7 +20,7 @@
     {
       "id": "how-it-works",
       "title": "How generation works",
-      "body": "The generator reads your file locally, plays it back slower with reverb added, and hands you the finished audio once you export. Speed and reverb are yours to set; the classic slowed sound sits near 0.8x.",
+      "body": "A slow reverb version of a song is the audio slowed down with reverb added, and this slowed reverb generator builds it from your file locally, then hands you the finished audio once you export. Speed and reverb are yours to set; the classic slow and reverb sound sits near 0.8x.",
       "items": [
         {
           "title": "Choose your speed",
@@ -43,7 +43,7 @@
     {
       "id": "daycore-vs-slowed",
       "title": "Slowed, or slowed with the pitch down?",
-      "body": "Two related sounds get mixed up. This generator keeps pitch following the speed, which is the standard slowed and reverb result.",
+      "body": "Two related sounds get mixed up. This generator keeps pitch following the speed, which is the standard slow and reverb result — often written slowed and reverb.",
       "items": [
         {
           "title": "Slowed and reverb",
@@ -66,7 +66,7 @@
       "answer": "Audio files like MP3, WAV, M4A and FLAC, plus video files: the generator takes the audio track. Output is MP3 or WAV."
     },
     {
-      "question": "Do I need an account to try it?",
+      "question": "Do I need an account to try slow reverb?",
       "answer": "No. Loading a file and hearing the slowed result are free and anonymous. You sign in with Google once, at export."
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "question": "Where is this sound used?",
-      "answer": "Mostly in short-form video: slowed versions of songs are a standard TikTok audio choice for edits and vlogs."
+      "answer": "Mostly in short-form video: slow reverb versions of songs — slowed reverb edits with the pitch eased down — are a standard TikTok audio choice for edits and vlogs."
     },
     {
       "question": "Is there a watermark?",
@@ -87,12 +87,13 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Slowed Reverb Generator",
+        "name": "Slow Reverb Generator",
         "url": "https://slowrv.com/slow-reverb-generator/"
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Slowed Reverb Generator",
+        "name": "Slow Reverb Generator",
+        "alternateName": "Slowed Reverb Generator",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "offers": {
