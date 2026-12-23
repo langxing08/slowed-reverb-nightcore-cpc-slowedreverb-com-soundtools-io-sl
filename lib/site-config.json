@@ -1738,7 +1738,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2360,5 +2359,16 @@
       ]
     }
   ],
-  "footerNote": "Slowed and Reverb is an independent site, not affiliated with Spotify, Google or any artist. Use it only with audio you have the rights to edit; exports are provided as-is."
+  "footerNote": "Slowed and Reverb is an independent site, not affiliated with Spotify, Google or any artist. Use it only with audio you have the rights to edit; exports are provided as-is.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-P59265LPP6",
+    "clarity": "zp50cejza6",
+    "cloudflare": "5522352b923c429ba1b9d885cc715c39",
+    "gtm": "GTM-W22R3227",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowrv.com"
+    }
+  }
 }
