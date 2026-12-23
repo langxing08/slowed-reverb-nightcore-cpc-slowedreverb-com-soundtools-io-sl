@@ -37,7 +37,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-30 · Maker chose build: All five planned tools exist and work end to end, in-browser, no upload: (1) A real /nightcore/ route with a [data-capability="sr-nightcore"] surface per tool-s — why: QA run run_659015e0-9c5-infra-qa blocked on 14 findings, all in the built frontend, none upstream: four of the five tools the approved identity, PRD, tool-specs.json and pricing copy promise (sr-nightcore D02, sr-sped-up D03, sr-daycore D04 (from run_659015e0-9c5-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-23 · 新页 /how-to-slow-and-reverb-songs/ 规划续跑被「免费修复额度用尽」挡停，最早重查 2026-12-25 15:10 UTC；已向平台报障。同时 slow reverb 原词改标题的改动已构建完成、卡在平台质检浏览器故障（qa_probe_infra_failure 两次），正式站 /slow-reverb-generator/ 仍是旧标题。 — why: 同一停因不再盲目重试，等额度窗口恢复或平台放行后再续跑规划与质检。 (from dijiang:turn_bf934e3e7f8944369bbe)
 
 ## Lessons
 - 2026-12-23 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线（2026-12-23 实测 200、标题/H1/关键词正确，免登录选文件+导出引导登录口径已呈现）；市场证据刷新已完成留作后续建页，无需再续跑规划。 — why: 避免后续 FOLLOW-UP 对已上线页面重复刷新证据或续跑规划。 (from dijiang:turn_4b6a0ca35b3e4c85aa86)
