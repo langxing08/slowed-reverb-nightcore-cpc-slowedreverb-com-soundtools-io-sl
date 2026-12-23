@@ -172,6 +172,8 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+const SPA_PATHS = { "/slowed-plus-reverb": "/slowed-and-reverbed/", "/slowed-plus-reverb/": "/slowed-and-reverbed/" };
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -196,6 +198,16 @@ export default {
           return new Response(null, { status: 301, headers: { Location: new URL(url.pathname + url.search, env.NEXT_PUBLIC_SITE_URL).toString(), "Cache-Control": "public, max-age=3600" } });
         }
       } catch {}
+    }
+    // /slowed-plus-reverb is a spelling the same topic answers under, not a
+    // page of its own: visitors land on the slowed-and-reverbed guide, which
+    // now says so in its own words. A literal same-origin path only, query
+    // kept, 308 so no method or body is rewritten (P51).
+    const spaTarget = SPA_PATHS[url.pathname];
+    if (spaTarget) {
+      const redirectHeaders = { Location: spaTarget + url.search, "Cache-Control": "public, max-age=3600" };
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: 308, headers: redirectHeaders });
     }
     if (url.pathname.startsWith("/api/")) {
       let api;

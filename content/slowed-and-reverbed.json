@@ -2,7 +2,7 @@
   "title": "Slowed and Reverbed: What It Means & How to Make One",
   "description": "'Slowed and reverbed' describes a song played slower with reverb added. What the phrase means, where it came from, and how to make one free in your browser.",
   "h1": "Slowed and Reverbed: What It Means & How to Make One",
-  "heroText": "A song is 'slowed and reverbed' when its tempo has been pulled down, usually near 0.8x, and reverb has been added so the voice sits in a space. The phrase also names the finished track itself: people say they 'slowed and reverbed' a song the way they'd say they remixed one. This page explains the sound, where it came from, and how to make your own free in the browser.",
+  "heroText": "A song is 'slowed and reverbed' when its tempo has been pulled down, usually near 0.8x, and reverb has been added so the voice sits in a space. The phrase also names the finished track itself: people say they 'slowed and reverbed' a song the way they'd say they remixed one. This page explains the sound, where it came from, and how to make your own free in the browser. You will also see it written 'slowed + reverb' or 'slowed plus reverb' — same effect, same page.",
   "ctas": [
     {
       "label": "Make a slowed and reverbed song",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Grammar you'll see",
-          "body": "'I slowed and reverbed this song' and 'a slowed and reverbed edit' are both standard in comments and captions. The past form 'slowed and reverbed' simply marks the finished result."
+          "body": "'I slowed and reverbed this song' and 'a slowed and reverbed edit' are both standard in comments and captions. The past form 'slowed and reverbed' simply marks the finished result. The same effect also travels as 'slowed + reverb' and 'slowed plus reverb': only the spelling differs, and the tool on this page makes all of them."
         }
       ]
     },
@@ -52,8 +52,8 @@
     },
     {
       "id": "how-to-make-one",
-      "title": "How to make one yourself",
-      "body": "The whole job is two decisions: how slow, and how much space. Everything else follows from those.",
+      "title": "How to make a slowed plus reverb song free in the browser",
+      "body": "Search it as 'slowed plus reverb', 'slowed + reverb' or 'slowed and reverbed' — the job is the same two decisions: how slow, and how much space. The whole thing runs free in this browser tab: no install, no account to start. Sign in with Google only when you export.",
       "steps": [
         {
           "title": "Pick your file",
@@ -94,6 +94,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Does 'slowed plus reverb' mean something different?",
+      "answer": "No. 'Slowed plus reverb', 'slowed + reverb' and 'slowed and reverbed' are the same effect under different spellings. This page and its free browser tool cover all of them."
+    },
     {
       "question": "Is 'slowed and reverbed' a genre?",
       "answer": "It is closer to a treatment than a genre: any song can be slowed and reverbed. Playlists treat the results as a category, but the sound is defined by the two moves, not by a scene."
