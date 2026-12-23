@@ -1,100 +1,106 @@
 {
-  "title": "Sped Up Songs Maker – Speed Up Any Song Free Online",
-  "description": "Turn any song into a sped up version in your browser. Set a speed from 1.1x to 1.3x, hear the pitch rise with it, and export a clean MP3 or WAV — no upload, no sign-up, watermark-free.",
-  "h1": "Sped Up Songs Maker",
-  "heroText": "This tool speeds up any song or video's audio to the rate you choose, with the pitch rising along with the speed and pitch shift that makes the sped up sound. It runs entirely in your browser, so the file never leaves your device. You get a live audio waveform as you work and a watermark-free MP3 or WAV when you export. Free, and no account is needed.",
+  "title": "Sped Up Song Maker – Make Sped Up Songs Free In Your Browser",
+  "description": "Turn any track into a sped up version: pick a speed around 1.25x, hear the pitch rise with it, and export a clean MP3 or WAV straight from your browser.",
+  "h1": "Sped Up Song Maker",
+  "heroText": "A sped up song is the same track played faster than the original, usually somewhere between 1.1x and 1.3x, with the pitch rising along with the speed. Drop a song or video below, set your speed, and listen to the sped up version before you save anything. Picking a file and previewing is free and needs no sign-in — you sign in with Google only when you export.",
   "ctas": [
     {
-      "label": "Speed Up My Song",
+      "label": "Make my sped up song",
       "href": "/sped-up/",
       "primary": true
     },
     {
-      "label": "Make a Nightcore Version",
-      "href": "/nightcore/",
-      "primary": false
+      "label": "Sign in to export",
+      "href": "/",
+      "primary": false,
+      "action": "google_login"
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How to make a sped up song",
-      "body": "Four steps, no upload: the file is processed on your device, so nothing is sent to a server and nothing is stored. New to the effect family? The [guide to slowing and reverbing songs](/how-to-slow-and-reverb-songs/) covers the other direction.",
+      "body": "Four steps, all of them on this page. Nothing is uploaded anywhere: the file is read and processed by your own browser, which is why it works even on a slow connection.",
       "steps": [
         {
-          "title": "Choose your file",
-          "body": "Pick an MP3, WAV, M4A or video file from your device. If it is a video, the tool takes the sound track and works on that."
+          "title": "Drop in your file",
+          "body": "Choose an audio file, or a video — MP4 and MOV are used for their audio track. The [nightcore](/nightcore/) preset lives in the same tool if you want the classic raised-pitch style."
         },
         {
           "title": "Set the speed",
-          "body": "Choose how fast the song should play, typically between 1.1x and 1.3x. The tool raises the pitch as it speeds the track up, which is what gives sped up songs their bright, compact sound."
+          "body": "Move the speed to where you want it, typically 1.1x to 1.3x. The speed and pitch move together, the way a record speeding up sounds."
         },
         {
-          "title": "Preview before you export",
-          "body": "Listen to the full result as many times as you like. The audio waveform on screen moves with the playback, so you can see quiet parts and drops while you check the edit."
+          "title": "Preview the result",
+          "body": "Play the sped up version right away, with the [audio waveform](/how-to-slow-and-reverb-songs/) showing the whole track so you can jump to a chorus. No sign-in needed to listen."
         },
         {
-          "title": "Export MP3 or WAV",
-          "body": "Download the finished track as a watermark-free MP3 or WAV. No account, no email, no limits on how many songs you speed up."
+          "title": "Sign in and export",
+          "body": "Click export. If you are not signed in yet, a Google sign-in window opens right there; once you are, you get a watermark-free MP3 or WAV saved to your device."
         }
       ]
     },
     {
       "id": "settings-guide",
-      "title": "Settings explained",
-      "body": "The tool keeps the controls to what the job needs: one speed value and the export format.",
+      "title": "Choosing your speed",
+      "body": "There is one decision that shapes the whole result: how fast. These are the speeds people most often land on.",
       "items": [
         {
-          "title": "Speed and pitch together",
-          "body": "Sped up songs raise the speed and the pitch together, the way a tape speeded up sounds. At 1.2x a three-minute song runs two and a half minutes and sits a little higher in key."
-        },
-        {
-          "title": "How it differs from nightcore",
-          "body": "Nightcore is the same speed and pitch idea at a faster, higher-pitched preset. If you want that exact sound, the [Nightcore Maker](/nightcore/) applies it for you; this page's tool leaves the speed to you."
-        },
-        {
-          "title": "The audio waveform",
-          "body": "The waveform view shows the whole track's shape, so you can confirm the song is complete before exporting and find a drop or chorus at a glance."
+          "title": "Pitch follows speed",
+          "body": "On this preset the pitch rises with the speed and cannot be separated — that is what makes a sped up song sound sped up. The [daycore](/daycore/) preset is its mirror: slower, with the pitch dropping."
         },
         {
           "title": "Export format",
-          "body": "MP3 for sharing and messaging apps, WAV when you want an uncompressed file for editing. Both export without a watermark."
+          "body": "Export as MP3 for sharing or WAV if you will edit the file further. Exports carry no watermark."
         }
       ],
       "table": {
-        "caption": "Speed choices and what they do to a 3-minute song",
+        "caption": "Common speeds for sped up songs",
         "columns": [
           "Speed",
-          "New length",
-          "Sound"
+          "Sound",
+          "Typical use"
         ],
         "rows": [
           {
             "cells": [
               "1.1x",
-              "2:43",
-              "Subtle lift, vocals still natural"
+              "A subtle lift, barely sped up",
+              "Tracks that feel heavy at normal speed"
             ],
             "status": "working",
-            "recordKey": "spedup-1-1x"
+            "recordKey": "spedup-110",
+            "observedAt": "2026-12-19"
           },
           {
             "cells": [
               "1.2x",
-              "2:30",
-              "The common sped up setting"
+              "The recognisable sped up feel",
+              "The usual choice for social clips"
             ],
             "status": "working",
-            "recordKey": "spedup-1-2x"
+            "recordKey": "spedup-120",
+            "observedAt": "2026-12-19"
           },
           {
             "cells": [
-              "1.3x",
-              "2:19",
-              "Bright and urgent, clearly edited"
+              "1.25x",
+              "Bright and energetic",
+              "Pop and dance tracks"
             ],
             "status": "working",
-            "recordKey": "spedup-1-3x"
+            "recordKey": "spedup-125",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "1.3x and up",
+              "Sharp, almost chipmunk",
+              "Memes and short hooks"
+            ],
+            "status": "working",
+            "recordKey": "spedup-130",
+            "observedAt": "2026-12-19"
           }
         ],
         "lastCheckedAt": "2026-12-19"
@@ -102,47 +108,42 @@
     },
     {
       "id": "faq",
-      "title": "Sped up songs FAQ",
-      "body": "Questions people ask before making their first sped up track."
+      "title": "Sped up songs: questions",
+      "body": "The questions people ask before and after making their first sped up song — about sign-in, formats and what the edit actually does to the track."
     }
   ],
   "faq": [
     {
-      "question": "What speed should I use for a sped up song?",
-      "answer": "Most sped up songs sit between 1.1x and 1.3x, and 1.2x is the usual choice. Lower keeps the vocals close to natural, higher makes the edit obvious. Preview at two speeds and pick the one that fits the track."
+      "question": "Why do I need to sign in to export?",
+      "answer": "Exporting is the one step that needs an account, and signing in takes one click with Google. Choosing a file, adjusting the speed and listening to the preview all work without signing in. The sign-in is what ties your exported files to you, so you can come back and find them later."
     },
     {
-      "question": "Does speeding up a song change the key?",
-      "answer": "Yes. The tool raises speed and pitch together, so a 1.2x export plays about three semitones higher than the original. That shift is part of the sped up sound people expect."
+      "question": "Is a sped up song the same as nightcore?",
+      "answer": "They overlap but are not identical. Nightcore is the classic style around 1.25x with a strongly raised, high-pitched sound. Sped up songs cover the whole range above normal speed, including gentler 1.1x versions that keep the vocals sounding natural. Read the full comparison on our [what is slowed and reverb](/slowed-and-reverb/) page, which explains the family of styles these presets come from."
     },
     {
-      "question": "Can I use a video file?",
-      "answer": "Yes. The tool reads the sound track from common video formats and gives you an MP3 or WAV of the sped up audio. The video itself is not edited or returned. To slow a track down instead, the [Daycore Maker](/daycore/) works the same way in reverse."
+      "question": "Can I speed up a video file?",
+      "answer": "Yes. Drop in an MP4 or MOV and the tool reads its audio track, so you can speed up a clip from your camera roll and keep the result as an audio file. The picture itself is not processed or exported."
     },
     {
-      "question": "Is my file uploaded anywhere?",
-      "answer": "No. The whole job runs in your browser on your own device, so the song never leaves it and nothing is stored after you close the page."
+      "question": "Where does my file go while it is being processed?",
+      "answer": "Nowhere. The speeding up happens inside your own browser tab, and the file is never uploaded to a server. That is also why the tool keeps working when your internet drops after the page has loaded."
     },
     {
-      "question": "Does the export have a watermark?",
-      "answer": "No. Every export, MP3 or WAV, is watermark-free audio, and there is no export limit to work around."
+      "question": "Does the sped up version keep the original quality?",
+      "answer": "Export as WAV and you get the processed audio uncompressed, which is the closest to what you heard in the preview. MP3 is smaller and fine for posting. Both are free of watermarks."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Sped Up Songs Maker",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "url": "https://slowrv.com/sped-up/",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Sped Up Song Maker",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

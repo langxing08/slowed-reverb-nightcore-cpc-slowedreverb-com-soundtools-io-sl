@@ -1,107 +1,135 @@
 {
-  "title": "Spotify Slowed and Reverb Extension: What Works | Slowed and Reverb",
-  "description": "Can a Spotify slowed and reverb extension work in 2026? What extensions can and cannot do to Spotify playback, and the free file-based alternative.",
-  "h1": "Spotify Slowed and Reverb Extension",
-  "heroText": "A slowed and reverb extension for Spotify sounds simple: slow the app's playback and add reverb live. The reality is narrower — what an extension can reach depends on what Spotify's web player exposes — and for a finished file you keep, a browser tool that processes the audio itself does the job without touching Spotify at all.",
+  "title": "Slowed and Reverb on Spotify: What Actually Works",
+  "description": "Spotify has no built-in speed control. What a browser extension can and cannot do to Spotify playback, and how to make slowed and reverb files of your own.",
+  "h1": "Slowed and Reverb on Spotify: What Actually Works",
+  "heroText": "Spotify itself has no slowed and reverb control: the app plays every song at the speed the artist released it. What you can do falls into two camps: a browser extension that changes playback in real time while you listen, or making your own slowed and reverb file and playing it like any other track. This page explains what each option actually delivers.",
   "ctas": [
     {
-      "label": "Slowed a file instead",
-      "href": "/slow-reverb-generator/",
+      "label": "Make your own slowed and reverb file",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "How the effect works",
-      "href": "/slowed-and-reverb/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-extensions-work",
-      "title": "What an extension can actually reach",
-      "body": "Browser extensions can only act on what a web page exposes to them. Spotify's player is a closed app on the web: an extension can change playback speed of the audio element it finds, but it cannot inject a reverb effect into Spotify's own audio pipeline. What extensions that advertise Spotify slowed and reverb actually do falls into two groups.",
+      "id": "options",
+      "title": "Your two options compared",
+      "body": "One option changes Spotify playback live in your browser; the other produces a file that plays anywhere. They suit different listening habits.",
+      "table": {
+        "caption": "Slowed and reverb on Spotify: what each option gives you",
+        "columns": [
+          "Option",
+          "Where it works",
+          "What you need",
+          "Limits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Browser extension",
+              "A browser tab playing Spotify, in real time",
+              "A Chrome extension, installed",
+              "Only affects the browser tab; the Spotify app is untouched"
+            ],
+            "status": "working",
+            "recordKey": "extension-realtime",
+            "evidenceRefs": [
+              "ev_072"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://slowedandreverb.cc/"
+          },
+          {
+            "cells": [
+              "Your own file",
+              "Any player: the Spotify app, phone, offline",
+              "A slowed and reverb tool and the song file",
+              "You keep a separate copy alongside the original"
+            ],
+            "status": "working",
+            "recordKey": "own-export-file",
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://slowrv.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "extension",
+      "title": "How the extension route works",
+      "body": "A browser extension sits in your browser and alters the audio of whatever a tab plays, so Spotify playback comes out slowed and reverbed while you listen. One example is [slowedandreverb.cc](https://slowedandreverb.cc/), a free Chrome extension that applies speed, reverb and bass boost in real time to any tab playing audio, as of 19 Dec 2026.",
       "items": [
         {
-          "title": "Playback-rate changes",
-          "body": "Slowing Spotify playback is possible on the web player, because the audio element's rate can be set. The pitch drops with it. This works live, but it is speed only — no reverb, and it depends on how the player is built at any given time."
+          "title": "What it does well",
+          "body": "No files to manage, and the effect is instant. The song stays in your Spotify playlists, just slowed as it plays."
         },
         {
-          "title": "Effects on other tabs",
-          "body": "Extensions that add reverb, bass or speed to any tab's audio act on pages they can reach — one [browser studio](https://slowedandreverb.cc/) applies its speed, convolution reverb and bass boost to any tab playing audio, with the effects running locally (read 2026-12-19). Whether it reaches a given player on a given day is that player's decision, not the extension's."
+          "title": "What it cannot do",
+          "body": "It changes only what that browser tab plays. On the phone app, offline listening or anything outside the browser, the song plays at its normal speed."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "Why the Spotify case is fragile",
-      "body": "Spotify's web player changes often, and desktop and mobile apps sit outside the browser entirely, where no extension can reach. A slowed setting that works on the web player this month can break on the next redesign. Nothing about the app's terms encourages modifying its playback either, so a live slowed-and-reverb Spotify experience is not something any extension can promise steadily."
-    },
-    {
-      "id": "file-way",
-      "title": "The file-based way, and why it holds up",
-      "body": "Processing the audio file itself needs nothing from Spotify's player. Load a track you have the rights to into the [slowed reverb generator](/slow-reverb-generator/), set the speed and reverb, and export the slowed version as MP3 or WAV — free, in your browser. The slowed file then plays anywhere: your own playlists, a video edit, offline. For how to judge a good slowed edit once you have one, [slowed and reverbed](/slowed-and-reverbed/) lists the tells, and the [studio](/slowed-and-reverb-studio/) is where the settings get tuned."
-    },
-    {
-      "id": "expectations",
-      "title": "What to expect, honestly",
-      "body": "If you want the effect while listening inside Spotify, live extensions offer a partial, fragile version of it — speed at best on the web player. If you want a slowed and reverb track you keep and share, processing the file is the reliable route, and it is what the tools on this site do."
+      "id": "your-own-file",
+      "title": "Making a file instead",
+      "body": "If you want the slowed version on your phone, in playlists, or playable offline, a file is the durable answer. You slow the song yourself, export an MP3, and it behaves like any other track in your library.",
+      "items": [
+        {
+          "title": "The trade",
+          "body": "You spend two minutes making the file instead of installing an extension, and in exchange the effect survives on every device and app."
+        },
+        {
+          "title": "Keep the rights straight",
+          "body": "Do this with songs you are allowed to work with, and follow the rules of whatever platform you share the result on."
+        }
+      ],
+      "steps": [
+        {
+          "title": "1. Get the song as a file",
+          "body": "Use a copy you already have, such as a track you purchased or ripped from your own collection."
+        },
+        {
+          "title": "2. Slow and reverb it",
+          "body": "Open it in the tool on our home page, set the speed near 0.8x, add reverb, and preview."
+        },
+        {
+          "title": "3. Export the MP3",
+          "body": "Sign in with Google and export a watermark-free MP3. The file now plays wherever you put it."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is there a working slowed and reverb extension for Spotify?",
-      "answer": "Live speed changes can work on Spotify's web player, where playback rate is reachable. Reverb inside Spotify's own pipeline is not reachable by an extension, and the web player's design can change at any time, breaking the trick."
+      "question": "Does Spotify have a built-in slowed and reverb mode?",
+      "answer": "No. Spotify plays songs at the speed they were released, and the app offers no playback-speed or reverb control. Some artists upload sped up versions of their songs as separate tracks, but that is the artist's choice, not a listener control."
     },
     {
-      "question": "Why can't extensions add reverb to Spotify?",
-      "answer": "Reverb requires processing the audio stream. Spotify's web player does not expose its audio pipeline for that, and the desktop and mobile apps are outside the browser entirely."
+      "question": "Do extensions work on the Spotify desktop or mobile app?",
+      "answer": "No. A browser extension only affects audio playing in browser tabs. The Spotify app, and mobile playback, are outside its reach, which is the main reason people also make their own slowed files."
     },
     {
-      "question": "What is the reliable alternative?",
-      "answer": "Process the audio file itself. Load a track you have rights to into a browser tool, set the slowdown and reverb, and export the slowed version — it plays anywhere and nothing depends on Spotify's player."
+      "question": "Is slowedandreverb.cc the only extension for this?",
+      "answer": "It is the one we checked and describe here, read on 19 Dec 2026. There are other browser extensions in the Chrome store that change tab playback; judge each one by its own permissions and reviews."
     },
     {
-      "question": "Does slowing Spotify playback change the pitch?",
-      "answer": "Yes. Playback rate slows both tempo and pitch together, the same relationship that gives slowed and reverb its deep vocals."
+      "question": "Can I put my slowed file back into Spotify?",
+      "answer": "You can add local files from your computer to the Spotify desktop app and listen to them there like any other track. The file is yours; Spotify does not stream or host it for you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Spotify Slowed and Reverb Extension: What Works",
-        "author": {
-          "@type": "Organization",
-          "name": "Slowed and Reverb"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Slowed and Reverb",
-          "url": "https://slowrv.com/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is there a working slowed and reverb extension for Spotify?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Live speed changes can work on the web player; reverb inside Spotify's pipeline is not reachable by an extension, and the web player can change at any time."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the reliable alternative?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Process the audio file itself in a browser tool and export the slowed version — it plays anywhere."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "Slowed and Reverb on Spotify: What Actually Works",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed and Reverb"
+    },
+    "url": "https://slowrv.com/spotify-slowed-and-reverb-extension/"
   }
 }

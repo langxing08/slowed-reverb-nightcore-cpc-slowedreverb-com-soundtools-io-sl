@@ -1,0 +1,106 @@
+{
+  "title": "Slowed Reverb Generator – Free Online, No Upload | Slowed and Reverb",
+  "description": "Generate a slowed and reverb version of any song in your browser. Set the speed near 0.8x, add reverb, preview free, export watermark-free MP3 or WAV.",
+  "h1": "Slowed Reverb Generator",
+  "heroText": "This slowed reverb generator turns any song or video into that late-night slowed version: tempo pulled down around 0.8x with space added behind it. You pick the speed and the reverb, hear the result instantly, and sign in with Google only when you export the finished MP3 or WAV. Everything runs on your device, so nothing uploads.",
+  "ctas": [
+    {
+      "label": "Generate my slowed version",
+      "href": "/slow-reverb-generator/",
+      "primary": true,
+      "action": "google_login"
+    },
+    {
+      "label": "How to slow and reverb a song",
+      "href": "/how-to-slow-and-reverb-songs/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How generation works",
+      "body": "The generator reads your file locally, plays it back slower with reverb added, and hands you the finished audio once you export. Speed and reverb are yours to set; the classic slowed sound sits near 0.8x.",
+      "items": [
+        {
+          "title": "Choose your speed",
+          "body": "Slower is moodier. Around 0.8x is the classic slowed and reverb feel; a touch above keeps vocals clearer."
+        },
+        {
+          "title": "Add the space",
+          "body": "Reverb places the voice in a room. A little sounds intimate; a lot sounds like a big hall at 2 a.m."
+        },
+        {
+          "title": "Preview freely",
+          "body": "Listen as long as you like and re-set both values. Previewing never needs an account."
+        },
+        {
+          "title": "Sign in and export",
+          "body": "A Google sign-in unlocks the export: a watermark-free MP3 or WAV of your slowed version."
+        }
+      ]
+    },
+    {
+      "id": "daycore-vs-slowed",
+      "title": "Slowed, or slowed with the pitch down?",
+      "body": "Two related sounds get mixed up. This generator keeps pitch following the speed, which is the standard slowed and reverb result.",
+      "items": [
+        {
+          "title": "Slowed and reverb",
+          "body": "Pitch drops with the speed, vocals deepen slightly. This is the sound most playlists mean."
+        },
+        {
+          "title": "Daycore",
+          "body": "Slowed further and deliberately softer and lower, closer to 0.75x or below. The site has a separate free daycore maker for that sound."
+        },
+        {
+          "title": "Nightcore",
+          "body": "The opposite move: sped up with pitch raised. If you came for that, use the nightcore maker."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What files can I generate from?",
+      "answer": "Audio files like MP3, WAV, M4A and FLAC, plus video files: the generator takes the audio track. Output is MP3 or WAV."
+    },
+    {
+      "question": "Do I need an account to try it?",
+      "answer": "No. Loading a file and hearing the slowed result are free and anonymous. You sign in with Google once, at export."
+    },
+    {
+      "question": "Why does my slowed track sound quiet?",
+      "answer": "Slowing spreads the same energy over more time, so peaks soften. Raise the reverb less and the body comes back; reverb washes bury vocals first."
+    },
+    {
+      "question": "Where is this sound used?",
+      "answer": "Mostly in short-form video: slowed versions of songs are a standard TikTok audio choice for edits and vlogs."
+    },
+    {
+      "question": "Is there a watermark?",
+      "answer": "No. The exported MP3 or WAV is clean audio with nothing added."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Slowed Reverb Generator",
+        "url": "https://slowrv.com/slow-reverb-generator/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed Reverb Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

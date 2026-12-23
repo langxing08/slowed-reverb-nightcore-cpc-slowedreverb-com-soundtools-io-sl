@@ -1,0 +1,87 @@
+{
+  "title": "What Is Slowed and Reverb? The Sound Explained | Slowed and Reverb",
+  "description": "Slowed and reverb means a song played below its normal speed, around 0.8x, with added echo. What the sound is, where it came from, and how to make your own version free.",
+  "h1": "What Is Slowed and Reverb?",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "definition",
+      "title": "The sound, defined",
+      "body": "Slowed and reverb is a remix style built from two moves: a song is played slower than it was recorded, usually around 0.8x, and a reverb effect is layered over it so the sound carries a hazy, room-sized echo. The pitch drops along with the speed, which is why the vocals sound deeper and the whole track feels like it is playing late at night in a big empty space."
+    },
+    {
+      "id": "anatomy",
+      "title": "What actually changes in the audio",
+      "body": "Two controls produce the entire style. Understanding each one is the difference between a version that sounds intentional and one that just sounds wrong.",
+      "items": [
+        {
+          "title": "Speed",
+          "body": "Anything below about 0.9x reads as slowed. At 0.8x the tempo and the vocal pitch both fall; at 0.7x most songs start to drag and lose their groove."
+        },
+        {
+          "title": "Reverb",
+          "body": "A reverb tail makes each note trail off into a sense of space. Small amounts add warmth and glue; heavy amounts dissolve the drums into wash."
+        },
+        {
+          "title": "The combination",
+          "body": "Either move alone sounds like a mistake. Together they produce the familiar dreamy, late-night character the style is named for."
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "title": "Where the style came from",
+      "body": "Slowing records down and letting them echo is an old studio idea — it descends from the chopped and screwed tradition of Houston hip-hop, where DJs played records at deliberate, syrupy tempos. The current wave took that recipe, applied it to pop and chart hits, and found its audience through short-video feeds, where a slowed and reverb edit of a familiar song became a way to give an old hook a new mood. Whole tools are now built around making the edit in one step, the way [SlowAndReverb](https://slowandreverb.com/) does ([slowandreverb.com](https://slowandreverb.com/), read 2026-12-19)."
+    },
+    {
+      "id": "make-your-own",
+      "title": "How to make a slowed and reversion version",
+      "body": "You do not need audio software to make one. The [slowed and reverb maker](/) on this site's home page takes your file, slows it near 0.8x, adds the reverb, and previews the result in your browser — then a Google sign-in unlocks a watermark-free MP3 or WAV export. For the full walkthrough, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) covers the settings in more detail than this page needs, and [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side."
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask about the sound",
+      "body": "Questions about the slowed and reverb sound itself — the parts this explainer does not settle in its first pass."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does slowed and reverb change the key of the song?",
+      "answer": "Yes, indirectly. Speed and pitch move together in this style, so slowing to 0.8x drops the whole track roughly four semitones as a side effect. The song stays musical, just lower; that deepened vocal is part of the style's appeal, not a defect."
+    },
+    {
+      "question": "Why do slowed and reverb versions feel sadder?",
+      "answer": "Slower tempo reads to the ear as calm or heavy, the reverb adds distance, and the lowered pitch darkens the vocal. Those three cues together push most songs toward a wistful, late-night mood, which is exactly why the edits pair so well with evening and nostalgia content."
+    },
+    {
+      "question": "What is the difference between slowed and reverb and daycore?",
+      "answer": "They overlap heavily. Daycore usually means the slowed-down side of the family taken further — softer, slower, sometimes below 0.75x — with less emphasis on the reverb wash. Slowed and reverb is the broader name and the more common search term, so most tools, including this site's, lead with it."
+    },
+    {
+      "question": "Is it legal to make a slowed and reverb version of a song?",
+      "answer": "Making one for yourself is ordinary private use. Posting a slowed edit publicly uses the original recording, which still belongs to its rights holders, so treat it the way you would treat any other remix: check the platform's rules and the rights situation before you publish. This site makes the edit from your file; it hosts nothing and distributes nothing."
+    },
+    {
+      "question": "Do any famous songs exist as slowed and reverb edits?",
+      "answer": "Practically every chart hit acquires slowed edits within weeks of release — that pattern is why the style became a genre rather than a novelty. This page does not host or link any of them; it explains the sound and, if you want a specific song slowed, the maker on the home page builds your own version from your file."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "What Is Slowed and Reverb? The Sound Explained",
+        "description": "Slowed and reverb means a song played below its normal speed, around 0.8x, with added echo — what the sound is, where it came from, and how to make your own.",
+        "url": "https://slowrv.com/slowed-and-reverb/",
+        "mainEntityOfPage": "https://slowrv.com/slowed-and-reverb/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed and Reverb",
+          "url": "https://slowrv.com/"
+        }
+      }
+    ]
+  }
+}

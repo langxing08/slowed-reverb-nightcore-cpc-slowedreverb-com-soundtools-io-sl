@@ -1,50 +1,35 @@
 {
   "title": "Terms of Use – Slowed and Reverb",
-  "description": "The terms for using Slowed and Reverb: use the tools freely, respect the copyright of the songs you process, and know what the service does and does not promise.",
+  "description": "The terms for using Slowed and Reverb: use it with files you have the rights to, exports are provided as-is, and the site is free.",
   "h1": "Terms of Use",
-  "heroText": "Short terms for a simple site: the tools are free, your files stay yours, and so does the responsibility for what you do with them.",
+  "heroText": "The short version: use the tool with audio you have the rights to, and take the exports as they come. The details are below.",
   "ctas": [],
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "You may use every tool on this site for free, for personal projects. You agree not to use it to break the law, to distribute malware, or to interfere with the site's operation.",
-      "items": [
-        {
-          "title": "Your files and rights",
-          "body": "The tools process whatever audio you give them, on your own device. You keep all rights in your files and in your exported results, and you are responsible for holding the rights to any copyrighted song you process."
-        },
-        {
-          "title": "No affiliation",
-          "body": "This site is an independent project. It is not affiliated with, endorsed by, or connected to any music label, streaming platform, or artist named on these pages."
-        }
-      ]
+      "id": "use",
+      "title": "What you may do",
+      "body": "Use the tool on audio and video files you own or have permission to process. Exports are watermark-free MP3 and WAV files for your own use. Sharing or publishing a slowed version of a song you do not control is your responsibility under the law where you live."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans and cancelling",
-      "body": "Pro is a subscription billed through the checkout on the [Pricing page](/pricing/). You can see your orders, get your licence key back, and cancel the subscription at any time in the billing portal — the link marked \"billing portal\" on the Pricing page. It works in the browser you bought from, with no extra sign-in, so you always have a way to stop the next renewal. If something looks wrong with a charge, write to us through the [Contact page](/contact/) and we will sort it out."
+      "id": "service",
+      "title": "The service as-is",
+      "body": "The site is offered free, without warranties. Processing runs in your browser, so results depend on your device and browser version. We do not guarantee the tool will suit every purpose, and we are not liable for lost files, since we never hold your audio."
     },
     {
-      "id": "service-as-is",
-      "title": "The service, as it is",
-      "body": "The tools are offered as they are, without a warranty of fitness for a particular purpose. Audio processing results depend on the file you start from, so listen to the preview before you rely on an export.",
-      "items": [
-        {
-          "title": "Liability",
-          "body": "To the extent the law allows, the site's operator is not liable for lost files, lost time, or any indirect loss that follows from using the tools."
-        },
-        {
-          "title": "Changes",
-          "body": "The site, its tools and these terms can change. Material changes to the terms are dated on this page."
-        }
-      ]
+      "id": "accounts",
+      "title": "Accounts and exports",
+      "body": "Exporting requires signing in with Google. Do not automate, resell or hammer the export flow. We may suspend accounts that abuse the service."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "We may update the site and these terms. Material changes will be reflected on this page, and the current version always lives here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use – Slowed and Reverb",
+    "name": "Terms of Use",
     "url": "https://slowrv.com/terms/"
   }
 }

@@ -1,170 +1,133 @@
 {
   "title": "Slowed and Reverb Studio – Free Online | Slowed and Reverb",
-  "description": "A free slowed and reverb studio in your browser. Fine-tune speed and reverb, preview as you go, and export MP3 or WAV. No upload, no sign-up.",
+  "description": "A free browser studio for slowed and reverb: set speed, reverb and bass together on one track, preview instantly, export clean MP3 or WAV.",
   "h1": "Slowed and Reverb Studio",
-  "heroText": "A slowed and reverb studio for the details: set the speed precisely where you want it, shape the reverb while you listen, and export MP3 or WAV when it is right. It runs in your browser on your own file — no upload, no account, free.",
+  "heroText": "The slowed and reverb studio is where the three moves happen on one track: the slowdown, the reverb and the bass. Where the generator gives you the classic preset, the studio lets you push each value until the track sounds like yours. Preview is free and instant; Google sign-in is the one account step, at export.",
   "ctas": [
     {
-      "label": "Open the studio",
+      "label": "Export my finished track",
       "href": "/slowed-and-reverb-studio/",
-      "primary": true
+      "primary": true,
+      "action": "google_login"
     },
     {
-      "label": "Just convert a song quickly",
-      "href": "/slowed-and-reverb-converter/",
+      "label": "Free nightcore maker",
+      "href": "/nightcore/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "presets",
-      "title": "Starting points",
-      "body": "Good slowed edits sit in a narrow band. These starting points are where most of them land.",
-      "table": {
-        "caption": "Slowed settings that work",
-        "columns": [
-          "Sound you want",
-          "Speed",
-          "Reverb"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Classic slowed + reverb",
-              "0.80x",
-              "moderate"
-            ],
-            "status": "working",
-            "recordKey": "preset-classic",
-            "observedAt": "2026-12-19"
-          },
-          {
-            "cells": [
-              "Dragging, chopped and screwed feel",
-              "0.75x",
-              "heavy"
-            ],
-            "status": "working",
-            "recordKey": "preset-cs",
-            "observedAt": "2026-12-19"
-          },
-          {
-            "cells": [
-              "Barely slowed, more space",
-              "0.90x",
-              "light"
-            ],
-            "status": "working",
-            "recordKey": "preset-light",
-            "observedAt": "2026-12-19"
-          },
-          {
-            "cells": [
-              "Nightcore direction instead",
-              "1.25x",
-              "none"
-            ],
-            "status": "working",
-            "recordKey": "preset-nightcore",
-            "observedAt": "2026-12-19"
-          }
-        ],
-        "lastCheckedAt": "2026-12-19"
-      }
-    },
-    {
-      "id": "controls",
-      "title": "What you can fine-tune",
-      "body": "The studio gives you the same engine as the other pages with the settings in front of you, so each decision is an audible one.",
+      "id": "how-it-works",
+      "title": "What the studio adds",
+      "body": "A studio earns its name by combining the settings instead of fixing one preset. Speed, reverb and bass boost are all adjustable on the same file, and you hear every combination before you commit.",
       "items": [
         {
-          "title": "Speed, exactly",
-          "body": "Move the rate in small steps around 0.8x. A tenth of a point changes the character — 0.85x feels lazy, 0.75x feels underwater."
+          "title": "Slow it",
+          "body": "Set the tempo anywhere around 0.8x. Pitch follows the speed, the way slowed and reverb tracks normally sound."
         },
         {
-          "title": "Reverb, while listening",
-          "body": "Adjust the reverb amount and hear the change immediately in the preview, instead of exporting to check."
+          "title": "Space it",
+          "body": "Add reverb until the voice sits where you want: close and dry at low settings, far away in a hall at high ones."
         },
         {
-          "title": "Formats at the end",
-          "body": "When the mix is right, export MP3 or WAV, watermark-free. MP3 suits sharing; WAV suits further editing."
+          "title": "Weigh it",
+          "body": "Raise the bass gain if the slowed version feels thin. Slow tracks often carry more low end, so small gains go a long way."
+        },
+        {
+          "title": "Export it",
+          "body": "Sign in with Google and export a watermark-free MP3 or WAV. Previewing needs no account."
         }
       ]
     },
     {
-      "id": "workflow",
-      "title": "A studio pass, start to finish",
-      "body": "Load the song, start from the classic row above, and nudge speed until the vocal sits where you want it. Then raise the reverb until the tail fills the gaps without burying the words. Preview the whole track once at the end — the first ten seconds can mislead — and export.",
-      "image": {
-        "src": "/images/headphones-night.png",
-        "alt": "Headphones on a nightstand at night",
-        "credit": "Julien Bachelet via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/"
+      "id": "starting-points",
+      "title": "Starting points that work",
+      "body": "Three combinations cover most of what people make here. Start near one, then move by ear.",
+      "table": {
+        "caption": "Three worked starting points",
+        "columns": [
+          "Setting",
+          "Speed",
+          "Reverb",
+          "Bass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Classic slowed",
+              "About 0.8x",
+              "Moderate",
+              "Slight"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "studio-classic"
+          },
+          {
+            "cells": [
+              "Late-night hall",
+              "About 0.78x",
+              "High",
+              "None"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "studio-hall"
+          },
+          {
+            "cells": [
+              "Deep slowed",
+              "About 0.85x",
+              "Light",
+              "Boosted"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "studio-deep"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
       }
-    },
-    {
-      "id": "honest-limits",
-      "title": "What the studio does not do",
-      "body": "It shapes speed and reverb of the whole track, not individual instruments, and it cannot recover quality a low-quality source never had. For the [explained](/slowed-and-reverb/) background on the effect itself, that page covers what it is and where it came from."
     }
   ],
   "faq": [
     {
-      "question": "Is the studio different from the converter?",
-      "answer": "Same tool, different starting point. The studio page is for adjusting and comparing settings; the [converter](/slowed-and-reverb-converter/) is for taking a song to its slowed version with standard settings."
+      "question": "Can I save my settings and come back?",
+      "answer": "Each session stands alone: the tool runs on your device and keeps nothing between visits. Note your speed, reverb and bass values if you want to reproduce a sound later."
     },
     {
-      "question": "Can I hear my changes without exporting?",
-      "answer": "Yes. The preview plays your file with the current speed and reverb, so you tune by ear and export only when it sounds right."
+      "question": "Why does the studio differ from the generator?",
+      "answer": "The generator sets you up with the classic preset in one step. The studio leaves all three values to you, which suits a track the preset does not fit."
     },
     {
-      "question": "Does the studio work offline?",
-      "answer": "Once the page has loaded, the processing itself runs on your device. You need the connection to open the page, not to convert."
+      "question": "Do I need an account to experiment?",
+      "answer": "No. Loading a file and every preview are free and anonymous. Google sign-in is needed once, when you export."
     },
     {
-      "question": "Is there a watermark on the export?",
-      "answer": "No. Both MP3 and WAV exports are clean audio, free, with nothing added."
+      "question": "Is my file uploaded anywhere?",
+      "answer": "No. All processing is local audio processing on your device; the file never leaves the browser."
+    },
+    {
+      "question": "What exports do I get?",
+      "answer": "A watermark-free MP3 or WAV of the track exactly as previewed."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "WebPage",
+        "name": "Slowed and Reverb Studio",
+        "url": "https://slowrv.com/slowed-and-reverb-studio/"
+      },
+      {
+        "@type": "SoftwareApplication",
         "name": "Slowed and Reverb Studio",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Slowed and Reverb",
-          "url": "https://slowrv.com/"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the studio different from the converter?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Same tool, different starting point. The studio page is for adjusting and comparing settings."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I hear my changes without exporting?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The preview plays your file with the current speed and reverb applied."
-            }
-          }
-        ]
       }
     ]
   }

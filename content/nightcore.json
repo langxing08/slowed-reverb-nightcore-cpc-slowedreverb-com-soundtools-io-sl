@@ -1,141 +1,88 @@
 {
-  "title": "Nightcore Maker – Free, No Upload | Slowed and Reverb",
-  "description": "Make nightcore in your browser: this free nightcore maker speeds any song to the classic 1.25x pace with the pitch lifted, then exports watermark-free MP3 or WAV.",
-  "h1": "Nightcore Maker",
-  "heroShort": "Sped to nightcore pace in seconds — about 1.25x with the pitch lifted, right in your browser.",
-  "heroText": "Drop in a track and hear it sped to nightcore pace in seconds — around 1.25x with the pitch lifted, the way the genre sounds. Everything runs in your browser, nothing uploads, no account is needed, and the finished track exports as a watermark-free MP3 or WAV.",
+  "title": "Nightcore Maker – Free, Speed Up Any Song In Your Browser",
+  "description": "Make nightcore in your browser: drop in a song, speed it to around 1.25x with the pitch raised, preview it, then sign in with Google to export a watermark-free MP3 or WAV.",
+  "h1": "Free Nightcore Maker",
+  "heroText": "This page's tool is already set up for nightcore: load a song, and it speeds the track up to around 1.25x with the pitch raised, the way the genre sounds. Everything runs in your browser — nothing uploads. Preview until it feels right, then sign in with Google to export a clean, watermark-free MP3 or WAV. Prefer the slow side of the family? The slowed and reverb maker on the [home page](/) is the same tool at 0.8x.",
   "ctas": [
     {
-      "label": "Make a nightcore track",
-      "href": "/nightcore/",
-      "primary": true
-    },
-    {
-      "label": "Slow a song instead",
-      "href": "/",
+      "label": "How to slow and reverb a song",
+      "href": "/how-to-slow-and-reverb-songs/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "The speed-up happens on your device, right in the browser. Load a file, set the pace, listen, export.",
-      "table": {
-        "caption": "Pace picks for a nightcore edit",
-        "columns": [
-          "Rate",
-          "What you hear",
-          "Use it for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "1.15x",
-              "The energy, with more room to breathe",
-              "Vocal-led songs"
-            ]
-          },
-          {
-            "cells": [
-              "1.25x",
-              "The classic bright, breathless nightcore voice",
-              "The genre's signature pace"
-            ]
-          },
-          {
-            "cells": [
-              "Above 1.3x",
-              "Voices turn chipmunk-thin and lyrics stop reading",
-              "Instrumentals or short hype clips only"
-            ]
-          }
-        ]
-      },
+      "title": "How to nightcore a song",
+      "body": "Three steps and a preview loop. The whole job stays on this page, and the file stays on your device until you export.",
       "steps": [
         {
-          "title": "Load a song",
-          "body": "Load audio from your computer or phone, or a video — its sound is used and the picture left behind, and the file never leaves your device."
+          "title": "1. Drop in your track",
+          "body": "Load an audio file, or a video file — the tool reads the video to audio for you and works from its sound."
         },
         {
-          "title": "Set the nightcore pace",
-          "body": "Classic nightcore sits around 1.25x; nudge the rate and the pitch rises with it — the genre's bright, breathless voice."
+          "title": "2. Set the speed",
+          "body": "Nightcore starts at 1.25x with the pitch raised to match. Nudge it from there: 1.2x keeps the vocals recognisable, 1.3x pushes the sound toward the hyper, squeaky end."
         },
         {
-          "title": "Preview it",
-          "body": "Play the result back before saving; if the vocals turn too thin, drop the rate a step and listen again."
+          "title": "3. Listen before you commit",
+          "body": "Preview the whole sped-up result. If the hook races past too fast, step the speed back down a notch before you export."
         },
         {
-          "title": "Export",
-          "body": "Save a watermark-free MP3 for posting, or a WAV for further edits — exported in the browser, no queue, no server."
+          "title": "4. Sign in and export",
+          "body": "Ready? Sign in with Google and export a watermark-free MP3 or WAV — the same file quality whether you post the MP3 or cut the WAV in an editor."
         }
       ]
     },
     {
       "id": "settings-guide",
-      "title": "Choosing the right settings",
-      "body": "Two decisions shape a nightcore edit: the rate you pick, and how far you let the pitch climb with it.",
+      "title": "Nightcore settings, one by one",
+      "body": "Nightcore has exactly two dials that matter: speed and the pitch that follows it. Everything else is taste.",
       "items": [
         {
-          "title": "Around 1.25x is the classic sound",
-          "body": "Start at 1.25x; if the vocal feels rushed, 1.15x keeps the energy with more room to breathe."
+          "title": "Pitch: let it follow",
+          "body": "Nightcore raises pitch with speed — that bright, high voice is the genre. Slowing a track back down with pitch following makes [daycore](/daycore/), its mirror image."
         },
         {
-          "title": "How high is too high",
-          "body": "Above roughly 1.3x, voices turn chipmunk-thin and lyrics stop reading — push higher only for instrumentals or short hype clips."
-        },
-        {
-          "title": "Nightcore vs sped up",
-          "body": "One engine — speed up, pitch follows. [Sped up](/sped-up/) is the gentler TikTok trend; nightcore runs the full bright pace; [daycore](/daycore/) is the slowed, softer counterpart."
-        },
-        {
-          "title": "Work from the slowed side",
-          "body": "The [slowed and reverb home tool](/) and this page run the same export path, so your MP3 and WAV settings match either way."
+          "title": "Bass: add it if the mix goes thin",
+          "body": "Speeding up compresses the low end. If the result sounds brittle, run the track through the [bass boost](/bass-boost/) page afterwards — it changes the lows without touching your speed."
         }
       ]
     },
     {
-      "id": "start-making",
-      "title": "Make your first nightcore edit",
-      "body": "Pick an energetic track, load it above, and hear the genre happen."
-    },
-    {
       "id": "faq",
-      "title": "Before your first edit",
-      "body": "The questions people ask before their first sped-up edit, answered briefly below."
+      "title": "Nightcore FAQ",
+      "body": "Short answers to the nightcore questions this page's tool guide does not cover, from what the genre is to what exporting asks of you."
     }
   ],
   "faq": [
     {
-      "question": "What is nightcore?",
-      "answer": "A style of music where a track is played faster than recorded, which lifts the pitch and gives it a bright, urgent feel. It grew as an internet genre, and today's edits are usually short versions of new releases."
+      "question": "What is nightcore, in one line?",
+      "answer": "A track sped up past its normal tempo with the pitch raised to match, giving it a bright, fast, high-voiced sound. It began as a remix style named after a dance project and grew into its own genre of sped-up edits fans make themselves."
     },
     {
-      "question": "Why does the voice sound higher?",
-      "answer": "Because the pitch moves with the speed here, the way tape recorders behaved. That lifted voice is the genre's signature — if you want speed without it, the pitch-preserving option on [Pro](/pricing/) is built for that."
+      "question": "Is nightcore the same as a sped up song?",
+      "answer": "Almost. Both raise pitch with speed; nightcore conventionally sits around 1.25x, while the sped up edits you hear in short-video feeds often sit lower, around 1.1x–1.2x, so the vocal stays singable. This site keeps the two on separate pages with their own starting points."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The tool runs in a mobile browser with no install, and the export lands in your downloads like any other file."
+      "question": "Do I have to pay, or create an account?",
+      "answer": "No payment is involved anywhere on this page. Working and previewing need no sign-in at all; only the export asks you to sign in with Google, at no charge, so your finished nightcore files are tied to your account rather than to a browser tab you might close."
     },
     {
-      "question": "What can I export?",
-      "answer": "A watermark-free MP3, or a WAV when you want the uncompressed result for further editing. Both are free, with no limit on how many edits you make."
-    },
-    {
-      "question": "Can I use a video instead of an audio file?",
-      "answer": "Yes. The sound is taken from the video automatically, so a downloaded clip or a phone recording works the same as an MP3."
+      "question": "How does this compare with other nightcore tools?",
+      "answer": "Slowedandreverb.cc bundles nightcore with real-time convolution reverb and a Chrome extension ([slowedandreverb.cc](https://slowedandreverb.cc/), read 2026-12-19). This page is the simpler route: one tool, one preset, no extension to install, and the file stays on your device the whole time."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Nightcore Maker",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
+        "operatingSystem": "Web",
         "url": "https://slowrv.com/nightcore/",
+        "description": "Browser-based nightcore maker: speed a song to around 1.25x with the pitch raised, preview it, and export a watermark-free MP3 or WAV after signing in with Google.",
         "offers": [
           {
             "@type": "Offer",
@@ -154,26 +101,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is nightcore?",
+            "name": "What is nightcore, in one line?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A style of music where a track is played faster than recorded, which lifts the pitch and gives it a bright, urgent feel."
+              "text": "A track sped up past its normal tempo with the pitch raised to match, giving it a bright, fast, high-voiced sound that grew into its own genre of fan-made edits."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does the voice sound higher?",
+            "name": "Is nightcore the same as a sped up song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because the pitch moves with the speed here, the way tape recorders behaved."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What can I export?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A watermark-free MP3, or a WAV when you want the uncompressed result for further editing. Both are free."
+              "text": "Almost. Both raise pitch with speed; nightcore conventionally sits around 1.25x, while sped up edits often sit lower, around 1.1x–1.2x, so the vocal stays singable."
             }
           }
         ]

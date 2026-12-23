@@ -1,135 +1,174 @@
 {
   "title": "Pricing – Slowed and Reverb",
-  "description": "Slowed and Reverb pricing: every tool and watermark-free MP3 or WAV export is free in your browser. Pro adds pitch-preserving slows, transitions and batch export.",
-  "h1": "Slowed and Reverb pricing",
-  "heroText": "One free product, one upgrade. The five tools on this site — slowed and reverb, nightcore, sped up, daycore and bass boost — cost nothing and carry no quotas or timers. Pro exists for the creators who push further: they slow a track many times a release cycle and want the original voice kept while it slows.",
+  "description": "Slowed and Reverb is free in your browser. Support the site with Pro at $4 a month, Pro yearly at $40 a year, or a $39 Pro Lifetime plan. Export needs Google sign-in.",
+  "h1": "Pricing",
+  "heroText": "The slowed and reverb tool is free: pick a file, set the speed and reverb, preview, and sign in with Google when you export. If you want to back the site, the Pro plans below do that and nothing else changes in how the tool works.",
   "ctas": [
     {
-      "label": "Use the tools free",
+      "label": "Make a slowed and reverb song free",
       "href": "/",
-      "primary": false
+      "primary": true
     },
     {
-      "label": "Get Pro monthly",
-      "href": "/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/",
+      "label": "Get Pro – $4/month",
+      "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-annual"
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro – $3.33/month billed yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro Lifetime – $39 once",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-lifetime",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "The plans",
-      "body": "Every paid tier is a licence for one person; the free tier needs no licence at all.",
+      "id": "free",
+      "title": "What you get free",
+      "body": "The whole product is free, and the exports are the same files a paid tier would sell: watermark-free MP3 and WAV.",
       "items": [
         {
-          "title": "Free — the whole tool set",
-          "body": "All five tools, watermark-free MP3 and WAV export, no account, no upload, no quotas, no timers. The free tier is the complete core product, not a trial."
+          "title": "Every preset",
+          "body": "Slowed and reverb, nightcore, sped up, daycore and bass boost, all without paying or subscribing."
         },
         {
-          "title": "Pro — $4 /mo, cancel anytime",
-          "body": "For creators who finish several edits per release cycle. Keeps the original pitch while the track slows down, adds transition effects like Half-time Drop, and turns up to 50 files into slowed edits in one job. One licence key, up to 3 devices."
+          "title": "Watermark-free MP3 and WAV export",
+          "body": "The finished file is clean audio, usable for posting or editing, with nothing stamped on it."
         },
         {
-          "title": "Pro yearly — $3.33 /mo",
-          "body": "The same Pro licence at $40 billed once a year — save 17% against paying monthly ($48 across a year). Same pitch-preserving slows, transitions, 50-file batches and 3 devices."
+          "title": "Your files stay yours",
+          "body": "Audio is processed in your own browser and never uploaded to us."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "What Pro adds",
-      "body": "One sentence covers it: Free does the core job completely; Pro adds the extras heavy users asked for.",
+      "id": "signing-in",
+      "title": "The one thing asked of you",
+      "body": "Exporting a finished file asks you to sign in with Google. That sign-in is free, takes one click, and exists to keep the tool sustainable, not to sell you anything. Choosing files, adjusting settings and previewing never require an account."
+    },
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "One paid plan, three ways to pay for it. Every plan carries the same tool: all presets, watermark-free MP3 and WAV export, and audio that stays in your browser.",
+      "items": [
+        {
+          "title": "Pro – $4/month",
+          "body": "The monthly plan. Full tool, every preset, watermark-free MP3 and WAV export. Billed monthly, cancel whenever you like."
+        },
+        {
+          "title": "Pro – $3.33/month, billed $40 yearly",
+          "body": "The same Pro plan on yearly billing. That works out to $3.33 a month, about two months cheaper than paying monthly, charged as $40 once a year."
+        },
+        {
+          "title": "Pro Lifetime – $39 once",
+          "body": "One payment of $39 and Pro is yours for good. No renewals, no yearly bill, no expiry."
+        }
+      ],
       "table": {
-        "caption": "Free vs Pro at a glance",
+        "caption": "How the three ways to pay differ",
         "columns": [
-          "What you get",
-          "Free",
-          "Pro"
+          "Plan",
+          "What you pay",
+          "Billing",
+          "Best for"
         ],
         "rows": [
           {
             "cells": [
-              "Keep the original pitch while slowing",
-              "—",
-              "Yes"
+              "Pro monthly",
+              "$4 a month",
+              "Every month, cancel anytime",
+              "Trying Pro without a commitment"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pro-monthly",
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://slowrv.com/pricing/"
           },
           {
             "cells": [
-              "Transition effects (Half-time Drop)",
-              "—",
-              "Yes"
+              "Pro yearly",
+              "$40 a year ($3.33 a month, save 17%)",
+              "Once a year",
+              "Staying a while"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://slowrv.com/pricing/"
           },
           {
             "cells": [
-              "Batch: files per job",
-              "1",
-              "50"
+              "Pro Lifetime",
+              "$39 once",
+              "Never again",
+              "Not wanting another subscription"
             ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Devices per licence",
-              "—",
-              "3"
-            ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "pro-lifetime",
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://slowrv.com/pricing/"
           }
         ],
         "lastCheckedAt": "2026-12-19"
       }
     },
     {
-      "id": "trust",
-      "title": "Payments",
-      "body": "Checkout runs on a hosted payment page; your card details never touch this site."
+      "id": "free-vs-pro",
+      "title": "Free, and what Pro adds",
+      "body": "The tool itself is free with no export cap and no watermark on any plan or on none. What Pro adds is a way to support the site if you use it often; the files you export are identical either way.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Choose files, adjust speed and reverb, preview, and export MP3 or WAV after a Google sign-in. Nothing here is locked."
+        },
+        {
+          "title": "Pro",
+          "body": "Everything in Free, plus the knowledge the site keeps running: your $4, $40 or $39 covers the hosting and upkeep behind it."
+        }
+      ]
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "What people ask before subscribing, answered briefly below."
+      "id": "billing-notes",
+      "title": "Payments and cancelling",
+      "body": "Checkout runs on Stripe, and Pro renews on its schedule until you cancel; Lifetime never renews. Cancelling keeps your access to the end of the period you already paid for, and you can always ask about a payment through the contact form."
     }
   ],
   "faq": [
     {
-      "question": "How do I pay?",
-      "answer": "By card, on a hosted checkout page. You receive a licence key for Pro, valid on up to 3 devices — nothing is installed and nothing else changes about how the tools run."
+      "question": "Is the tool itself paid?",
+      "answer": "No. The slowed and reverb tool on the home page is free: all presets, preview, and watermark-free MP3 and WAV export, with a Google sign-in asked only at export. The Pro plans are optional support for the site, not a key to features."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, anytime, in the billing portal — the link marked \"billing portal\" on this page. It opens your orders, your licence key and the cancel control, and it works in the browser you bought from with no extra sign-in. Cancelling stops the next renewal; what that means for the period you already paid follows the [Terms of Use](/terms/)."
+      "question": "How do I cancel the Pro subscription?",
+      "answer": "Cancel from your account or by writing to us through the contact form, and billing stops at the end of the period you paid for. You keep Pro until that date; the Lifetime plan has nothing to cancel because it never renews."
     },
     {
-      "question": "Do you refund?",
-      "answer": "Refunds are handled case by case under the [Terms of Use](/terms/) — read them, or write through the [contact page](/contact/) before subscribing if you are unsure."
+      "question": "Can I get a refund?",
+      "answer": "If a payment went wrong, or the site did not work for you, write through the contact form with the email on the payment and we will sort it out. Lifetime purchases are refundable within 14 days."
     },
     {
-      "question": "Is the free version time-limited?",
-      "answer": "No. There is no timer, no daily cap and no watermark on the free tools, and using them requires no account."
+      "question": "Does Pro change my exports in any way?",
+      "answer": "No. Free and Pro exports are the same watermark-free MP3 or WAV files. Pro exists so people who use the site a lot can keep it funded."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Slowed and Reverb pricing",
-    "url": "https://slowrv.com/pricing/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed and Reverb",
-      "url": "https://slowrv.com/"
-    }
+    "name": "Pricing",
+    "url": "https://slowrv.com/pricing/"
   }
 }

@@ -1,150 +1,133 @@
 {
-  "title": "Slowed and Reverb Converter – Free Online | Slowed and Reverb",
-  "description": "Convert any song or video into its slowed and reverb version, free in your browser. Set the speed, add reverb, preview and export MP3 or WAV. No upload.",
+  "title": "Slowed and Reverb Converter – Free Online, MP3 & WAV | Slowed and Reverb",
+  "description": "Convert any song or video file into a slowed and reverb version in your browser. Set speed and reverb, preview free, export clean MP3 or WAV.",
   "h1": "Slowed and Reverb Converter",
-  "heroText": "Here to turn a song into its slowed and reverb version? Load your file, let the converter apply the classic slowdown — around 0.8x with added reverb — listen to the result, and export it as MP3 or WAV. It runs in your browser, nothing is uploaded, and it is free.",
+  "heroText": "This slowed and reverb converter takes a file you already have and returns it as a finished slowed and reverb track. Set the speed near 0.8x, dial in the reverb, hear it back instantly, then sign in with Google to export a watermark-free MP3 or WAV. Conversion happens on your device: no upload, so the original never leaves it.",
   "ctas": [
     {
-      "label": "Convert my song",
+      "label": "Convert my file now",
       "href": "/slowed-and-reverb-converter/",
-      "primary": true
+      "primary": true,
+      "action": "google_login"
     },
     {
-      "label": "See the studio for fine-tuning",
-      "href": "/slowed-and-reverb-studio/",
+      "label": "What is slowed and reverb?",
+      "href": "/slowed-and-reverb/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "compare",
-      "title": "Converter or studio?",
-      "body": "Both pages run the same tool. The difference is where you start.",
-      "table": {
-        "caption": "Which page fits your job",
-        "columns": [
-          "Your job",
-          "Start here"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "One song in, slowed version out, standard settings",
-              "/slowed-and-reverb-converter/"
-            ],
-            "status": "working",
-            "recordKey": "cmp-converter",
-            "observedAt": "2026-12-19"
-          },
-          {
-            "cells": [
-              "Dial in speed, reverb and listen repeatedly before deciding",
-              "/slowed-and-reverb-studio/"
-            ],
-            "status": "working",
-            "recordKey": "cmp-studio",
-            "observedAt": "2026-12-19"
-          },
-          {
-            "cells": [
-              "Learn the settings and why 0.8x is the norm",
-              "/how-to-slow-and-reverb-songs/"
-            ],
-            "status": "working",
-            "recordKey": "cmp-guide",
-            "observedAt": "2026-12-19"
-          }
-        ],
-        "lastCheckedAt": "2026-12-19"
-      }
-    },
-    {
-      "id": "video",
-      "title": "Converting from video",
-      "body": "A slowed sound pulled from a video is a common starting point, because most source material lives in video files. The converter takes the audio from an MP4 or MOV and gives you the sound file back — that is a video to audio conversion and the slowdown in one pass, with no separate extraction step."
-    },
-    {
-      "id": "how",
-      "title": "How the conversion works",
-      "body": "A conversion here is not a download from somewhere else — your file is processed on your own device, in three steps.",
-      "steps": [
+      "id": "how-it-works",
+      "title": "How conversion works",
+      "body": "A converter answers one question: what do I get back, and in what file. You hand it audio or video, set the slowdown and the space around the voice, and it returns a clean audio file you can drop anywhere.",
+      "items": [
         {
-          "title": "Load the file",
-          "body": "Pick an audio file, or a video — MP4 and MOV work, and their audio track is what gets converted."
+          "title": "Input: any common file",
+          "body": "MP3, WAV, M4A, FLAC, or a video whose audio track you want. The file stays on your device the whole time."
         },
         {
-          "title": "Set the slowdown",
-          "body": "The slowed setting sits near 0.8x by default. Adjust it if you want the drag heavier or lighter, and add reverb to taste."
+          "title": "Settings: speed and reverb",
+          "body": "Speed near 0.8x and a moderate reverb give the classic result. Both are adjustable, and every change plays back instantly."
         },
         {
-          "title": "Export the converted file",
-          "body": "Preview the result, then export MP3 or WAV, watermark-free and ready to share."
+          "title": "Output: MP3 or WAV",
+          "body": "MP3 for phones and sharing, WAV for further editing. Exports are watermark-free."
+        },
+        {
+          "title": "Sign-in at export only",
+          "body": "Everything up to the export button is free without an account. Google sign-in happens once, when the file is ready."
         }
       ]
     },
     {
-      "id": "what-you-get",
-      "title": "What you get back",
-      "body": "One file in, one slowed and reverbed file out, at the quality you chose. For sharing and playlists, MP3 is the practical pick; for further editing in another tool, WAV keeps everything. Either format exports without a watermark."
+      "id": "mp3-or-wav",
+      "title": "MP3 or WAV: which export?",
+      "body": "Both formats come out of the same conversion, so choose by what happens to the file next.",
+      "table": {
+        "caption": "Choosing the export format",
+        "columns": [
+          "You will…",
+          "Export"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Post it to TikTok, Instagram or YouTube",
+              "MP3"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fmt-social"
+          },
+          {
+            "cells": [
+              "Play it from a phone or laptop",
+              "MP3"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fmt-phone"
+          },
+          {
+            "cells": [
+              "Edit it further in a DAW or editor",
+              "WAV"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fmt-daw"
+          },
+          {
+            "cells": [
+              "Archive the finished version",
+              "WAV"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fmt-archive"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Does converting cost anything?",
-      "answer": "No. The conversion, the preview and the export are all free, and the file you export carries no watermark."
+      "question": "Can I convert a video file?",
+      "answer": "Yes. The converter reads the video's audio track and returns it slowed and reverbed as MP3 or WAV. You get audio back, not a video."
     },
     {
-      "question": "Will the converted file keep the original quality?",
-      "answer": "Export as WAV to keep the full quality of what the browser produced. MP3 is smaller and fine for listening and sharing."
+      "question": "Is the conversion free?",
+      "answer": "Loading, setting and previewing cost nothing and need no account. The one account step is Google sign-in when you export."
     },
     {
-      "question": "Can I convert several songs?",
-      "answer": "Convert them one at a time. Each conversion takes seconds in the browser, so a short playlist converts quickly."
+      "question": "How slow can I go?",
+      "answer": "You set any speed around the classic 0.8x. Slower than about 0.75x the sound becomes daycore; the daycore maker on this site is built for that range."
     },
     {
-      "question": "Is my song uploaded anywhere?",
-      "answer": "No. The whole conversion happens in your browser. Your file stays on your device from start to export."
+      "question": "Does converting change the lyrics?",
+      "answer": "The words stay the same; they are just slower and lower. Heavy reverb can blur them, so pull reverb back if the vocal must stay sharp."
+    },
+    {
+      "question": "What if the result sounds wrong?",
+      "answer": "Tell us through the contact page with the speed, reverb and format you used, and what you expected. Real reports get fixed."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "WebPage",
+        "name": "Slowed and Reverb Converter",
+        "url": "https://slowrv.com/slowed-and-reverb-converter/"
+      },
+      {
+        "@type": "SoftwareApplication",
         "name": "Slowed and Reverb Converter",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Slowed and Reverb",
-          "url": "https://slowrv.com/"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does converting cost anything?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The conversion, the preview and the export are all free, and the file you export carries no watermark."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my song uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The whole conversion happens in your browser."
-            }
-          }
-        ]
       }
     ]
   }

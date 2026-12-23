@@ -1,81 +1,118 @@
 {
-  "title": "Slowed and Reverbed: What It Means & How to Make It",
-  "description": "What \"slowed and reverbed\" actually means, where the sound came from, and how to make a slowed and reverbed version of any song free in your browser.",
-  "h1": "Slowed and Reverbed: What It Means",
-  "heroText": "\"Slowed and reverbed\" describes a song that has been played slower than recorded — usually around 0.8x — with reverb added over it. The result drops the vocals, drags the tempo and wraps the track in space. This page covers what the phrase means, where it came from, and how to make a slowed and reverbed version of a song yourself.",
+  "title": "Slowed and Reverbed: What It Means & How to Make One | Slowed and Reverb",
+  "description": "'Slowed and reverbed' describes a song played slower with reverb added. What the phrase means, where it came from, and how to make one free in your browser.",
+  "h1": "Slowed and Reverbed: What It Means & How to Make One",
+  "heroText": "A song is 'slowed and reverbed' when its tempo has been pulled down, usually near 0.8x, and reverb has been added so the voice sits in a space. The phrase also names the finished track itself: people say they 'slowed and reverbed' a song the way they'd say they remixed one. This page explains the sound, where it came from, and how to make your own free in the browser.",
   "ctas": [
     {
       "label": "Make a slowed and reverbed song",
-      "href": "/slow-reverb-generator/",
+      "href": "/slowed-and-reverb-converter/",
       "primary": true
+    },
+    {
+      "label": "What is slowed and reverb?",
+      "href": "/slowed-and-reverb/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "meaning",
-      "title": "The two halves of the phrase",
-      "body": "Each word names one change made to the recording, and together they define the style.",
+      "id": "what-it-means",
+      "title": "What 'slowed and reverbed' means",
+      "body": "The phrase does two jobs. As an adjective it describes the treatment: a slowed and reverbed version, a slowed and reverbed edit. As a verb it names the act: to slow a song down, add reverb, and finish with a track people recognize as that style.",
       "items": [
         {
-          "title": "Slowed",
-          "body": "The track plays at a reduced speed, typically near 0.8x. Because pitch follows speed, the vocals drop lower and the tempo drags — that deepened voice is the most recognizable mark of the style."
+          "title": "The two moves",
+          "body": "Slowdown near 0.8x drops tempo and, because pitch follows, deepens the voice slightly. Reverb then surrounds the vocal in a room or hall. Either move alone is incomplete; the style needs both."
         },
         {
-          "title": "Reverbed",
-          "body": "Reverb is added, so each sound leaves an audible trail. It fills the gaps the slowdown opens up and gives the track its washed-out, roomy character."
-        },
-        {
-          "title": "The full phrase",
-          "body": "People write it as \"slowed and reverbed\", \"slowed + reverb\", or say a song has been \"slowed and reverbed\" — past tense, as a description of the file or the version, which is the usage this page's name captures."
+          "title": "Grammar you'll see",
+          "body": "'I slowed and reverbed this song' and 'a slowed and reverbed edit' are both standard in comments and captions. The past form 'slowed and reverbed' simply marks the finished result."
         }
       ]
     },
     {
-      "id": "origin",
-      "title": "Where the sound came from",
-      "body": "The ingredients are older than the internet. The slowed-and-dragged approach traces back to chopped and screwed, the Houston style of the 1990s where DJs played records at reduced speed and repeated phrases by hand. The bedroom-pop wave of the late 2010s carried a softened, reverbed guitar sound into mainstream playlists, and slowed edits fused the two: a pop song given the drag and the space at once, shared as files and playlist tracks rather than live mixes."
-    },
-    {
-      "id": "recognize",
-      "title": "How to tell a good one",
-      "body": "A slowed and reverbed edit that works keeps three things true at once.",
+      "id": "where-it-came-from",
+      "title": "Where the sound comes from",
+      "body": "The style grew out of chopped and screwed production, a Houston tradition of slowing tracks, and found its widest audience through short-form video.",
       "items": [
         {
-          "title": "Lyrics stay legible",
-          "body": "The words survive the slowdown and the reverb. If you cannot follow the verse, the reverb is too heavy or the speed too low."
+          "title": "Chopped and screwed roots",
+          "body": "Slowing records to a heavy, dragging tempo was pioneered in 1990s Houston and named after DJ Screw. Modern slowed edits borrow the tempo move with far lighter processing."
         },
         {
-          "title": "The groove survives",
-          "body": "The track still has a pulse. Slowing to the point the beat loses its grid turns a song into ambience."
+          "title": "The short-form video loop",
+          "body": "On TikTok, slowed versions became a standard audio choice: a familiar song at a dreamier pace stands out in the feed. A slowed track used as TikTok audio often drives listeners back to search the original."
         },
         {
-          "title": "The tail serves the song",
-          "body": "Reverb tails fill pauses between phrases. When tails spill over the next line, the edit sounds accidental."
+          "title": "The playlist economy",
+          "body": "Streaming playlists built around slowed tracks formalized the sound, and official slowed releases from artists followed. A slowed and reverbed edit is now a normal part of how songs circulate."
         }
       ]
     },
     {
-      "id": "make",
-      "title": "Make one yourself",
-      "body": "Any audio or video file becomes slowed and reverbed in the browser tool: load it, set the speed near 0.8x, add reverb to taste, and export MP3 or WAV, free and watermark-free. For the setting-by-setting version of the same job, the [how-to guide](/how-to-slow-and-reverb-songs/) walks through it step by step, and the opposite direction — [sped up](/sped-up/) and brightened — lives on the nightcore side of the family."
+      "id": "how-to-make-one",
+      "title": "How to make one yourself",
+      "body": "The whole job is two decisions: how slow, and how much space. Everything else follows from those.",
+      "steps": [
+        {
+          "title": "Pick your file",
+          "body": "Any audio file, or a video whose audio you want. On this site the slowed and reverb converter takes the file directly."
+        },
+        {
+          "title": "Set the speed",
+          "body": "Start at 0.8x. Faster keeps vocals crisp; slower approaches daycore, the even lower, softer cousin of the style."
+        },
+        {
+          "title": "Set the reverb",
+          "body": "Add it until the voice sits in a space you like. Heavy reverb buries words, so back off if lyrics matter."
+        },
+        {
+          "title": "Listen, then export",
+          "body": "Preview the full result, then sign in with Google and export a clean MP3 or WAV. Preview and adjustments cost nothing."
+        }
+      ]
+    },
+    {
+      "id": "nearby-terms",
+      "title": "The words next door",
+      "body": "A few terms sit beside 'slowed and reverbed' and mean specific different things.",
+      "items": [
+        {
+          "title": "Daycore",
+          "body": "Slowed below the usual range with the pitch clearly lowered and a softer tone. Same direction as slowed, pushed further."
+        },
+        {
+          "title": "Nightcore",
+          "body": "The opposite: sped up, typically 1.1 to 1.3x, with pitch raised. Brighter and faster rather than slower and heavier."
+        },
+        {
+          "title": "Sped up",
+          "body": "A faster edit without the nightcore styling, made for short-form video where a full song is too long."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What does slowed and reverbed mean?",
-      "answer": "It means a recording has been played at a reduced speed, usually around 0.8x, with reverb mixed over it. The vocals drop in pitch, the tempo drags, and the track gains a spacious, washed-out character."
+      "question": "Is 'slowed and reverbed' a genre?",
+      "answer": "It is closer to a treatment than a genre: any song can be slowed and reverbed. Playlists treat the results as a category, but the sound is defined by the two moves, not by a scene."
     },
     {
-      "question": "Is slowed and reverb the same as daycore?",
-      "answer": "They overlap. Daycore is the name for the slowed style as a deliberate genre with softened tone, while slowed and reverb is the broader description of the edit. See the [daycore page](/daycore/) for the distinction in practice."
+      "question": "Do slowed edits break copyright rules?",
+      "answer": "Slowing a song does not create a new legal work. Upload slowed versions of music you have the rights to use, and treat edits of other people's songs the way any remix is treated."
     },
     {
-      "question": "Where did slowed and reverb start?",
-      "answer": "Its slow-and-drag technique descends from chopped and screwed, the 1990s Houston style, and its soft reverbed texture from late-2010s bedroom pop. The fusion spread through playlists and short-video soundtracks."
+      "question": "Why do slowed tracks sound quieter?",
+      "answer": "Stretching the song over more time lowers its peaks. A slight bass lift often restores weight; heavy reverb makes it worse."
     },
     {
-      "question": "Can I make a slowed and reverbed song free?",
-      "answer": "Yes. The browser tool on this site does the whole job — speed, reverb, preview and export — free, without uploading your file anywhere."
+      "question": "What speed is the classic slowed sound?",
+      "answer": "Around 0.8x, with reverb at a moderate setting. Slower edits drift toward daycore, which has its own sound and its own maker on this site."
+    },
+    {
+      "question": "Where do people use slowed tracks?",
+      "answer": "Mostly as background audio in short-form video, in study and late-night playlists, and increasingly as official alternate releases by artists."
     }
   ],
   "schema": {
@@ -83,37 +120,17 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Slowed and Reverbed: What It Means",
+        "headline": "Slowed and Reverbed: What It Means & How to Make One",
         "author": {
           "@type": "Organization",
           "name": "Slowed and Reverb"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Slowed and Reverb",
-          "url": "https://slowrv.com/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does slowed and reverbed mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A recording played at reduced speed, usually around 0.8x, with reverb mixed over it. Vocals drop in pitch, tempo drags, and the track gains a spacious character."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is slowed and reverb the same as daycore?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They overlap. Daycore names the slowed style as a deliberate genre; slowed and reverb describes the edit itself."
-            }
-          }
-        ]
+          "name": "Slowed and Reverb"
+        },
+        "url": "https://slowrv.com/slowed-and-reverbed/",
+        "mainEntityOfPage": "https://slowrv.com/slowed-and-reverbed/"
       }
     ]
   }

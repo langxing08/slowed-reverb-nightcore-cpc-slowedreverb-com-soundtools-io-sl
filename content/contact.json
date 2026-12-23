@@ -1,44 +1,54 @@
 {
-  "title": "Contact Slowed and Reverb",
-  "description": "Found a result that sounds wrong, a preset you wish existed, or a privacy question? Write to us through the message form and tell us what you were making.",
-  "h1": "Contact Slowed and Reverb",
-  "heroText": "The quickest way to reach the site is the message form below. Every message goes straight to the person who runs it.",
-  "ctas": [],
+  "title": "Contact – Slowed and Reverb",
+  "description": "Write to Slowed and Reverb about a wrong result, a missing feature, a sign-in problem or a privacy request. The message form goes straight to the site's owner.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, and the form below reaches them directly. Tell us what happened and we will read it.",
+  "ctas": [
+    {
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Most messages fall into one of these, and each helps most with a little detail attached.",
+      "body": "Most messages fall into a few groups. Whichever yours is, the form is the right place.",
       "items": [
         {
           "title": "A result that sounds wrong",
-          "body": "Tell us the file type, the speed or gain you set, and what you expected to hear instead. That is usually enough to reproduce the problem."
+          "body": "If an export plays too fast, too slow, or clipped, say what settings you used and what you expected instead."
         },
         {
           "title": "A missing feature or preset",
-          "body": "Say what you were trying to make and the tool or setting you looked for. Requests shape what gets built next."
+          "body": "Requests shape what gets built next, so ask for the control or preset you wanted."
         },
         {
-          "title": "Privacy or deletion questions",
-          "body": "If you want to know what the site holds about you or have something removed, describe what you used the site for and when, so the request can be traced."
+          "title": "A sign-in problem",
+          "body": "If signing in with Google fails or an export will not start after signing in, describe the step where it stopped."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask what is stored about you or that your account data be deleted, and it will be handled. See the privacy policy for what is collected today."
         }
       ]
     },
     {
       "id": "what-to-include",
       "title": "What to include",
-      "body": "One line about what you were making, and the settings or file details involved. A screenshot of the result helps when words fall short."
+      "body": "For a wrong result, include the file type, the speed and reverb values you set, and the result you expected. For anything else, the device and browser you used helps us reproduce it."
     },
     {
       "id": "limits",
-      "title": "What this site cannot help with",
-      "body": "We cannot recover a file you did not export, since nothing is stored on our side, and we cannot help clear the rights to a song you do not own or license."
+      "title": "What we cannot help with",
+      "body": "We cannot recover a file you did not export, because processing happens in your browser and nothing is stored on our side. We also cannot advise on the rights to songs you do not own; that is a question for the rights holder."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Slowed and Reverb",
+    "name": "Contact",
     "url": "https://slowrv.com/contact/"
   }
 }
