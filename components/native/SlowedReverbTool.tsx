@@ -1937,28 +1937,31 @@ export default function SlowedReverbTool({
           {/* The pitch and drop settings: settable from the start (P26) and
               on for everyone — the site has no paid plan. */}
           <div className="pro-zone">
-            <div className="slider-row pro-row">
-              <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchPreserve}</label>
-              <button
-                type="button"
-                id={`${variant.controlPrefix}-pitch`}
-                data-tool-input="pitch-preserve"
-                role="switch"
-                aria-checked={pitchOn}
-                aria-label={t.pitchPreserve}
-                className="switch"
-                onClick={() => {
-                  setPitchOn(!pitchOn);
-                  setStale(true);
-                }}
-              >
-                <span aria-hidden="true" className="switch-knob" />
-              </button>
-              <output htmlFor={`${variant.controlPrefix}-pitch`}>{pitchOn ? t.switchOn : t.switchOff}</output>
+            <div className="pro-col">
+              <div className="slider-row pro-row">
+                <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchPreserve}</label>
+                <button
+                  type="button"
+                  id={`${variant.controlPrefix}-pitch`}
+                  data-tool-input="pitch-preserve"
+                  role="switch"
+                  aria-checked={pitchOn}
+                  aria-label={t.pitchPreserve}
+                  className="switch"
+                  onClick={() => {
+                    setPitchOn(!pitchOn);
+                    setStale(true);
+                  }}
+                >
+                  <span aria-hidden="true" className="switch-knob" />
+                </button>
+                <output htmlFor={`${variant.controlPrefix}-pitch`}>{pitchOn ? t.switchOn : t.switchOff}</output>
+              </div>
+              <p className="pro-hint">{t.pitchPreserveHint}</p>
             </div>
-            <p className="pro-hint">{t.pitchPreserveHint}</p>
 
-            <div className="slider-row pro-row">
+            <div className="pro-col">
+              <div className="slider-row pro-row">
               <label htmlFor={`${variant.controlPrefix}-drop`}>{t.halfTimeDrop}</label>
               <select
                 id={`${variant.controlPrefix}-drop`}
@@ -1978,7 +1981,7 @@ export default function SlowedReverbTool({
               </select>
             </div>
             <p className="pro-hint">{t.halfTimeDropHint}</p>
-
+            </div>
           </div>
 
           {hasFile ? (
@@ -2239,7 +2242,6 @@ export default function SlowedReverbTool({
           <button
             type="button"
             className="btn btn-secondary batch-entry-btn"
-            data-jtbd-action
             aria-expanded={batchOpen}
             aria-controls={batchOpen ? `${variant.controlPrefix}-batch-panel` : undefined}
             onClick={() => setBatchOpen(!batchOpen)}

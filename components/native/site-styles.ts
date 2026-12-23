@@ -510,14 +510,16 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
   .tool-card .more-body .field { grid-column: 1 / -1; }
   .tool-card .more-body .controls-free { margin: 0; }
   .tool-card .more-body .slider-row { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px; gap: 6px; }
+  .tool-card .more-body .slider-row.has-num { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px 68px; }
   .tool-card .more-body .slider-row.span-2 { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto; }
+  .tool-card .more-body .pro-zone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; padding: 8px 12px 10px; align-items: start; }
   .tool-card .more-body input[type="range"] { height: 20px; }
   .tool-card .more-body .field { gap: 4px; }
-  .tool-card .result { margin-top: 10px; padding: 10px 12px; }
+  .tool-card .result { margin-top: 8px; padding: 10px 12px; }
   .tool-card .result .result-ab { margin-top: 8px; }
-  .tool-card .progress { margin-top: 10px; }
-  .tool-card .foot { margin-top: 8px; }
-  .tool-card .export-row { margin-top: 12px; flex-direction: row; align-items: flex-end; gap: 12px 18px; }
+  .tool-card .progress { margin-top: 6px; }
+  .tool-card .foot { margin-top: 6px; }
+  .tool-card .export-row { margin-top: 8px; flex-direction: row; align-items: flex-end; gap: 12px 18px; }
   .tool-card .export-row .field { flex: 1 1 auto; }
   .tool-card .export-row .foot { margin-top: 0; margin-left: auto; flex: none; }
   .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
@@ -557,6 +559,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 /* Pro settings and batch (licence-gated): settable from the start, one card
    at the export moment when a free visitor touches a Pro control. */
 .tool-card .more-body .pro-zone { grid-column: 1 / -1; display: grid; gap: 8px; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: var(--r-card, 14px); }
+.pro-col { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .pro-row { grid-template-columns: minmax(150px, auto) auto 56px; }
 .pro-row .switch { justify-self: start; position: relative; width: 56px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: #12171f; cursor: pointer; }
 .pro-row .switch-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: var(--quiet); transition: transform 160ms ease; }

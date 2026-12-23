@@ -8,10 +8,11 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-23 · intent — owner's words: "站长正式拍板：本站继续零付费档、全免费，暂不设任何付费档；取消「付费档位价格拍板」与 Waffo KYB 相关待办，不再要求构建检查里的付费结算链接。唯一转化动作是「导出必须登录、合适时机引导登录」，并撤掉「无账号」宣传口径。达到 28 天自然搜索点击 ≥100 且支付链路验证前，不要再提付费档。" (from dijiang:turn_0781576d7a9b4a899903)
 - 2026-12-06 · 2026-12-06 站长恢复自动上线：站点活跃、自动上线已恢复；各项改动仍单独成版，但质检通过即自动上线并通知站长，不再停预览等确认；之前的冻结只曾针对版本上线，外链跟踪、增长、统计从来不受影响也不要停。 — owner's words: "”恢复自动上线功能,每次手动确认效率太低。””后续批准过的各项(手机兼容、统计补丁、Daycore/Bass Boost 遗留)继续单独成版,但改回自动上线——质检通过即上线并通知站长,不再停在预览”" — examples, not rules: 外链跟踪、增长、统计等工作从来不受影响也不要停; 手机兼容、统计补丁、Daycore/Bass Boost 各自单独成版，顺序 1→2→3→4 — why: 2026-12-05 捆绑版被站长回滚后一度全站冻结；站长 2026-12-06 认为逐版手动确认效率太低，明确解除冻结并恢复自动上线。 (from dijiang:turn_8f2c5395df6948c3a1d0)
 
 ## Never do
-_(none yet)_
+- 2026-12-23 · 在达到 28 天自然搜索点击 ≥100 且支付链路验证之前，不再向站长提出任何付费档、价格或收费建议；站点保持零付费档、全免费。 — why: 站长 2026-12-23 正式拍板：取消付费档位价格拍板与 Waffo KYB 待办，唯一转化动作是导出必须登录。 (from dijiang:turn_0781576d7a9b4a899903)
 
 ## Product decisions
 - 2026-12-21 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线并核验通过：正式站 200，标题「How to Slow and Reverb Songs — Step-by-Step Free Guide」，H1 与正文关键词（slow and reverb、slow the tempo、reverb）齐备，含目录、分步教学与导出指引。市场证据刷新（run_386c65c5b41c）与建页全程完结，无需再续跑。 — why: 自动跟进任务要求核验新页 200 与标题关键词并写入日志；fetch_page 生产实测已确认，防止后续重复续跑同一页。 (from dijiang:turn_81eb3b1bb5a44bbca9c8)
@@ -36,7 +37,7 @@ _(none yet)_
 - 2026-11-30 · The "20 free exports/month localStorage counter" decision (2026-11-29) is superseded: this build's pricing contract (v1.3) makes launch all-free with paid plans "coming soon", rejects launch ads, and parity line T6 requi — why: The counter was contract language of an earlier run's contract (run_aa8e56c9); the current approved contract (prd.md decision_log "上线全免费,付费延后", strategy v1.3) has no quota, and shipping a cap would break T6 "无注册、无付费墙、导出数量无站方上限" and make the site's free promise (from run_659015e0-9c5)
 
 ## Open issues
-- 2026-12-23 · 设计阶段 render/browse 通道被站长浏览器额度挡住（owner_browser_unavailable:cloud_browser_held），本站本轮以静态自检+check_design 收尾，首页草稿已存档未渲染。 — why: 站长选择不开额外 Cloudflare 浏览器成本；后续建站/质检如需渲染需先由站长或平台恢复浏览器。 (from run_b96c3d39-651-design)
+_(none yet)_
 
 ## Lessons
 - 2026-12-23 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线（2026-12-23 实测 200、标题/H1/关键词正确，免登录选文件+导出引导登录口径已呈现）；市场证据刷新已完成留作后续建页，无需再续跑规划。 — why: 避免后续 FOLLOW-UP 对已上线页面重复刷新证据或续跑规划。 (from dijiang:turn_4b6a0ca35b3e4c85aa86)
@@ -49,4 +50,3 @@ _(none yet)_
 - 2026-12-10 · slowrv.com 设计：照片遮罩只用平色 rgba(8,26,44,.6)，全页禁 1px 分隔线（header/footer/结尾区块用色阶分层）；控件边框对底色必须 ≥3:1；空态不得显示任何属于结果的控件（Export format 等）；error 时刻必须画出且不重置访客设置。 — why: check_design 与 render_draft 实测：渐变遮罩、3 条 hairline、dz-btn 边框 1.6:1、空态摆出 Export format 均被判 blocking design-tell/tool-states。 (from run_3d484830-6a8-design)
 - 2026-12-07 · Home page layout decisions: tool panel keeps ~66% of the hero grid at desktop (1.55fr/3fr), h1 clamp(2rem,2.7vw,2.3rem)+balance renders in 2 lines, speed+reverb sliders live outside the "More options" drawer in .core-con — why: Route-1 QA advisories on run 2026-12-08: tool share 25% (needed ≥35%), h1 3 lines, 207px section-gap outlier, prose wall; all fixed and measured on the built page. (from run_0b743aac-7c0)
 - 2026-12-06 · QA's post-launch upload check flagged "no 'Choose file' button at 390px" — but the dropzone does have a real visible button; its text is "Choose an audio or video file" per owner O2 (区内小按钮文字改为「选择音频或视频文件」), and the checke — why: Verified with a browser at 390px on live slowrv.com and the built copy: label.dropzone (2px dashed border) contains a BUTTON.dz-choose, 294×45px, amber rgb(242,181,68), visible and clickable at center on /, /nightcore/, /sped-up/, /daycore/, /bass-boost/. The  (from run_98c9f4f8-0be)
-- 2026-12-06 · A file input's "picker open" state must be shown as guidance that persists until a file actually arrives (change/drop/sample), never as "the dialog is open": headless Chromium fires the input's `cancel` event within mill — why: run_qa_checks blocked 5 *-no-file and 5 *-preview-export samples on exactly these two causes; a local Playwright probe (click → INPUT EVENT cancel at ~10ms) proved the headless dismissal. (from run_e40b419b-dbb)
