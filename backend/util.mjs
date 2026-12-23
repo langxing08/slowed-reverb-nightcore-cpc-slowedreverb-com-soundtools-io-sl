@@ -16,6 +16,11 @@ export function json(data, status = 200, headers = {}) {
 // A visitor who opens a GET /api address in a browser gets a human page in the
 // site's own palette, never raw JSON (the site's no-raw-JSON rule).
 export function wantsHtml(request) {
+  // A browser navigation (address bar, link, form submit) may send no Accept
+  // header at all — Sec-Fetch-Mode: navigate marks it. Fetch callers keep
+  // their JSON.
+  const mode = String(request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  if (mode === "navigate") return true;
   return String(request.headers.get("accept") || "").includes("text/html");
 }
 

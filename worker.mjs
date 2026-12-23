@@ -207,7 +207,19 @@ export default {
         else api = json({ error: "not_found" }, 404);
       } catch (error) {
         console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);
-        api = json({ error: "server_error" }, 500);
+        // A pay route failure never answers a browser navigation with raw
+        // JSON: it is sent to the pricing page, which explains in plain
+        // words and links back. Fetch callers keep their JSON error.
+        const payBrowser =
+          url.pathname.startsWith("/api/pay/") &&
+          (String(request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" ||
+            String(request.headers.get("accept") || "").includes("text/html"));
+        api = payBrowser
+          ? new Response(null, {
+              status: 302,
+              headers: { location: "/pricing/?checkout=unavailable", "cache-control": "no-store" },
+            })
+          : json({ error: "server_error" }, 500);
       }
       // A preview keeps every route out of search too, same as its pages.
       if (env.SHIPSITE_ENVIRONMENT === "preview") {
