@@ -41,6 +41,18 @@ const BUCKETS = 56;
 const STAGE_ORDER = ["decode", "render", "encode", "done"] as const;
 const SAMPLE_PATH = "/samples/maple-leaf-rag-1907.mp3";
 
+import { pickedFilesStore } from "@/lib/pick-snapshot";
+
+/* B1 (WebKit): the recording of a picker selection happens in a
+ * window-capture listener that must register BEFORE the platform pre-check's
+ * own (it cancels the native change with stopImmediatePropagation, and
+ * WebKit answers a cancelled change by reverting the input — the recording
+ * is the only copy left). The listener is installed from the layout's
+ * PickSnapshotGate chunk; this module asks the shared store for the same
+ * window-level map and never re-queries input.files (the one other read is
+ * the pre-hydration recovery in the mount effect). */
+const pickedFiles = pickedFilesStore();
+
 import { batchOffer, entryOffer, pitchOffer } from "@/lib/offers";
 import { BottomSheet, OfferCard } from "@/components/Paywall";
 import { reportEvent } from "@/lib/measure";
@@ -623,29 +635,9 @@ export default function SlowedReverbTool({
   // The exact failed step behind the visible error, so the Retry button
   // reruns that step rather than only reopening the picker.
   const lastInputRef = useRef<File | null>(null);
-  // B1 (WebKit): the platform's local pre-check cancels the file input's
-  // native change at window capture, and WebKit answers a cancelled change
-  // by reverting the input — by the time the pre-check re-dispatches its
-  // synthetic input/change (~2 s later, after inspection) input.files is
-  // empty again, so the delivery below found nothing and the tool stayed
-  // in its waiting state with the picker emptied. The listener registered
-  // just below runs during render — always before the pre-check installs
-  // its own window-capture listener (a mount effect) — so it sees the
-  // selection first and only remembers the File objects the re-dispatch
-  // would have carried; it never stops or alters the event. The WeakMap
-  // holds the same File identities, so the dedup below is untouched.
-  const pickedFilesRef = useRef(new WeakMap<HTMLInputElement, readonly File[]>());
-  const pickSnapshotGuardRef = useRef(false);
-  if (typeof window !== "undefined" && !pickSnapshotGuardRef.current) {
-    pickSnapshotGuardRef.current = true;
-    const snapshotPicked = (event: Event) => {
-      const target = event.target;
-      if (target instanceof HTMLInputElement && target.type === "file" && target.files?.length)
-        pickedFilesRef.current.set(target, Array.from(target.files));
-    };
-    window.addEventListener("change", snapshotPicked, true);
-    window.addEventListener("input", snapshotPicked, true);
-  }
+  // The File objects of a picker selection are recorded at module scope
+  // (above), before the platform pre-check can cancel the native change —
+  // no render-time capture is needed here any more.
   // One silent decode retry per file selection: a transient decode failure
   // (a busy audio engine, a momentary allocation failure) is retried before
   // the visitor ever sees an error; a second failure surfaces with its
@@ -666,7 +658,7 @@ export default function SlowedReverbTool({
       // themselves have already consumed or superseded the snapshot by the
       // time handleFileSelection calls in here — never before that
       // fallback decision.
-      pickedFilesRef.current.delete(fileInputRef.current as HTMLInputElement);
+      pickedFiles.delete(fileInputRef.current as HTMLInputElement);
       decodeRetryRef.current = false;
       // Another input while a job's report is still pending: the visitor
       // moved on (tool_job next: "another").
@@ -821,45 +813,35 @@ export default function SlowedReverbTool({
   // One decision for every delivery of a file-picker selection — React's
   // onChange, the element-level change/input listeners (the platform's
   // pre-check re-dispatch does not reach React's delegated root in WebKit),
-  // the ready-flip backstop and the mount recovery all land here:
-  //   1. Standard path: the files the input itself reports drive the load,
-  //      exactly as before the WebKit workaround — normal and programmatic
-  //      selections alike. The recorded snapshot is superseded only after
-  //      this decision.
-  //   2. Fallback only: the event reports no files but this same input's
-  //      picker interaction recorded one (WebKit reverts input.files
-  //      between a native change and the pre-check's re-dispatch) — load
-  //      the recorded file and complete the load. A genuine cancel reports
-  //      an empty change with no recording and no pre-check rejection
-  //      marker, so it loads nothing.
+  // the ready-flip backstop and the mount recovery all land here. The load
+  // is driven by the File list captured at the browser's own delivery (the
+  // module-scope capture): input.files is never re-queried here, because
+  // WebKit answers the pre-check's cancelled change by reverting the
+  // input — by the time its synthetic re-dispatch arrives the input is
+  // empty again, and reading it first was what dropped real selections
+  // back into the waiting state. A genuine cancel reports an empty change
+  // with no recording at all, so it loads nothing.
   // Dedup by File identity — loadFile records the exact file it is loading
   // synchronously — so the file is loaded exactly once on whatever path
   // delivers it, including when React's delegated change fires alongside
   // the element listeners on one delivery.
   const handleFileSelection = useCallback(
     (input: HTMLInputElement) => {
-      const direct = input.files?.[0];
-      if (direct) {
-        pickedFilesRef.current.delete(input);
-        if (lastInputRef.current !== direct) void loadFile(direct);
-        return;
-      }
+      const recorded = pickedFiles.get(input)?.[0];
+      if (!recorded) return;
       const scope = input.closest("[data-instrument]") as HTMLElement | null;
       if (scope?.querySelector('[data-file-check="invalid"]')) {
         // The pre-check rejected this selection: forget the recording so a
         // later flip or empty change cannot resurrect it.
-        pickedFilesRef.current.delete(input);
+        pickedFiles.delete(input);
         return;
       }
-      const recorded = pickedFilesRef.current.get(input)?.[0];
-      if (recorded) {
-        // The snapshot is consumed once: WebKit reverted the input, so the
-        // remembered file is the only copy of this selection — a later
-        // ready/unknown flip (or a picker cancel reported as an empty
-        // change) must not load it again.
-        pickedFilesRef.current.delete(input);
-        if (lastInputRef.current !== recorded) void loadFile(recorded);
-      }
+      // The snapshot is consumed once: WebKit reverted the input, so the
+      // remembered file is the only copy of this selection — a later
+      // ready/unknown flip (or a picker cancel reported as an empty
+      // change) must not load it again.
+      pickedFiles.delete(input);
+      if (lastInputRef.current !== recorded) void loadFile(recorded);
     },
     [loadFile],
   );
@@ -887,17 +869,20 @@ export default function SlowedReverbTool({
       // A verdict the tool must not load: forget the snapshot so a later
       // picker cancel (WebKit reports one as a change with no files)
       // cannot resurrect a file the pre-check rejected.
-      if (scope.querySelector('[data-file-check="invalid"]')) pickedFilesRef.current.delete(input);
+      if (scope.querySelector('[data-file-check="invalid"]')) pickedFiles.delete(input);
       const done = scope.querySelector('[data-file-check="ready"],[data-file-check="unknown"]');
       if (done) pick();
     });
     mo.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-file-check"] });
     // React's delegated handlers are live from this mount on: stand the
     // pre-hydration native fallback (the inline script below the picker)
-    // down, and load anything a visitor picked before that point —
-    // Chromium keeps the file on the input through the platform's
-    // pre-check, so a pre-hydration selection is recovered here instead
-    // of dying silently. pick() dedups by File identity.
+    // down, and load anything a visitor picked before that point — the
+    // selection keeps its File objects on the input until the first
+    // intercepted change (the pre-check was not installed to stop it), so
+    // recovering it here is the one safe read of the input itself. A
+    // selection the module capture already recorded is driven by the
+    // capture alone. pick() dedups by File identity.
+    if (!pickedFiles.has(input) && input.files?.length) pickedFiles.set(input, Array.from(input.files));
     scope.dataset.hydrated = "1";
     pick();
     return () => {

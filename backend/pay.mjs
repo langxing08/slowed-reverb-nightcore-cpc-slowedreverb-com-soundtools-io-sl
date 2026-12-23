@@ -34,7 +34,7 @@
 // POST /api/_site/events refuses the money names, so a browser can only
 // ever ask for them — never write them.
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
-import { json, randomHex, sha256Hex, errorPage } from "./util.mjs";
+import { json, randomHex, sha256Hex, errorPage, wantsHtml } from "./util.mjs";
 import { ensureSchema } from "./schema.mjs";
 
 const PROVIDER = "waffo";
@@ -169,7 +169,18 @@ export async function handlePayApi(request, env, url) {
   // PLANS above — the free tier's answer differs from Pro's because the
   // contract says so.
   if (url.pathname === "/api/pay/plan") {
-    return json({ provider: env.PAYMENT_PROVIDER || PROVIDER, currency: CURRENCY, tiers: PLANS }, 200);
+    // Readiness per checkout plan: the product id this Worker charges with
+    // must be set, keys bound and the orders database bound. The buy
+    // controls read this and show "coming soon" until a plan is ready,
+    // instead of offering a checkout that cannot open.
+    const keys = keysBound(env);
+    const ready = Object.fromEntries(
+      Object.entries(CHECKOUT_PLANS).map(([planId, spec]) => [
+        planId,
+        keys && Boolean(env.DB) && typeof env[spec.productVar] === "string" && env[spec.productVar].trim() !== "",
+      ]),
+    );
+    return json({ provider: env.PAYMENT_PROVIDER || PROVIDER, currency: CURRENCY, ready, tiers: PLANS }, 200);
   }
   if (url.pathname === "/api/pay/checkout") {
     if (request.method !== "GET") return errorPage(request, 405, "method_not_allowed");
@@ -212,17 +223,32 @@ function payStatus(env) {
   );
 }
 
+// A failed checkout never answers a browser navigation with raw JSON or a
+// bare error status: it is redirected to the pricing page, which explains
+// the situation in plain words and links back. A fetch caller (Accept:
+// application/json) still gets the JSON error code.
+function checkoutRedirect(request, status, code) {
+  const mode = String(request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const browser =
+    mode === "navigate" || String(request.headers.get("accept") || "").includes("text/html");
+  if (!browser) return json({ error: code }, status);
+  return new Response(null, {
+    status: 302,
+    headers: { location: "/pricing/?checkout=unavailable", "cache-control": "no-store" },
+  });
+}
+
 // ---- The hosted checkout: pending order, session, 302 ----
 
 async function startCheckout(request, env, url) {
   const spec = CHECKOUT_PLANS[(url.searchParams.get("plan") || "").trim()];
-  if (!spec) return errorPage(request, 404, "unknown_plan");
-  if (!env.DB) return errorPage(request, 503, "db_unavailable");
+  if (!spec) return checkoutRedirect(request, 404, "unknown_plan");
+  if (!env.DB) return checkoutRedirect(request, 503, "db_unavailable");
   const client = clientFor(env);
   const productId = typeof env[spec.productVar] === "string" ? env[spec.productVar].trim() : "";
   const origin = originFor(env);
   if (!client || !productId || !/^https:\/\//.test(origin)) {
-    return errorPage(request, 503, "checkout_unavailable");
+    return checkoutRedirect(request, 503, "checkout_unavailable");
   }
 
   const orderId = `ord_${randomHex(8)}`;
@@ -246,12 +272,14 @@ async function startCheckout(request, env, url) {
     });
   } catch (err) {
     console.error("pay checkout: provider refused the session", String(err));
-    return errorPage(request, 502, "checkout_provider_error");
+    // A thrown provider call is a handled failure: the browser press gets a
+    // plain-words redirect, the fetch caller the JSON code.
+    return checkoutRedirect(request, 502, "checkout_provider_error");
   }
   const checkoutUrl = typeof session?.checkoutUrl === "string" ? session.checkoutUrl : "";
   if (!/^https:\/\//.test(checkoutUrl)) {
     console.error("pay checkout: provider returned no checkout URL");
-    return errorPage(request, 502, "checkout_provider_error");
+    return checkoutRedirect(request, 502, "checkout_provider_error");
   }
 
   // The opaque order exists before the redirect: id, provider, mode, the
@@ -741,9 +769,32 @@ async function portalCancelToken(orderId, buyerToken) {
 
 async function handlePayPortal(request, env) {
   if (!env.DB) return errorPage(request, 503, "db_unavailable");
-  await ensureSchema(env.DB);
+  try {
+    await ensureSchema(env.DB);
+  } catch (err) {
+    console.error("pay portal: schema setup failed", String(err));
+    return errorPage(request, 503, "db_unavailable");
+  }
   const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test";
   const buyerToken = readBuyerToken(request);
+
+  // A signed-out browser navigation (no buyer token and no session) goes to
+  // sign-in first and returns to the portal afterwards. A visitor whose
+  // browser holds a buyer token keeps the portal without signing in.
+  if (
+    request.method === "GET" &&
+    wantsHtml(request) &&
+    !buyerToken &&
+    !(request.headers.get("cookie") || "").includes("srv_session=")
+  ) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        location: "/api/auth/google/start?returnTo=%2Fapi%2Fpay%2Fportal",
+        "cache-control": "no-store",
+      },
+    });
+  }
 
   if (request.method === "POST") {
     let form;

@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { usePlanReady } from "./native/PlanReadiness";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -218,6 +219,25 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  // While the plan's product is not up (GET /api/pay/plan), the button must
+  // not open a dead checkout: it stays (the control is part of the product)
+  // but reads "Coming soon" and does nothing. Ready or unknown → unchanged.
+  const ready = usePlanReady(offer.tierId);
+  if (ready === false) {
+    return (
+      <>
+        <a
+          href={offer.href}
+          rel="nofollow"
+          {...ctaMarks(moment, offer, marks)}
+          aria-disabled="true"
+          onClick={(event) => event.preventDefault()}
+          style={{ ...look.button, background: "var(--line, #999)", color: "var(--text, inherit)", cursor: "default" }}
+        >Coming soon</a>
+        <p style={look.terms}>Checkout for this plan is coming soon.</p>
+      </>
+    );
+  }
   return (
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>

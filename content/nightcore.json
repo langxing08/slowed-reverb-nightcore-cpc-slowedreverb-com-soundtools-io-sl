@@ -21,6 +21,37 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "The speed-up happens on your device, right in the browser. Load a file, set the pace, listen, export.",
+      "table": {
+        "caption": "Pace picks for a nightcore edit",
+        "columns": [
+          "Rate",
+          "What you hear",
+          "Use it for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1.15x",
+              "The energy, with more room to breathe",
+              "Vocal-led songs"
+            ]
+          },
+          {
+            "cells": [
+              "1.25x",
+              "The classic bright, breathless nightcore voice",
+              "The genre's signature pace"
+            ]
+          },
+          {
+            "cells": [
+              "Above 1.3x",
+              "Voices turn chipmunk-thin and lyrics stop reading",
+              "Instrumentals or short hype clips only"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Load a song",

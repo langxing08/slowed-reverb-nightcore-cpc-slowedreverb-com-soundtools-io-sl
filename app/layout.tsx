@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import AnalyticsTags from "@/components/AnalyticsTags";
 import FunnelDelegate from "@/components/FunnelDelegate";
+import PickSnapshotGate from "@/components/PickSnapshotGate";
 import { SiteEvents } from "@/components/SiteEvents";
 import "./globals.css";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {children}
       <AnalyticsTags />
       <FunnelDelegate />
+      <PickSnapshotGate />
       <SiteEvents />
     </>
   );

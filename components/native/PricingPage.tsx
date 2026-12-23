@@ -9,6 +9,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
+import PlanReadiness from "@/components/native/PlanReadiness";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { PageContent, PageCta, PageSection, PageTable, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -68,6 +69,7 @@ function Section({
             <Rich text={section.body} />
           </p>
         ) : null}
+        <PlanReadiness />
         <PlanBoard items={section.items} ctas={ctas} />
         {/* The buyer's way back to what they bought — works for guests too
             (the billing portal identifies the browser's buyer token, no
