@@ -495,15 +495,15 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
    first-screen decision for 390px). */
 @media (min-width: 980px) {
   .tool-card { padding: 16px 20px 12px; }
-  .tool-card h2 { margin: 0 0 8px; }
-  .tool-card .preset-pills { margin: -2px 0 10px; }
-  .tool-card .dropzone { padding: 8px 16px; gap: 4px; }
+  .tool-card h2 { margin: 0 0 6px; }
+  .tool-card .preset-pills { margin: -2px 0 8px; }
+  .tool-card .dropzone { padding: 6px 16px; gap: 3px; }
   .tool-card .dropzone.has-file .dz-note { display: none; }
-  .tool-card .player { margin-top: 6px; gap: 4px; }
-  .tool-card .waveform { height: 48px; }
-  .tool-card .more { margin-top: 6px; padding: 2px 12px; }
+  .tool-card .player { margin-top: 5px; gap: 3px; }
+  .tool-card .waveform { height: 36px; }
+  .tool-card .more { margin-top: 5px; padding: 2px 12px; }
   .tool-card .more > .more-summary { display: none; }
-  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 0 0 6px; align-items: center; }
+  .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 22px; padding: 0 0 4px; align-items: center; }
   .tool-card .more-body > * { min-width: 0; }
   .tool-card .more-body .controls-free,
   .tool-card .more-body .slider-row.span-2,
@@ -512,17 +512,25 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
   .tool-card .more-body .slider-row { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px; gap: 6px; }
   .tool-card .more-body .slider-row.has-num { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 56px 68px; }
   .tool-card .more-body .slider-row.span-2 { grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto; }
-  .tool-card .more-body .pro-zone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; padding: 8px 12px 10px; align-items: start; }
+  .tool-card .more-body .pro-zone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; padding: 5px 12px 7px; align-items: start; }
   .tool-card .more-body input[type="range"] { height: 20px; }
-  .tool-card .more-body .field { gap: 4px; }
-  .tool-card .result { margin-top: 8px; padding: 10px 12px; }
-  .tool-card .result .result-ab { margin-top: 8px; }
-  .tool-card .progress { margin-top: 6px; }
+  .tool-card .more-body input[type="number"],
+  .tool-card .more-body select { min-height: 32px; padding: 2px 8px; }
+  .tool-card .more-body .field { gap: 2px; }
+  .tool-card .result { margin-top: 6px; padding: 8px 12px; }
+  .tool-card .result .result-ab { margin-top: 6px; }
+  .tool-card .progress { margin-top: 4px; }
   .tool-card .foot { margin-top: 6px; }
+  /* Format label and select on one row at desktop: the stacked pair cost
+     78px of the one-screen loop (post-launch finding, 1440x900). */
+  .tool-card .foot .field-format { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 10px; }
+  .tool-card .foot .field-format .field-label { margin-bottom: 0; white-space: nowrap; }
   .tool-card .export-row { margin-top: 8px; flex-direction: row; align-items: flex-end; gap: 12px 18px; }
   .tool-card .export-row .field { flex: 1 1 auto; }
   .tool-card .export-row .foot { margin-top: 0; margin-left: auto; flex: none; }
-  .tool-card .tool-under { margin-top: 10px; padding-top: 10px; }
+  .tool-card .batch-row { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .tool-card .batch-row .pro-hint { margin: 0; }
+  .tool-card .tool-under { margin-top: 8px; padding-top: 8px; }
 }
 
 /* ---------- pricing: one billing toggle, two plan cards ---------- */
