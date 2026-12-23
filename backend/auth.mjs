@@ -54,6 +54,43 @@ async function readToken(env, token) {
   }
 }
 
+// The entitlement a verified Google identity carries: the paid order whose
+// buyer email matches this account's email. Guest checkouts capture the
+// buyer's email at the provider's hosted page (the webhook stores it on the
+// order), so signing in with that email on any device restores the purchase.
+// The match runs here, server-side, against rows only this Worker's own
+// webhook/return grant wrote — never from a URL, a key in the page or the
+// browser's word. Nothing found (or a database not ready yet) is a free
+// account, never an error: free use needs no sign-in.
+async function paidEntitlement(env, email) {
+  const free = { plan: "free", period: null };
+  if (!env.DB || typeof email !== "string" || !email) return free;
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test";
+  try {
+    const row = await env.DB
+      .prepare(
+        `SELECT plan, period FROM shipsite_orders
+         WHERE mode = ?1 AND email = ?2 AND status = 'paid' AND licence_key IS NOT NULL
+         ORDER BY created_at DESC LIMIT 1`,
+      )
+      .bind(mode, email)
+      .first();
+    if (row && typeof row.plan === "string" && row.plan) {
+      return { plan: row.plan, period: typeof row.period === "string" ? row.period : null };
+    }
+  } catch {
+    // A database without its tables yet (or briefly unavailable) reads free.
+  }
+  return free;
+}
+
+// The session reader pay.mjs reuses, so a signed-in buyer's verified email
+// rides along on their order at checkout start (guest checkout stays the
+// default; the email is only captured when a session already exists).
+export async function readSessionToken(env, request) {
+  return readToken(env, getCookie(request, "srv_session"));
+}
+
 // Only a same-origin relative path is a legal return target (never a scheme,
 // never a protocol-relative host): anything else falls back to the home page.
 function safeReturnTo(value) {
@@ -187,16 +224,22 @@ export async function handleAuthApi(request, env, url) {
     }
     const account = { email: session.email, name: session.name || null, picture: session.picture || null };
     if (wantsHtml(request)) return humanPage("Signed in", "You are signed in", `Signed in as ${account.email}.`, "");
-    // No billing exists yet (the pricing contract holds sales), so every
-    // account is on the free path.
+    // The account's entitlement: the paid order whose buyer email matches
+    // this verified Google identity. Guest checkouts carry the buyer's
+    // email from the provider's hosted page (the webhook stores it), so
+    // signing in on any device restores the purchase — matched here,
+    // server-side, against rows only this Worker's webhook/return wrote.
+    const entitlement = await paidEntitlement(env, session.email);
     return json({
       signedIn: true,
       account,
       user: account,
       email: account.email,
       name: account.name,
-      plan: "free",
-      subscription: false,
+      plan: entitlement.plan,
+      period: entitlement.period,
+      subscription: entitlement.period !== null,
+      entitlement,
     });
   }
 

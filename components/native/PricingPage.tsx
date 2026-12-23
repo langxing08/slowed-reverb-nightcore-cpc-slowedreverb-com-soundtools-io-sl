@@ -82,6 +82,16 @@ function Section({
           to see your orders, get your licence key back, or cancel your
           subscription — any time, from this browser.
         </p>
+        {/* Bought as a guest? Signing in on any device re-links the purchase:
+            the server matches the signed-in Google account's verified email
+            against the email the checkout recorded, never the return URL. */}
+        <p className="portal-line" data-shipsite-restore-purchase="true">
+          Bought as a guest?{" "}
+          <a href="/api/auth/google/start?returnTo=%2Fpricing%2F">
+            Sign in with the email you paid with
+          </a>{" "}
+          to restore your purchase on this device or any other.
+        </p>
       </section>
     );
   }

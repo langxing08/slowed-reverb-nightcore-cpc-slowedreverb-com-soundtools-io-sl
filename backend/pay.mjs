@@ -2,8 +2,10 @@
 // sells one paid tier, Pro ($4/month or $40/year, save 17%), on Waffo's
 // hosted checkout, and the checkout grants a licence key (SRV-XXXXX-…,
 // max 3 devices) that unlocks the pitch-preserving slow, the Half-time Drop
-// and the 50-file batch in the tool. There is no account system: the buyer
-// pays as a guest and receives the key in the browser.
+// and the 50-file batch in the tool. The buyer pays as a guest and receives
+// the key in the browser; a signed-in buyer's verified email is captured on
+// the order, and signing in with the guest checkout's email on any device
+// restores the entitlement server-side (handleAuthApi /api/auth/me).
 //
 // The money path, end to end (owner-accounts.md, "Payments"):
 //   GET /api/pay/checkout?plan=pro|pro-annual
@@ -36,6 +38,7 @@
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
 import { json, randomHex, sha256Hex, errorPage, wantsHtml } from "./util.mjs";
 import { ensureSchema } from "./schema.mjs";
+import { readSessionToken } from "./auth.mjs";
 
 const PROVIDER = "waffo";
 const CURRENCY = "USD";
@@ -286,18 +289,24 @@ async function startCheckout(request, env, url) {
   // session it opened, tier, period, the guest token and the approved
   // amount + currency. Nothing here comes from the URL but the plan.
   const now = new Date().toISOString();
+  // Keep free use and guest checkout the default: the session's verified
+  // email only rides along when a session already exists, so signing in
+  // with the buyer's email later can restore the purchase on any device.
+  const identity = await readSessionToken(env, request);
+  const sessionEmail =
+    identity && typeof identity.email === "string" && identity.email ? identity.email.slice(0, 254) : null;
   const eventId = `evs_${(await sha256Hex(`checkout_started:${orderId}`)).slice(0, 16)}`;
   await ensureSchema(env.DB);
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO shipsite_orders
-        (id, provider, mode, checkout_id, plan, period, buyer_token,
+        (id, provider, mode, checkout_id, plan, period, buyer_token, email,
          amount_usd, currency, status, created_at, updated_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, 'pending', ?10, ?10)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'pending', ?11, ?11)
        ON CONFLICT (checkout_id) DO NOTHING`,
     ).bind(
       orderId, PROVIDER, mode, session.sessionId ?? checkoutUrl,
-      spec.tier, spec.period, buyerToken, spec.amountUsd, CURRENCY, now,
+      spec.tier, spec.period, buyerToken, sessionEmail, spec.amountUsd, CURRENCY, now,
     ),
     env.DB.prepare(
       `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
@@ -436,9 +445,10 @@ async function grantPaidOrder(env, row, refs) {
       env.DB.prepare(
         `UPDATE shipsite_orders
          SET status = 'paid', licence_key = ?2, provider_payment = ?3,
-             provider_subscription = COALESCE(?4, provider_subscription), updated_at = ?5
+             provider_subscription = COALESCE(?4, provider_subscription),
+             email = COALESCE(?6, email), updated_at = ?5
          WHERE id = ?1 AND status = 'pending'`,
-      ).bind(row.id, key, refs.providerPayment ?? null, refs.providerOrder ?? null, now),
+      ).bind(row.id, key, refs.providerPayment ?? null, refs.providerOrder ?? null, now, refs.email ?? null),
       env.DB.prepare(
         `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
          VALUES (?1, 'purchase', NULL, ?2, ?3)
@@ -511,6 +521,16 @@ async function handleWebhook(request, env) {
     return json({ ok: true, ignored: "unknown_tier" });
   }
 
+  // The buyer's email, as the hosted checkout collected it: stored on the
+  // order so the buyer can sign in with it later and have the entitlement
+  // matched server-side on any device (handleAuthApi /api/auth/me).
+  const emailFound = firstString(
+    data.customerEmail,
+    data.customer_email,
+    data.email,
+    data.customer?.email,
+  );
+  const email = emailFound ? emailFound.slice(0, 254) : null;
   const paymentStatus = typeof data.paymentStatus === "string" ? data.paymentStatus : "succeeded";
   const amountUsd = toAmount(data.total);
   const orderIdRow = typeof meta?.shipsite_order_id === "string" ? meta.shipsite_order_id : "";
@@ -565,14 +585,14 @@ async function handleWebhook(request, env) {
     const results = await env.DB.batch([
       env.DB.prepare(
         `INSERT INTO shipsite_orders
-          (id, provider, mode, checkout_id, plan, period, buyer_token, licence_key,
+          (id, provider, mode, checkout_id, plan, period, buyer_token, email, licence_key,
            amount_usd, currency, status, provider_payment, provider_customer,
            provider_subscription, created_at, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'paid', ?11, ?12, ?13, ?14, ?14)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 'paid', ?12, ?13, ?14, ?15, ?15)
          ON CONFLICT (checkout_id) DO NOTHING`,
       ).bind(
         orderIdRow, PROVIDER, mode, checkoutId, spec.tier, spec.period,
-        firstString(meta?.shipsite_buyer_token), key, amountUsd,
+        firstString(meta?.shipsite_buyer_token), email, key, amountUsd,
         typeof data.currency === "string" ? data.currency : CURRENCY,
         firstString(data.paymentId), firstString(data.customerId, data.customer_id),
         firstString(data.subscriptionId), now,
@@ -592,6 +612,7 @@ async function handleWebhook(request, env) {
     providerPayment: firstString(data.paymentId, data.orderId),
     providerOrder: firstString(data.orderId, data.subscriptionId),
     now,
+    email,
     via: "webhook",
   });
   return json({ ok: granted.ok, recorded: granted.granted, duplicate: granted.ok && !granted.granted });
