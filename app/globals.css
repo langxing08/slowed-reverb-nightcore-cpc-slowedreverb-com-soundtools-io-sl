@@ -47,3 +47,19 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* --- export sign-in gate (owner decision, 2026-12): the card under the
+   export controls when a signed-out visitor presses Export --- */
+.signin-gate {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-ctl, 12px);
+  background: var(--accent-soft);
+  display: grid;
+  gap: 10px;
+}
+.signin-gate-title { margin: 0; font-weight: 700; font-size: 1.02rem; color: var(--text); }
+.signin-gate-line { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-muted); }
+.signin-gate-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.signin-gate-actions .btn { min-height: 44px; }

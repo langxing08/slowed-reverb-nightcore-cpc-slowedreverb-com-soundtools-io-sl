@@ -63,19 +63,36 @@ export default function HomePage({
         ))}
 
         {content.faq && content.faq.length > 0 ? (
-          <section className="section container" id="faq">
-            <h2>{base.faqHeading}</h2>
-            <div className="faq-list">
-              {content.faq.map((item) => (
-                <details key={item.question} className="faq">
-                  <summary>{item.question}</summary>
-                  <div className="faq-a">
-                    <Rich text={item.answer} />
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
+          content.sections.some((s) => s.id === "faq") ? (
+            /* The content carries the FAQ section itself (its h2 and lede):
+               the questions follow it without a second heading. */
+            <section className="section container faq-continue">
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <details key={item.question} className="faq">
+                    <summary>{item.question}</summary>
+                    <div className="faq-a">
+                      <Rich text={item.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section className="section container" id="faq">
+              <h2>{base.faqHeading}</h2>
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <details key={item.question} className="faq">
+                    <summary>{item.question}</summary>
+                    <div className="faq-a">
+                      <Rich text={item.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
         ) : null}
 
         <section className="section container closing">

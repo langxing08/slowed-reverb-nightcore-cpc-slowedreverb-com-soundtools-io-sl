@@ -56,19 +56,20 @@ const SETTLED_STATUSES = new Set(["succeeded", "paid"]);
 // The pricing contract (…/pricing.md, mon-impl-2), one source of truth for
 // what each tier gets: /api/pay/plan serves it, and the checkout charges
 // exactly these amounts in this currency. The free tier keeps the whole core
-// job — exports are never blocked, never watermarked, no sign-up.
+// job — exports are never blocked, never watermarked; sign-in is asked only
+// at the export step.
 const PLANS = {
   free: {
     id: "free",
     name: "Free",
     monthlyUsd: 0,
     annualUsd: 0,
-    summary: "Every tool, unlimited exports, no watermark, no sign-up.",
+    summary: "Every tool, unlimited exports, no watermark — sign in with Google only to export.",
     entitlements: [
       "Unlimited slowed + reverb, nightcore, sped-up, daycore and bass-boost renders",
       "MP3 and WAV export, no watermark",
       "Files up to 60 minutes, processed on your own device",
-      "No account, no upload — files never leave your browser",
+      "Google sign-in asked only at the export step — files never leave your browser",
     ],
     limits: {
       filesPerJob: 1,
@@ -85,24 +86,47 @@ const PLANS = {
     annualUsd: 40,
     annualMonthlyUsd: 3.33,
     annualSavingsUsd: 8,
-    summary: "Pitch-preserving slow, the Half-time Drop and 50-file batch.",
+    summary: "Pitch-preserving slow, the Half-time Drop and 20-file batch — synced to your account.",
     entitlements: [
-      "Pitch-preserving slow: keep vocals in tune while the tempo drops",
-      "Half-time Drop: a beat-switched transition into the slow section",
-      "Batch rendering: up to 50 files in one pass, zipped for download",
-      "One licence key, valid on up to 3 devices — no account needed",
+      "Everything in Free — unlimited exports, still no watermark",
+      "Pitch-preserving slow-down: the tempo drops, the vocals keep their pitch",
+      "The Half-time Drop transition and batch export, up to 20 files per job",
+      "Presets and history follow your account to every device",
+      "Manage or cancel any time from the billing portal",
     ],
     limits: {
       filesPerJob: 1,
-      batchFiles: 50,
+      batchFiles: 20,
       exports: "unlimited",
       watermark: false,
       maxFileMinutes: 60,
-      devices: 3,
     },
     checkout: {
       monthly: "/api/pay/checkout?plan=pro",
       annual: "/api/pay/checkout?plan=pro-annual",
+    },
+  },
+  "pro-lifetime": {
+    id: "pro-lifetime",
+    name: "Pro Lifetime",
+    monthlyUsd: 0,
+    annualUsd: 0,
+    onceUsd: 39,
+    summary: "All of Pro, one payment, never renews.",
+    entitlements: [
+      "Everything in Free, yours for good",
+      "All of Pro: pitch-preserving slow, Half-time Drop, 20-file batch, synced presets",
+      "One payment of $39 — no subscription, nothing renews",
+    ],
+    limits: {
+      filesPerJob: 1,
+      batchFiles: 20,
+      exports: "unlimited",
+      watermark: false,
+      maxFileMinutes: 60,
+    },
+    checkout: {
+      once: "/api/pay/checkout?plan=pro-lifetime",
     },
   },
 };
@@ -112,6 +136,7 @@ const PLANS = {
 const CHECKOUT_PLANS = {
   pro: { tier: "pro", period: "monthly", amountUsd: 4, productVar: "WAFFO_PRODUCT_PRO" },
   "pro-annual": { tier: "pro", period: "annual", amountUsd: 40, productVar: "WAFFO_PRODUCT_PRO_ANNUAL" },
+  "pro-lifetime": { tier: "pro-lifetime", period: "once", amountUsd: 39, productVar: "WAFFO_PRODUCT_PRO_LIFETIME" },
 };
 
 function clientFor(env) {
@@ -215,7 +240,7 @@ function payStatus(env) {
       keysBound: keysBound(env),
       mode: keysBound(env) && production ? "live" : "test",
       project: env.SHIPSITE_PROJECT_ID || null,
-      products: [env.WAFFO_PRODUCT_PRO, env.WAFFO_PRODUCT_PRO_ANNUAL].filter(
+      products: [env.WAFFO_PRODUCT_PRO, env.WAFFO_PRODUCT_PRO_ANNUAL, env.WAFFO_PRODUCT_PRO_LIFETIME].filter(
         (id) => typeof id === "string" && id.trim(),
       ),
     },

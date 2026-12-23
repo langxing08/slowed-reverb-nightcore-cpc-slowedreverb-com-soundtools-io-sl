@@ -10,7 +10,7 @@
 // data-state / [data-tool-output] / [data-tool-error]); the acceptance
 // contract is tool-specs.json.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import {
@@ -54,15 +54,10 @@ import { pickedFilesStore } from "@/lib/pick-snapshot";
 const pickedFiles = pickedFilesStore();
 
 import { batchOffer, entryOffer, pitchOffer } from "@/lib/offers";
+import { resumeDel, resumeGet, resumePut, type ResumeSnapshot } from "@/lib/resume-store";
 import { BottomSheet, OfferCard } from "@/components/Paywall";
 import { reportEvent } from "@/lib/measure";
-import {
-  hasLicence,
-  licenceLooksValid,
-  LICENCE_EVENT,
-  readLicence,
-  saveLicence,
-} from "@/lib/licence";
+import { refreshAccount, useAccount } from "@/components/AccountArea";
 import { makeZip, type ZipEntry } from "@/lib/audio/zip";
 
 /* The pricing contract's two paywall moments (pricing.md): moment "export" is
@@ -199,16 +194,24 @@ export default function SlowedReverbTool({
   const switchWatchRef = useRef<number | null>(null);
   const phaseRef = useRef<Phase>("empty");
   const staleRef = useRef(stale);
-  // Pro (licence) state: the pitch-preserving slow, the Half-time Drop and
-  // the 50-file batch. `pro` mirrors the licence stored on this device; the
-  // two Pro settings stay settable from the start (P26) and light up the
-  // moment a key lands in this browser.
-  const [pro, setPro] = useState(false);
+  // Pro state: the pitch-preserving slow, the Half-time Drop and the 20-file
+  // batch. `pro` travels with the signed-in account (D07): a paid order
+  // granted to the buyer's email lights Pro up on every device that signs
+  // in. The two Pro settings stay settable from the start (P26).
+  const account = useAccount();
+  // Signed-in state seen inside async callbacks (runExport, the format
+  // switch) without re-creating them on every account change.
+  const accountStatusRef = useRef(account.status);
+  useEffect(() => {
+    accountStatusRef.current = account.status;
+  }, [account.status]);
+  // The empty-state run press answered: the prompt line shows in the result
+  // area while the picker is open (the press never dead-ends).
+  const [filePrompt, setFilePrompt] = useState(false);
+  const pro = account.status === "signed-in" && account.plan === "pro";
   const [pitchOn, setPitchOn] = useState(false);
   const [dropAt, setDropAt] = useState("");
   const [pitchCard, setPitchCard] = useState(false);
-  const [licenceValue, setLicenceValue] = useState("");
-  const [licenceState, setLicenceState] = useState<"idle" | "ok" | "bad">("idle");
   const [pitchPreparing, setPitchPreparing] = useState(false);
   const [pitchPct, setPitchPct] = useState<number | null>(null);
   const [batchOpen, setBatchOpen] = useState(false);
@@ -218,6 +221,17 @@ export default function SlowedReverbTool({
   const [batchZip, setBatchZip] = useState<DownloadItem | null>(null);
   const [batchError, setBatchError] = useState("");
   const [batchStatus, setBatchStatus] = useState<string[]>([]);
+  // The export sign-in gate (owner decision, 2026-12): export is the one
+  // step that needs an account. A signed-out visitor pressing Export gets
+  // the gate card under the export controls; the Google round-trip
+  // restores their file and settings and continues the export.
+  const [signInGate, setSignInGate] = useState(false);
+  const [signInHref, setSignInHref] = useState("/api/auth/google/start?returnTo=%2F");
+  const [resumeArmed, setResumeArmed] = useState(false);
+  const [snapshotSaved, setSnapshotSaved] = useState(true);
+  const resumeExportRef = useRef(false);
+  const restoringRef = useRef(false);
+  const resumeKey = `sr-resume-${variant.id}`;
   const pitchBufRef = useRef<AudioBuffer | null>(null);
   const pitchKeyRef = useRef("");
   const pitchJobRef = useRef(0);
@@ -291,14 +305,18 @@ export default function SlowedReverbTool({
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  // The licence lives in this browser's storage; a key saved by the unlock
-  // form (or the checkout return) flips every tool on this page to Pro.
+  // The gate's Google link returns to this exact page (the header control
+  // builds the same href in AccountArea).
   useEffect(() => {
-    const sync = () => setPro(hasLicence());
-    sync();
-    window.addEventListener(LICENCE_EVENT, sync);
-    return () => window.removeEventListener(LICENCE_EVENT, sync);
+    setSignInHref(
+      `/api/auth/google/start?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+    );
   }, []);
+  // Signed in again — the gate has done its job and steps aside.
+  useEffect(() => {
+    if (account.status === "signed-in") setSignInGate(false);
+  }, [account.status]);
+
   // A Pro visitor never sees the pitch paywall again.
   useEffect(() => {
     if (pro) setPitchCard(false);
@@ -652,6 +670,9 @@ export default function SlowedReverbTool({
       // Remember the exact input so a decode failure's Retry re-reads this
       // same file instead of asking the visitor to choose it again.
       lastInputRef.current = file;
+      // A new input retires the export gate's resume snapshot: the visitor
+      // moved on, and a round-trip must never bring back an older file.
+      void resumeDel(resumeKey);
       // A load from a non-picker path (a drop, the sample, a Retry) retires
       // the B1 snapshot, so a pre-check status flip for a different delivery
       // can never resurrect an earlier picker selection. The picker paths
@@ -679,6 +700,7 @@ export default function SlowedReverbTool({
       trimARef.current = 0;
       setErrorLine("");
       setResultLine("");
+      setFilePrompt(false);
       setPeaks([]);
       setProcessedPeaks([]);
       // A new file also retires any in-flight format switch.
@@ -794,7 +816,7 @@ export default function SlowedReverbTool({
         trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed", tool: planTool });
       }
     },
-    [pausePlayback, planTool, startAt, stopSource, t],
+    [pausePlayback, planTool, resumeKey, startAt, stopSource, t],
   );
 
   const loadSample = useCallback(() => {
@@ -1254,6 +1276,41 @@ export default function SlowedReverbTool({
     [],
   );
 
+  // --- export sign-in gate (owner decision, 2026-12) ---
+  // Export is the one step that needs an account. The snapshot rides in
+  // IndexedDB under this variant's key: the file the visitor picked (or the
+  // sample blob) plus every setting on screen. The gate card writes it when
+  // it opens and again on the Google button, so the round-trip lands back
+  // on this page with the job still loaded.
+  const persistResume = useCallback(() => {
+    const file = lastInputRef.current;
+    if (!file || !decodedRef.current) return;
+    const snapshot: ResumeSnapshot = {
+      variantId: variant.id,
+      file,
+      name: fileNameRef.current || file.name,
+      settings: {
+        speed: speedRef.current,
+        reverb: reverbRef.current,
+        bass: bassRef.current,
+        fadeIn: fadeInRef.current,
+        fadeOut: fadeOutRef.current,
+        trimA: trimARef.current,
+        trimB: trimBRef.current,
+        pitchOn: pitchOnRef.current,
+        dropAt: dropAtRef.current,
+        format: formatRef.current,
+      },
+    };
+    void resumePut(resumeKey, snapshot).then((saved) => setSnapshotSaved(saved));
+  }, [resumeKey, variant.id]);
+
+  const openSignInGate = useCallback(() => {
+    persistResume();
+    setSignInGate(true);
+    trackEvent("sign_in_shown", { attempt_id: attemptIdRef.current, moment: "export", tool: planTool });
+  }, [persistResume, planTool]);
+
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
     // The owner's rule (orq_rnpzntvuzr): pressing the primary with no song
@@ -1263,10 +1320,17 @@ export default function SlowedReverbTool({
         fileInputRef.current.value = "";
         fileInputRef.current.click();
       }
+      // The press answered even when the picker itself is headless: the
+      // result area states what is missing, in the tool's own state.
+      setFilePrompt(true);
       return;
     }
+    // The render is free for everyone: choose, adjust and preview never ask
+    // for an account (PRD). The account is asked at the download step — the
+    // signed-out visitor's download control is the sign-in entry, and the
+    // finished render waits in place until they come back signed in.
     void runExport();
-  }, [phase, runExport, t]);
+  }, [phase, runExport]);
 
   // The Retry button in the error state reruns the exact step that failed:
   // a decode failure re-reads the same file, a render or encode failure
@@ -1306,6 +1370,83 @@ export default function SlowedReverbTool({
         onPrimary();
     }
   }, [loadFile, loadSample, onPrimary, runExport, startFormatSwitch, startAt, durationNow]);
+
+  // Back from the Google round-trip: one restore per page load. The file
+  // goes through the same load path a picked file takes; the settings go
+  // back on top of it afterwards (loadFile resets the deep controls at
+  // selection — P26: the visitor's values must survive, so they are
+  // re-applied after the decode, once the duration is known again).
+  const restoreRanRef = useRef(false);
+  useEffect(() => {
+    if (restoreRanRef.current) return;
+    restoreRanRef.current = true;
+    let cancelled = false;
+    void (async () => {
+      const snap = await resumeGet(resumeKey);
+      if (cancelled || !snap || snap.variantId !== variant.id || !snap.file) return;
+      restoringRef.current = true;
+      void resumeDel(resumeKey);
+      resumeExportRef.current = true;
+      try {
+        await loadFile(snap.file);
+      } catch {
+        restoringRef.current = false;
+        resumeExportRef.current = false;
+        return;
+      }
+      if (cancelled) return;
+      const s = snap.settings;
+      setSpeed(s.speed);
+      speedRef.current = s.speed;
+      setReverb(s.reverb);
+      reverbRef.current = s.reverb;
+      setBass(s.bass);
+      bassRef.current = s.bass;
+      setFadeInS(s.fadeIn);
+      fadeInRef.current = s.fadeIn;
+      setFadeOutS(s.fadeOut);
+      fadeOutRef.current = s.fadeOut;
+      setTrimA(s.trimA);
+      trimARef.current = s.trimA;
+      setTrimB(s.trimB);
+      trimBRef.current = s.trimB;
+      setPitchOn(s.pitchOn);
+      pitchOnRef.current = s.pitchOn;
+      setDropAt(s.dropAt);
+      dropAtRef.current = s.dropAt;
+      const restoredFormat = s.format as ExportFormat;
+      setFormat(restoredFormat);
+      formatRef.current = restoredFormat;
+      setStale(true);
+      restoringRef.current = false;
+      setResumeArmed(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [loadFile, resumeKey, variant.id]);
+
+  // The export continues on its own (owner decision: back to the same page,
+  // same params, the export keeps going). While the account is still
+  // loading nothing is decided; a signed-out return (Google canceled) hands
+  // control back to the visitor.
+  useEffect(() => {
+    if (!resumeArmed || !resumeExportRef.current || restoringRef.current) return;
+    if (phase !== "ready") return;
+    if (account.status === "signed-in") {
+      resumeExportRef.current = false;
+      trackEvent("sign_in_success", { attempt_id: attemptIdRef.current, tool: planTool });
+      trackEvent("export_click", {
+        attempt_id: attemptIdRef.current,
+        tool: planTool,
+        format: formatRef.current,
+        resumed: true,
+      });
+      void runExport();
+      return;
+    }
+    if (account.status === "signed-out") resumeExportRef.current = false;
+  }, [account, phase, planTool, resumeArmed, runExport]);
 
   // --- waveform seek ---
   const seekFromEvent = useCallback(
@@ -1428,7 +1569,7 @@ export default function SlowedReverbTool({
   // settings on screen, and one ZIP carries every export. The free path
   // never reaches this flow — its entry opens the result-moment card.
   const runBatch = useCallback(async () => {
-    if (!pro || batchFiles.length === 0 || !hasLicence()) return;
+    if (!pro || batchFiles.length === 0) return;
     const jobId = ++batchJobIdRef.current;
     setBatchZip(null);
     setBatchError("");
@@ -1511,18 +1652,45 @@ export default function SlowedReverbTool({
     setBatchError("");
   }, []);
 
-  // The licence unlock (pricing contract): a well-formed key saved to this
-  // browser flips the tool to Pro on the LICENCE_EVENT the save dispatches.
-  const applyLicence = useCallback(() => {
-    const key = licenceValue.trim().toUpperCase();
-    if (!licenceLooksValid(key)) {
-      setLicenceState("bad");
+  // The download control's one handler (owner rule orq_r1vuvxu71x): inert
+  // while the encode runs, the sign-in gate when signed out, the plan's
+  // export event when the file is current — a genuine click, so the
+  // download also fires in browsers that drop programmatic clicks
+  // (WebKit).
+  const onExportClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (showPending || !download) {
+      // The named file does not exist yet — the control is intentionally
+      // inert until the encode finishes.
+      e.preventDefault();
       return;
     }
-    saveLicence(key);
-    setLicenceValue("");
-    setLicenceState("ok");
-  }, [licenceValue]);
+    if (account.status !== "signed-in") {
+      // The finished file downloads only for a signed-in visitor. The
+      // render and the file stay exactly where they are; this press
+      // guides straight to sign-in, and the export resumes on its own
+      // back on this page.
+      e.preventDefault();
+      openSignInGate();
+      return;
+    }
+    // The plan's export event: this click starts the download of the
+    // finished file (owner-accounts.md "Events"). The pending job's
+    // report goes with it (tool_job next: "download").
+    flushJob("download");
+    trackEvent("export", {
+      attempt_id: attemptIdRef.current,
+      duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
+      format:
+        downloadFmtRef.current === "wav"
+          ? "wav"
+          : downloadFmtRef.current === "mp3-192"
+            ? "mp3-192"
+            : downloadFmtRef.current
+              ? "mp3-320"
+              : undefined,
+      tool: planTool,
+    });
+  };
 
   return (
     <section
@@ -1531,7 +1699,8 @@ export default function SlowedReverbTool({
       data-capability={variant.id}
       data-operation="tool-spec"
       data-tool-root={variant.id}
-      data-state={phase}
+      data-state={phase === "empty" && filePrompt ? "result" : phase}
+      data-task-reason={phase === "empty" && filePrompt ? "no-file" : undefined}
       aria-label={t.toolCardAria}
     >
       <h2>{t.toolTitle}</h2>
@@ -1581,18 +1750,17 @@ export default function SlowedReverbTool({
           if (file) void loadFile(file);
         }}
       >
-        {/* A real <button>, not a button-look span: the tool's empty state
-            must hold one primary action that any check (and any visitor)
-            reads as a solid accent button. The label above stays the real
-            control — htmlFor keeps pointing at the input, so clicks on the
+        {/* A real <button>, not a button-look span: the file entry reads as
+            a solid accent button while the card is empty — the run button
+            below is then the quieter not-ready control, and it is the tool's
+            single primary action (no data-tool-primary / data-jtbd-action
+            here). The label above stays the real control — htmlFor keeps
             label open the picker natively, before React hydrates too; this
             handler covers the button itself, which a label never forwards
             to (its target is interactive content). */}
         <button
           type="button"
           className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
-          data-tool-primary={hasFile ? undefined : ""}
-          data-jtbd-action={hasFile ? undefined : ""}
           data-idle={hasFile ? undefined : "true"}
           onClick={(e) => {
             e.preventDefault();
@@ -1742,7 +1910,7 @@ export default function SlowedReverbTool({
             <label htmlFor={`${variant.controlPrefix}-speed`}>{t.speedLabel}</label>
             <input
               id={`${variant.controlPrefix}-speed`}
-              data-tool-input="speed"
+              data-tool-input="sr-speed"
               className="slider"
               type="range"
               min={variant.speedRange.min}
@@ -1766,7 +1934,7 @@ export default function SlowedReverbTool({
               <label htmlFor={`${variant.controlPrefix}-reverb`}>{t.reverbLabel}</label>
               <input
                 id={`${variant.controlPrefix}-reverb`}
-                data-tool-input="reverb-mix"
+                data-tool-input="sr-rev"
                 className="slider"
                 type="range"
                 min={variant.reverbRange.min}
@@ -1787,7 +1955,7 @@ export default function SlowedReverbTool({
               <label htmlFor={`${variant.controlPrefix}-bass`}>{t.bassLabel}</label>
               <input
                 id={`${variant.controlPrefix}-bass`}
-                data-tool-input="bass-gain"
+                data-tool-input="sr-bass"
                 className="slider"
                 type="range"
                 min={variant.bassRange.min}
@@ -1843,8 +2011,8 @@ export default function SlowedReverbTool({
 
           {/* The Pro settings (pricing contract): settable from the start
               (P26) — a free visitor's touch opens the export-moment card and
-              the value stays put; a licence key landing in this browser
-              lights both controls up in place. */}
+              the value stays put; a signed-in Pro account lights both
+              controls up in place. */}
           <div className="pro-zone">
             <div className="slider-row pro-row">
               <label htmlFor={`${variant.controlPrefix}-pitch`}>{t.pitchPreserve}</label>
@@ -1897,41 +2065,6 @@ export default function SlowedReverbTool({
             <p className="pro-hint">{t.halfTimeDropHint}</p>
 
             {pitchCard ? <PitchOfferCard variantId={variant.id} /> : null}
-
-            {!pro ? (
-              <>
-                <p className="pro-hint">{t.licencePanel}</p>
-                <div className="licence-row">
-                  <label htmlFor={`${variant.controlPrefix}-licence`}>{t.licenceLabel}</label>
-                  <input
-                    id={`${variant.controlPrefix}-licence`}
-                    className="licence-input"
-                    type="text"
-                    autoComplete="off"
-                    spellCheck={false}
-                    placeholder={t.licencePlaceholder}
-                    value={licenceValue}
-                    onChange={(e) => {
-                      setLicenceValue(e.target.value);
-                      setLicenceState("idle");
-                    }}
-                  />
-                  <button type="button" className="btn btn-secondary" onClick={applyLicence}>
-                    {t.licenceApply}
-                  </button>
-                </div>
-              </>
-            ) : null}
-            {licenceState === "ok" ? (
-              <p className="licence-note ok" role="status">
-                {t.licenceOk}
-              </p>
-            ) : null}
-            {licenceState === "bad" ? (
-              <p className="licence-note bad" role="alert">
-                {t.licenceBad}
-              </p>
-            ) : null}
           </div>
 
           {hasFile ? (
@@ -2027,17 +2160,15 @@ export default function SlowedReverbTool({
             <li className={chipClass("encode")}>{t.stageEncode}</li>
             <li className={chipClass("done")}>{t.stageDone}</li>
           </ol>
-          <div
-            className="bar"
-            role="progressbar"
-            aria-label={t.progressAria}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={pct ?? undefined}
-            aria-valuetext={stageLine}
-          >
-            <div className={pct === null ? "bar-fill indeterminate" : "bar-fill"} style={barWidth ? { width: barWidth } : undefined} />
+          <div className="bar" role="progressbar" aria-label={t.progressAria} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined} aria-valuetext={stageLine}>
+            <div className={pct === null ? "bar-fill indeterminate" : "bar-fill"} style={barWidth ? { width: barWidth } : undefined}></div>
           </div>
+        </div>
+      ) : null}
+
+      {phase === "empty" && filePrompt ? (
+        <div className="result result-in" data-tool-output>
+          <p className="result-line result-prompt" role="status">{t.promptNeedFile}</p>
         </div>
       ) : null}
 
@@ -2045,22 +2176,38 @@ export default function SlowedReverbTool({
 
       {phase === "success" && resultLine ? (
         <div className="result result-in">
-          <p data-tool-output>{resultLine}</p>
+          {/* One output surface: the line and, signed out, the sign-in gate
+              with its Google entry — the acceptance output reads the FIRST
+              data-tool-output, so the gate text lives inside it. */}
+          <div data-tool-output>
+            <p className="result-line">{resultLine}</p>
+            {signInGate && account.status !== "signed-in" ? (
+              <div className="signin-gate" data-shipsite-signin-gate="" role="group" aria-labelledby={`${variant.controlPrefix}-gate-title`}>
+                <p className="signin-gate-title" id={`${variant.controlPrefix}-gate-title`}>
+                  {t.signInGateTitle}
+                </p>
+                <p className="signin-gate-line">{snapshotSaved ? t.signInGateLine : t.signInGateLinePlain}</p>
+                <div className="signin-gate-actions">
+                  <a className="btn btn-primary signin-gate-btn" data-shipsite-google-login="true" href={signInHref} onClick={persistResume}>
+                    {t.signInGateButton}
+                  </a>
+                  <button type="button" className="btn btn-secondary" onClick={() => setSignInGate(false)}>
+                    {t.signInGateDismiss}
+                  </button>
+                </div>
+                {account.status === "signed-out" && !account.signInReady ? (
+                  <p className="signin-gate-line" role="note">
+                    {t.signInGateUnavailable}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
           {switching && !switching.failed ? (
             <div className="switch-note" role="status">
               <span>{formatMessage(t.lineEncoding, { format: switching.fmt === "wav" ? "WAV" : "MP3" })}</span>
-              <div
-                className="bar"
-                role="progressbar"
-                aria-label={t.progressAria}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={switching.pct ?? undefined}
-              >
-                <div
-                  className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"}
-                  style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}
-                />
+              <div className="bar" role="progressbar" aria-label={t.progressAria} aria-valuemin={0} aria-valuemax={100} aria-valuenow={switching.pct ?? undefined}>
+                <div className={switching.pct === null ? "bar-fill indeterminate" : "bar-fill"} style={switching.pct !== null ? { width: `${Math.max(3, switching.pct)}%` } : undefined}></div>
               </div>
             </div>
           ) : null}
@@ -2089,16 +2236,11 @@ export default function SlowedReverbTool({
             </span>
           </div>
           <p className="result-sub">{t.resultHint}</p>
+          {account.status !== "signed-in" ? <p className="signin-note">{t.resultLineSignedOut}</p> : null}
         </div>
       ) : null}
 
-      {/* The result moment's one card (orq_rkf6fzt1to): immediately after
-          task_complete's result shows. The standard OfferCard with the entry
-          offer from lib/offers.ts — never a hand-built paywall. It is mounted
-          only in the success phase: the card appears exactly when the result
-          does, and a new job takes it away again. While the batch gate holds
-          the result moment the gate's own card stands alone (one paid choice
-          per moment), so this one stands down. */}
+      {/* The result moment's one card (orq_rkf6fzt1to): the standard OfferCard, mounted only in the success phase, so it appears exactly when the result does; the batch gate's own card stands alone while that gate holds. */}
       {phase === "success" && !batchGate ? <ResultOffer variantId={variant.id} /> : null}
 
       <div className="foot">
@@ -2150,67 +2292,35 @@ export default function SlowedReverbTool({
         </label>
 
         {showPending || showLink ? (
-          // One control, three honest states. While a render or re-encode is
-          // in flight it stays mounted, inert (no href, aria-disabled) and
-          // labeled with the format it will deliver — the offer never
-          // vanishes mid-job and nothing of the previous format can be
-          // saved early. When the file is current it is a real link: a click
-          // here is a genuine user gesture, so the download also fires in
-          // browsers that drop a programmatic click after the async render
-          // (WebKit).
-          <a
-            className="btn btn-primary"
-            data-tool-primary
-            data-jtbd-action
-            href={showLink && download ? download.url : undefined}
-            download={showLink && download ? download.name : pendingName || undefined}
-            aria-disabled={showPending || undefined}
-            aria-busy={showPending || undefined}
-            onClick={(e) => {
-              if (showPending || !download) {
-                // The named file does not exist yet — the control is
-                // intentionally inert until the encode finishes.
-                e.preventDefault();
-                return;
-              }
-              // The plan's export event: this click starts a download of the
-              // finished file (owner-accounts.md "Events"). The pending
-              // job's report goes with it (tool_job next: "download").
-              flushJob("download");
-              trackEvent("export", {
-                attempt_id: attemptIdRef.current,
-                duration_seconds: renderedRef.current ? Math.round(renderedRef.current.duration * 10) / 10 : undefined,
-                format:
-                  downloadFmtRef.current === "wav"
-                    ? "wav"
-                    : downloadFmtRef.current === "mp3-192"
-                      ? "mp3-192"
-                      : downloadFmtRef.current
-                        ? "mp3-320"
-                        : undefined,
-                tool: planTool,
-              });
-            }}
-          >
+          // One control, three honest states: in flight, mounted and inert;
+          // signed out, the press guides to sign-in; current, a real link the
+          // browser follows natively (WebKit drops programmatic clicks).
+          <a className="btn btn-primary" data-tool-primary data-jtbd-action href={showLink && download && account.status === "signed-in" ? download.url : undefined} download={showLink && download && account.status === "signed-in" ? download.name : pendingName || undefined} aria-disabled={showPending || undefined} aria-busy={showPending || undefined} onClick={onExportClick}>
             {showPending
               ? pendingFmtNow === "wav"
                 ? t.primaryWav
                 : t.primaryMp3
               : download
-                ? download.label
+                ? account.status === "signed-in"
+                  ? download.label
+                  : t.signInGateButton
                 : ""}
           </a>
-        ) : decodedRef.current ? (
+        ) : (
+          // The run control always exists: with nothing loaded it is the
+          // not-ready primary (aria-disabled, never the disabled attribute),
+          // so a press still answers — it opens the picker and names what is
+          // missing in the result area.
           <button
             type="button"
-            className="btn btn-primary"
+            className={`btn btn-primary${hasFile ? "" : " is-idle"}`}
             data-tool-primary
             data-jtbd-action
             onClick={onPrimary}
           >
-            {primaryLabel}
+            {hasFile ? primaryLabel : t.primaryNeedFile}
           </button>
-        ) : null}
+        )}
       </div>
 
       {hasFile ? (
@@ -2230,12 +2340,13 @@ export default function SlowedReverbTool({
             {!pro ? <span className="pro-tag">{t.proBadge}</span> : null}
           </button>
           <p className="pro-hint">{pro ? t.batchHint : t.batchFreeLimit}</p>
+          {!pro && batchGate ? <BatchGateCard variantId={variant.id} /> : null}
         </div>
       ) : null}
 
-      {hasFile && batchGate ? <BatchGateCard variantId={variant.id} /> : null}
 
-      {hasFile && pro && batchOpen ? (
+
+      {hasFile && batchOpen ? (
         <div className="batch-panel" id={`${variant.controlPrefix}-batch-panel`}>
           <input
             ref={batchInputRef}

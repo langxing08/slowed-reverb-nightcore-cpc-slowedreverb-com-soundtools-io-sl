@@ -1,10 +1,11 @@
 // The paywall moments' offer source: the pricing contract's entry offer.
 //
-// The contract (pricing.md) sells one paid tier: Pro — $4/month (or $40/year
-// for the same entitlements). The free tier keeps the whole core job: slow,
-// reverb, bass, fades, export, no watermark, no limits, exports never
-// blocked. Pro adds pitch-preserving slow, the Half-time Drop transition and
-// 50-file batch, unlocked by the licence key the checkout grants.
+// The contract (pricing.md) sells Pro: $4/month, $40/year, or a $39
+// lifetime one-time. The free tier keeps the whole core job: slow, reverb,
+// bass, fades, export, no watermark, unlimited exports. Pro adds
+// pitch-preserving slow, the Half-time Drop transition and the 20-file
+// batch, unlocked by the signed-in account's plan (done-criteria D07 — the
+// plan travels with the account; the old licence key is gone).
 //
 // This file is the one place the offer's identity lives (id, tier, checkout
 // href). Its words come from lib/ui-strings.ts; its numbers from the

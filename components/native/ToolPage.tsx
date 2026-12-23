@@ -30,24 +30,20 @@ export default function ToolPage({
       <SiteHeader config={config} currentPath={path} />
       <main id="main">
         <section className="home-first container">
-          <div className="intro">
-            <h1 className="display">{content.h1}</h1>
-            <p className="lede">
-              <Rich text={content.heroShort ?? content.heroText} />
-            </p>
-          </div>
+          {/* Tool-first first screen, per the approved drawing: only the
+              compact h1 sits above the deck card; the full intro paragraph
+              reads in the follow block, right under the tool. */}
+          <h1 className="display home-title">{content.h1}</h1>
           <div className="card-col">
             <SlowedReverbTool strings={base} variant={variant} />
           </div>
           <div className="follow">
-            {/* The full intro paragraph and the licence/privacy smallprint
-                live under the tool (first-screen-text): the lede above the
-                panel stays one short line. */}
-            {content.heroShort ? (
-              <p className="lede">
-                <Rich text={content.heroText} />
-              </p>
-            ) : null}
+            {/* The full intro paragraph and the export/privacy smallprint
+                live under the tool (first-screen-text): nothing but the h1
+                sits above the panel. */}
+            <p className="lede">
+              <Rich text={content.heroText} />
+            </p>
             <ul className="facts">
               <li>{base.factFormats}</li>
               <li>{base.factWatermark}</li>
@@ -67,24 +63,43 @@ export default function ToolPage({
           </div>
         </section>
 
-        {content.sections.map((section) => (
-          <ToolSection key={section.id} section={section} />
-        ))}
+        <article>
+          {content.sections.map((section) => (
+            <ToolSection key={section.id} section={section} />
+          ))}
+        </article>
 
         {content.faq && content.faq.length > 0 ? (
-          <section className="section container" id="faq">
-            <h2>{base.faqHeading}</h2>
-            <div className="faq-list">
-              {content.faq.map((item) => (
-                <details key={item.question} className="faq">
-                  <summary>{item.question}</summary>
-                  <div className="faq-a">
-                    <Rich text={item.answer} />
-                  </div>
-                </details>
-              ))}
+          content.sections.some((s) => s.id === "faq") ? (
+            /* The content carries the FAQ section itself (its h2 and lede):
+               the questions follow it without a second heading. */
+            <div className="container faq-continue">
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <details key={item.question} className="faq">
+                    <summary>{item.question}</summary>
+                    <div className="faq-a">
+                      <Rich text={item.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
             </div>
-          </section>
+          ) : (
+            <section className="section container" id="faq">
+              <h2>{base.faqHeading}</h2>
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <details key={item.question} className="faq">
+                    <summary>{item.question}</summary>
+                    <div className="faq-a">
+                      <Rich text={item.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
         ) : null}
 
         {/* The page's last word (closing-entry rule): one line and one action

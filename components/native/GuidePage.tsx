@@ -123,9 +123,10 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 </div>
               ) : null}
               {content.faq?.length ? (
-                <section id="faq">
-                  <h2>{t.faqHeading}</h2>
-                  <div className="faq-list">
+                sections.some((s) => s.id === "faq") ? (
+                  /* The content carries the FAQ section itself: the questions
+                     follow it without a second heading. */
+                  <div className="faq-list faq-continue">
                     {content.faq.map((item) => (
                       <details key={item.question} className="faq">
                         <summary>{item.question}</summary>
@@ -135,7 +136,21 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                       </details>
                     ))}
                   </div>
-                </section>
+                ) : (
+                  <section id="faq">
+                    <h2>{t.faqHeading}</h2>
+                    <div className="faq-list">
+                      {content.faq.map((item) => (
+                        <details key={item.question} className="faq">
+                          <summary>{item.question}</summary>
+                          <div className="faq-a">
+                            <Rich text={item.answer} />
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                )
               ) : null}
             </div>
             {/* The adjective-form query one click away from both guide

@@ -73,14 +73,14 @@ function Section({
         <PlanBoard items={section.items} ctas={ctas} />
         {/* The buyer's way back to what they bought — works for guests too
             (the billing portal identifies the browser's buyer token, no
-            sign-in needed): orders, licence key, cancel. */}
+            sign-in needed): orders, payment method, cancel. */}
         <p className="portal-line">
           Already on Pro? Open the{" "}
           <a href="/api/pay/portal" data-shipsite-billing-portal="true">
             billing portal
           </a>{" "}
-          to see your orders, get your licence key back, or cancel your
-          subscription — any time, from this browser.
+          to see your orders, change your payment method, or cancel
+          your subscription — any time, from this browser.
         </p>
       </section>
     );

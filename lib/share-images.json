@@ -1,8 +1,8 @@
 {
-  "/images/cassette-deck.png": {
-    "src": "/images/derived/share/cassette-deck.cd3d08df.1200x630.jpg",
+  "/images/night-listener.png": {
+    "src": "/images/derived/share/night-listener.ac99a61e.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "cd3d08dfbb32351eac2e979423e8f7c30079c33ab2250a84e5e3941d7afd14c6"
+    "sha": "ac99a61ef100c0ba1f0f344e4162c7d8858261e6ea76d00efe393878f7b89a5f"
   }
 }

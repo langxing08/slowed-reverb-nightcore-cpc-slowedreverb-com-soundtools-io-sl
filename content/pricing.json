@@ -38,7 +38,7 @@
     {
       "id": "free",
       "title": "What you get free",
-      "body": "The whole product is free, and the exports are the same files a paid tier would sell: watermark-free MP3 and WAV.",
+      "body": "The core tool is free: watermark-free MP3 and WAV, exports with no cap, files up to 60 minutes, with Google sign-in asked only at the export step.",
       "items": [
         {
           "title": "Every preset",
@@ -129,7 +129,7 @@
     {
       "id": "free-vs-pro",
       "title": "Free, and what Pro adds",
-      "body": "The tool itself is free with no export cap and no watermark on any plan or on none. What Pro adds is a way to support the site if you use it often; the files you export are identical either way.",
+      "body": "The tool itself is free with no export cap and no watermark on any plan or on none. What Pro adds is processing the free plan does not have: the pitch-preserving slow, the Half-time Drop transition, batch export of up to 20 files per job, and presets and history that follow your account to every device.",
       "items": [
         {
           "title": "Free",

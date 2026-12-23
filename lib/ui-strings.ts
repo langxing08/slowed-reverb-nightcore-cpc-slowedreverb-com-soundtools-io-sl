@@ -57,6 +57,8 @@ export type UiStrings = {
   lineEncoding: string;
   lineDone: string;
   primaryNotReady: string;
+  primaryNeedFile: string;
+  promptNeedFile: string;
   primaryWav: string;
   primaryMp3: string;
   primaryWorking: string;
@@ -80,6 +82,10 @@ export type UiStrings = {
   presetAria: string;
   resultLine: string;
   resultHint: string;
+  signInExport: string;
+  signInHint: string;
+  signInResuming: string;
+  resultLineSignedOut: string;
   // the paywall cards' words (lib/offers.ts builds the cards from these keys
   // plus the pricing contract's entry offer — no price typed in a component)
   offerButton: string;
@@ -93,7 +99,7 @@ export type UiStrings = {
   offerBatchTitle: string;
   offerBatchBullets: readonly string[];
   offerBatchWorkaround: string;
-  // pro features: the pitch-preserve switch, Half-time Drop, batch, licence
+  // pro features: the pitch-preserve switch, Half-time Drop, batch, the export sign-in gate
   pitchPreserve: string;
   pitchPreserveHint: string;
   halfTimeDrop: string;
@@ -109,14 +115,13 @@ export type UiStrings = {
   batchItemError: string;
   batchZip: string;
   batchCancel: string;
-  licencePanel: string;
-  licenceLabel: string;
-  licencePlaceholder: string;
-  licenceApply: string;
-  licenceOk: string;
-  licenceBad: string;
-  licenceDevicesLeft: string;
   proBadge: string;
+  signInGateTitle: string;
+  signInGateLine: string;
+  signInGateLinePlain: string;
+  signInGateButton: string;
+  signInGateDismiss: string;
+  signInGateUnavailable: string;
   switchOn: string;
   switchOff: string;
   // contact form
@@ -159,7 +164,7 @@ const en: UiStrings = {
   mobileMenuLabel: "Menu",
   navMoreLabel: "More",
   brandAria: "{name} — back to the start",
-  footerTagline: "Free browser audio tools. Nothing uploads, nothing signs in.",
+  footerTagline: "Free browser audio tools. Nothing uploads — sign in only to export.",
   footerSmall: "© {year} {name}. Made for late-night listening.",
   shipsiteCredit: "Built with ShipSite",
 
@@ -196,7 +201,7 @@ const en: UiStrings = {
   trimEndLabel: "Trim end",
   formatLabel: "Export format",
   moreOptions: "More options",
-  freeNote: "Free, no sign-up.",
+  freeNote: "Free — sign in with Google only to export.",
   progressAria: "Export progress",
   stageDecode: "Decode",
   stageRender: "Render",
@@ -207,6 +212,8 @@ const en: UiStrings = {
   lineEncoding: "Encoding {format}…",
   lineDone: "Done — download started.",
   primaryNotReady: "Choose an audio file",
+  primaryNeedFile: "Add a song to start",
+  promptNeedFile: "Choose an audio or video file to start — drop a song or video, or pick one from your device.",
   primaryWav: "Download WAV",
   primaryMp3: "Download MP3",
   primaryWorking: "Rendering…",
@@ -222,23 +229,28 @@ const en: UiStrings = {
     "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   resultHint:
     "If the download did not start on its own, the button above saves the file.",
+  signInExport: "Sign in with Google",
+  signInHint: "It's free — your song never uploads. Sign-in only marks the export as yours.",
+  signInResuming: "Signed in — finishing your export…",
+  resultLineSignedOut:
+    "Rendered {file} — {speed}x speed, {reverb}% reverb, {duration}. Sign in with Google to save it as {format}.",
   offerButton: "Get Pro — $4/month",
-  offerTerms: "Then $4/month. Cancel anytime. One licence key, up to 3 devices.",
+  offerTerms: "Then $4/month. Cancel anytime.",
   offerResultTitle: "Keep the original pitch while it slows",
   offerResultBullets: [
     "Pitch-preserving slow — the voice stays at its recorded pitch",
-    "Half-time Drop and batch: up to 50 files in one job",
-    "One licence key, up to 3 devices — works offline in your browser",
+    "Half-time Drop and batch: up to 20 files in one job",
+    "Presets and history follow your account to every device",
   ],
   offerResultWorkaround: "Your download is already saved — the free path never blocks exports.",
   offerExportTitle: "Keep original pitch is a Pro feature",
   offerExportBullets: [
     "Slow to 0.8x while the voice keeps its recorded pitch",
     "Half-time Drop: start at full speed, drop into the slowed edit",
-    "Batch up to 50 files with these same settings",
+    "Batch up to 20 files with these same settings",
   ],
   offerExportWorkaround: "Free still slows and reverbs normally — exports stay open.",
-  offerBatchTitle: "Batch 50 files into one job",
+  offerBatchTitle: "Batch 20 files into one job",
   offerBatchBullets: [
     "Each file renders with your current settings",
     "One ZIP with every export, named after its source",
@@ -246,12 +258,12 @@ const en: UiStrings = {
   ],
   offerBatchWorkaround: "Free: 1 file per job — run the rest one at a time.",
   pitchPreserve: "Keep original pitch",
-  pitchPreserveHint: "Slows the tempo, keeps the pitch. Pro licence.",
+  pitchPreserveHint: "Slows the tempo, keeps the pitch — part of Pro.",
   halfTimeDrop: "Half-time Drop",
   halfTimeDropHint: "Plays the intro at full speed, then drops into the slowed edit.",
   dropPoint: "Drop at",
   batchEntry: "Batch files",
-  batchHint: "Pro: up to 50 files per job, one ZIP of every export.",
+  batchHint: "Pro: up to 20 files per job, one ZIP of every export.",
   batchAdd: "Add files",
   batchFreeLimit: "Free covers 1 file per job.",
   batchRender: "Render {n} files",
@@ -260,14 +272,15 @@ const en: UiStrings = {
   batchItemError: "Failed",
   batchZip: "Download ZIP",
   batchCancel: "Cancel batch",
-  licencePanel: "Have a licence key?",
-  licenceLabel: "Licence key",
-  licencePlaceholder: "SRV-XXXXX-XXXXX-XXXXX-XXXXX",
-  licenceApply: "Unlock Pro",
-  licenceOk: "Pro unlocked on this device — the pitch-preserving slow, the Half-time Drop and the 50-file batch are on.",
-  licenceBad: "That key was not recognised — check it and try again.",
-  licenceDevicesLeft: "{left} of {max} devices left",
   proBadge: "Pro",
+  signInGateTitle: "Sign in to export",
+  signInGateLine:
+    "One Google click brings you straight back — your file and every setting are kept while you're away.",
+  signInGateLinePlain: "Google sign-in takes one click — you come straight back to this page.",
+  signInGateButton: "Sign in with Google",
+  signInGateDismiss: "Not now",
+  signInGateUnavailable:
+    "Google sign-in isn't connected yet — your file stays loaded; try again shortly.",
   switchOn: "On",
   switchOff: "Off",
   switchFailed:
@@ -288,7 +301,7 @@ const en: UiStrings = {
     "This device ran out of memory decoding that file — try a smaller or shorter file, then tap Retry.",
   retryingLine: "The render hit a hiccup — trying once more…",
   retryingDecodeLine: "The decode hit a hiccup — trying once more…",
-  allControlsFree: "All controls are free — no account, no watermark, no export limit.",
+  allControlsFree: "Everything runs in this browser — no watermark, no export limit. Google sign-in only at the export step.",
   presetAria: "This page's locked preset",
 
   contactFormAria: "Contact form",
@@ -310,10 +323,10 @@ const en: UiStrings = {
   lastCheckedLabel: "Checked {date}",
 
   kickerLine:
-    "Everything runs in this browser tab. Nothing uploads, nothing asks you to sign in.",
+    "Everything runs in this browser tab. Nothing uploads — Google sign-in only at the export step.",
   factFormats: "MP3 and WAV exports",
   factWatermark: "No watermark",
-  factFree: "Free, no sign-up",
+  factFree: "Free to use",
   faqHeading: "Questions, answered",
   formatOptionWav: "WAV",
   formatOptionMp3_320: "MP3 320 kbps",

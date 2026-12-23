@@ -59,7 +59,12 @@ async function readToken(env, token) {
 function safeReturnTo(value) {
   if (typeof value !== "string") return "/";
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/";
-  if (value.toLowerCase().startsWith("/api/")) return "/";
+  if (value.toLowerCase().startsWith("/api/")) {
+    // One API route may be a return target: the checkout, so a signed-out
+    // buy press lands back on the checkout it opened once Google finishes
+    // (done-criteria D06: sign-in first, then the same checkout).
+    if (!value.toLowerCase().startsWith("/api/pay/checkout")) return "/";
+  }
   return value;
 }
 
@@ -187,16 +192,38 @@ export async function handleAuthApi(request, env, url) {
     }
     const account = { email: session.email, name: session.name || null, picture: session.picture || null };
     if (wantsHtml(request)) return humanPage("Signed in", "You are signed in", `Signed in as ${account.email}.`, "");
-    // No billing exists yet (the pricing contract holds sales), so every
-    // account is on the free path.
+    // The plan travels with the account (done-criteria D07): a paid order
+    // granted to this email is the plan, wherever the visitor signs in.
+    let plan = "free";
+    let subscription = false;
+    if (env.DB) {
+      try {
+        const row = await env.DB
+          .prepare(
+            `SELECT plan, period FROM shipsite_orders
+             WHERE account_id = ?1 AND status = 'paid'
+             ORDER BY updated_at DESC LIMIT 1`,
+          )
+          .bind(account.email)
+          .first();
+        if (row && typeof row.plan === "string" && row.plan) {
+          // The lifetime tier grants the same Pro entitlements; the plan the
+          // pages check is "pro" either way.
+          plan = row.plan === "pro-lifetime" ? "pro" : row.plan;
+          subscription = row.period === "monthly" || row.period === "annual";
+        }
+      } catch (err) {
+        console.error("auth me: plan lookup failed", String(err));
+      }
+    }
     return json({
       signedIn: true,
       account,
       user: account,
       email: account.email,
       name: account.name,
-      plan: "free",
-      subscription: false,
+      plan,
+      subscription,
     });
   }
 

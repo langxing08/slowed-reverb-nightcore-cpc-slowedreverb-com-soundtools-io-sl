@@ -15,11 +15,15 @@ export const siteStyles: string = `
 .btn:active { transform: translateY(1px); }
 .btn-primary, a.btn.btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-bright); }
-.btn-primary:active { background: #cf8f3a; }
+.btn-primary:active { background: #d69622; }
+.btn-primary.is-idle { opacity: 0.6; }
+.btn-primary.is-idle:hover { background: var(--accent); }
+.result-line { margin: 0; }
+.result-prompt { opacity: 0.75; }
 .btn-secondary, a.btn.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
 .btn-secondary:hover, a.btn.btn-secondary:hover { background: transparent; border-color: var(--accent-bright); color: var(--accent-bright); }
 a { color: var(--link); }
-:root { --accent-bright: #f4bd6e; --danger: #ff9f96; --link: #e8a34c; --container: 1200px; --space-related: 10px; --space-group: 28px; --space-section: 64px; }
+:root { --accent-bright: #e6a632; --danger: #ff9f96; --link: #e8a34c; --container: 1180px; --r-ctl: var(--radius); --r-card: var(--radius-lg); --surface-2: #12171f; --quiet: var(--text-dim); --space-related: 10px; --space-group: 28px; --space-section: 64px; }
 h1, h2, h3 { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
 
@@ -162,8 +166,8 @@ main { display: block; padding-bottom: 8px; }
      look, so the Download control stays the one solid accent button. */
   .dz-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--r-ctl); background: var(--accent); color: #1c1204; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
   .dz-choose:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
-  .dz-choose:hover { background: #f6c266; }
-  .dz-choose:active { background: #e2a434; }
+  .dz-choose:hover { background: #e6a632; }
+  .dz-choose:active { background: #d69622; }
   .dropzone.has-file .dz-choose { border-color: var(--accent); background: rgba(232, 163, 76, 0.10); color: var(--accent); font-size: 0.92rem; }
   .dropzone.has-file .dz-choose:hover { background: rgba(232, 163, 76, 0.18); border-color: var(--accent-bright); color: var(--accent-bright); }
 .tool-card .dropzone .btn-secondary { min-width: 200px; }
@@ -562,14 +566,6 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .pro-row .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pro-row .pro-select { justify-self: start; width: min(220px, 100%); }
 .pro-hint { margin: 0; font-size: 0.85rem; color: var(--quiet); }
-.licence-row { display: grid; grid-template-columns: minmax(120px, auto) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.licence-input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-ctl, 10px); background: #12171f; color: var(--text); font: inherit; font-size: 0.95rem; letter-spacing: 0.05em; }
-.licence-input::placeholder { color: var(--quiet); }
-.licence-input:hover { border-color: var(--quiet); }
-.licence-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.licence-note { margin: 0; font-size: 0.88rem; }
-.licence-note.ok { color: var(--accent-bright); }
-.licence-note.bad { color: var(--danger); }
 .batch-row { margin-top: 12px; display: grid; gap: 6px; }
 .batch-entry-btn { justify-self: start; min-height: 44px; padding: 10px 18px; border-radius: var(--r-ctl, 10px); border: 1px solid var(--line); background: transparent; color: var(--text); font-weight: 600; cursor: pointer; }
 .batch-entry-btn:hover { border-color: var(--accent); }
@@ -587,5 +583,5 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .batch-cancel { justify-self: start; min-height: 44px; padding: 8px 4px; background: none; border: none; color: var(--quiet); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
 .batch-cancel:hover { color: var(--text); }
 .batch-cancel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 640px) { .licence-row { grid-template-columns: 1fr; } .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
+@media (max-width: 640px) { .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
 `;
