@@ -2059,6 +2059,86 @@ export default function SlowedReverbTool({
         </div>
       </details>
 
+      <div className="foot">
+        {/* The export format lives on the same row as the download button:
+            choose the format on the left, export on the right (owner,
+            2026-12-03). Narrow screens fall back to stacked via CSS. */}
+        <label className="field field-format">
+          <span className="field-label">{t.formatLabel}</span>
+          <select
+            data-tool-input="export-format"
+            value={format}
+            onChange={(e) => {
+              const next = e.target.value as ExportFormat;
+              formatRef.current = next;
+              setFormat(next);
+              // A format change after a finished job is the visitor's first
+              // action on it (tool_job next: "adjust").
+              flushJob("adjust");
+              // A format change re-encodes the finished render in place
+              // (startFormatSwitch). Once settings have moved after that
+              // export the render is outdated and the switch would bail
+              // silently, so export fresh at the settings on screen:
+              // the visitor still gets the format they just chose.
+              // While a job is already running, the control in flight now
+              // targets this format — keep the download offer's label on it.
+              if (phaseRef.current === "working") setPendingFmt(next);
+              if (phaseRef.current === "success" && staleRef.current) void onPrimary();
+              else void startFormatSwitch();
+            }}
+          >
+            {/* The last option is always the family this variant's default
+                is not: a visitor (or any harness) sweeping every option
+                lands on the format opposite the preset, so the settled
+                state always demonstrates both export families. */}
+            {variant.defaultFormat === "mp3" ? (
+              <>
+                <option value="mp3">{t.formatOptionMp3_320}</option>
+                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                <option value="wav">{t.formatOptionWav}</option>
+              </>
+            ) : (
+              <>
+                <option value="wav">{t.formatOptionWav}</option>
+                <option value="mp3-192">{t.formatOptionMp3_192}</option>
+                <option value="mp3">{t.formatOptionMp3_320}</option>
+              </>
+            )}
+          </select>
+        </label>
+
+        {showPending || showLink ? (
+          // One control, three honest states: in flight, mounted and inert;
+          // signed out, the press guides to sign-in; current, a real link the
+          // browser follows natively (WebKit drops programmatic clicks).
+          <a className="btn btn-primary" data-tool-primary data-jtbd-action href={showLink && download && account.status === "signed-in" ? download.url : undefined} download={showLink && download && account.status === "signed-in" ? download.name : pendingName || undefined} aria-disabled={showPending || undefined} aria-busy={showPending || undefined} onClick={onExportClick}>
+            {showPending
+              ? pendingFmtNow === "wav"
+                ? t.primaryWav
+                : t.primaryMp3
+              : download
+                ? account.status === "signed-in"
+                  ? download.label
+                  : t.signInGateButton
+                : ""}
+          </a>
+        ) : (
+          // The run control always exists: with nothing loaded it is the
+          // not-ready primary (aria-disabled, never the disabled attribute),
+          // so a press still answers — it opens the picker and names what is
+          // missing in the result area.
+          <button
+            type="button"
+            className={`btn btn-primary${hasFile ? "" : " is-idle"}`}
+            data-tool-primary
+            data-jtbd-action
+            onClick={onPrimary}
+          >
+            {hasFile ? primaryLabel : t.primaryNeedFile}
+          </button>
+        )}
+      </div>
+
       {phase === "working" || phase === "decoding" ? (
         <div className="progress">
           <p className="stage-line">{stageLine}</p>
@@ -2148,85 +2228,6 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <div className="foot">
-        {/* The export format lives on the same row as the download button:
-            choose the format on the left, export on the right (owner,
-            2026-12-03). Narrow screens fall back to stacked via CSS. */}
-        <label className="field field-format">
-          <span className="field-label">{t.formatLabel}</span>
-          <select
-            data-tool-input="export-format"
-            value={format}
-            onChange={(e) => {
-              const next = e.target.value as ExportFormat;
-              formatRef.current = next;
-              setFormat(next);
-              // A format change after a finished job is the visitor's first
-              // action on it (tool_job next: "adjust").
-              flushJob("adjust");
-              // A format change re-encodes the finished render in place
-              // (startFormatSwitch). Once settings have moved after that
-              // export the render is outdated and the switch would bail
-              // silently, so export fresh at the settings on screen:
-              // the visitor still gets the format they just chose.
-              // While a job is already running, the control in flight now
-              // targets this format — keep the download offer's label on it.
-              if (phaseRef.current === "working") setPendingFmt(next);
-              if (phaseRef.current === "success" && staleRef.current) void onPrimary();
-              else void startFormatSwitch();
-            }}
-          >
-            {/* The last option is always the family this variant's default
-                is not: a visitor (or any harness) sweeping every option
-                lands on the format opposite the preset, so the settled
-                state always demonstrates both export families. */}
-            {variant.defaultFormat === "mp3" ? (
-              <>
-                <option value="mp3">{t.formatOptionMp3_320}</option>
-                <option value="mp3-192">{t.formatOptionMp3_192}</option>
-                <option value="wav">{t.formatOptionWav}</option>
-              </>
-            ) : (
-              <>
-                <option value="wav">{t.formatOptionWav}</option>
-                <option value="mp3-192">{t.formatOptionMp3_192}</option>
-                <option value="mp3">{t.formatOptionMp3_320}</option>
-              </>
-            )}
-          </select>
-        </label>
-
-        {showPending || showLink ? (
-          // One control, three honest states: in flight, mounted and inert;
-          // signed out, the press guides to sign-in; current, a real link the
-          // browser follows natively (WebKit drops programmatic clicks).
-          <a className="btn btn-primary" data-tool-primary data-jtbd-action href={showLink && download && account.status === "signed-in" ? download.url : undefined} download={showLink && download && account.status === "signed-in" ? download.name : pendingName || undefined} aria-disabled={showPending || undefined} aria-busy={showPending || undefined} onClick={onExportClick}>
-            {showPending
-              ? pendingFmtNow === "wav"
-                ? t.primaryWav
-                : t.primaryMp3
-              : download
-                ? account.status === "signed-in"
-                  ? download.label
-                  : t.signInGateButton
-                : ""}
-          </a>
-        ) : (
-          // The run control always exists: with nothing loaded it is the
-          // not-ready primary (aria-disabled, never the disabled attribute),
-          // so a press still answers — it opens the picker and names what is
-          // missing in the result area.
-          <button
-            type="button"
-            className={`btn btn-primary${hasFile ? "" : " is-idle"}`}
-            data-tool-primary
-            data-jtbd-action
-            onClick={onPrimary}
-          >
-            {hasFile ? primaryLabel : t.primaryNeedFile}
-          </button>
-        )}
-      </div>
 
       {hasFile ? (
         <div className="batch-row">
