@@ -150,7 +150,7 @@ main { display: block; padding-bottom: 8px; }
    page background (390px phones included). */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .tool-card { padding: 22px; }
-.tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; }
+.tool-card h2 { font-size: 1.3rem; margin: 0 0 14px; max-width: var(--measure); }
 /* The upload area is a box a visitor can see at every width (QA
    control-affordance, 390px included): a dashed edge in a tone that clears
    3:1 against the card surface, plus the drag-over and focus states. */
@@ -283,7 +283,7 @@ main { display: block; padding-bottom: 8px; }
 .section-body { max-width: var(--measure); margin: 0 0 12px; }
 .section-body:last-child { margin-bottom: 0; }
 .closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
-.closing-line { margin: 0; font-size: 1.05rem; max-width: var(--measure); }
+.closing-line { margin: 0; font-size: 1.05rem; max-width: var(--measure); flex: 1 1 auto; }
 .closing .btn { display: inline-flex; align-items: center; padding: 0 26px; }
 .figure { margin: 0; min-width: 0; }
 .figure img { width: 100%; height: auto; display: block; border-radius: var(--r-card); }
@@ -446,7 +446,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .footer-note { margin: 8px 0 0; color: var(--quiet); font-size: 0.85rem; max-width: 32em; }
 
 /* ---------- legal documents ---------- */
-.legal-wrap { max-width: 64ch; margin-inline: auto; }
+.legal-wrap { max-width: var(--measure); margin-inline: auto; }
 .legal-toc { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .legal-toc a { display: inline-block; padding: 8px 2px; color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
 .legal-toc a:hover { text-decoration: underline; }
@@ -468,7 +468,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .tool-card input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
 .tool-card input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #54627a; }
 .tool-card input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #141a24; }
-  .controls-free { margin: 0 0 12px; font-size: 0.85rem; color: var(--quiet); }
+  .controls-free { margin: 0 0 12px; font-size: 0.85rem; color: var(--quiet); max-width: var(--measure); }
   .switch-note { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 0.85rem; color: var(--quiet); }
   .switch-note .bar { flex: 1; min-width: 90px; }
   .result-ab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
@@ -594,5 +594,5 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .batch-cancel { justify-self: start; min-height: 44px; padding: 8px 4px; background: none; border: none; color: var(--quiet); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
 .batch-cancel:hover { color: var(--text); }
 .batch-cancel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: var(--measure)) { .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
+@media (max-width: 640px) { .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
 `;
