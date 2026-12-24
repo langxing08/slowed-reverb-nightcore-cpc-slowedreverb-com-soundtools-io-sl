@@ -24,6 +24,11 @@
       "id": "no-ads",
       "title": "What we do not use",
       "body": "No advertising cookies, no retargeting pixels, no data sold to brokers. If that ever changes, this page is where it will be stated first."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "Slowed and Reverb is an independent site. It is not affiliated with, endorsed by, or connected to any artist, label, streaming platform or other brand named on this site. All names and trademarks belong to their respective owners and are mentioned only to describe file formats and the effects people look for."
     }
   ],
   "schema": {
