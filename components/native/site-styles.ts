@@ -106,19 +106,15 @@ p, li, figcaption, dd { text-wrap: pretty; }
 main { display: block; padding-bottom: 8px; }
 
 /* ---------- home first screen ---------- */
-.home-first { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding-top: 20px; }
+/* First screen at every width: one compact centred headline line, then the
+   working tool panel spanning the container — the intro lede, facts, badges
+   and calls to action read below the panel in .follow. Nothing but the h1
+   sits above the tool, so the panel is the page's subject on load. */
+.home-first { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; padding-top: 12px; }
 .home-title { grid-column: 1; grid-row: 1; text-align: center; margin: 6px 0 0; }
-.card-col { grid-column: 1; grid-row: 2; min-width: 0; width: min(100%, 920px); margin-inline: auto; }
+.card-col { grid-column: 1; grid-row: 2; min-width: 0; width: 100%; margin-inline: auto; }
 .follow { grid-column: 1; grid-row: 3; width: min(100%, 920px); margin-inline: auto; }
 .follow-lede { margin-bottom: 12px; }
-/* Desktop hero (owner request): intro copy left (~40%), the tool panel
-   right, so headline, selling points and the tool share the first screen;
-   the moved full hero paragraph + calls to action stay under the panel.
-   Below the 980px desktop breakpoint the section keeps the stacked order
-   (text, panel, facts+ctas) — phones and tablets are unchanged. */
-@media (min-width: 981px) {
-
-}
 .tool-under { padding: 12px 0 0; margin-top: 14px; border-top: 1px solid rgba(154, 164, 181, 0.18); }
 .tool-card { scroll-margin-top: 16px; }
 
@@ -299,12 +295,16 @@ main { display: block; padding-bottom: 8px; }
 .split { display: grid; grid-template-columns: minmax(0, 66ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
 .split .prose-side { min-width: 0; }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
 .step { background: var(--surface); border-radius: var(--r-card); padding: 18px; }
 .step h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .step p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
 
-.items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+/* Three columns on the desktop container: a 3-item list fills one row. When
+   a lone card would still drop into its own row (4, 7, … items), it spans
+   the full row instead of sitting orphaned under full rows. */
+.steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: 1 / -1; }
 .item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
 
@@ -387,6 +387,9 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two columns here, so a lone last card (odd item count) spans the row. */
+  .steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: auto; }
+  .steps > :last-child:nth-child(odd), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* Below the desktop breakpoint the header stays ONE line: the inline nav
      hides, the same links ride behind the Menu <details>, and the remaining
      row — brand, account control, Menu toggle — never stacks. */
@@ -487,22 +490,21 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
   .clear-file:hover { color: var(--text); }
 
 /* ---------- desktop: the whole tool loop in one screen (P4/D01) ----------
-   From 980px up the deep controls stay open all the time — that is the
-   promise the card copy makes and what the top competitors do — so the
-   card pays for them with tighter spacing instead of pushing the export
-   row with the Download button below the fold at 1440x900. Phones keep
-   the "More options" drawer until a file is loaded (the recorded
-   first-screen decision for 390px). */
+   From 980px up the card keeps the phone order: input, start, result.
+   The rarely used deep controls stay in the collapsed "More options"
+   drawer there too, so the first screen shows the few controls a visitor
+   decides with and the drop zone carries the screen; opening the drawer
+   reveals the full control set in two columns. Phones keep the drawer
+   until a file is loaded (the recorded first-screen decision for 390px). */
 @media (min-width: 980px) {
   .tool-card { padding: 16px 20px 12px; }
   .tool-card h2 { margin: 0 0 6px; }
   .tool-card .preset-pills { margin: -2px 0 8px; }
-  .tool-card .dropzone { padding: 6px 16px; gap: 3px; }
+  .tool-card .dropzone { padding: 36px 24px; gap: 10px; min-height: 220px; justify-content: center; }
   .tool-card .dropzone.has-file .dz-note { display: none; }
   .tool-card .player { margin-top: 5px; gap: 3px; }
   .tool-card .waveform { height: 36px; }
   .tool-card .more { margin-top: 5px; padding: 2px 12px; }
-  .tool-card .more > .more-summary { display: none; }
   .tool-card .more-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 22px; padding: 0 0 4px; align-items: center; }
   .tool-card .more-body > * { min-width: 0; }
   .tool-card .more-body .controls-free,

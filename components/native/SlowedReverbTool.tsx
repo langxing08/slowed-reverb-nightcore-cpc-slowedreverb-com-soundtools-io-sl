@@ -231,18 +231,9 @@ export default function SlowedReverbTool({
     dropAtRef.current = dropAt;
   });
 
-  // Desktop keeps the deep controls permanently open — that is the promise
-  // on the card ("all controls are free" and the competitors show their
-  // sliders openly). Phones keep them behind "More options" until a file
-  // is loaded, per the recorded first-screen decision.
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 980px)");
-    const apply = () => setWide(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+  // "More options" stays collapsed until the visitor opens it, on every
+  // screen: the first screen keeps the input, the run control and the
+  // result in sight, and the deep controls are one summary click away.
 
   // The gate's Google link returns to this exact page (the header control
   // builds the same href in AccountArea).
@@ -1826,7 +1817,7 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <details className="more" open={hasFile || wide || undefined}>
+      <details className="more">
         <summary className="more-summary">{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
