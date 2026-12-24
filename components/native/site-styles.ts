@@ -304,7 +304,7 @@ main { display: block; padding-bottom: 8px; }
 /* Three columns on the desktop container: a 3-item list fills one row. When
    a lone card would still drop into its own row (4, 7, … items), it spans
    the full row instead of sitting orphaned under full rows. */
-.steps > :last-child:nth-child(3n+1), .items-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+.steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: 1 / -1; }
 .item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
 
@@ -388,7 +388,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 @media (max-width: 980px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two columns here, so a lone last card (odd item count) spans the row. */
-  .steps > :last-child:nth-child(3n+1), .items-grid > :last-child:nth-child(3n+1) { grid-column: auto; }
+  .steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: auto; }
   .steps > :last-child:nth-child(odd), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* Below the desktop breakpoint the header stays ONE line: the inline nav
      hides, the same links ride behind the Menu <details>, and the remaining
