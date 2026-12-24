@@ -37,7 +37,7 @@
     {
       "id": "make-your-own",
       "title": "How to make a slowed and reversion version",
-      "body": "You do not need audio software to make one. The [slowed and reverb maker](/) on this site's home page takes your file, slows it near 0.8x, adds the reverb, and previews the result in your browser — then a Google sign-in unlocks a watermark-free MP3 or WAV export. For the full walkthrough, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) covers the settings in more detail than this page needs, and [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side."
+      "body": "You do not need audio software to make one. The [slowed and reverb maker](/) on this site's home page takes your file, slows it near 0.8x, adds the reverb, and previews the result in your browser — then a Google sign-in unlocks a watermark-free MP3 or WAV export. For the full walkthrough, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) covers the settings in more detail than this page needs, and [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side. If you would rather hear the effect around a track inside Spotify itself, the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide walks through the options there."
     },
     {
       "id": "faq",

@@ -57,7 +57,7 @@
     {
       "id": "after-export",
       "title": "After the export",
-      "body": "The exported MP3 or WAV is an ordinary audio file. Play it anywhere, post it as a video soundtrack, or drop it into your music library alongside the original.",
+      "body": "The exported MP3 or WAV is an ordinary audio file. Play it anywhere, post it as a video soundtrack, or drop it into your music library alongside the original. To hear the same effect around songs inside Spotify, the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers that side of the sound.",
       "items": [
         {
           "title": "MP3 for sharing",
