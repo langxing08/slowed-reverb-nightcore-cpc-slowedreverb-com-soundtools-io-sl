@@ -1674,18 +1674,22 @@ export default function SlowedReverbTool({
             label open the picker natively, before React hydrates too; this
             handler covers the button itself, which a label never forwards
             to (its target is interactive content). */}
-        <button
-          type="button"
+        {/* Not a <button>: a label's activation behaviour never forwards a
+            click made on interactive content inside it, so this control as a
+            button was dead until React hydrated — the picker simply did not
+            open (UX inspection chg_ux_06113603ec6ebfef: three sessions of
+            dead clicks on the file entry). A styled inert span is not
+            interactive content, so the browser opens the picker through the
+            label natively — before hydration, after it, and on a page whose
+            JavaScript failed — with no handler of its own. The input below
+            stays the real control: keyboard-reachable, labelled, and the
+            focus-within ring lights the card from it. */}
+        <span
           className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
           data-idle={hasFile ? undefined : "true"}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            fileInputRef.current?.click();
-          }}
         >
           {hasFile ? t.chooseFile : t.primaryNotReady}
-        </button>
+        </span>
         <p className="dz-note">{t.dropzoneText}</p>
       </label>
       {/* The kit's non-React status node lands here; this input is the only
