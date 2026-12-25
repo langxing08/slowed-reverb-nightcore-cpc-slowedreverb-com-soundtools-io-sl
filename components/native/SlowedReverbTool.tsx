@@ -171,6 +171,7 @@ export default function SlowedReverbTool({
   const [resumeArmed, setResumeArmed] = useState(false);
   const [snapshotSaved, setSnapshotSaved] = useState(true);
   const resumeExportRef = useRef(false);
+  const autoExportRef = useRef(false);
   const restoringRef = useRef(false);
   const resumeKey = `sr-resume-${variant.id}`;
   const pitchBufRef = useRef<AudioBuffer | null>(null);
@@ -740,7 +741,19 @@ export default function SlowedReverbTool({
   const loadSample = useCallback(() => {
     void fetch(SAMPLE_PATH)
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`sample ${res.status}`))))
-      .then((blob) => loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample"))
+      .then(async (blob) => {
+        await loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample");
+        // The example shows the tool's real output, not only a loaded file
+        // (QA post-launch: a sample control with no visible result tells a
+        // visitor nothing): once the sample is decoded it is rendered with
+        // the settings on screen, so the result card below the panel is the
+        // tool's own product. A visitor's own file keeps the plain flow —
+        // load, preview, export by hand; the sample never touches it. The
+        // render is armed here and fired by the effect below once the ready
+        // phase has committed — calling runExport here would read a closure
+        // whose phase is still "decoding".
+        autoExportRef.current = true;
+      })
       .catch(() => {
         setPhase("error");
         failStepRef.current = "sample";
@@ -1184,6 +1197,13 @@ export default function SlowedReverbTool({
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
   }, [bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
+  // The sample loader is declared before the export; it arms autoExportRef
+  // and this effect runs the export once the ready phase has committed.
+  useEffect(() => {
+    if (!autoExportRef.current || phase !== "ready") return;
+    autoExportRef.current = false;
+    void runExport();
+  }, [phase, runExport]);
 
   // Free the last blob when the panel goes away.
   useEffect(
@@ -2322,7 +2342,14 @@ export default function SlowedReverbTool({
           button: lead left, the action right at a third of the panel's
           width. The credit and the one privacy line moved below the panel
           into the page's .follow block (first-screen-text: keep the first
-          screen to the short lede and the dropzone hint). */}
+          screen to the short lede and the dropzone hint). Pressing it is a
+          sample interaction, kept apart from the customer's own controls:
+          the button sits outside the panel in its own row, the lead names it
+          an example, and the run shows the tool's real output — the sample
+          is decoded and rendered with the settings on screen, so the result
+          card the customer flow produces is what the visitor can verify
+          (QA post-launch: a sample control with no visible output tells a
+          visitor nothing about whether the tool works). */}
       <div className="tool-under">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
