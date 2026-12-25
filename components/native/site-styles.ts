@@ -300,13 +300,15 @@ main { display: block; padding-bottom: 8px; }
 .step h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .step p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
 
-.items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
-/* Three columns on the desktop container: a 3-item list fills one row. When
-   a lone card would still drop into its own row (4, 7, … items), it spans
+.items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+/* Two columns on the desktop container: an item card's body then runs a
+   readable measure (~45–90 characters a line) instead of a 3-column strip
+   the eye re-tracks every few words (560px minimum computed one 109-char
+   column here; 520px fits two). A lone last card (odd item count) spans
    the full row instead of sitting orphaned under full rows. */
-.steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: 1 / -1; }
+.steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
-.item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
+.item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; max-width: var(--measure); }
 
 .figure { margin: 0; min-width: 0; }
 .figure figcaption a { color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
@@ -386,7 +388,7 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps, .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two columns here, so a lone last card (odd item count) spans the row. */
   .steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(${3}n+1) { grid-column: auto; }
   .steps > :last-child:nth-child(odd), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }

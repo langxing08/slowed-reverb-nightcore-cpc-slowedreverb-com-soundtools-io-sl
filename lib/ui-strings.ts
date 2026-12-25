@@ -159,8 +159,8 @@ const en: UiStrings = {
   chooseFile: "Choose file",
   dropzoneText: "Drop a song or video here — MP3, WAV, M4A, FLAC, OGG or video.",
   dropzonePrivacy: "Your audio never leaves your device.",
-  trySampleLead: "Hear it first?",
-  trySampleLink: "Load the sample song",
+  trySampleLead: "Example, no file of your own needed — it renders a real result here:",
+  trySampleLink: "Run the sample song",
   sampleCredit:
     "Sample: “Maple Leaf Rag” (1907) by Vess L. Ossman’s Banjo Orchestra — public domain (Internet Archive).",
   closingLine: "Ready to slow a song of your own? The maker is waiting up top.",
