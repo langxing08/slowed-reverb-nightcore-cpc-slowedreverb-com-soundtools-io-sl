@@ -178,6 +178,10 @@ main { display: block; padding-bottom: 8px; }
 .btn-sample { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--r-ctl); background: transparent; color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
 .btn-sample:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
 .btn-sample:active { background: #12171f; }
+/* The example's own result, shown where the example lives (QA post-launch:
+   a sample control with no visible output tells a visitor nothing about
+   whether the tool works). Same measure cap as reading text. */
+.sample-result-line { margin: 10px 0 0; max-width: var(--measure); font-size: 0.9rem; font-weight: 600; color: var(--accent); }
 .sample-credit { display: block; font-size: 0.78rem; color: var(--quiet); margin: 10px 0 0; max-width: var(--measure); }
 
 .player { margin-top: 14px; display: grid; gap: 10px; }
@@ -295,10 +299,15 @@ main { display: block; padding-bottom: 8px; }
 .split { display: grid; grid-template-columns: minmax(0, 66ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
 .split .prose-side { min-width: 0; }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+/* Two columns on the desktop container (same reasoning as .items-grid
+   below): a 3-column strip of steps ran ~36 characters a line, so the eye
+   re-tracked every few words; 520px fits two steps and gives each body a
+   readable measure. The step body is also capped at the page measure so a
+   full-row last step never runs past 90 characters a line. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
 .step { background: var(--surface); border-radius: var(--r-card); padding: 18px; }
 .step h3 { font-size: 1.05rem; margin: 0 0 6px; }
-.step p { margin: 0; color: var(--quiet); font-size: 0.95rem; }
+.step p { margin: 0; color: var(--quiet); font-size: 0.95rem; max-width: var(--measure); }
 
 .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
 /* Two columns on the desktop container: an item card's body then runs a
@@ -306,7 +315,7 @@ main { display: block; padding-bottom: 8px; }
    the eye re-tracks every few words (560px minimum computed one 109-char
    column here; 520px fits two). A lone last card (odd item count) spans
    the full row instead of sitting orphaned under full rows. */
-.steps > :last-child:nth-child(${3}n+1), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.steps > :last-child:nth-child(odd), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; max-width: var(--measure); }
 
