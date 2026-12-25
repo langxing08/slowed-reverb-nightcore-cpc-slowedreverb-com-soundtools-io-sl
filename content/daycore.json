@@ -101,7 +101,7 @@
   "faq": [
     {
       "question": "What is the difference between daycore and slowed and reverb?",
-      "answer": "[Slowed and reverb](/slowed-and-reverb/) is usually a small slowdown plus an added reverb effect, keeping the vocals close to the original pitch. Daycore slows further, 0.75x to 0.9x, and lets the pitch drop with the speed instead of adding reverb. Many edits combine both, and the main tool can do that in one pass."
+      "answer": "[Slowed and reverb](/slowed-and-reverb/) is usually a small slowdown plus an added reverb effect, keeping the vocals close to the original pitch. Daycore slows further, 0.75x to 0.9x, and lets the pitch drop with the speed instead of adding reverb. Many edits combine both, and the main tool can do that in one pass. For the opposite end of the dial — a song sped up past its normal tempo with the pitch raised — the [sped up song maker](/sped-up/) is that page."
     },
     {
       "question": "Why does daycore sound deeper than other slowed versions?",
