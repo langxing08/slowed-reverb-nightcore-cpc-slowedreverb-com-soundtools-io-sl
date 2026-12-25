@@ -36,9 +36,34 @@
     },
     {
       "id": "make-your-own",
-      "title": "How to make a slowed and reversion version",
-      "body": "You do not need audio software to make one. The [slowed and reverb maker](/) on this site's home page takes your file, slows it near 0.8x, adds the reverb, and previews the result in your browser — then a Google sign-in unlocks a watermark-free MP3 or WAV export. For the full walkthrough, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) covers the settings in more detail than this page needs, and [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side. If you would rather hear the effect around a track inside Spotify itself, the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide walks through the options there."
+  "title": "How to make slowed and reverb songs",
+  "body": "You do not need audio software, and you do not upload anything: the [slowed and reverb maker](/) runs entirely in this site's pages, in your browser, and your audio never leaves your device. It takes about a minute — pick a song, set the sound, export. A free Google sign-in is asked for only at the export step; there is no paid tier and nothing to buy. For the settings in more detail, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) goes deeper than this page needs, [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side, and the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers making the effect around a track inside Spotify itself.",
+  "steps": [
+    {
+      "title": "Choose a file",
+      "body": "Open the [slowed and reverb maker](/) and pick an MP3, WAV, M4A or FLAC from your device — or drop a video and the tool takes its audio track. Decoding happens in your browser; nothing is uploaded."
     },
+    {
+      "title": "Slow it to about 0.8x",
+      "body": "Set the tempo anywhere around 0.8x and listen: the pitch follows the speed, so the slowed take stays natural rather than drifting deep."
+    },
+    {
+      "title": "Add the reverb",
+      "body": "Raise the reverb until the room wash sits behind the slowed take, and preview it live as many times as you like before you commit."
+    },
+    {
+      "title": "Export your MP3 or WAV",
+      "body": "Pick MP3 or WAV and sign in with Google when the export asks — signing in is free, and the finished file downloads straight from the page."
+    }
+  ],
+  "ctas": [
+    {
+      "href": "/",
+      "label": "Open the slowed and reverb maker",
+      "primary": true
+    }
+  ]
+},
     {
       "id": "faq",
       "title": "Questions people ask about the sound",
