@@ -110,6 +110,10 @@ export default function SlowedReverbTool({
   const [processedPeaks, setProcessedPeaks] = useState<number[]>([]);
   const [errorLine, setErrorLine] = useState("");
   const [resultLine, setResultLine] = useState("");
+  // True while the rendered result on screen came from the marked example:
+  // its output is then echoed inside the sample area itself, so the visitor
+  // can verify what the example makes right where the example lives.
+  const [sampleRun, setSampleRun] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   // The finished file is always offered as a real link in the success state:
   // a programmatic click fired after the async render carries dead user
@@ -589,6 +593,10 @@ export default function SlowedReverbTool({
       // Remember the exact input so a decode failure's Retry re-reads this
       // same file instead of asking the visitor to choose it again.
       lastInputRef.current = file;
+      // The sample area's example-output line only ever shows the sample's
+      // own result: any load with another source (a drop, a pick, a Retry)
+      // retires it, so a later customer export never echoes in the example.
+      setSampleRun(source === "sample");
       // A new input retires the export gate's resume snapshot: the visitor
       // moved on, and a round-trip must never bring back an older file.
       void resumeDel(resumeKey);
@@ -743,6 +751,7 @@ export default function SlowedReverbTool({
       .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`sample ${res.status}`))))
       .then(async (blob) => {
         await loadFile(new File([blob], "maple-leaf-rag-1907.mp3", { type: "audio/mpeg" }), "sample");
+        setSampleRun(true);
         // The example shows the tool's real output, not only a loaded file
         // (QA post-launch: a sample control with no visible result tells a
         // visitor nothing): once the sample is decoded it is rendered with
@@ -2357,6 +2366,9 @@ export default function SlowedReverbTool({
             {t.trySampleLink}
           </button>
         </div>
+        {sampleRun && phase === "success" && resultLine ? (
+          <p className="sample-result-line" role="status">{resultLine}</p>
+        ) : null}
       </div>
     </section>
   );
