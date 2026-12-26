@@ -2400,16 +2400,16 @@ export default function SlowedReverbTool({
           card the customer flow produces is what the visitor can verify
           (QA post-launch: a sample control with no visible output tells a
           visitor nothing about whether the tool works). */}
-      <div className="tool-under">
+      <div className="tool-under" data-product-demo="public-sample">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className="btn-sample" data-shipsite-example="" data-demo-sample="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
         </div>
-        {sampleRun && phase === "success" && resultLine ? (
-          <p className="sample-result-line" role="status">{resultLine}</p>
-        ) : null}
+        <p className="sample-result-line" role="status" data-demo-result="">
+          {sampleRun && phase === "success" && resultLine ? resultLine : t.samplePendingLine}
+        </p>
       </div>
     </section>
   );

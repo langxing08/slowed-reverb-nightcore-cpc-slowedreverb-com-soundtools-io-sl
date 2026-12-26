@@ -35,20 +35,32 @@
       "id": "where-it-came-from",
       "title": "Where the sound comes from",
       "body": "The style grew out of chopped and screwed production, a Houston tradition of slowing tracks, and found its widest audience through short-form video.",
-      "items": [
-        {
-          "title": "Chopped and screwed roots",
-          "body": "Slowing records to a heavy, dragging tempo was pioneered in 1990s Houston and named after DJ Screw. Modern slowed edits borrow the tempo move with far lighter processing."
-        },
-        {
-          "title": "The short-form video loop",
-          "body": "On TikTok, slowed versions became a standard audio choice: a familiar song at a dreamier pace stands out in the feed. A slowed track used as TikTok audio often drives listeners back to search the original."
-        },
-        {
-          "title": "The playlist economy",
-          "body": "Streaming playlists built around slowed tracks formalized the sound, and official slowed releases from artists followed. A slowed and reverbed edit is now a normal part of how songs circulate."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Era",
+          "What it was"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Chopped and screwed roots",
+              "Slowing records to a heavy, dragging tempo was pioneered in 1990s Houston and named after DJ Screw. Modern slowed edits borrow the tempo move with far lighter processing."
+            ]
+          },
+          {
+            "cells": [
+              "The short-form video loop",
+              "On TikTok, slowed versions became a standard audio choice: a familiar song at a dreamier pace stands out in the feed. A slowed track used as TikTok audio often drives listeners back to search the original."
+            ]
+          },
+          {
+            "cells": [
+              "The playlist economy",
+              "Streaming playlists built around slowed tracks formalized the sound, and official slowed releases from artists followed. A slowed and reverbed edit is now a normal part of how songs circulate."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-to-make-one",

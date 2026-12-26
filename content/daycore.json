@@ -21,20 +21,32 @@
       "id": "how-it-works",
       "title": "How to make a daycore song",
       "body": "The steps are the same three moves as any edit here, plus the export. Everything runs in your browser tab — the file never leaves your device.",
-      "steps": [
-        {
-          "title": "Choose your track",
-          "body": "Drop in an audio file, or a video whose audio you want. If you would rather slow the song down without the pitch changing, the [slowed reverb generator](/slow-reverb-generator/) is the preset built for that."
-        },
-        {
-          "title": "Slow it down",
-          "body": "Set the speed between 0.75x and 0.9x. Because the pitch follows the speed, vocals sit lower and warmer than the original — that is the daycore sound."
-        },
-        {
-          "title": "Listen, then export",
-          "body": "Preview as long as you like. When it sounds right, click export: a Google sign-in opens if you are not signed in, then your watermark-free MP3 or WAV is saved."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Choose your track",
+              "Drop in an audio file, or a video whose audio you want. If you would rather slow the song down without the pitch changing, the [slowed reverb generator](/slow-reverb-generator/) is the preset built for that."
+            ]
+          },
+          {
+            "cells": [
+              "Slow it down",
+              "Set the speed between 0.75x and 0.9x. Because the pitch follows the speed, vocals sit lower and warmer than the original — that is the daycore sound."
+            ]
+          },
+          {
+            "cells": [
+              "Listen, then export",
+              "Preview as long as you like. When it sounds right, click export: a Google sign-in opens if you are not signed in, then your watermark-free MP3 or WAV is saved."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "settings-guide",

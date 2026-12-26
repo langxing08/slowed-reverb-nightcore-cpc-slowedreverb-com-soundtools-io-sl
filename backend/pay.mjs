@@ -88,7 +88,7 @@ const PLANS = {
     annualSavingsUsd: 8,
     summary: "Pitch-preserving slow, the Half-time Drop and 20-file batch — synced to your account.",
     entitlements: [
-      "Everything in Free — unlimited exports, still no watermark",
+      "Everything in Free — the same watermark-free MP3 and WAV exports",
       "Pitch-preserving slow-down: the tempo drops, the vocals keep their pitch",
       "The Half-time Drop transition and batch export, up to 20 files per job",
       "Presets and history follow your account to every device",

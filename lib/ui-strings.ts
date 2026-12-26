@@ -23,6 +23,7 @@ export type UiStrings = {
   trySampleLead: string;
   trySampleLink: string;
   sampleCredit: string;
+  samplePendingLine: string;
   decodingLine: string;
   fileReadyLine: string;
   readyNextHint: string;
@@ -163,6 +164,8 @@ const en: UiStrings = {
   trySampleLink: "Run the sample song",
   sampleCredit:
     "Sample: “Maple Leaf Rag” (1907) by Vess L. Ossman’s Banjo Orchestra — public domain (Internet Archive).",
+  samplePendingLine:
+    "Press it and the sample’s real result lands here — a playable preview plus the MP3 or WAV download, the same output your own file gets.",
   closingLine: "Ready to slow a song of your own? The maker is waiting up top.",
   closingCta: "Choose an audio file",
   decodingLine: "Decoding your file…",

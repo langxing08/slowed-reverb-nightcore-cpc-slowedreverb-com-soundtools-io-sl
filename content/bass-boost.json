@@ -21,24 +21,38 @@
       "id": "how-it-works",
       "title": "How the bass boost works",
       "body": "The tool reads your file on your device, lifts its low frequencies by the gain you choose, and plays the result back instantly. The tempo, key and vocal stay exactly where they were.",
-      "items": [
-        {
-          "title": "Drop in a file",
-          "body": "Pick an MP3, WAV, M4A, FLAC or video file from your device. Nothing uploads, so even large files start right away."
-        },
-        {
-          "title": "Set the gain",
-          "body": "Raise the bass gain until the low end hits the way you want. A little goes far: most tracks sit well between a gentle lift and a strong boost."
-        },
-        {
-          "title": "Preview before export",
-          "body": "Listen to the boosted version in full before you commit. Tweaking the gain never costs anything and never needs an account."
-        },
-        {
-          "title": "Export with Google sign-in",
-          "body": "When it sounds right, sign in with Google and export a watermark-free MP3 or WAV. Signing in is the only step that needs an account."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Stage",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Drop in a file",
+              "Pick your file from your device — audio or video, in any of the formats listed up top. Nothing uploads, so even large files start right away."
+            ]
+          },
+          {
+            "cells": [
+              "Set the gain",
+              "Raise the bass gain until the low end hits the way you want. A little goes far: most tracks sit well between a gentle lift and a strong boost."
+            ]
+          },
+          {
+            "cells": [
+              "Preview before export",
+              "Listen to the boosted version in full before you commit. Tweaking the gain never costs anything and never needs an account."
+            ]
+          },
+          {
+            "cells": [
+              "Export with Google sign-in",
+              "When it sounds right, sign in with Google and export a watermark-free MP3 or WAV. Signing in is the only step that needs an account."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "settings-guide",

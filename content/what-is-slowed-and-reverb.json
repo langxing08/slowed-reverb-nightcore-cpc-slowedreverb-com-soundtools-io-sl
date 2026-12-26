@@ -14,20 +14,32 @@
       "id": "anatomy",
       "title": "What actually changes in the audio",
       "body": "Two controls produce the entire style. Understanding each one is the difference between a version that sounds intentional and one that just sounds wrong.",
-      "items": [
-        {
-          "title": "Speed",
-          "body": "Anything below about 0.9x reads as slowed. At 0.8x the tempo and the vocal pitch both fall; at 0.7x most songs start to drag and lose their groove."
-        },
-        {
-          "title": "Reverb",
-          "body": "A reverb tail makes each note trail off into a sense of space. Small amounts add warmth and glue; heavy amounts dissolve the drums into wash."
-        },
-        {
-          "title": "The combination",
-          "body": "Either move alone sounds like a mistake. Together they produce the familiar dreamy, late-night character the style is named for."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Dial",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "Anything below about 0.9x reads as slowed. At 0.8x the tempo and the vocal pitch both fall; at 0.7x most songs start to drag and lose their groove."
+            ]
+          },
+          {
+            "cells": [
+              "Reverb",
+              "A reverb tail makes each note trail off into a sense of space. Small amounts add warmth and glue; heavy amounts dissolve the drums into wash."
+            ]
+          },
+          {
+            "cells": [
+              "The combination",
+              "Either move alone sounds like a mistake. Together they produce the familiar dreamy, late-night character the style is named for."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "origin",
@@ -36,34 +48,48 @@
     },
     {
       "id": "make-your-own",
-  "title": "How to make slowed and reverb songs",
-  "body": "You do not need audio software, and you do not upload anything: the [slowed and reverb maker](/) runs entirely in this site's pages, in your browser, and your audio never leaves your device. It takes about a minute — pick a song, set the sound, export. A free Google sign-in is asked for only at the export step. If you ever want batch export or preset sync, the paid plans are on the [pricing page](/pricing/). For the settings in more detail, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) goes deeper than this page needs, [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side, and the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers making the effect around a track inside Spotify itself.",
-  "steps": [
-    {
-      "title": "Choose a file",
-      "body": "Open the [slowed and reverb maker](/) and pick an MP3, WAV, M4A or FLAC from your device — or drop a video and the tool takes its audio track. Decoding happens in your browser; nothing is uploaded."
+      "title": "How to make slowed and reverb songs",
+      "body": "You do not need audio software, and you do not upload anything: the [slowed and reverb maker](/) runs entirely in this site's pages, in your browser, and your audio never leaves your device. It takes about a minute — pick a song, set the sound, export. A free Google sign-in is asked for only at the export step. If you ever want batch export or preset sync, the paid plans are on the [pricing page](/pricing/). For the settings in more detail, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) goes deeper than this page needs, [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side, and the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers making the effect around a track inside Spotify itself.",
+      "ctas": [
+        {
+          "href": "/",
+          "label": "Open the slowed and reverb maker",
+          "primary": true
+        }
+      ],
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Choose a file",
+              "Open the [slowed and reverb maker](/) and pick an MP3, WAV, M4A or FLAC from your device — or drop a video and the tool takes its audio track. Decoding happens in your browser; nothing is uploaded."
+            ]
+          },
+          {
+            "cells": [
+              "Slow it to about 0.8x",
+              "Set the tempo anywhere around 0.8x and listen: the pitch follows the speed, so the slowed take stays natural rather than drifting deep."
+            ]
+          },
+          {
+            "cells": [
+              "Add the reverb",
+              "Raise the reverb until the room wash sits behind the slowed take, and preview it live as many times as you like before you commit."
+            ]
+          },
+          {
+            "cells": [
+              "Export your MP3 or WAV",
+              "Pick MP3 or WAV and sign in with Google when the export asks — signing in is free, and the finished file downloads straight from the page."
+            ]
+          }
+        ]
+      }
     },
-    {
-      "title": "Slow it to about 0.8x",
-      "body": "Set the tempo anywhere around 0.8x and listen: the pitch follows the speed, so the slowed take stays natural rather than drifting deep."
-    },
-    {
-      "title": "Add the reverb",
-      "body": "Raise the reverb until the room wash sits behind the slowed take, and preview it live as many times as you like before you commit."
-    },
-    {
-      "title": "Export your MP3 or WAV",
-      "body": "Pick MP3 or WAV and sign in with Google when the export asks — signing in is free, and the finished file downloads straight from the page."
-    }
-  ],
-  "ctas": [
-    {
-      "href": "/",
-      "label": "Open the slowed and reverb maker",
-      "primary": true
-    }
-  ]
-},
     {
       "id": "faq",
       "title": "Questions people ask about the sound",

@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 
 const PRO_BENEFITS = [
-  "Everything in Free — unlimited exports, still no watermark",
+  "Everything in Free — the same watermark-free MP3 and WAV exports",
   "Batch export queue: up to 20 files per job, one-click ZIP download",
   "Cloud preset sync across your devices",
 ];
