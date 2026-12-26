@@ -31,9 +31,14 @@
       "body": "We use essential cookies for your signed-in session and privacy-friendly analytics to count page visits. No advertising cookies, and we do not sell data. Details are on the cookie policy page."
     },
     {
+      "id": "processor",
+      "title": "Our data processor",
+      "body": "Payment processing and the account infrastructure behind sign-in are operated for us by Waffo Pancake, which handles sign-in identifiers and payment records on our behalf and under our instructions. Waffo Pancake never receives your audio files: audio processing stays in your browser."
+    },
+    {
       "id": "rights",
       "title": "Your rights",
-      "body": "Ask through the contact form to see or delete the data connected to your account or messages, and we will act on it."
+      "body": "Ask through the contact form or by emailing hello@slowrv.com to see, correct or delete the data connected to your account or messages, and we will act on it."
     }
   ],
   "schema": {

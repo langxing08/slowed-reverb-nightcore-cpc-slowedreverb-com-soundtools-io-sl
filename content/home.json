@@ -15,24 +15,38 @@
       "id": "how-it-works",
       "title": "How to make a slowed and reverb version",
       "body": "Four short steps, and the whole thing happens on this page. Nothing is uploaded while you work.",
-      "steps": [
-        {
-          "title": "1. Load your file",
-          "body": "Pick an MP3, WAV or M4A, or a video file — the tool takes the video to audio for you, so you can drop in a saved clip and work from its sound directly."
-        },
-        {
-          "title": "2. Slow it down",
-          "body": "The classic slowed and reverb setting sits between 0.8x and 0.85x. Set your own speed and hear the change immediately — no render, no waiting."
-        },
-        {
-          "title": "3. Add the reverb",
-          "body": "Raise the reverb until the track sounds like it is playing in an empty room or a hall. Small amounts add warmth; too much buries the vocals."
-        },
-        {
-          "title": "4. Preview, then export",
-          "body": "Listen to the full slowed version before you commit. Happy with it? Sign in with Google and export a clean, watermark-free MP3 or WAV."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. Load your file",
+              "Pick an MP3, WAV or M4A, or a video file — the tool takes the video to audio for you, so you can drop in a saved clip and work from its sound directly."
+            ]
+          },
+          {
+            "cells": [
+              "2. Slow it down",
+              "The classic slowed and reverb setting sits between 0.8x and 0.85x. Set your own speed and hear the change immediately — no render, no waiting."
+            ]
+          },
+          {
+            "cells": [
+              "3. Add the reverb",
+              "Raise the reverb until the track sounds like it is playing in an empty room or a hall. Small amounts add warmth; too much buries the vocals."
+            ]
+          },
+          {
+            "cells": [
+              "4. Preview, then export",
+              "Listen to the full slowed version before you commit. Happy with it? Sign in with Google and export a clean, watermark-free MP3 or WAV."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "style-notes",

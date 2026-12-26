@@ -1,11 +1,13 @@
-// /pricing/ — Free is the whole product. The page states plainly what the
-// tool gives every visitor for free, the one thing asked of them (a free
-// Google sign-in at export), and that there is nothing to buy: no plans, no
-// checkout links, no store. The site has no paid tier (owner decision), so
-// the page renders no plan cards and no billing controls of any kind.
+// /pricing/ — The tiers are the owner's (2026-12): Free carries the whole
+// core job, and Pro ($4/month, $40/year, $39 lifetime) adds the 20-file
+// batch queue with one-click ZIP and cloud preset sync. The page states
+// what is free, the one thing asked of visitors (a free Google sign-in at
+// export), and renders the plan cards with their checkout links; a plan
+// the Worker cannot charge yet shows "coming soon" (PlanButtons).
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich } from "@/components/site/Rich";
+import { PlanButtons } from "@/components/site/PlanButtons";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { PageContent, PageSection, PageTable, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -92,6 +94,22 @@ function Section({
             ))}
           </div>
         ) : null}
+      </section>
+    );
+  }
+  if (section.id === "plans") {
+    // The tier cards with their checkout links are rendered by the
+    // PlanButtons client component; the section's own heading and body stay
+    // here with the page.
+    return (
+      <section id="plans" className={"section container" + band}>
+        <h2>{section.title}</h2>
+        {section.body ? (
+          <p className="section-body">
+            <Rich text={section.body} />
+          </p>
+        ) : null}
+        <PlanButtons />
       </section>
     );
   }

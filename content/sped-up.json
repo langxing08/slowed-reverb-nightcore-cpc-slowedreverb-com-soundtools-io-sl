@@ -21,24 +21,38 @@
       "id": "how-it-works",
       "title": "How to make a sped up song",
       "body": "Four steps, all of them on this page. Nothing is uploaded anywhere: the file is read and processed by your own browser, which is why it works even on a slow connection.",
-      "steps": [
-        {
-          "title": "Drop in your file",
-          "body": "Choose an audio file, or a video — MP4 and MOV are used for their audio track. The [nightcore](/nightcore/) preset lives in the same tool if you want the classic raised-pitch style."
-        },
-        {
-          "title": "Set the speed",
-          "body": "Move the speed to where you want it, typically 1.1x to 1.3x. The speed and pitch move together, the way a record speeding up sounds."
-        },
-        {
-          "title": "Preview the result",
-          "body": "Play the sped up version right away, with the [audio waveform](/how-to-slow-and-reverb-songs/) showing the whole track so you can jump to a chorus. The preview is free."
-        },
-        {
-          "title": "Sign in and export",
-          "body": "Click export. If you are not signed in yet, a Google sign-in window opens right there; once you are, you get a watermark-free MP3 or WAV saved to your device."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Drop in your file",
+              "Choose an audio file, or a video — MP4 and MOV are used for their audio track. The [nightcore](/nightcore/) preset lives in the same tool if you want the classic raised-pitch style."
+            ]
+          },
+          {
+            "cells": [
+              "Set the speed",
+              "Move the speed to where you want it, typically 1.1x to 1.3x. The speed and pitch move together, the way a record speeding up sounds."
+            ]
+          },
+          {
+            "cells": [
+              "Preview the result",
+              "Play the sped up version right away, with the [audio waveform](/how-to-slow-and-reverb-songs/) showing the whole track so you can jump to a chorus. The preview is free."
+            ]
+          },
+          {
+            "cells": [
+              "Sign in and export",
+              "Click export. If you are not signed in yet, a Google sign-in window opens right there; once you are, you get a watermark-free MP3 or WAV saved to your device."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "settings-guide",

@@ -21,24 +21,38 @@
       "id": "how-it-works",
       "title": "How conversion works",
       "body": "A converter answers one question: what do I get back, and in what file. You hand it audio or video, set the slowdown and the space around the voice, and it returns a clean audio file you can drop anywhere.",
-      "items": [
-        {
-          "title": "Input: any common file",
-          "body": "MP3, WAV, M4A, FLAC, or a video whose audio track you want. The file stays on your device the whole time."
-        },
-        {
-          "title": "Settings: speed and reverb",
-          "body": "Speed near 0.8x and a moderate reverb give the classic result. Both are adjustable, and every change plays back instantly."
-        },
-        {
-          "title": "Output: MP3 or WAV",
-          "body": "MP3 for phones and sharing, WAV for further editing. Exports are watermark-free."
-        },
-        {
-          "title": "Sign-in at export only",
-          "body": "Everything up to the export button is free to use. Google sign-in happens once, when the file is ready."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Part",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Input: any common file",
+              "Pick it from your device — nothing uploads, and the file stays there the whole time. The full format list is at the top of the page."
+            ]
+          },
+          {
+            "cells": [
+              "Settings: speed and reverb",
+              "Speed near 0.8x and a moderate reverb give the classic result. Both are adjustable, and every change plays back instantly."
+            ]
+          },
+          {
+            "cells": [
+              "Output: MP3 or WAV",
+              "MP3 for phones and sharing, WAV for further editing. Exports are watermark-free."
+            ]
+          },
+          {
+            "cells": [
+              "Sign-in at export only",
+              "Everything up to the export button is free to use. Google sign-in happens once, when the file is ready."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mp3-or-wav",

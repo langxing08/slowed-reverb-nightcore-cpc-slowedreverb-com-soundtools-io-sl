@@ -1011,9 +1011,19 @@ export default function SlowedReverbTool({
     }
   }, [t, variant]);
 
+  // The gate opener is declared after this callback (it needs
+  // persistResume); the ref keeps runExport's dependency list honest.
+  const openGateRef = useRef<() => void>(() => {});
+
   const runExport = useCallback(async () => {
     const buffer = decodedRef.current;
     if (!buffer || phase === "working" || phase === "decoding") return;
+    // Signed out with a current render already on screen: this press is
+    // purely the sign-in ask — no second render of the same job.
+    if (account.status !== "signed-in" && renderedRef.current && !staleRef.current) {
+      openGateRef.current();
+      return;
+    }
     // Announce the format this run will deliver before the first paint of
     // the working state: the download control stays mounted and labeled
     // with the incoming format for the whole job, so the offer never
@@ -1118,49 +1128,80 @@ export default function SlowedReverbTool({
       renderedParamsRef.current = { speed, reverb, bass };
       setProcessedPeaks(peaksOf(rendered, BUCKETS));
       const name = `${exportBaseName(fileName, variant.suffix)}.${ext}`;
-      // One shared hand-off for every format: anchor attached before the
-      // click, real download attribute, and no revoke anywhere near the
-      // click (WebKit has not claimed the blob yet; lib/audio/download.ts).
-      const url = offerBlobDownload(blob, name, { previousUrl: downloadUrlRef.current });
-      downloadUrlRef.current = url;
-      downloadFmtRef.current = fmt;
-      // The plan's export event: local encoding finished and the download
-      // starts here — the moment it happens. The visible link fires it again
-      // when the visitor saves another copy; each download counts once.
-      trackEvent("export", {
-        attempt_id: attemptIdRef.current,
-        duration_seconds: Math.round(rendered.duration * 10) / 10,
-        format: fmt === "wav" ? "wav" : fmt === "mp3-192" ? "mp3-192" : "mp3-320",
-        tool: planTool,
-      });
-      setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+      // Owner rule (orq_r1vuvxu71x): the finished file saves only for a
+      // signed-in visitor. Signed out, nothing downloads and nothing here
+      // may say a download started (no lineDone, no "Saved …"): the render
+      // completes where it is, the result line states it honestly with the
+      // real values, and the gate opens with the resume copy — the export
+      // continues on its own once the visitor is back, signed in.
+      if (account.status === "signed-in") {
+        // One shared hand-off for every format: anchor attached before the
+        // click, real download attribute, and no revoke anywhere near the
+        // click (WebKit has not claimed the blob yet; lib/audio/download.ts).
+        const url = offerBlobDownload(blob, name, { previousUrl: downloadUrlRef.current });
+        downloadUrlRef.current = url;
+        downloadFmtRef.current = fmt;
+        // The plan's export event: local encoding finished and the download
+        // starts here — the moment it happens. The visible link fires it again
+        // when the visitor saves another copy; each download counts once.
+        trackEvent("export", {
+          attempt_id: attemptIdRef.current,
+          duration_seconds: Math.round(rendered.duration * 10) / 10,
+          format: fmt === "wav" ? "wav" : fmt === "mp3-192" ? "mp3-192" : "mp3-320",
+          tool: planTool,
+        });
+        setDownload({ url, name, label: ext === "wav" ? t.primaryWav : t.primaryMp3 });
+        setResultLine(
+          formatMessage(t.resultLine, {
+            file: name,
+            speed: speed.toFixed(2),
+            reverb: String(reverb),
+            bass: `+${Math.round(bass)} dB`,
+            duration: formatDuration(rendered.duration),
+            format: fmtLabel,
+          }),
+        );
+        setStage("done");
+        setPct(100);
+      } else {
+        // No "Done" chip, no encode line: the render finished, nothing was
+        // saved, and the gate carries the ask.
+        setStage(null);
+        setPct(null);
+        setResultLine(
+          formatMessage(t.resultLineSignedOut, {
+            file: name,
+            speed: speed.toFixed(2),
+            reverb: String(reverb),
+            duration: formatDuration(rendered.duration),
+            format: fmtLabel,
+          }),
+        );
+      }
       setPendingFmt(null);
       setStale(false);
-      setResultLine(
-        formatMessage(t.resultLine, {
-          file: name,
-          speed: speed.toFixed(2),
-          reverb: String(reverb),
-          bass: `+${Math.round(bass)} dB`,
-          duration: formatDuration(rendered.duration),
-          format: fmtLabel,
-        }),
-      );
-      setStage("done");
-      setPct(100);
-      // The file was handed off at the click above, but the download *event*
-      // the browser fires for it lands a moment later (WebKit especially).
-      // Wait a beat before announcing the result, so the hand-off is always
-      // observed while the panel is still in its working state — a strict
-      // harness, or a slow browser, must never see a finished result whose
-      // file save was missed. The wait is quiet: the bar is at 100%, the page
-      // stays responsive, and the visitor gains nothing by it being shorter.
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      if (account.status === "signed-in") {
+        // The file was handed off at the click above, but the download *event*
+        // the browser fires for it lands a moment later (WebKit especially).
+        // Wait a beat before announcing the result, so the hand-off is always
+        // observed while the panel is still in its working state — a strict
+        // harness, or a slow browser, must never see a finished result whose
+        // file save was missed. The wait is quiet: the bar is at 100%, the page
+        // stays responsive, and the visitor gains nothing by it being shorter.
+        await new Promise((resolve) => setTimeout(resolve, 600));
+      } else {
+        // No hand-off happened — the gate holds the save. Open it (it
+        // persists the resume snapshot) and announce the honest result
+        // straight away.
+        openGateRef.current();
+      }
       setPhase("success");
       // A format chosen while this export was still running takes effect
       // now: the finished render is re-encoded in place. This hook is what
-      // makes that race impossible to strand silently.
-      window.setTimeout(() => void startFormatSwitch(), 0);
+      // makes that race impossible to strand silently. A signed-out visitor
+      // has no download to keep current — their next Download press renders
+      // again (or just opens the gate when the render is current).
+      if (account.status === "signed-in") window.setTimeout(() => void startFormatSwitch(), 0);
       // The plan's task_complete: the core action finished and the result is
       // there. custom_tweaks says whether the visitor moved a slider beyond
       // the locked preset (prd.md §5).
@@ -1205,7 +1246,7 @@ export default function SlowedReverbTool({
       };
       trackEvent("task_error", { attempt_id: attemptIdRef.current, reason: "render_failed", tool: planTool });
     }
-  }, [bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
+  }, [account, bass, fadeInS, fadeOutS, fileName, flushJob, phase, planTool, reverb, speed, startFormatSwitch, t, trimA, trimB, variant]);
   // The sample loader is declared before the export; it arms autoExportRef
   // and this effect runs the export once the ready phase has committed.
   useEffect(() => {
@@ -1257,6 +1298,7 @@ export default function SlowedReverbTool({
     setSignInGate(true);
     trackEvent("sign_in_shown", { attempt_id: attemptIdRef.current, moment: "export", tool: planTool });
   }, [persistResume, planTool]);
+  openGateRef.current = openSignInGate;
 
   const onPrimary = useCallback(() => {
     if (phase === "working" || phase === "decoding") return;
@@ -2257,7 +2299,6 @@ export default function SlowedReverbTool({
             </span>
           </div>
           <p className="result-sub">{t.resultHint}</p>
-          {account.status !== "signed-in" ? <p className="signin-note">{t.resultLineSignedOut}</p> : null}
         </div>
       ) : null}
 
@@ -2359,16 +2400,16 @@ export default function SlowedReverbTool({
           card the customer flow produces is what the visitor can verify
           (QA post-launch: a sample control with no visible output tells a
           visitor nothing about whether the tool works). */}
-      <div className="tool-under">
+      <div className="tool-under" data-product-demo="public-sample">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" onClick={loadSample}>
+          <button type="button" className="btn-sample" data-shipsite-example="" data-demo-sample="" onClick={loadSample}>
             {t.trySampleLink}
           </button>
         </div>
-        {sampleRun && phase === "success" && resultLine ? (
-          <p className="sample-result-line" role="status">{resultLine}</p>
-        ) : null}
+        <p className="sample-result-line" role="status" data-demo-result="">
+          {sampleRun && phase === "success" && resultLine ? resultLine : t.samplePendingLine}
+        </p>
       </div>
     </section>
   );

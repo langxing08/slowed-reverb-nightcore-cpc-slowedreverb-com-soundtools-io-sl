@@ -33,6 +33,9 @@ WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
 # metadata shipsite_project_id + shipsite_tier_id (2026-12-20).
 WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
+# Pro Lifetime ($39 one-time, tier pro-lifetime), created test-first then
+# published to production with the same tags (2026-12, orq_r1imfxrk1s).
+WAFFO_PRODUCT_PRO_LIFETIME = "PROD_7W26i7Rs7RyeQaNTU2sUHR"
 
 [env.preview]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n-preview"
@@ -60,6 +63,7 @@ PAYMENT_PROVIDER = "waffo"
 WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
 WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
+WAFFO_PRODUCT_PRO_LIFETIME = "PROD_7W26i7Rs7RyeQaNTU2sUHR"
 
 [env.production]
 name = "shipsite-site-prj-c8076862-926-slowed-reverb-n"
@@ -87,6 +91,7 @@ PAYMENT_PROVIDER = "waffo"
 WAFFO_STORE_ID = "STO_5BzuQML8Iw3ETSaq1RSZF5"
 WAFFO_PRODUCT_PRO = "PROD_4zsDcbG4xpx0C9ZOSTmIjk"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7k0IVaaWNDohJ610nex7mj"
+WAFFO_PRODUCT_PRO_LIFETIME = "PROD_7W26i7Rs7RyeQaNTU2sUHR"
 
 # Contact inbox + page events, one database per environment so QA's rows
 # never reach visitor data. Schema: migrations/0001_init.sql.

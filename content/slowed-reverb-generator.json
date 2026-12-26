@@ -21,24 +21,38 @@
       "id": "how-it-works",
       "title": "How generation works",
       "body": "A slow reverb version of a song is the audio slowed down with reverb added, and this slowed reverb generator builds it from your file locally, then hands you the finished audio once you export. Speed and reverb are yours to set; the classic slow and reverb sound sits near 0.8x.",
-      "items": [
-        {
-          "title": "Choose your speed",
-          "body": "Slower is moodier. Around 0.8x is the classic slowed and reverb feel; a touch above keeps vocals clearer."
-        },
-        {
-          "title": "Add the space",
-          "body": "Reverb places the voice in a room. A little sounds intimate; a lot sounds like a big hall at 2 a.m."
-        },
-        {
-          "title": "Preview freely",
-          "body": "Listen as long as you like and re-set both values. Previewing never needs an account."
-        },
-        {
-          "title": "Sign in and export",
-          "body": "A Google sign-in unlocks the export: a watermark-free MP3 or WAV of your slowed version."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Choose your speed",
+              "Slower is moodier. Around 0.8x is the classic slowed and reverb feel; a touch above keeps vocals clearer."
+            ]
+          },
+          {
+            "cells": [
+              "Add the space",
+              "Reverb places the voice in a room. A little sounds intimate; a lot sounds like a big hall at 2 a.m."
+            ]
+          },
+          {
+            "cells": [
+              "Preview freely",
+              "Listen as long as you like and re-set both values. Previewing never needs an account."
+            ]
+          },
+          {
+            "cells": [
+              "Sign in and export",
+              "A Google sign-in unlocks the export: a watermark-free MP3 or WAV of your slowed version."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "daycore-vs-slowed",

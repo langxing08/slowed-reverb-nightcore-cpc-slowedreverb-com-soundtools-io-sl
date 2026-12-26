@@ -15,29 +15,43 @@
       "id": "how-it-works",
       "title": "How to nightcore a song",
       "body": "Three steps and a preview loop. The whole job stays on this page, and the file stays on your device until you export.",
-      "steps": [
-        {
-          "title": "1. Drop in your track",
-          "body": "Load an audio file, or a video file — the tool reads the video to audio for you and works from its sound."
-        },
-        {
-          "title": "2. Set the speed",
-          "body": "Nightcore starts at 1.25x with the pitch raised to match. Nudge it from there: 1.2x keeps the vocals recognisable, 1.3x pushes the sound toward the hyper, squeaky end."
-        },
-        {
-          "title": "3. Listen before you commit",
-          "body": "Preview the whole sped-up result. If the hook races past too fast, step the speed back down a notch before you export."
-        },
-        {
-          "title": "4. Sign in and export",
-          "body": "Ready? Sign in with Google and export a watermark-free MP3 or WAV — the same file quality whether you post the MP3 or cut the WAV in an editor."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. Drop in your track",
+              "Load an audio file, or a video file — the tool reads the video to audio for you and works from its sound."
+            ]
+          },
+          {
+            "cells": [
+              "2. Set the speed",
+              "Nightcore starts at 1.25x with the pitch raised to match. Nudge it from there: 1.2x keeps the vocals recognisable, 1.3x pushes the sound toward the hyper, squeaky end."
+            ]
+          },
+          {
+            "cells": [
+              "3. Listen before you commit",
+              "Preview the whole sped-up result. If the hook races past too fast, step the speed back down a notch before you export."
+            ]
+          },
+          {
+            "cells": [
+              "4. Sign in and export",
+              "Ready? Sign in with Google and export a watermark-free MP3 or WAV — the same file quality whether you post the MP3 or cut the WAV in an editor."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "settings-guide",
       "title": "Nightcore settings, one by one",
-      "body": "Nightcore has exactly two dials that matter: speed and the pitch that follows it. Everything else is taste.",
+      "body": "Nightcore has exactly two dials that matter: speed and the pitch that follows it. Everything else is taste. The nightcore maker arrives with both set — speed at 1.25x, pitch following — so your first preview already sounds like the genre, and every dial stays yours to move.",
       "items": [
         {
           "title": "Pitch: let it follow",
@@ -70,7 +84,7 @@
     },
     {
       "question": "How does this compare with other nightcore tools?",
-      "answer": "Slowedandreverb.cc bundles nightcore with real-time convolution reverb and a Chrome extension ([slowedandreverb.cc](https://slowedandreverb.cc/), read 2026-12-19). This page is the simpler route: one tool, one preset, no extension to install, and the file stays on your device the whole time."
+      "answer": "Slowedandreverb.cc bundles nightcore with real-time convolution reverb and a Chrome extension ([slowedandreverb.cc](https://slowedandreverb.cc/), read 2026-12-19). This nightcore maker is the simpler route: one tool, one preset, no extension to install, and the file stays on your device the whole time."
     }
   ],
   "schema": {
