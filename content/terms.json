@@ -1,6 +1,6 @@
 {
   "title": "Terms of Use – Slowed and Reverb",
-  "description": "The terms for using Slowed and Reverb: use it with files you have the rights to, exports are provided as-is, and the site is free.",
+  "description": "The terms for using Slowed and Reverb: use it with files you have the rights to, exports are provided as-is, and the core tools are free.",
   "h1": "Terms of Use",
   "heroText": "The short version: use the tool with audio you have the rights to, and take the exports as they come. The details are below.",
   "ctas": [],
@@ -13,12 +13,22 @@
     {
       "id": "service",
       "title": "The service as-is",
-      "body": "The site is offered free, without warranties. Processing runs in your browser, so results depend on your device and browser version. We do not guarantee the tool will suit every purpose, and we are not liable for lost files, since we never hold your audio."
+      "body": "The service is offered as-is, without warranties. Processing runs in your browser, so results depend on your device and browser version. We do not guarantee the tool will suit every purpose, and we are not liable for lost files, since we never hold your audio."
     },
     {
       "id": "accounts",
       "title": "Accounts and exports",
       "body": "Exporting requires signing in with Google. Do not automate, resell or hammer the export flow. We may suspend accounts that abuse the service."
+    },
+    {
+      "id": "breaches",
+      "title": "Breaches and termination",
+      "body": "We may suspend or terminate your access to the service, with or without notice, if you materially breach these terms, if we reasonably suspect fraud or unlawful use, or where a legal requirement asks it of us. We may remove or disable content or material that violates these terms, and we reserve the right to pursue any claims available to us for a breach of these terms."
+    },
+    {
+      "id": "termination-effects",
+      "title": "Termination, refunds and account deletion",
+      "body": "If we terminate your account or a paid plan without cause, we refund the unused portion of any prepaid period on a pro-rata basis; termination for your material breach carries no refund. You may delete your account at any time by emailing hello@slowrv.com, and we will remove the account data we hold. The disclaimer of warranties and the limitation of liability in these terms keep their force after termination."
     },
     {
       "id": "changes",

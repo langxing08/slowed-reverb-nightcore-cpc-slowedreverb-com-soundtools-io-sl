@@ -37,7 +37,7 @@
     {
       "id": "make-your-own",
   "title": "How to make slowed and reverb songs",
-  "body": "You do not need audio software, and you do not upload anything: the [slowed and reverb maker](/) runs entirely in this site's pages, in your browser, and your audio never leaves your device. It takes about a minute — pick a song, set the sound, export. A free Google sign-in is asked for only at the export step; there is no paid tier and nothing to buy. For the settings in more detail, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) goes deeper than this page needs, [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side, and the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers making the effect around a track inside Spotify itself.",
+  "body": "You do not need audio software, and you do not upload anything: the [slowed and reverb maker](/) runs entirely in this site's pages, in your browser, and your audio never leaves your device. It takes about a minute — pick a song, set the sound, export. A free Google sign-in is asked for only at the export step. If you ever want batch export or preset sync, the paid plans are on the [pricing page](/pricing/). For the settings in more detail, the [step-by-step how-to guide](/how-to-slow-and-reverb-songs/) goes deeper than this page needs, [what \"slowed and reverbed\" means in everyday use](/slowed-and-reverbed/) picks up the slang side, and the [spotify slowed and reverb extension](/spotify-slowed-and-reverb-extension/) guide covers making the effect around a track inside Spotify itself.",
   "steps": [
     {
       "title": "Choose a file",

@@ -37,9 +37,10 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-30 · Maker chose build: All five planned tools exist and work end to end, in-browser, no upload: (1) A real /nightcore/ route with a [data-capability="sr-nightcore"] surface per tool-s — why: QA run run_659015e0-9c5-infra-qa blocked on 14 findings, all in the built frontend, none upstream: four of the five tools the approved identity, PRD, tool-specs.json and pricing copy promise (sr-nightcore D02, sr-sped-up D03, sr-daycore D04 (from run_659015e0-9c5-infra-qa)
 
 ## Open issues
-- 2026-12-23 · 新页 /how-to-slow-and-reverb-songs/ 规划续跑被「免费修复额度用尽」挡停，最早重查 2026-12-25 15:10 UTC；已向平台报障。同时 slow reverb 原词改标题的改动已构建完成、卡在平台质检浏览器故障（qa_probe_infra_failure 两次），正式站 /slow-reverb-generator/ 仍是旧标题。 — why: 同一停因不再盲目重试，等额度窗口恢复或平台放行后再续跑规划与质检。 (from dijiang:turn_bf934e3e7f8944369bbe)
+- 2026-12-26 · /how-to-slow-and-reverb-songs/ 规划收尾续跑因本窗口修复额度用尽而停止，无需重试；但新页实际已建成并上线（2026-12-26 实测 200，标题正确），收尾目标已达成。额度最早复核 2026-12-28。 — why: 避免后续窗口盲目续跑或重复提交已上线页面的规划。 (from dijiang:turn_551bca4da577452ca065)
 
 ## Lessons
+- 2026-12-25 · 2026-12-25 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200，标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」、H1 与关键词正确；其规划通道无需再 run_research 刷新或 resume_lane 续跑，任何再启都是重复劳动。 — why: 该页早已建成上线并多轮核验，避免后续 FOLLOW-UP 再次刷新证据或续跑同一页的规划。 (from dijiang:turn_a0f5aac5acbf475fa1e1)
 - 2026-12-23 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线（2026-12-23 实测 200、标题/H1/关键词正确，免登录选文件+导出引导登录口径已呈现）；市场证据刷新已完成留作后续建页，无需再续跑规划。 — why: 避免后续 FOLLOW-UP 对已上线页面重复刷新证据或续跑规划。 (from dijiang:turn_4b6a0ca35b3e4c85aa86)
 - 2026-12-23 · Tool inputs' data-tool-input values must equal their tool-specs.json input ids (source, speed, reverb, bass, format) or the sample probe treats the control as optional and skips it, so the sample runs at defaults and fai — why: Three tool samples (nightcore/sped-up/bass-boost) failed for two rounds on exactly this: probe sets [data-tool-input="<spec id>"], skips silently when the name differs; renaming fixed all in one pass. (from run_af6cd274-6a5)
 - 2026-12-20 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并上线（2026-12-20 实测 HTTP 200，标题/描述/关键词正确），其规划通道无需再刷新市场证据或续跑，避免重复建页。 — why: 上一轮 FOLLOW-UP 要求先 run_research 再 resume_lane，但目标页已上线核验通过，续跑只会重复劳动。 (from dijiang:turn_cd1d89c05ba94941a1aa)

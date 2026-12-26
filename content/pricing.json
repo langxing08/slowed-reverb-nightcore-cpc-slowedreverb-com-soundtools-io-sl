@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Slowed and Reverb",
-  "description": "Slowed and Reverb is free in your browser: every preset, watermark-free MP3 and WAV export, no paid tiers and nothing to buy. Exporting asks for a free Google sign-in, nothing more.",
+  "description": "Slowed and Reverb's core tools are free in your browser: every preset, watermark-free MP3 and WAV export. Pro, from $4, adds batch export and cloud preset sync. Exporting asks for a free Google sign-in.",
   "h1": "Pricing",
-  "heroText": "The slowed and reverb tool is free: pick a file, set the speed and reverb, preview, and sign in with Google when you export. There is no paid plan and nothing to buy — this page says plainly what you get and what is asked of you.",
+  "heroText": "Pick a file, set the speed and reverb, preview, export — free and watermark-free, with Google sign-in asked only when you export. Pro, from $4/month, adds a 20-file batch queue with one-click ZIP and preset sync across your devices.",
   "ctas": [
     {
       "label": "Make a slowed and reverb song free",
@@ -32,32 +32,32 @@
     },
     {
       "id": "included",
-      "title": "Every control included, nothing locked",
-      "body": "Every control in the tool is on for every visitor: the pitch-preserving slow, the Half-time Drop transition, batch export of up to 20 files per job, all presets, and watermark-free MP3 and WAV export.",
+      "title": "The core job stays free",
+      "body": "Speed, reverb, preview and single-file export — with no watermark — are free for everyone, and so are the pitch-preserving slow and the Half-time Drop transition. No core rendering feature is held behind a plan.",
       "items": [
         {
           "title": "Pitch-preserving slow",
-          "body": "Keep the original pitch while the tempo drops — a switch in the tool, not an upgrade."
+          "body": "Keep the original pitch while the tempo drops — a switch in the free tool."
         },
         {
           "title": "Half-time Drop",
           "body": "The transition that dips into the slow section — settable from the start, part of every export."
         },
         {
-          "title": "Batch export",
-          "body": "Queue up to 20 files per job and take one ZIP with every export inside."
+          "title": "Files up to 60 minutes",
+          "body": "Long tracks render where they are: in your browser, never uploaded."
         }
       ]
     },
     {
       "id": "signing-in",
       "title": "The one thing asked of you",
-      "body": "Exporting a finished file asks you to sign in with Google. That sign-in is free, takes one click, and exists to keep the tool sustainable, not to sell you anything. Choosing files, adjusting settings and previewing never require an account."
+      "body": "Exporting a finished file asks you to sign in with Google. The sign-in is free and takes one click. Choosing files, adjusting settings and previewing never require an account."
     },
     {
-      "id": "nothing-to-buy",
-      "title": "Nothing to buy, nothing to cancel",
-      "body": "There is no store, no checkout and no card form anywhere on this site, and no subscription to cancel. If the site helped you make something you like, sharing it with a friend is the support that matters."
+      "id": "plans",
+      "title": "Pro plans",
+      "body": "For long sessions and heavy queues, Pro adds throughput and continuity. Every plan covers every tool on this site; the core job stays free for everyone."
     },
     {
       "id": "faq",
@@ -67,15 +67,19 @@
   "faq": [
     {
       "question": "Is the tool itself paid?",
-      "answer": "No. The slowed and reverb tool on the home page is free: all presets, the pitch-preserve switch, Half-time Drop, batch export, preview, and watermark-free MP3 and WAV export. A Google sign-in is asked only at the export step."
+      "answer": "No. The slowed and reverb tool on the home page is free: all presets, the pitch-preserve switch, Half-time Drop, preview, and watermark-free MP3 and WAV export. A Google sign-in is asked only at the export step."
     },
     {
       "question": "Why does exporting ask me to sign in?",
       "answer": "The sign-in keeps the tool sustainable and ties your exports to you, and it is free and takes one click. You can sign in late: the finished file waits in place while you sign in, and the download picks up from there without running the song again."
     },
     {
-      "question": "Will there ever be a paid plan?",
-      "answer": "Nothing is for sale on this site today: there is no checkout and no store. If that ever changes, this page is where it will be announced first."
+      "question": "What does Pro add?",
+      "answer": "A batch export queue of up to 20 files per job with one-click ZIP download, and cloud preset sync across your devices. The core tool — speed, reverb, preview and watermark-free single-file export — stays free for everyone."
+    },
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes. Monthly and yearly plans cancel any time from the billing portal, and you keep what you have already paid for. Pro Lifetime is one payment and never renews."
     }
   ],
   "schema": {
