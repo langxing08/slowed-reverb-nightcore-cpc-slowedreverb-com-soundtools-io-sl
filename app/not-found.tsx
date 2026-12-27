@@ -76,8 +76,12 @@ export default function NotFound() {
         <meta charSet="utf-8" />
         <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* A 404 is never indexable; links on it still are. */}
-        <meta name="robots" content="noindex, follow" />
+        {/* No robots meta here: Next serializes this head into every page's
+            React data, so a literal noindex would ship inside every route's
+            payload (Search Console read /pricing as "Excluded by 'noindex'").
+            A 404 is never indexed anyway — this page is served with an HTTP
+            404 status, and preview hosts get X-Robots-Tag: noindex from the
+            Worker. Links on a 404 are still followed. */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {/* Next serializes this tree into every page's React data, so the
             recipe is linked as the same cached file PageRenderer links
