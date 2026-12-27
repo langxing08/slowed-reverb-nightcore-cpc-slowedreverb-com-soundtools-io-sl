@@ -324,6 +324,11 @@ main { display: block; padding-bottom: 8px; }
 .figure figcaption a { color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
 .figure figcaption a:hover { color: var(--accent); }
 
+/* A page gallery lays its figures out side by side (two fit the desktop
+   container; the figures stay the same width as any card column so the
+   captions keep a readable measure), collapsing to one column on a phone. */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin: 20px 0 0; }
+
 .faq-list { display: grid; gap: 10px; margin-top: 18px; max-width: var(--measure); }
 .faq-list details { background: var(--surface); border-radius: var(--r-ctl); padding: 2px 16px; }
 .faq-list summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }

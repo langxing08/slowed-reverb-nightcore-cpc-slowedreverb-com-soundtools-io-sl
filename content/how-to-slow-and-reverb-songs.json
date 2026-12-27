@@ -67,7 +67,14 @@
           "title": "WAV for editing",
           "body": "WAV keeps the audio uncompressed, so it is the better pick if you will cut, loop or layer the file in an editor."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/headphones-night.png",
+        "alt": "A dark desk at night with headphones, a laptop showing 1:00 AM, a lamp and speakers",
+        "caption": "The late desk where a finished slowed export gets one last listen.",
+        "credit": "Julien Bachelet via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-digital-alarm-clock-at-1-00-880989/"
+      }
     }
   ],
   "faq": [
