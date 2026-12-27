@@ -2,7 +2,7 @@
   "title": "Pricing – Slowed and Reverb",
   "description": "Slowed and Reverb's core tools are free in your browser: every preset, watermark-free MP3 and WAV export. Pro, from $4, adds batch export and cloud preset sync. Exporting asks for a free Google sign-in.",
   "h1": "Pricing",
-  "heroText": "Pick a file, set the speed and reverb, preview, export — free and watermark-free, with Google sign-in asked only when you export. Pro, from $4/month, adds a 20-file batch queue with one-click ZIP and preset sync across your devices.",
+  "heroText": "Pick a file, set the speed and reverb, preview, export — free and watermark-free, with Google sign-in asked only when you export. Pro, from $4/month, adds a batch export queue with one-click ZIP and preset sync across your devices.",
   "ctas": [
     {
       "label": "Make a slowed and reverb song free",
@@ -75,7 +75,7 @@
     },
     {
       "question": "What does Pro add?",
-      "answer": "A batch export queue of up to 20 files per job with one-click ZIP download, and cloud preset sync across your devices. The core tool — speed, reverb, preview and watermark-free single-file export — stays free for everyone."
+      "answer": "A batch queue that gathers your exports into one job with a single ZIP download, and cloud preset sync across your devices. The core tool — speed, reverb, preview and watermark-free single-file export — stays free for everyone."
     },
     {
       "question": "Can I cancel Pro?",

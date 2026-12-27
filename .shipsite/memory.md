@@ -37,7 +37,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-30 · Maker chose build: On the slowed + reverb tool, a visitor on WebKit/Safari who selects WAV and renders gets the finished .wav file actually offered as a download, in a fresh repla — why: QA run run_40d44f28-57a-infra-qa blocked on exactly one real defect: in WebKit (Safari/iOS — Mac and iPhone visitors) the WAV export renders but no download is offered, the same hand-off that already delivers MP3. This is a pure frontend ex (from run_40d44f28-57a-infra-qa)
 
 ## Open issues
-- 2026-12-26 · /how-to-slow-and-reverb-songs/ 规划收尾续跑因本窗口修复额度用尽而停止，无需重试；但新页实际已建成并上线（2026-12-26 实测 200，标题正确），收尾目标已达成。额度最早复核 2026-12-28。 — why: 避免后续窗口盲目续跑或重复提交已上线页面的规划。 (from dijiang:turn_551bca4da577452ca065)
+_(none yet)_
 
 ## Lessons
 - 2026-12-25 · 2026-12-25 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200，标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」、H1 与关键词正确；其规划通道无需再 run_research 刷新或 resume_lane 续跑，任何再启都是重复劳动。 — why: 该页早已建成上线并多轮核验，避免后续 FOLLOW-UP 再次刷新证据或续跑同一页的规划。 (from dijiang:turn_a0f5aac5acbf475fa1e1)
