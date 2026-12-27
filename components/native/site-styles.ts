@@ -16,8 +16,9 @@ export const siteStyles: string = `
 .btn-primary, a.btn.btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-bright); }
 .btn-primary:active { background: #d69622; }
-.btn-primary.is-idle { opacity: 0.6; }
-.btn-primary.is-idle:hover { background: var(--accent); }
+/* .is-idle stays a solid accent fill: the opacity dim measured 4.03:1
+   against the page background at 390px (platform re-check 2026-12). */
+.btn-primary.is-idle:hover { background: var(--accent-bright); }
 .result-line { margin: 0; }
 .result-prompt { opacity: 0.75; }
 .btn-secondary, a.btn.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
@@ -575,6 +576,10 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .pricing-table th:nth-child(3), .pricing-table td:nth-child(3) { background: rgba(232, 163, 76, 0.07); }
 .table-checked { color: var(--quiet); font-size: 0.85rem; margin: 8px 0 0; }
 .pricing-lede { font-size: 1.02rem; max-width: var(--measure); }
+.plan-shared { margin: 0 0 var(--space-group); }
+.plan-shared-lede { font-weight: 700; margin: 0 0 6px; }
+.plan-shared ul { margin: 0; padding-left: 20px; }
+.plan-shared li { margin: 4px 0; }
 @media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr; } .plan-price { font-size: 40px; } }
 
 /* Pro settings and batch (licence-gated): settable from the start, one card
