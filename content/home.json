@@ -61,7 +61,14 @@
           "title": "Pair it with the family of variants",
           "body": "[Nightcore](/nightcore/) and [daycore](/daycore/) are the same idea at the other end of the speed dial; the [sped up](/sped-up/) preset is the fast-cut sound short-video feeds use, and the [sped up song maker](/sped-up/) page opens the tool with that faster sound already set."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/night-listener.png",
+        "alt": "A listener in a dim room wearing headphones, looking up at the light",
+        "caption": "Slowed and reverb is late-night listening music — build it here, then hear it where it lives.",
+        "credit": "Tima Miroshnichenko via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-in-black-and-white-plaid-dress-shirt-wearing-headphones-7046946/"
+      }
     },
     {
       "id": "faq",

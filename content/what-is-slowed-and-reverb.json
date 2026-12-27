@@ -81,7 +81,14 @@
     {
       "id": "origin",
       "title": "Where the style came from",
-      "body": "Slowing records down and letting them echo is an old studio idea — it descends from the chopped and screwed tradition of Houston hip-hop, where DJs played records at deliberate, syrupy tempos. The current wave took that recipe, applied it to pop and chart hits, and found its audience through short-video feeds, where a slowed and reverb edit of a familiar song became a way to give an old hook a new mood. Whole tools are now built around making the edit in one step, the way [SlowAndReverb](https://slowandreverb.com/) does ([slowandreverb.com](https://slowandreverb.com/), read 2026-12-19)."
+      "body": "Slowing records down and letting them echo is an old studio idea — it descends from the chopped and screwed tradition of Houston hip-hop, where DJs played records at deliberate, syrupy tempos. The current wave took that recipe, applied it to pop and chart hits, and found its audience through short-video feeds, where a slowed and reverb edit of a familiar song became a way to give an old hook a new mood. Whole tools are now built around making the edit in one step, the way [SlowAndReverb](https://slowandreverb.com/) does ([slowandreverb.com](https://slowandreverb.com/), read 2026-12-19).",
+      "image": {
+        "src": "/images/cassette-deck.png",
+        "alt": "Labeled cassette tapes scattered over a vintage tape deck",
+        "caption": "The slowed sound traces back to slowed tape mixes.",
+        "credit": "Steph Quernemoen via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/vintage-cassette-tapes-on-a-retro-player-34435597/"
+      }
     },
     {
       "id": "make-your-own",
@@ -227,5 +234,14 @@
         }
       }
     ]
-  }
+  },
+  "gallery": [
+    {
+      "src": "/images/night-walk-headphones.png",
+      "alt": "A person with headphones seen from behind on a city street at night",
+      "caption": "The sound follows the walk home.",
+      "credit": "Ruby F via Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/nightlife-exploration-in-bustling-city-streets-31156897/"
+    }
+  ]
 }

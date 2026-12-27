@@ -8,6 +8,7 @@
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { Rich } from "../site/Rich";
+import { Figure } from "./ToolPage";
 import SlowedReverbTool from "./SlowedReverbTool";
 import { SLOWED_VARIANT } from "@/lib/tool-variants";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -169,6 +170,7 @@ function HomeSection({ section }: { section: PageSection }) {
             ))}
           </ul>
         ) : null}
+        {section.image ? <Figure image={section.image} /> : null}
       </div>
     </section>
   );

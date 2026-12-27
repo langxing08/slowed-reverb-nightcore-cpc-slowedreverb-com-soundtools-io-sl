@@ -20,7 +20,7 @@
     {
       "id": "how-it-works",
       "title": "How the bass boost works",
-      "body": "The tool reads your file on your device, lifts its low frequencies by the gain you choose, and plays the result back instantly. The tempo, key and vocal stay exactly where they were.",
+      "body": "The tool reads your file on your device, lifts its low frequencies by the gain you choose, and plays the result back instantly. The tempo, key and vocal stay exactly where they were. Because this bass booster works on the waveform itself, the preview is exactly the file the export gives you — nothing is re-rendered at download.",
       "table": {
         "columns": [
           "Stage",
@@ -57,7 +57,7 @@
     {
       "id": "settings-guide",
       "title": "Finding your bass setting",
-      "body": "The right gain depends on where the track will play. Start from one of these and adjust by ear.",
+      "body": "The right gain depends on where the track will play. Start from one of these and adjust by ear. A bass booster set too high smears the low end into the rest of the mix; when the kick stops hitting cleanly, back the gain off one step.",
       "table": {
         "caption": "Where boosted tracks usually get played, and what tends to sound right there",
         "columns": [

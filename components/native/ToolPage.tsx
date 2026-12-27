@@ -184,7 +184,7 @@ function ToolSection({ section }: { section: PageSection }) {
   );
 }
 
-function Figure({ image }: { image?: PageImage }) {
+export function Figure({ image }: { image?: PageImage }) {
   if (!image) return null;
   return (
     <figure className="figure">

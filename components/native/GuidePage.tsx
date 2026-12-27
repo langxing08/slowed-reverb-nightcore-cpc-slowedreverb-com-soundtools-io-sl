@@ -8,6 +8,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { Rich } from "../site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { Figure } from "./ToolPage";
 
 export default function GuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
@@ -73,8 +74,8 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                   {s.steps?.length ? (
                     <ol className="steps">
                       {s.steps.map((step) => (
-                        <li key={step.title}>
-                          <strong>{step.title}</strong>
+                        <li key={step.title} className="step">
+                          <h3>{step.title}</h3>
                           <p>
                             <Rich text={step.body} />
                           </p>
@@ -85,8 +86,8 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                   {s.items?.length ? (
                     <ul className="items-grid">
                       {s.items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}</strong>
+                        <li key={item.title} className="item-card">
+                          <h3>{item.title}</h3>
                           <p>
                             <Rich text={item.body} />
                           </p>
@@ -94,6 +95,7 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                       ))}
                     </ul>
                   ) : null}
+                  {s.image ? <Figure image={s.image} /> : null}
                   {s.ctas?.length ? (
                     <div className="ctas">
                       {s.ctas.map((cta) => (
@@ -109,6 +111,13 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                   ) : null}
                 </section>
               ))}
+              {content.gallery?.length ? (
+                <div className="gallery">
+                  {content.gallery.map((g) => (
+                    <Figure key={g.src} image={g} />
+                  ))}
+                </div>
+              ) : null}
               {content.ctas?.length ? (
                 <div className="ctas">
                   {content.ctas.map((cta) => (
