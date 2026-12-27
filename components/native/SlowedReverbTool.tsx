@@ -2197,20 +2197,33 @@ export default function SlowedReverbTool({
                   : t.signInGateButton
                 : ""}
           </a>
-        ) : (
-          // The run control always exists: with nothing loaded it is the
-          // not-ready primary (aria-disabled, never the disabled attribute),
-          // so a press still answers — it opens the picker and names what is
-          // missing in the result area.
+        ) : hasFile ? (
           <button
             type="button"
-            className={`btn btn-primary${hasFile ? "" : " is-idle"}`}
+            className="btn btn-primary"
             data-tool-primary
             data-jtbd-action
             onClick={onPrimary}
           >
-            {hasFile ? primaryLabel : t.primaryNeedFile}
+            {primaryLabel}
           </button>
+        ) : (
+          // Nothing loaded yet: the not-ready primary is a native <label>
+          // for the same file input the dropzone names, so the press opens
+          // the system picker before React hydrates too — never a silent
+          // JS-only button (Clarity 2026-12-26: 5/29 sessions pressed this
+          // with no answer). A label never forwards a click made on
+          // interactive content inside it, so the visible control is a
+          // styled <span>, the same pattern as the dropzone above.
+          <label
+            htmlFor={variant.fileInputId}
+            className="btn btn-primary is-idle"
+            data-tool-primary
+            data-jtbd-action
+            onClick={() => setFilePrompt(true)}
+          >
+            <span>{t.primaryNeedFile}</span>
+          </label>
         )}
       </div>
 
