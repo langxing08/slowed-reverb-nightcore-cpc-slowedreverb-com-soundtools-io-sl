@@ -2,9 +2,14 @@
   "title": "What Is Slowed and Reverb? The Sound Explained | Slowed and Reverb",
   "description": "Slowed and reverb means a song played below its normal speed, around 0.8x, with added echo. What the sound is, where it came from, and how to make your own version free.",
   "h1": "What Is Slowed and Reverb?",
-  "heroText": "",
+  "heroText": "The short answer comes first, then a dial-by-dial recipe and a real before-and-after you can run in the in-browser maker — no upload, no watermark.",
   "ctas": [],
   "sections": [
+    {
+      "id": "quick-answer",
+      "title": "The one-line answer, and the settings to start from",
+      "body": "Slowed and reverb is a song played below its recorded speed — almost always around 0.8x — with a reverb layered on top so notes trail into a soft, room-sized echo. The pitch falls with the speed, and that deepened, echoing sound is the whole style. The settings that get you there on the first try: speed 0.8x, reverb 40, bass left at 0. Those are the exact values this site's slowed reverb maker starts with, and for most songs they land on the genre's sound without any tweaking — every later adjustment is taste, not necessity. The rest of this page unpacks the answer: a recipe you can follow dial by dial, a real before-and-after you can run yourself, the slow verve misspelling, and fixes for the ways an edit usually goes wrong."
+    },
     {
       "id": "definition",
       "title": "The sound, defined",
@@ -40,6 +45,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "recipe",
+      "title": "A recipe you can follow, dial by dial",
+      "body": "Numbers first, taste second. This recipe reproduces the classic slowed reverb sound on any track in about a minute, using the [slowed and reverb maker](/) on the home page — nothing uploads, and nothing leaves a watermark.",
+      "steps": [
+        {
+          "title": "Load the song",
+          "body": "Open the maker and drop in an MP3, WAV, M4A or FLAC — or a video, whose audio track the tool reads for you. Decoding happens in your browser; the file never leaves your device."
+        },
+        {
+          "title": "Leave speed at 0.8x",
+          "body": "The preset already sits there. 0.8x is the style's centre of gravity: below about 0.75x most tracks lose their groove, above about 0.85x the edit stops reading as slowed. Move the dial only if the vocal tells you to."
+        },
+        {
+          "title": "Keep reverb at 40, then judge by ear",
+          "body": "40 is the maker's starting value because it works on most mixes: the wash is audible after phrases end, but the drums still hit. Raise toward 55 on ballads and sparse productions; pull back toward 25 on busy, percussion-heavy tracks."
+        },
+        {
+          "title": "Preview a chorus, not the intro",
+          "body": "Intros flatter every edit. Jump to the densest part of the song, where the reverb has the most to wash over, and use the A/B control to flip between the original and your take until the slowed side wins."
+        },
+        {
+          "title": "Export when it sounds right",
+          "body": "Pick MP3 320 kbps for a share-ready file, MP3 192 kbps for a smaller one, or WAV if you will cut it further in an editor. A free Google sign-in is asked for once, at export."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real before and after you can run yourself",
+      "body": "You do not need a file of your own to hear the transformation. The maker carries a built-in example — Maple Leaf Rag, a 1907 piano recording that is public domain — and pressing the example button loads it straight into the tool at the preset: 0.8x speed, reverb 40. The original runs about 2:40; slowed to 0.8x the same take stretches to roughly 3:20, and the piano's bright upper register falls into a darker, roomier one with each chord ringing past the next. Flip the A/B switch to hear the same bars back at normal speed — the difference is immediate, not subtle. The example is fully editable, not a fixed demo clip: change any dial and the take re-renders. Export it and the result line names the file, the speed, the reverb percentage and the new length — an honest check that you got exactly the sound this page describes."
     },
     {
       "id": "origin",
@@ -91,12 +128,68 @@
       }
     },
     {
+      "id": "slow-verve",
+      "title": "What is slow verve? (or slowverve)",
+      "body": "If you arrived searching what is slow verve or slowverve, you meant slowed reverb — the style this page explains. The name gets mangled because slowed and reverb runs together in speech: slow'd-and-reverb collapses into slow verve, and further into slowverve. There is no separate genre behind either spelling; every slow verve song you have heard is a slowed and reverb edit, and the fix is the same one this page's maker performs — slow to about 0.8x and add reverb. You are already in the right place."
+    },
+    {
+      "id": "fixes",
+      "title": "Common failures, and the dial that fixes each",
+      "body": "Almost every disappointing slowed edit comes down to one dial pushed too far. The fixes, matched to what the maker actually controls:",
+      "items": [
+        {
+          "title": "Too draggy — the edit naps instead of floating",
+          "body": "Speed below 0.75x is the usual cause: the groove dies before the mood arrives. Step back up to 0.8x and re-judge; a track that still drags at 0.8x wanted 0.85x, not more reverb."
+        },
+        {
+          "title": "The reverb dissolves the drums",
+          "body": "Above roughly 50 on a busy mix, the wash sits on top of the percussion instead of behind it. Pull reverb back to 25–30; the room stays and the kick comes back."
+        },
+        {
+          "title": "The vocal is too deep to follow",
+          "body": "The pitch falls with the speed, and past about 0.78x some vocals stop reading as sung. 0.85x keeps the slowed feel while the words stay legible — the single most useful adjustment for rap and fast vocals."
+        },
+        {
+          "title": "The low end turns muddy — or hollow",
+          "body": "The pitch drop fattens the bass for free. If the mix booms, leave the bass dial at 0; if the slowed take feels hollow, raise it a couple of steps instead of adding reverb."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Questions people ask about the sound",
       "body": "Questions about the slowed and reverb sound itself — the parts this explainer does not settle in its first pass."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Make yours now",
+      "body": "That is the entire craft: one speed dial and one reverb dial, judged by ear. Open the [slowed reverb maker](/), drop in your song — or the built-in example — and the 0.8x / reverb 40 preset is already set. Preview a chorus, adjust only if the vocal asks, and export the MP3 320 kbps file when it sounds right.",
+      "ctas": [
+        {
+          "label": "Open the slowed and reverb maker",
+          "href": "/",
+          "primary": true
+        }
+      ]
     }
   ],
   "faq": [
+    {
+      "question": "Is 0.8x the only speed that works?",
+      "answer": "No — it is the preset, not a law. The style lives anywhere from about 0.75x to 0.9x; 0.8x is simply where the genre's centre of gravity sits, and the maker starts there so your first preview is already on-genre. Ballads often take 0.75x well, while dense pop usually sounds best at 0.85x."
+    },
+    {
+      "question": "Can I make a slowed reverb edit on my phone?",
+      "answer": "Yes. The maker runs in the browser on phones as well as desktops, with no app and no upload, so the same load, preview and export flow works on a handset. Export the MP3 320 kbps file straight to your device when the preview sounds right."
+    },
+    {
+      "question": "Is the exported file different from what I previewed?",
+      "answer": "The preview streams your settings live in the browser; the export renders the whole take offline with those same settings and encodes it to WAV, MP3 320 kbps or MP3 192 kbps — your choice at the export step. The sound you approved in the preview is the sound the file carries."
+    },
+    {
+      "question": "Does slowed and reverb work on voice recordings and podcasts?",
+      "answer": "It works, but the expectation changes. Slowed music hides imperfections; slowed speech mostly sounds tired, so for voice keep the reverb sparingly — around 20 to 30 — and stay near 0.9x so words keep their attack."
+    },
     {
       "question": "Does slowed and reverb change the key of the song?",
       "answer": "Yes, indirectly. Speed and pitch move together in this style, so slowing to 0.8x drops the whole track roughly four semitones as a side effect. The song stays musical, just lower; that deepened vocal is part of the style's appeal, not a defect."
