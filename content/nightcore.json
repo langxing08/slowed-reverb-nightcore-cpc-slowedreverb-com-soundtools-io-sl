@@ -12,6 +12,11 @@
   ],
   "sections": [
     {
+      "id": "worked-example",
+      "title": "A real song at 1x, then at 1.25x",
+      "body": "Hear the genre's move on a real recording before touching your own files. The tool on this page carries a built-in example — Maple Leaf Rag, a 1907 piano recording in the public domain. At its recorded speed the take runs about 2:40; press the example button and the nightcore preset speeds it to 1.25x, pulling the same performance into about 2:08 and lifting the piano roughly four semitones, so a jaunty ragtime roll becomes a bright, breathless cascade that sounds played by a faster, lighter hand. The A/B switch flips between the original and the sped-up take on the same bars, and the example is fully editable — move the speed and it re-renders. It is the fastest way to calibrate your ear for how much a speed up song edit can take before it stops sounding like the song."
+    },
+    {
       "id": "how-it-works",
       "title": "How to nightcore a song",
       "body": "Three steps and a preview loop. The whole job stays on this page, and the file stays on your device until you export.",
@@ -64,12 +69,57 @@
       ]
     },
     {
+      "id": "speed-and-pitch",
+      "title": "Choosing the speed (and what happens to the pitch)",
+      "body": "Speed is the one decision that separates a nightcore edit that works from one that doesn't, and every speed comes with a pitch cost you should choose with your ears open. The pitch always follows: raise the speed and the whole recording — vocal included — rises with it, because that bright, high voice is the sound the genre is named for. Use the table as a starting point, then trust the preview loop over any number.",
+      "table": {
+        "columns": [
+          "Speed",
+          "What it sounds like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1.1x–1.2x",
+              "Gentle. The vocal stays recognisable and singable — this is the sped-up edit range you hear under short videos, not nightcore proper. If 1.25x feels too much, this is the honest fallback."
+            ]
+          },
+          {
+            "cells": [
+              "1.25x",
+              "The classic nightcore setting, and where this page's preset starts. Fast, bright, clearly a different take of the song, but the melody survives intact."
+            ]
+          },
+          {
+            "cells": [
+              "1.3x–1.4x",
+              "Hyper territory. Great for instrumentals and energetic tracks, hard on songs with lyrics — words start clipping past comprehension, and the pitch lift is unmistakable."
+            ]
+          }
+        ]
+      },
+      "body2": "One thing to know before you start: the nightcore generator on this page always lets pitch follow speed. That is deliberate — pitch-locked speed changes produce a stretched, unnatural artifact instead of the genre's sound, and a nightcore edit without the raised pitch is just a faster song. If you want a quick speed up song edit at the gentler end of the table, the [sped up song maker](/sped-up/) starts at 1.15x with the same engine."
+    },
+    {
       "id": "faq",
       "title": "Nightcore FAQ",
       "body": "Short answers to the nightcore questions this page's tool guide does not cover, from what the genre is to what exporting asks of you."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Ready to make yours?",
+      "body": "The 1.25x preset at the top of this page is already set — drop in your song, listen to the preview, and sign in with Google when you want the watermark-free MP3 or WAV. Nothing uploads at any point."
     }
   ],
   "faq": [
+    {
+      "question": "How do I make nightcore from any song?",
+      "answer": "Drop the file into the nightcore generator at the top of this page — MP3, WAV, M4A, FLAC, or a video file whose audio track the tool reads for you. The nightcore preset loads at 1.25x with the pitch raised, the preview plays the whole sped-up result, and the export button asks for a free Google sign-in before it writes your MP3 or WAV. The song never leaves your device until you choose to save the file."
+    },
+    {
+      "question": "Can I speed up a song without changing the pitch?",
+      "answer": "Not on this page, by design. Nightcore is defined by the raised pitch — strip it out and you have a tempo edit, not the genre — so the nightcore maker keeps pitch following speed. If what you actually want is a faster song at a near-original pitch, the gentler 1.1x–1.2x range on the [sped up song maker](/sped-up/) keeps the vocal much closer to where it started."
+    },
     {
       "question": "What is nightcore, in one line?",
       "answer": "A track sped up past its normal tempo with the pitch raised to match, giving it a bright, fast, high-voiced sound. It began as a remix style named after a dance project and grew into its own genre of sped-up edits fans make themselves."
