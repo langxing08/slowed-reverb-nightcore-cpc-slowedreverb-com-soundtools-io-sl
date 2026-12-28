@@ -115,6 +115,18 @@ export default function SlowedReverbTool({
   // can verify what the example makes right where the example lives.
   const [sampleRun, setSampleRun] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  // Pre-hydration waiting state (owner directive turn_ddaac5b84496419e98d2,
+  // inspections chg_ux_f45c9e3a5dce09f2 / chg_ux_fde3b5166b0f4af0): until
+  // React has hydrated and its delegated handlers are attached, the entry
+  // controls carry aria-disabled and the shared .is-waiting look instead of
+  // answering a click with nothing. The flag flips in a mount effect, which
+  // runs only after hydration has bound the handlers — so a control turns
+  // interactive at the same commit its handler exists. Readable inputs
+  // (sliders, selects) are never given this state.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   // The finished file is always offered as a real link in the success state:
   // a programmatic click fired after the async render carries dead user
   // activation in WebKit, so the code-fired download cannot be the only path.
@@ -1724,7 +1736,8 @@ export default function SlowedReverbTool({
       <label
         htmlFor={variant.fileInputId}
         data-hydrated="1"
-        className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}`}
+        aria-disabled={!hydrated || undefined}
+        className={`dropzone${dragOver ? " dragover" : ""}${hasFile ? " has-file" : ""}${hydrated ? "" : " is-waiting"}`}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -1756,7 +1769,7 @@ export default function SlowedReverbTool({
             stays the real control: keyboard-reachable, labelled, and the
             focus-within ring lights the card from it. */}
         <span
-          className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}`}
+          className={`btn ${hasFile ? "btn-secondary" : "btn-primary"}${hydrated ? "" : " is-waiting"}`}
           data-idle={hasFile ? undefined : "true"}
         >
           {hasFile ? t.chooseFile : t.primaryNotReady}
@@ -1854,8 +1867,9 @@ export default function SlowedReverbTool({
           <div className="transport">
             <button
               type="button"
-              className={`btn ${playing ? "btn-primary" : "btn-secondary"}`}
+              className={`btn ${playing ? "btn-primary" : "btn-secondary"}${hydrated ? "" : " is-waiting"}`}
               onClick={togglePlay}
+              aria-disabled={!hydrated || undefined}
               aria-label={playing ? t.pause : t.preview}
               aria-pressed={playing}
             >
@@ -1864,7 +1878,7 @@ export default function SlowedReverbTool({
               </span>
               {playing ? t.pause : t.preview}
             </button>
-            <button type="button" className="btn btn-secondary" onClick={stopPlayback}>
+            <button type="button" className={`btn btn-secondary${hydrated ? "" : " is-waiting"}`} aria-disabled={!hydrated || undefined} onClick={stopPlayback}>
               {t.stop}
             </button>
             <span className="abswitch" role="group" aria-label={t.abGroupAria}>
@@ -1892,8 +1906,8 @@ export default function SlowedReverbTool({
         </div>
       ) : null}
 
-      <details className="more">
-        <summary className="more-summary">{t.moreOptions}</summary>
+      <details className={`more${hydrated ? "" : " is-waiting"}`}>
+        <summary className="more-summary" aria-disabled={!hydrated || undefined}>{t.moreOptions}</summary>
         <div className="more-body">
           <p className="controls-free">{t.allControlsFree}</p>
           {variant.speedRange ? (
@@ -2013,7 +2027,8 @@ export default function SlowedReverbTool({
                   role="switch"
                   aria-checked={pitchOn}
                   aria-label={t.pitchPreserve}
-                  className="switch"
+                  className={`switch${hydrated ? "" : " is-waiting"}`}
+                  aria-disabled={!hydrated || undefined}
                   onClick={() => {
                     setPitchOn(!pitchOn);
                     setStale(true);
@@ -2217,9 +2232,10 @@ export default function SlowedReverbTool({
           // styled <span>, the same pattern as the dropzone above.
           <label
             htmlFor={variant.fileInputId}
-            className="btn btn-primary is-idle"
+            className={`btn btn-primary is-idle${hydrated ? "" : " is-waiting"}`}
             data-tool-primary
             data-jtbd-action
+            aria-disabled={!hydrated || undefined}
             onClick={() => setFilePrompt(true)}
           >
             <span>{t.primaryNeedFile}</span>
@@ -2416,7 +2432,14 @@ export default function SlowedReverbTool({
       <div className="tool-under" data-product-demo="public-sample">
         <div className="sample-row">
           <p className="sample-lead">{t.trySampleLead}</p>
-          <button type="button" className="btn-sample" data-shipsite-example="" data-demo-sample="" onClick={loadSample}>
+          <button
+            type="button"
+            className={`btn-sample${hydrated ? "" : " is-waiting"}`}
+            aria-disabled={!hydrated || undefined}
+            data-shipsite-example=""
+            data-demo-sample=""
+            onClick={loadSample}
+          >
             {t.trySampleLink}
           </button>
         </div>
