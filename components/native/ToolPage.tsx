@@ -118,42 +118,57 @@ export default function ToolPage({
 
 function ToolSection({ section }: { section: PageSection }) {
   const band = section.id === "private" ? " band" : "";
+  const tableBlock = section.table ? (
+    <div className="data-table-wrap">
+      <table className="data-table">
+        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {section.table.columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {section.table.rows.map((row, ri) => (
+            <tr key={ri}>
+              {row.cells.map((cell, ci) => (
+                <td key={ci}>
+                  <Rich text={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : null;
   return (
     <section id={section.id} className={`section${band}`}>
       <div className="container">
         <h2>{section.title}</h2>
-        {section.body ? (
-          <p className="section-body">
-            <Rich text={section.body} />
-          </p>
-        ) : null}
-        {section.table ? (
-          <div className="data-table-wrap">
-            <table className="data-table">
-              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-              <thead>
-                <tr>
-                  {section.table.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {section.table.rows.map((row, ri) => (
-                  <tr key={ri}>
-                    {row.cells.map((cell, ci) => (
-                      <td key={ci}>
-                        <Rich text={cell} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {section.body && section.table ? (
+          // Prose beside its table (a Section never leaves an empty half):
+          // the 66ch prose column reads at a comfortable measure and the
+          // table fills the right side.
+          <div className="split">
+            <p className="section-body prose-side">
+              <Rich text={section.body} />
+            </p>
+            {tableBlock}
           </div>
-        ) : null}
+        ) : (
+          <>
+            {section.body ? (
+              <p className="section-body">
+                <Rich text={section.body} />
+              </p>
+            ) : null}
+            {tableBlock}
+          </>
+        )}
         {section.steps?.length ? (
           <ol className="steps">
             {section.steps.map((step, i) => (

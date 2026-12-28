@@ -8,6 +8,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { Rich } from "../site/Rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { Fragment } from "react";
 import { Figure } from "./ToolPage";
 
 export default function GuidePage({ route, content, config }: NativeRouteProps) {
@@ -18,8 +19,8 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="container">
-          <article className="legal-wrap">
-            <header className="page-head">
+          <article>
+            <header className="page-head legal-wrap">
               <h1>{content.h1}</h1>
               {content.heroText ? (
                 <p className="page-lede">
@@ -28,7 +29,7 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
               ) : null}
             </header>
             {sections.length > 1 ? (
-              <nav aria-label={t.legalOnPage}>
+              <nav aria-label={t.legalOnPage} className="legal-wrap">
                 <p className="legal-toc-label">{t.legalOnPage}</p>
                 <ul className="legal-toc">
                   {sections.map((s) => (
@@ -39,9 +40,9 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 </ul>
               </nav>
             ) : null}
-            <div className="legal">
-              {sections.map((s) => (
-                <section key={s.id} id={s.id}>
+            {sections.map((s) => (
+              <Fragment key={s.id}>
+                <section id={s.id} className="legal legal-wrap">
                   <h2>{s.title}</h2>
                   <Rich text={s.body} />
                   {s.table ? (
@@ -71,46 +72,55 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                       </table>
                     </div>
                   ) : null}
-                  {s.steps?.length ? (
-                    <ol className="steps">
-                      {s.steps.map((step) => (
-                        <li key={step.title} className="step">
-                          <h3>{step.title}</h3>
-                          <p>
-                            <Rich text={step.body} />
-                          </p>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                  {s.items?.length ? (
-                    <ul className="items-grid">
-                      {s.items.map((item) => (
-                        <li key={item.title} className="item-card">
-                          <h3>{item.title}</h3>
-                          <p>
-                            <Rich text={item.body} />
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {s.image ? <Figure image={s.image} /> : null}
-                  {s.ctas?.length ? (
-                    <div className="ctas">
-                      {s.ctas.map((cta) => (
-                        <a
-                          key={cta.href}
-                          className={cta.primary ? "btn btn-primary" : "btn"}
-                          href={cta.href}
-                        >
-                          {cta.label}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
                 </section>
-              ))}
+                {/* Steps and settings cards read at container width, where
+                    their card grid gives two scannable columns instead of a
+                    single stack inside the measured column. */}
+                {s.steps?.length ? (
+                  <ol className="steps">
+                    {s.steps.map((step) => (
+                      <li key={step.title} className="step">
+                        <h3>{step.title}</h3>
+                        <p>
+                          <Rich text={step.body} />
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {s.items?.length ? (
+                  <ul className="items-grid">
+                    {s.items.map((item) => (
+                      <li key={item.title} className="item-card">
+                        <h3>{item.title}</h3>
+                        <p>
+                          <Rich text={item.body} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {s.image || s.ctas?.length ? (
+                  <div className="legal legal-wrap">
+                    {s.image ? <Figure image={s.image} /> : null}
+                    {s.ctas?.length ? (
+                      <div className="ctas">
+                        {s.ctas.map((cta) => (
+                          <a
+                            key={cta.href}
+                            className={cta.primary ? "btn btn-primary" : "btn"}
+                            href={cta.href}
+                          >
+                            {cta.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+              </Fragment>
+            ))}
+            <div className="legal legal-wrap">
               {content.gallery?.length ? (
                 <div className="gallery">
                   {content.gallery.map((g) => (
@@ -166,13 +176,13 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 pages: the reader who has just read how the sound is made
                 wants the maker that does it in one click. */}
             {route.path === "/slowed-and-reverb/" || route.path === "/how-to-slow-and-reverb-songs/" ? (
-              <p className="legal-return">
+              <p className="legal-return legal-wrap">
                 <a className="link-quiet" href="/slowed-and-reverb-converter/">
                   Prefer the finished preset? Open the slowed and reverb converter.
                 </a>
               </p>
             ) : null}
-            <p className="legal-return">
+            <p className="legal-return legal-wrap">
               <a className="link-quiet" href="/">
                 {t.legalBackToTool}
               </a>

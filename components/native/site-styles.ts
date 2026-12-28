@@ -287,7 +287,7 @@ main { display: block; padding-bottom: 8px; }
 .section-lede { color: var(--quiet); max-width: var(--measure); margin: 0 0 8px; }
 .section h2 { max-width: var(--measure); }
 .prose { max-width: var(--measure); }
-.section-body { max-width: var(--measure); margin: 0 0 12px; }
+.section-body { max-width: min(var(--measure), 34em); margin: 0 0 12px; }
 .section-body:last-child { margin-bottom: 0; }
 .closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
 .closing-line { margin: 0; font-size: 1.05rem; max-width: var(--measure); flex: 1 1 auto; }
@@ -303,7 +303,7 @@ main { display: block; padding-bottom: 8px; }
 .contact-help-list .help-lead { display: block; margin: 0 0 3px; color: var(--text); }
 .contact-help-list .help-body { display: block; }
 .prose p { margin: 0 0 12px; }
-.split { display: grid; grid-template-columns: minmax(0, 66ch) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 34em) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
 .split .prose-side { min-width: 0; }
 
 /* Two columns on the desktop container (same reasoning as .items-grid
