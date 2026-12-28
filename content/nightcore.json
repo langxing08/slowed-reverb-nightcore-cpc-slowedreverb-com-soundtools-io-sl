@@ -14,7 +14,21 @@
     {
       "id": "worked-example",
       "title": "A real song at 1x, then at 1.25x",
-      "body": "Hear the genre's move on a real recording before touching your own files. The tool on this page carries a built-in example — Maple Leaf Rag, a 1907 piano recording in the public domain. At its recorded speed the take runs about 2:40; press the example button and the nightcore preset speeds it to 1.25x, pulling the same performance into about 2:08 and lifting the piano roughly four semitones, so a jaunty ragtime roll becomes a bright, breathless cascade that sounds played by a faster, lighter hand. The A/B switch flips between the original and the sped-up take on the same bars, and the example is fully editable — move the speed and it re-renders. It is the fastest way to calibrate your ear for how much a speed up song edit can take before it stops sounding like the song."
+      "body": "Hear the genre's move on a real recording before touching your own files.",
+      "items": [
+        {
+          "title": "The built-in example: Maple Leaf Rag",
+          "body": "The tool on this page carries a built-in example — Maple Leaf Rag, a 1907 piano recording in the public domain. At its recorded speed the take runs about 2:40."
+        },
+        {
+          "title": "Press the example button",
+          "body": "Press the example button and the nightcore preset speeds it to 1.25x, pulling the same performance into about 2:08 and lifting the piano roughly four semitones, so a jaunty ragtime roll becomes a bright, breathless cascade that sounds played by a faster, lighter hand."
+        },
+        {
+          "title": "Flip the A/B switch",
+          "body": "The A/B switch flips between the original and the sped-up take on the same bars, and the example is fully editable — move the speed and it re-renders. It is the fastest way to calibrate your ear for how much a speed up song edit can take before it stops sounding like the song."
+        }
+      ]
     },
     {
       "id": "how-it-works",
