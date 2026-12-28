@@ -18,7 +18,13 @@ export const siteStyles: string = `
 .btn-primary:active { background: #d69622; }
 /* .is-idle stays a solid accent fill: the opacity dim measured 4.03:1
    against the page background at 390px (platform re-check 2026-12). */
-.btn-primary.is-idle:hover { background: var(--accent-bright); }
+/* Pre-hydration waiting state (.is-waiting with aria-disabled): the control's
+   handlers are not attached yet, so it reads as waiting instead of answering
+   a dead click; the state drops off the moment hydration binds the handlers.
+   Quiet controls dim; the solid accent fill never does (the 4.03:1 dim above
+   is why .is-idle keeps its full fill) — waiting only changes its cursor. */
+.btn.is-waiting:not(.btn-primary), .tool-card .dropzone.is-waiting, .more.is-waiting .more-summary, .btn-sample.is-waiting, .switch.is-waiting { opacity: .6; }
+.btn.is-waiting, .dropzone.is-waiting, .more.is-waiting .more-summary, .btn-sample.is-waiting, .switch.is-waiting { cursor: progress; }
 .result-line { margin: 0; }
 .result-prompt { opacity: 0.75; }
 .btn-secondary, a.btn.btn-secondary { background: transparent; border-color: var(--line); color: var(--text); }
