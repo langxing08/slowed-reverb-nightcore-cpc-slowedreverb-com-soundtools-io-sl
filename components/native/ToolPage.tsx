@@ -149,7 +149,11 @@ function ToolSection({ section }: { section: PageSection }) {
     <section id={section.id} className={`section${band}`}>
       <div className="container">
         <h2>{section.title}</h2>
-        {section.body && section.table ? (
+        {/* Prose beside its table only when the prose has the length to fill
+            its column: a short lead beside a tall table leaves half a screen
+            of empty column (QA column-void), so the short part leads above
+            the long one instead. */}
+        {section.body && section.table && section.body.length > 280 ? (
           // Prose beside its table (a Section never leaves an empty half):
           // the 66ch prose column reads at a comfortable measure and the
           // table fills the right side.
@@ -183,14 +187,24 @@ function ToolSection({ section }: { section: PageSection }) {
         ) : null}
         {section.items?.length ? (
           <ul className="items-grid">
-            {section.items.map((item, i) => (
-              <li key={i} className="item-card">
-                <h3>{item.title}</h3>
-                <p>
-                  <Rich text={item.body} />
-                </p>
-              </li>
-            ))}
+            {section.items.map((item, i) => {
+              const leadRest = splitItemLead(item.body);
+              return (
+                <li key={i} className="item-card">
+                  <h3>{item.title}</h3>
+                  <p>
+                    {leadRest ? (
+                      <>
+                        <span className="item-lead">{leadRest.lead} </span>
+                        <span className="item-rest">{leadRest.rest}</span>
+                      </>
+                    ) : (
+                      <Rich text={item.body} />
+                    )}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         ) : null}
         {section.image ? <Figure image={section.image} /> : null}
@@ -218,6 +232,23 @@ export function Figure({ image }: { image?: PageImage }) {
       </figcaption>
     </figure>
   );
+}
+
+/**
+ * Split a plain-text item body into its first sentence (the lead) and the
+ * rest, so a stack of long cards reads as lead sentence + detail instead of
+ * one wall of prose (QA page-order). Presentation only: every word stays as
+ * the content carries it. Returns null for bodies that carry Rich markup or
+ * have no sentence boundary to split at — those render whole via <Rich>.
+ */
+function splitItemLead(body: string): { lead: string; rest: string } | null {
+  if (/[[\]*`#]/.test(body)) return null;
+  const boundary = /(?<=[.!?][""”)]?)\s+(?=["“()A-Z0-9])/;
+  if (!boundary.test(body)) return null;
+  const lead = body.split(boundary, 1)[0];
+  const rest = body.slice(lead.length).trim();
+  if (!rest) return null;
+  return { lead, rest };
 }
 
 /** Per-route entries: each tool page passes its own variant to the shared tool page. */
