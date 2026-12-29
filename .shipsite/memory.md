@@ -40,6 +40,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Lessons
+- 2026-12-28 · 2026-12-28 19:22 UTC：/how-to-slow-and-reverb-songs/ 规划续跑被停（本窗口修复额度用尽，非平台故障），同一续跑此前已因「无空闲容量」「证据新鲜窗口」停过两次；线上页面本身已于 14:29 新版后实测 200、标题/描述/H1 正确。在 2026-12-30 14:18 UTC 前不要对它再次 run_research 或 resume_lane；站长说「继续」才亲自续跑。 — why: 防止后续自动跟进对同一页面重复刷新证据或续跑规划；额度窗口未到前重试必然再次失败。 (from dijiang:turn_5ac58651ed7543edbb67)
 - 2026-12-27 · Never put a robots noindex meta in app/not-found.tsx (or any literal head JSX): Next serializes that head into every route's React flight payload, so /pricing etc. ship a "noindex, follow" string in their served source ( — why: Repair 2026-12-27: /pricing carried noindex only via the not-found payload; removing the literal meta from not-found.tsx fixed it while keeping 404s unindexed. (from run_11c6643c-fd1)
 - 2026-12-25 · 2026-12-25 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200，标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」、H1 与关键词正确；其规划通道无需再 run_research 刷新或 resume_lane 续跑，任何再启都是重复劳动。 — why: 该页早已建成上线并多轮核验，避免后续 FOLLOW-UP 再次刷新证据或续跑同一页的规划。 (from dijiang:turn_a0f5aac5acbf475fa1e1)
 - 2026-12-23 · 教程页 /how-to-slow-and-reverb-songs/ 已建成上线（2026-12-23 实测 200、标题/H1/关键词正确，免登录选文件+导出引导登录口径已呈现）；市场证据刷新已完成留作后续建页，无需再续跑规划。 — why: 避免后续 FOLLOW-UP 对已上线页面重复刷新证据或续跑规划。 (from dijiang:turn_4b6a0ca35b3e4c85aa86)
