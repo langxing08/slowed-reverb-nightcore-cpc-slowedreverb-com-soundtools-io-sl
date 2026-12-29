@@ -325,6 +325,10 @@ main { display: block; padding-bottom: 8px; }
 .steps > :last-child:nth-child(odd), .items-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .item-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .item-card p { margin: 0; color: var(--quiet); font-size: 0.95rem; max-width: var(--measure); }
+/* A long item card reads as headline, then its first sentence as a bold
+   deck line, then the detail in quiet text — a stack of cards becomes
+   scannable instead of one wall of prose (QA page-order). */
+.item-card .item-lead { display: block; font-weight: 600; color: var(--text); }
 
 .figure { margin: 0; min-width: 0; }
 .figure figcaption a { color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
@@ -359,6 +363,14 @@ main { display: block; padding-bottom: 8px; }
 .page-lede a { text-decoration: underline; }
 
 .legal { max-width: var(--measure); margin-top: 28px; }
+/* One spacing token for every consecutive block of the guide article: the
+   toc nav, the sections, the steps/items that belong to a section, the
+   figure and CTA blocks and the returns all sit on the article level, so
+   each takes the same top margin (QA reading-rhythm: the room between
+   same-level blocks must not swing more than 2x either way). Child margins
+   that collapse into these (h2 30px, toc label 22px) stay under the token,
+   so every measured gap lands in one 28-30px rhythm. */
+.guide-article > * + * { margin-top: var(--space-group); }
 .legal h2 { font-size: 1.25rem; margin: 30px 0 8px; }
 .legal h3 { font-size: 1.05rem; margin: 20px 0 6px; }
 .legal p, .legal li { margin: 0 0 10px; }
