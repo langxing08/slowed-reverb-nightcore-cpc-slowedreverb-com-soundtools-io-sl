@@ -77,6 +77,9 @@ export type UiStrings = {
   errorRenderDetail: string;
   errorPlaybackDetail: string;
   errorSampleDetail: string;
+  errorPickRejectedDetail: string;
+  errorReadStuckDetail: string;
+  pickerOpenedHint: string;
   retryingLine: string;
   retryingDecodeLine: string;
   allControlsFree: string;
@@ -262,6 +265,12 @@ const en: UiStrings = {
     "That file format isn't supported here — pick an MP3, WAV, M4A, FLAC or OGG file, or the audio track of a video, then try again.",
   errorMemoryDetail:
     "This device ran out of memory decoding that file — try a smaller or shorter file, then tap Retry.",
+  errorPickRejectedDetail:
+    "Your browser's file check rejected this selection — the file may be empty, damaged, or over the 500 MB limit. Nothing was uploaded: tap Retry and choose your file again.",
+  errorReadStuckDetail:
+    "Reading that file is taking much longer than usual. Tap Retry to choose your file again — nothing was uploaded, and nothing you already set was lost.",
+  pickerOpenedHint:
+    "The file picker has just opened — choose an audio or video file in it. If nothing opened, tap the button once more.",
   retryingLine: "The render hit a hiccup — trying once more…",
   retryingDecodeLine: "The decode hit a hiccup — trying once more…",
   allControlsFree: "Everything runs in this browser — load, adjust and preview for free. Google sign-in is asked at the export step.",
