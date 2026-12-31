@@ -166,6 +166,10 @@ export default function SlowedReverbTool({
   // The empty-state run press answered: the prompt line shows in the result
   // area while the picker is open (the press never dead-ends).
   const [filePrompt, setFilePrompt] = useState(false);
+  // Set when the picker is opened from the dropzone: a visible line that
+  // the picker opened, so a cancelled OS dialog does not read as a dead
+  // click (chg_ux_f13500ecbff86bba).
+  const [pickerHint, setPickerHint] = useState(false);
   // The site has no paid plan (owner decision 2026-12-16): every control
   // runs for everyone, and nothing on the page is gated on a plan.
   const [pitchOn, setPitchOn] = useState(false);
@@ -596,9 +600,19 @@ export default function SlowedReverbTool({
   // the visitor ever sees an error; a second failure surfaces with its
   // specific reason and the Retry button. Reset on every new selection.
   const decodeRetryRef = useRef(false);
-  const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | "play" | null>(null);
+  const failStepRef = useRef<"decode" | "sample" | "render" | "switch" | "play" | "pick" | null>(null);
   const [errorArea, setErrorArea] = useState<"input" | "export">("input");
   const [autoRetrying, setAutoRetrying] = useState(false);
+  // A picker delivery that stalls or is rejected must surface an inline
+  // error with the Retry button instead of leaving the card silently
+  // waiting (UX inspections chg_ux_3233c82a5f561aa8, chg_ux_f13500ecbff86bba).
+  // The strings ride a ref so the supervision effect needs no string deps.
+  const pickErrorLinesRef = useRef({
+    invalid: t.errorPickRejectedDetail,
+    stuck: t.errorReadStuckDetail,
+  });
+  const pickPendingRef = useRef<{ rec: readonly File[]; at: number } | null>(null);
+  const pickStuckShownRef = useRef(false);
 
   const loadFile = useCallback(
     async (file: File, source: "own_file" | "sample" = "own_file") => {
@@ -640,6 +654,7 @@ export default function SlowedReverbTool({
       setErrorLine("");
       setResultLine("");
       setFilePrompt(false);
+      setPickerHint(false);
       setPeaks([]);
       setProcessedPeaks([]);
       // A new file also retires any in-flight format switch.
@@ -806,8 +821,13 @@ export default function SlowedReverbTool({
       const scope = input.closest("[data-instrument]") as HTMLElement | null;
       if (scope?.querySelector('[data-file-check="invalid"]')) {
         // The pre-check rejected this selection: forget the recording so a
-        // later flip or empty change cannot resurrect it.
+        // later flip or empty change cannot resurrect it — and say so
+        // inline, with a Retry, instead of leaving the visitor staring at
+        // an unchanged card (chg_ux_3233c82a5f561aa8).
         pickedFiles.delete(input);
+        failStepRef.current = "pick";
+        setErrorArea("input");
+        setErrorLine(pickErrorLinesRef.current.invalid);
         return;
       }
       // The snapshot is consumed once: WebKit reverted the input, so the
@@ -843,7 +863,14 @@ export default function SlowedReverbTool({
       // A verdict the tool must not load: forget the snapshot so a later
       // picker cancel (WebKit reports one as a change with no files)
       // cannot resurrect a file the pre-check rejected.
-      if (scope.querySelector('[data-file-check="invalid"]')) pickedFiles.delete(input);
+      if (scope.querySelector('[data-file-check="invalid"]')) {
+        // Same visible rejection as the change-path above: a rejection is
+        // never a silent reset of the waiting state.
+        pickedFiles.delete(input);
+        failStepRef.current = "pick";
+        setErrorArea("input");
+        setErrorLine(pickErrorLinesRef.current.invalid);
+      }
       const done = scope.querySelector('[data-file-check="ready"],[data-file-check="unknown"]');
       if (done) pick();
     });
@@ -865,6 +892,41 @@ export default function SlowedReverbTool({
       mo.disconnect();
     };
   }, [handleFileSelection]);
+
+  // A selection no delivery path ever resolves: the pre-check can sit on a
+  // picked file without posting a verdict (its inspection stalls), and the
+  // card then waits silently — the recorded "repeated refreshes" pattern
+  // (chg_ux_3233c82a5f561aa8) behind the dead-picker reports
+  // (chg_ux_f13500ecbff86bba). Ten seconds after a recording arrives with
+  // nothing having consumed it, surface a clear inline error with the
+  // Retry button instead of a silent hang. The recording is not deleted:
+  // a verdict that lands late still loads, and loadFile clears the error
+  // line; a fresh selection resets the watch.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const input = fileInputRef.current;
+      if (!input) return;
+      const rec = pickedFiles.get(input);
+      if (!rec || rec.length === 0) {
+        pickPendingRef.current = null;
+        pickStuckShownRef.current = false;
+        return;
+      }
+      const pending = pickPendingRef.current;
+      if (!pending || pending.rec !== rec) {
+        pickPendingRef.current = { rec, at: Date.now() };
+        pickStuckShownRef.current = false;
+        return;
+      }
+      if (Date.now() - pending.at > 10000 && !pickStuckShownRef.current) {
+        pickStuckShownRef.current = true;
+        failStepRef.current = "pick";
+        setErrorArea("input");
+        setErrorLine(pickErrorLinesRef.current.stuck);
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   // A format change after a finished render re-encodes that render in
   // place: the DSP never runs again, only the encoder changes. The QA
@@ -1367,6 +1429,17 @@ export default function SlowedReverbTool({
         setPhase(playRestoreRef.current);
         startAt(Math.max(0, Math.min(playPosRef.current, Math.max(0, durationNow() - 0.05))));
         return;
+      case "pick": {
+        // A rejected or stalled selection: clear the line and hand the
+        // picker straight back to the visitor — no page reload needed.
+        setErrorLine("");
+        const input = fileInputRef.current;
+        if (input) {
+          input.value = "";
+          input.click();
+        }
+        return;
+      }
       default:
         onPrimary();
     }
@@ -1775,6 +1848,11 @@ export default function SlowedReverbTool({
           {hasFile ? t.chooseFile : t.primaryNotReady}
         </span>
         <p className="dz-note">{t.dropzoneText}</p>
+        {pickerHint ? (
+          <p className="dz-note" role="status">
+            {t.pickerOpenedHint}
+          </p>
+        ) : null}
       </label>
       {/* The kit's non-React status node lands here; this input is the only
           child of this wrapper that React owns. */}
@@ -1797,6 +1875,10 @@ export default function SlowedReverbTool({
           // Label activation forwards this click: reset so re-picking the
           // same file still fires change (the old dropzone onClick did this).
           e.currentTarget.value = "";
+          // Visible acknowledgement of the click (chg_ux_f13500ecbff86bba):
+          // the OS picker is invisible to session recordings, so a visitor
+          // who cancels it saw "nothing happened". Say the picker opened.
+          setPickerHint(true);
         }}
         onChange={(e) => handleFileSelection(e.currentTarget)}
       />
