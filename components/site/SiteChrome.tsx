@@ -6,7 +6,7 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { AccountArea } from "@/components/AccountArea";
@@ -187,6 +187,15 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const t = uiStringsFor(config.language ?? "en");
   const groups = config.footerGroups ?? [];
+  // The year is baked into the static HTML at build time, but a browser can
+  // hydrate that HTML in a later year (or another timezone), which used to
+  // fail hydration as error #418 and re-render the whole tree client-side.
+  // Render the build-time year, suppress the single text-node mismatch, then
+  // correct it after mount so the visitor always sees their current year.
+  const [year, setYear] = useState(() => new Date().getFullYear());
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -209,7 +218,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="container footer-smallprint">
-        <span>{formatMessage(t.footerSmall, { year: new Date().getFullYear(), name: config.brandName })}</span>
+        <span suppressHydrationWarning>{formatMessage(t.footerSmall, { year, name: config.brandName })}</span>
         {config.footerNote ? <span className="footer-note">{config.footerNote}</span> : null}
         <a className="footer-credit" href="https://shipsite.ai" rel="noopener noreferrer">
           {t.shipsiteCredit}

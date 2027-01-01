@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2027-01-01 · 2027-01-01 站长批准迭代路线：近1–2周优先修稳定性（上传死点击/报错引导/水合、云浏览器真机复测导出链路），同步每日增长补长尾工具页（一次一页不批量）；四个近重复工具页与首页布局不动，等真实搜索数据；sitemap lastmod 精细化；定价维持免费-only，28天自然搜索点击≥100且支付链路验证前不提付费档。 — owner's words: "好，就按照你的建议来做，赶紧安排任务吧" — why: 站长确认按审计分析后的三优先级路线执行，后续任务按此排布，不再重复征求方向。 (from dijiang:turn_7d22c5e2e0ee4058a8ec)
 - 2026-12-23 · intent — owner's words: "站长正式拍板：本站继续零付费档、全免费，暂不设任何付费档；取消「付费档位价格拍板」与 Waffo KYB 相关待办，不再要求构建检查里的付费结算链接。唯一转化动作是「导出必须登录、合适时机引导登录」，并撤掉「无账号」宣传口径。达到 28 天自然搜索点击 ≥100 且支付链路验证前，不要再提付费档。" (from dijiang:turn_0781576d7a9b4a899903)
 - 2026-12-06 · 2026-12-06 站长恢复自动上线：站点活跃、自动上线已恢复；各项改动仍单独成版，但质检通过即自动上线并通知站长，不再停预览等确认；之前的冻结只曾针对版本上线，外链跟踪、增长、统计从来不受影响也不要停。 — owner's words: "”恢复自动上线功能,每次手动确认效率太低。””后续批准过的各项(手机兼容、统计补丁、Daycore/Bass Boost 遗留)继续单独成版,但改回自动上线——质检通过即上线并通知站长,不再停在预览”" — examples, not rules: 外链跟踪、增长、统计等工作从来不受影响也不要停; 手机兼容、统计补丁、Daycore/Bass Boost 各自单独成版，顺序 1→2→3→4 — why: 2026-12-05 捆绑版被站长回滚后一度全站冻结；站长 2026-12-06 认为逐版手动确认效率太低，明确解除冻结并恢复自动上线。 (from dijiang:turn_8f2c5395df6948c3a1d0)
 
@@ -37,7 +38,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-30 · 首页必须渲染全部五个工具表面（section[data-capability][data-operation]：sr-slowed-reverb、sr-nightcore、sr-sped-up、sr-daycore、sr-bass-boost），平台验收路由把五个工具都跑在 / 上；只在 /nightcore/ 等独立路由挂工具不算完成 D02–D05。首屏仍是 slowed+reverb 主工具（diff-1 一页一工具聚焦靠首屏保住 — why: QA 已 5 次报 real-use-run:sr-* 在 / 上找不到表面（run_96a38ffd-0bc 第 5 次）；完成标准 D02–D05 为平台测量、工程师不可改路由。run_659015e0 的修复只补了路由页，没补首页表面，等于没修中。 (from run_96a38ffd-0bc-infra-qa)
 
 ## Open issues
-- 2026-12-31 · 修复额度本窗口已用尽，resume_lane（新页规划收尾）被拒；同因不再自动重试，最早 2027-01-02 00:56 UTC 后才重新受理，需站长一句话开启下一轮。 — why: 避免后续跟进窗口在额度恢复前盲目重试同一停点。 (from dijiang:turn_737e9d08934f4a6da665)
+_(none yet)_
 
 ## Lessons
 - 2026-12-30 · 2026-12-30 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200、标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」与 H1/关键词正确，其规划通道任务全部完结；同日市场证据刷新已成功完成（run_9f213b041997）。不要对该页再 run_research 或 resume_lane。 — why: 该页已多轮核验上线，跟进任务目标已达成，避免后续重复刷新证据或续跑同一页规划。 (from dijiang:turn_4471d594117949f49a09)
@@ -51,4 +52,3 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-15 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并在正式站核验：HTTP 200，标题含「How to Slow and Reverb Songs」，2026-12-15 确认，无需再续跑规划通道。 — why: 此前规划通道两次停止的收尾项实际早已上线，避免重复重试。 (from dijiang:turn_f63245c822f64f8c92b1)
 - 2026-12-11 · page_view/entrance events come from SiteEvents mounted once in app/layout.tsx; do not remove or double-mount it. On this run record_fix rejects the platform re-check's numeric finding ids (1–5) — evidence goes through se — why: Post-launch re-check found no visit event (only export/paywall/task events) because SiteEvents was mounted only by components/Layout.tsx, which app/layout.tsx does not render; the fix shipped in commit 6e76f2b and was verified in D1 (page_view {"entrance":true (from run_a81be68a-561)
 - 2026-12-11 · The shared --line token is #64809f, not the original #3c5674: darkened in components/native/recipe-styles.ts and lib/site-config.json for WCAG 1.4.11 (field borders need 3:1 on #10263e; #3c5674 gave 2.03:1, #64809f gives — why: Post-launch contrast finding B2 on 390px field selects; verified 3.75:1 on the deployed preview. (from run_638c7804-196)
-- 2026-12-10 · Analytics tags live in lib/site-config.json analyticsTags and are appended at runtime by components/AnalyticsTags.tsx ("use client", useEffect, returns null) mounted in app/layout.tsx — production build only (NEXT_PUBLIC (from run_f2624fdb-a70)
