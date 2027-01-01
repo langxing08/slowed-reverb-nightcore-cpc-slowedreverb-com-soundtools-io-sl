@@ -1,0 +1,112 @@
+{
+  "slug": "slowed-song-online",
+  "canonical": "https://slowrv.com/slowed-song-online/",
+  "title": "Slowed Song Online – Slow Down Songs Free in Your Browser | Slowed and Reverb",
+  "description": "Play a slowed song online: drop a track in the browser, slow down songs to about 0.8x, add reverb if you want, and preview free. Export a clean MP3 or WAV after a quick Google sign-in.",
+  "h1": "Slowed Song Online",
+  "heroText": "A slowed song online is your track played at a lower speed, usually near 0.8x, right here in the browser: pick a file, slow it down, and hear the result instantly. Nothing uploads — the slowdown runs on your own device. Choosing a song, setting the speed and previewing are free right away; when you want the finished file, the site asks you to sign in with Google and then exports a watermark-free MP3 or WAV.",
+  "ctas": [
+    {
+      "label": "Slow a song down now",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Step-by-step guide",
+      "href": "/how-to-slow-and-reverb-songs/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-slowing-does",
+      "title": "What slowing a song does",
+      "body": "Slowing pulls the tempo down and, in the classic method, the pitch follows: at 0.8x a song sits noticeably lower and longer than the original. Add reverb and you have the full slowed and reverb treatment — the [slowed and reverbed guide](/slowed-and-reverbed/) explains what the phrase means and where the sound came from. This page is simply the tool that does it.",
+      "items": [
+        {
+          "title": "Pitch follows speed",
+          "body": "The slower you go, the deeper the voice drops. Anywhere from 0.75x to 0.9x lands in the familiar slowed range, with 0.8x as the usual starting point."
+        },
+        {
+          "title": "Reverb is optional",
+          "body": "Sometimes all a track needs is the slowdown. Leave the reverb mix at zero and the page still slows down songs online exactly the same way."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to slow a song online",
+      "body": "Four moves, all on this page, all in your browser.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Drop in an MP3, WAV, OGG, M4A or FLAC file, or a video — the tool uses the video's audio track."
+        },
+        {
+          "title": "Set the speed",
+          "body": "Start near 0.8x and adjust by ear. The preview updates instantly, so you can walk the speed down until it sits right."
+        },
+        {
+          "title": "Add reverb if you want it",
+          "body": "Raise the reverb mix for space around the voice, or keep it dry for a pure slowdown."
+        },
+        {
+          "title": "Preview, then export",
+          "body": "Listen to the whole result first — previewing is free. When it sounds right, sign in with Google and export a watermark-free MP3 or WAV."
+        }
+      ]
+    },
+    {
+      "id": "why-browser",
+      "title": "Why it runs in the browser",
+      "body": "The slowdown is local audio processing on your device: your song never leaves the browser, there is nothing to install, and there is no account step until the moment you export. That is what keeps the tool free and the wait short — long files simply take a little longer to process locally."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I slow a song online without adding reverb?",
+      "answer": "Yes. Set the reverb mix to zero and the page is a pure slowdown tool: pitch drops, tempo drags, and no space is added around the voice."
+    },
+    {
+      "question": "Do I need to install anything to slow down songs online?",
+      "answer": "No. The whole tool runs in your browser on this page. There is no app, no extension and no upload step."
+    },
+    {
+      "question": "Is my song uploaded anywhere?",
+      "answer": "No. All processing happens on your own device, so the file never leaves your browser."
+    },
+    {
+      "question": "What speed should I use?",
+      "answer": "Around 0.8x is the classic slowed setting. Go lower for a heavier, deeper drag, or closer to 0.9x to keep vocals crisp while the tempo eases off."
+    },
+    {
+      "question": "Why does exporting ask me to sign in?",
+      "answer": "Sign-in ties each finished export to a real person, which keeps the tool free and abuse low. It is one click with Google and costs nothing."
+    },
+    {
+      "question": "What format is the finished file?",
+      "answer": "Your choice of MP3 or WAV, watermark-free, exactly as previewed. MP3 is the easy share; WAV is the better pick for editing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Slowed Song Online",
+        "url": "https://slowrv.com/slowed-song-online/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed Song Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}
