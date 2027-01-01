@@ -276,8 +276,8 @@
       "index": true,
       "canonical": "/slowed-and-reverbed/",
       "navLabel": "Slowed and Reverbed",
-      "role": "guide",
-      "routeArchetype": "article_guide",
+      "role": "tool_variant",
+      "routeArchetype": "tool",
       "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
@@ -294,7 +294,7 @@
       ],
       "copyContractRef": "copy:bdfd5ac8c799eae97cd4b4d9da3ff286acda264bd2771bea65d8bc0bc236d46d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/how-to-slow-and-reverb-songs/",

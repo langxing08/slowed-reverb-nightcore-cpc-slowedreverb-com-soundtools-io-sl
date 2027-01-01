@@ -13,6 +13,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-06 · 2026-12-06 站长恢复自动上线：站点活跃、自动上线已恢复；各项改动仍单独成版，但质检通过即自动上线并通知站长，不再停预览等确认；之前的冻结只曾针对版本上线，外链跟踪、增长、统计从来不受影响也不要停。 — owner's words: "”恢复自动上线功能,每次手动确认效率太低。””后续批准过的各项(手机兼容、统计补丁、Daycore/Bass Boost 遗留)继续单独成版,但改回自动上线——质检通过即上线并通知站长,不再停在预览”" — examples, not rules: 外链跟踪、增长、统计等工作从来不受影响也不要停; 手机兼容、统计补丁、Daycore/Bass Boost 各自单独成版，顺序 1→2→3→4 — why: 2026-12-05 捆绑版被站长回滚后一度全站冻结；站长 2026-12-06 认为逐版手动确认效率太低，明确解除冻结并恢复自动上线。 (from dijiang:turn_8f2c5395df6948c3a1d0)
 
 ## Never do
+- 2027-01-01 · 不要再为 "slowed plus reverb" 建独立页或重试 add_page /slowed-plus-reverb/：该词已由 /slowed-and-reverbed/ 承接（worker 已把 /slowed-plus-reverb 重定向过去），2027-01-01 再次尝试建页导致质量检查连续失败并停止。该修复线作废，正式站仍在健康版本上。 — why: 同义重复页违反去重原则，反复自动修复无果；既有页已覆盖该词。 (from dijiang:turn_c4e974b069ca41be8cc9)
 - 2026-12-23 · 在达到 28 天自然搜索点击 ≥100 且支付链路验证之前，不再向站长提出任何付费档、价格或收费建议；站点保持零付费档、全免费。 — why: 站长 2026-12-23 正式拍板：取消付费档位价格拍板与 Waffo KYB 待办，唯一转化动作是导出必须登录。 (from dijiang:turn_0781576d7a9b4a899903)
 
 ## Product decisions
@@ -41,6 +42,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Lessons
+- 2027-01-01 · 2027-01-01 11:48 UTC 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200、标题与关键词正确，页面早已完结；市场证据刷新也已成功（run_ae452f5cbaca）。其规划收尾续跑被免费修复额度用尽挡住，最早 2027-01-03 09:53 UTC 重开，窗口未到不要 run_research 或 resume_lane，也不要为此再排自动跟进（跟进队列已满）；站长发「继续新页规划 — why: 防止自动跟进再次对同一页重复刷新证据或盲目续跑已用尽额度的通道。 (from dijiang:turn_6feb0ef69e424a888c2e)
 - 2026-12-30 · 2026-12-30 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200、标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」与 H1/关键词正确，其规划通道任务全部完结；同日市场证据刷新已成功完成（run_9f213b041997）。不要对该页再 run_research 或 resume_lane。 — why: 该页已多轮核验上线，跟进任务目标已达成，避免后续重复刷新证据或续跑同一页规划。 (from dijiang:turn_4471d594117949f49a09)
 - 2026-12-30 · "slowed plus reverb" 已由现有页 /slowed-and-reverbed/ 承接（正文小节与 FAQ 明确覆盖该词），不要再为它 add_page；若要覆盖，只能在既有页内加强 title/H1。 — why: 2026-12-30 为该词建 /slowed-plus-reverb/ 被系统判定与 /slowed-and-reverbed/ 重复而停止；核验既有页 200 且内容已覆盖该词。 (from dijiang:turn_1176120aec404e6a8597)
 - 2026-12-28 · 2026-12-28 19:22 UTC：/how-to-slow-and-reverb-songs/ 规划续跑被停（本窗口修复额度用尽，非平台故障），同一续跑此前已因「无空闲容量」「证据新鲜窗口」停过两次；线上页面本身已于 14:29 新版后实测 200、标题/描述/H1 正确。在 2026-12-30 14:18 UTC 前不要对它再次 run_research 或 resume_lane；站长说「继续」才亲自续跑。 — why: 防止后续自动跟进对同一页面重复刷新证据或续跑规划；额度窗口未到前重试必然再次失败。 (from dijiang:turn_5ac58651ed7543edbb67)
@@ -50,5 +52,3 @@ _(none yet)_
 - 2026-12-23 · Tool inputs' data-tool-input values must equal their tool-specs.json input ids (source, speed, reverb, bass, format) or the sample probe treats the control as optional and skips it, so the sample runs at defaults and fai — why: Three tool samples (nightcore/sped-up/bass-boost) failed for two rounds on exactly this: probe sets [data-tool-input="<spec id>"], skips silently when the name differs; renaming fixed all in one pass. (from run_af6cd274-6a5)
 - 2026-12-20 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并上线（2026-12-20 实测 HTTP 200，标题/描述/关键词正确），其规划通道无需再刷新市场证据或续跑，避免重复建页。 — why: 上一轮 FOLLOW-UP 要求先 run_research 再 resume_lane，但目标页已上线核验通过，续跑只会重复劳动。 (from dijiang:turn_cd1d89c05ba94941a1aa)
 - 2026-12-15 · 教程页 /how-to-slow-and-reverb-songs/ 已建成并在正式站核验：HTTP 200，标题含「How to Slow and Reverb Songs」，2026-12-15 确认，无需再续跑规划通道。 — why: 此前规划通道两次停止的收尾项实际早已上线，避免重复重试。 (from dijiang:turn_f63245c822f64f8c92b1)
-- 2026-12-11 · page_view/entrance events come from SiteEvents mounted once in app/layout.tsx; do not remove or double-mount it. On this run record_fix rejects the platform re-check's numeric finding ids (1–5) — evidence goes through se — why: Post-launch re-check found no visit event (only export/paywall/task events) because SiteEvents was mounted only by components/Layout.tsx, which app/layout.tsx does not render; the fix shipped in commit 6e76f2b and was verified in D1 (page_view {"entrance":true (from run_a81be68a-561)
-- 2026-12-11 · The shared --line token is #64809f, not the original #3c5674: darkened in components/native/recipe-styles.ts and lib/site-config.json for WCAG 1.4.11 (field borders need 3:1 on #10263e; #3c5674 gave 2.03:1, #64809f gives — why: Post-launch contrast finding B2 on 390px field selects; verified 3.75:1 on the deployed preview. (from run_638c7804-196)
