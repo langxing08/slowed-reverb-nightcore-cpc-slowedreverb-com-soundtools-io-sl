@@ -172,7 +172,7 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-const SPA_PATHS = { "/slowed-plus-reverb": "/slowed-and-reverbed/", "/slowed-plus-reverb/": "/slowed-and-reverbed/" };
+const SPA_PATHS = { "/slowed-plus-reverb": "/slowed-and-reverbed/", "/slowed-plus-reverb/": "/slowed-and-reverbed/", "/slowed-revrb": "/slow-reverb-generator/", "/slowed-revrb/": "/slow-reverb-generator/" };
 
 export default {
   async fetch(request, env, ctx) {
@@ -199,9 +199,10 @@ export default {
         }
       } catch {}
     }
-    // /slowed-plus-reverb is a spelling the same topic answers under, not a
-    // page of its own: visitors land on the slowed-and-reverbed guide, which
-    // now says so in its own words. A literal same-origin path only, query
+    // /slowed-plus-reverb and /slowed-revrb are spellings the same topics
+    // answer under, not pages of their own: visitors land on the
+    // slowed-and-reverbed guide and the slow-reverb generator, which say so
+    // in their own words. A literal same-origin path only, query
     // kept, 308 so no method or body is rewritten (P51).
     const spaTarget = SPA_PATHS[url.pathname];
     if (spaTarget) {
