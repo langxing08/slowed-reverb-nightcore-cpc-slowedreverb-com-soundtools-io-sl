@@ -37,7 +37,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-30 · 首页必须渲染全部五个工具表面（section[data-capability][data-operation]：sr-slowed-reverb、sr-nightcore、sr-sped-up、sr-daycore、sr-bass-boost），平台验收路由把五个工具都跑在 / 上；只在 /nightcore/ 等独立路由挂工具不算完成 D02–D05。首屏仍是 slowed+reverb 主工具（diff-1 一页一工具聚焦靠首屏保住 — why: QA 已 5 次报 real-use-run:sr-* 在 / 上找不到表面（run_96a38ffd-0bc 第 5 次）；完成标准 D02–D05 为平台测量、工程师不可改路由。run_659015e0 的修复只补了路由页，没补首页表面，等于没修中。 (from run_96a38ffd-0bc-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-31 · 修复额度本窗口已用尽，resume_lane（新页规划收尾）被拒；同因不再自动重试，最早 2027-01-02 00:56 UTC 后才重新受理，需站长一句话开启下一轮。 — why: 避免后续跟进窗口在额度恢复前盲目重试同一停点。 (from dijiang:turn_737e9d08934f4a6da665)
 
 ## Lessons
 - 2026-12-30 · 2026-12-30 收尾核实：/how-to-slow-and-reverb-songs/ 正式站 200、标题「How to Slow and Reverb a Song (0.8x, Free, In Your Browser)」与 H1/关键词正确，其规划通道任务全部完结；同日市场证据刷新已成功完成（run_9f213b041997）。不要对该页再 run_research 或 resume_lane。 — why: 该页已多轮核验上线，跟进任务目标已达成，避免后续重复刷新证据或续跑同一页规划。 (from dijiang:turn_4471d594117949f49a09)
