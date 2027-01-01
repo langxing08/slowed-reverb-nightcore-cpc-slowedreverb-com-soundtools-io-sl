@@ -2,7 +2,7 @@
   "title": "Slow Reverb – Free Slow Reverb Generator Online | Slowed and Reverb",
   "description": "Make a slow reverb version of any song free in your browser: slow it down around 0.8x, add reverb, and export MP3 or WAV with Google sign-in at export.",
   "h1": "Slow Reverb Generator",
-  "heroText": "Slow reverb is that late-night sound: a song slowed down to around 0.8x with space added behind it. This free slow reverb generator turns any song or video into a slow and reverb version in your browser. You pick the speed and the reverb, hear the result instantly, and sign in with Google only when you export the finished MP3 or WAV. Everything runs on your device, so nothing uploads.",
+  "heroText": "Slow reverb is that late-night sound: a song slowed down to around 0.8x with space added behind it. This free slow reverb generator turns any song or video into a slow and reverb version in your browser. You pick the speed and the reverb, hear the result instantly, and sign in with Google only when you export the finished MP3 or WAV. Everything runs on your device, so nothing uploads. You will also see this sound written \"slowed revrb\", \"slow reverb\" or \"slowed and reverb\" — same effect, same generator.",
   "ctas": [
     {
       "label": "Generate my slowed version",
@@ -76,6 +76,10 @@
   ],
   "faq": [
     {
+      "question": "What does 'slowed revrb' mean?",
+      "answer": "'Slowed revrb' is a short way of writing 'slowed reverb': a song slowed down (usually to about 0.8x) with reverb added behind the voice. It names the same effect as 'slow reverb' and 'slowed and reverb', and this free generator makes a slowed revrb version of any song online, in your browser, with no upload."
+    },
+    {
       "question": "What files can I generate from?",
       "answer": "Audio files like MP3, WAV, M4A and FLAC, plus video files: the generator takes the audio track. Output is MP3 or WAV."
     },
@@ -107,7 +111,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Slow Reverb Generator",
-        "alternateName": "Slowed Reverb Generator",
+        "alternateName": ["Slowed Reverb Generator", "Slowed revrb"],
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "offers": {
