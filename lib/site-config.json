@@ -353,6 +353,34 @@
       "lastModified": "2026-12-23"
     },
     {
+      "path": "/slowed-song-online/",
+      "contentKey": "slowed-song-online",
+      "title": "Slowed Song Online – Slow Any Song Down Free In Your Browser",
+      "description": "Slow any song online: drop in a track, set the speed to around 0.8x, preview it in your browser, then sign in with Google to export a watermark-free MP3 or WAV.",
+      "index": true,
+      "canonical": "/slowed-song-online/",
+      "navLabel": "Slowed Song Online",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/slowed-song-online/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing – Slowed and Reverb",
@@ -555,6 +583,10 @@
     {
       "label": "Slowed and Reverb Converter",
       "href": "/slowed-and-reverb-converter/"
+    },
+    {
+      "label": "Slowed Song Online",
+      "href": "/slowed-song-online/"
     },
     {
       "label": "Contact",
@@ -2309,6 +2341,10 @@
         {
           "label": "Studio",
           "href": "/slowed-and-reverb-studio/"
+        },
+        {
+          "label": "Slowed Song Online",
+          "href": "/slowed-song-online/"
         }
       ]
     },

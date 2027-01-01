@@ -14,7 +14,7 @@
     {
       "id": "steps",
       "title": "The four steps",
-      "body": "Each step takes seconds. The whole job, from file to finished export, usually fits in under two minutes.",
+      "body": "Each step takes seconds. The whole job, from file to finished export, usually fits in under two minutes. If you would rather skip the guide and just [slow down songs online](/slowed-song-online/), the slowed song online tool on its own page does exactly that.",
       "steps": [
         {
           "title": "1. Open your file",

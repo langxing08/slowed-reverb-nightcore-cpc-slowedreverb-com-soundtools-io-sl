@@ -45,6 +45,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/slowed-and-reverb-studio/": StudioRoute,
   "/slowed-and-reverb/": GuidePage,
   "/slowed-and-reverbed/": SlowReverbedRoute,
+  "/slowed-song-online/": SlowReverbRoute,
   "/sped-up/": SpedUpRoute,
   "/spotify-slowed-and-reverb-extension/": GuidePage,
   "/terms/": TermsPage,
