@@ -218,3 +218,28 @@ export const SLOWED_CONVERTER_VARIANT: ToolVariant = {
       "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
   },
 };
+
+/** The /slowed-plus-reverb/ page's variant: the "slowed plus reverb" spelling
+ *  of the same query — the same locked 0.8x + 40% reverb preset as the maker,
+ *  under its own name, control prefix and file suffix. */
+export const SLOWED_PLUS_REVERB_VARIANT: ToolVariant = {
+  id: "slowed-plus-reverb-maker",
+  fileInputId: "prfile",
+  controlPrefix: "pr",
+  suffix: "-slowed-plus-reverb",
+  defaults: { speed: 0.8, reverb: 40, bass: 0 },
+  speedRange: { min: 0.5, max: 1.6, step: 0.01 },
+  reverbRange: { min: 0, max: 100, step: 1 },
+  bassRange: { min: 0, max: 15, step: 1 },
+  defaultFormat: "wav",
+  strings: {
+    toolTitle: "Slowed plus reverb maker",
+    toolCardAria: "Slowed plus reverb maker",
+    abSlowed: "Slowed plus reverb",
+    abGroupAria: "Compare the original with the slowed plus reverb version",
+    fileReadyLine: "Playing the slowed plus reverb preset. Adjust below, then download.",
+    lineRendering: "Rendering the slowed plus reverb audio…",
+    resultLine:
+      "Saved {file} — {speed}x speed, {reverb}% reverb, {duration}, {format}.",
+  },
+};

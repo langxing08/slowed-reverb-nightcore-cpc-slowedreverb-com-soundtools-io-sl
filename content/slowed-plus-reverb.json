@@ -1,0 +1,134 @@
+{
+  "title": "Slowed Plus Reverb – Make the Sound Free Online",
+  "description": "Slowed plus reverb is the same 0.8x, reverb-on-top sound. Set speed 0.8x and reverb 40 on the free in-browser maker — no upload, no watermark.",
+  "h1": "Slowed Plus Reverb – Make the Slowed + Reverb Sound Free Online",
+  "heroText": "Slowed plus reverb is the same sound as slowed and reverb: a song taken down to about 0.8x speed with reverb layered on top, the pitch falling along with the tempo. Only the spelling differs, not the effect. The maker on this page is preset for it — speed 0.8x, reverb 40, bass 0 — so you can drop in a track, hear the result instantly and export a clean, watermark-free MP3 or WAV. Everything runs in your browser, on your device: nothing uploads and nothing installs. Below the tool you'll find the starter settings explained, a worked example with real numbers, what the effect actually does to a song, and the one dial that fixes each thing that usually goes wrong on a first try.",
+  "ctas": [
+    {
+      "label": "Make slowed plus reverb audio",
+      "href": "/slowed-plus-reverb/",
+      "primary": true
+    },
+    {
+      "label": "How to slow and reverb a song",
+      "href": "/how-to-slow-and-reverb-songs/"
+    },
+    {
+      "label": "The slowed and reverb guide",
+      "href": "/slowed-and-reverb/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "starter-settings",
+      "title": "Starter settings for slowed plus reverb",
+      "body": "Three numbers get you the classic sound on the maker at the top of this page. Speed 0.8x relaxes the tempo and lets the pitch fall with it; reverb 40 lifts the voice into a room without burying it; bass 0 leaves the low end exactly as the original mix had it, so anything you add later is a deliberate choice. When you open the maker, the slowed plus reverb preset is already sitting in those positions — load a file and the preview starts from the sound most playlists mean. Treat the values as the slowed plus reverb starting point rather than a recipe: every dial is live, so each adjustment is audible the moment you make it, and nothing you try costs you a re-render or a wait.",
+      "items": [
+        {
+          "title": "Speed — 0.8x",
+          "body": "The heart of the effect. At 0.8x a song keeps its shape while the tempo relaxes and the pitch drops with it — the balance the playlist versions aim for. Nudge toward 0.9x if vocals start to smear, down toward 0.7x for something heavier and hazier."
+        },
+        {
+          "title": "Reverb — 40",
+          "body": "Enough space to lift the voice off the speakers without turning it to wash. Higher values push the song into a big hall; lower values keep it dry and close, almost like the original at a slower tempo."
+        },
+        {
+          "title": "Bass — 0",
+          "body": "A neutral low end. With bass at 0, the slowed plus reverb result keeps whatever weight the original mix carried, which makes it easier to hear what the speed and reverb dials are each contributing."
+        },
+        {
+          "title": "Worked example — a 3:00 song",
+          "body": "Take a track that runs 3:00, or 180 seconds. At 0.8x the slowed plus reverb version runs 180 ÷ 0.8 = 225 seconds — about 3:45. Set speed 0.8x, reverb 40, bass 0, load the file and let the preview run past the first chorus: the tempo should feel relaxed rather than dragging, the voice should sit behind a light wash, and the low end should sound untouched. Export, then verify the result by checking the new file's length against the math — a readout of roughly 3:45 confirms the slowed plus reverb settings took."
+        },
+        {
+          "title": "Limits worth knowing",
+          "body": "The pitch falls because the effect ties pitch to tempo. That is the sound, not a defect — the falling pitch is what makes a slowed plus reverb edit what it is — but it means this preset cannot slow a song while holding the original pitch. Reverb pushed far above the starter value starts to bury vocals first, and slowing well below 0.8x slurs consonants. Long files also take proportionally longer to process, because every step happens on your device rather than a server."
+        },
+        {
+          "title": "Nudging from the starter values",
+          "body": "Small moves beat big ones. Change one dial at a time in steps of a few points, listen to the same chorus each time, and note what changed. If you wander far from the starter values and lose the thread, setting them back — speed 0.8x, reverb 40, bass 0 — returns you to the classic sound instantly."
+        }
+      ]
+    },
+    {
+      "id": "runs-in-your-browser",
+      "title": "Free, local, no upload, no watermark",
+      "body": "The whole job runs free in your browser. There is no upload step: the file you pick is read and processed on your own device, and the finished slowed plus reverb audio is written straight back to it — this is local processing, not cloud. Nothing about your track is copied to a server, a weak connection after the page loads doesn't interrupt the work, and there is no upload bar to wait for. There is also nothing to clean up afterwards: because the file never left your device, there is no copy sitting anywhere to delete. The export is the same deal — no watermark stamped anywhere on the audio and no charge attached. Input takes audio files like MP3, WAV, M4A and FLAC, plus video files: the maker lifts the audio track for you. Output is MP3 or WAV, the formats a slowed plus reverb edit needs for posting."
+    },
+    {
+      "id": "the-sound",
+      "title": "What the effect actually does to a song",
+      "body": "Three things happen at once, and they are why the sound works. The tempo relaxes, so a track that felt urgent starts to breathe. The pitch falls with it, so vocals deepen and instruments sit lower, which is where the late-night character comes from. And the reverb spreads a room behind everything, so the voice stops sounding like it is pressed against your ear and starts sounding like it is across the room. Played together, the slowed plus reverb result reads as one mood rather than three separate effects — which is why the order of the dials rarely matters but the balance between them does. This is also why the sound lives where it does: short-form video edits and vlogs lean on it because a familiar song in this version instantly sets a slower, softer tone for the clip without a single word of caption."
+    },
+    {
+      "id": "naming",
+      "title": "One sound, several spellings",
+      "body": "People arrive here writing it in different ways: slowed plus reverb, slowed + reverb, slowed and reverbed. They are spellings of one effect, not three. The plus is just another way of writing \"and\", the plus-sign version is the same words in symbols, and the reverbed ending is the same word doing a different job in the sentence. Behind every spelling sits the sound this page makes: the song slowed, reverb layered on top, pitch falling with the tempo. Most playlists and edits still file it under slowed and reverb — if you want the wider guide to that sound, where it came from and how creators use it, our page at /slowed-and-reverb/ is the natural next read."
+    },
+    {
+      "id": "fixes",
+      "title": "When something sounds off, one dial fixes it",
+      "body": "Nearly every disappointing slowed plus reverb first attempt traces back to a single control, so resist the urge to move several at once: turn one dial, listen to the same chorus, then decide. The five fixes below cover the common failures, and each names the one dial that solves it. If you would rather see the whole process end to end before touching anything, the walkthrough at /how-to-slow-and-reverb-songs/ follows loading, tuning and export in order.",
+      "items": [
+        {
+          "title": "It runs too fast or too slow",
+          "body": "Speed is the only dial that changes tempo. If the track feels rushed, step speed down below 0.8x in small moves; if it drags, step it up. No other control alters how fast the song plays."
+        },
+        {
+          "title": "It sounds too dry",
+          "body": "Reverb is the space dial. A dry, flat result usually means reverb sits well below the starter value — raise it a few points at a time until the voice sits in a room instead of against a wall. A slowed plus reverb version with no space behind it is the most common first-try miss."
+        },
+        {
+          "title": "The low end is thin",
+          "body": "Bass adds weight under the mix. Slowing spreads the same low notes over more time, which can leave the track feeling hollow — push bass up in small amounts until the body comes back."
+        },
+        {
+          "title": "The vocals get buried",
+          "body": "Reverb again — the same dial pulled the other way. Wash buries vocals first, so step reverb down a few points until the words return clear."
+        },
+        {
+          "title": "It plays quieter than the original",
+          "body": "Volume is the dial. Slowing spreads the song's energy over more time, so peaks soften; a touch more volume brings the level back up without touching the effect itself."
+        }
+      ]
+    },
+    {
+      "id": "make-yours",
+      "title": "Make yours now",
+      "body": "Your slowed plus reverb version is one drop away. The maker at the top of this page is preset and waiting — speed 0.8x, reverb 40, bass 0. Load your track, let the preview run past a chorus, adjust the one dial the sound asks for, and export. Nothing leaves your device while you work, and the preview is live the whole time, so you can loop a verse as many times as you like before you commit. When the exported file sounds like the tracks you had in mind when you searched, you are done — and the maker stays right here, preset the same way, for your next slowed plus reverb song. Scroll up, drop in your song, and make the slowed plus reverb version you came for."
+    },
+    {
+      "id": "worked-case",
+      "title": "A worked case: the timing math at 0.8x",
+      "body": "Slowed plus reverb changes the clock as well as the sound, and it pays to check the math before you build a post around a track. At 0.8x, every minute of audio plays for a minute and fifteen seconds, so a song that runs three minutes comes out at about three minutes forty-five. If that version is the length you need, you are done — the starter settings carry the whole job. If it drags past your clip, nudge the speed up to 0.85x and the same three-minute song lands near three minutes thirty instead. Going the other way, 0.75x turns those three minutes into four, which suits slower edits and ambient posts. The pitch slides down by the same amount in each case, because the effect moves tempo and pitch together. A quick habit: drop your track in, let it play a few seconds from the middle — where the chorus sits — and compare what you hear against the length you planned. Ten seconds of listening saves an export you would otherwise redo."
+    },
+    {
+      "id": "limitations",
+      "title": "What slowing down can't fix",
+      "body": "Some tracks fight the effect no matter where the dials sit. A song that was already slowed down once — a sped-up sample pulled back to speed, or a rip of someone else's edit — turns muddy the moment you slow it again, because the reverb baked into it stacks on the layer you add. Loud, dense masters suffer most; if the wash swallows the vocal, pull the reverb below the starter 40 before you touch anything else. Tracks that are already slow, like ballads and ambient pieces, can lose their pulse at 0.8x and turn into a smear — try 0.9x and keep the reverb modest. And spoken word is simply the wrong material: slowed plus reverb works because melody and vocals carry the new, lower pitch, and talk has neither. None of these are tool failures; they are the physics of tempo and pitch moving together. The good news is that these cases are the minority; most pop, hip-hop and R&B records take the starter settings without complaint. When a track fights you, the honest fix is a different song, not more dials."
+    },
+    {
+      "id": "preview-then-export",
+      "title": "From preview to export in one pass",
+      "body": "If your song lives inside a video — a screen recording, a clip saved from a live set — start by pulling the audio track out; the maker accepts it directly and you work from there. Give the preview a full listen before you export, at the volume you will actually post at: small speakers hide the low end the bass dial shapes, so a phone check catches more than a laptop one. When the preview sounds right, export as MP3 for posting or WAV if you want the full-quality file for editing later, and the file comes out clean, with no watermark stamped on it. If any step feels fuzzy, the [step-by-step walkthrough](/how-to-slow-and-reverb-songs/) covers the same job click by click. The whole loop — drop in, preview, export — happens on this page, which is the point: a slowed plus reverb edit is a two-minute job here, not a project."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will it work on my phone?",
+      "answer": "Yes. The processing runs in your phone's browser, and the core job — loading a song, previewing it slowed, exporting the finished file — is built to work on an ordinary phone. Long files simply take a little longer than short ones."
+    },
+    {
+      "question": "Can I make a sped-up version instead?",
+      "answer": "Yes. Set speed above 1x and the pitch rises with the tempo instead of falling — that is the sped-up direction, the opposite move to this page's preset. The dials go both ways; only the starter values differ."
+    },
+    {
+      "question": "Do my settings stay for next time?",
+      "answer": "The maker remembers your last preset locally, on your own device. Come back for the next song and the dials are where you left them — no cloud sync involved."
+    },
+    {
+      "question": "How big can my file be?",
+      "answer": "Large files are supported. Because processing is local, the practical ceiling is your own device's memory, and long songs just take a few extra moments to process and export."
+    }
+  ]
+}

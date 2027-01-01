@@ -492,6 +492,17 @@
       "copyContractRef": "copy:24bb151b14faae6c3569faf15c7c12007231f3fa7ab948ce20d73bda1c8f277b",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/slowed-plus-reverb/",
+      "contentKey": "slowed-plus-reverb",
+      "role": "tool_variant",
+      "title": "Slowed Plus Reverb – Make the Sound Free Online",
+      "description": "Slowed plus reverb is the same 0.8x, reverb-on-top sound. Set speed 0.8x and reverb 40 on the free in-browser maker — no upload, no watermark.",
+      "index": true,
+      "navLabel": "Slowed Plus Reverb",
+      "lastModified": "2027-01-01",
+      "canonical": "/slowed-plus-reverb/"
     }
   ],
   "nav": [
@@ -555,6 +566,10 @@
     {
       "label": "Slowed and Reverb Converter",
       "href": "/slowed-and-reverb-converter/"
+    },
+    {
+      "label": "Slowed Plus Reverb",
+      "href": "/slowed-plus-reverb/"
     },
     {
       "label": "Contact",
@@ -2309,6 +2324,10 @@
         {
           "label": "Studio",
           "href": "/slowed-and-reverb-studio/"
+        },
+        {
+          "label": "Slowed Plus Reverb",
+          "href": "/slowed-plus-reverb/"
         }
       ]
     },
