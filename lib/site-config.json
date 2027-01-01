@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:be77dd34fb6bd2c33d658b5d1e3a0b8adf257347c73812f1e18c7c374d3f3c36",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-27"
     },
     {
       "path": "/sped-up/",
@@ -126,7 +126,7 @@
       ],
       "copyContractRef": "copy:b670a98340566b08612eb8aa627baacd3b555a7806817b3009f5386114255d85",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/bass-boost/",
@@ -182,7 +182,7 @@
       ],
       "copyContractRef": "copy:6f8669eed69c7262e67e132fd7da1b2d2dfd55f7fe182b6feb6a9e56727fbf6e",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-27"
     },
     {
       "path": "/slow-reverb-generator/",
