@@ -110,6 +110,19 @@ p, li, figcaption, dd { text-wrap: pretty; }
 .footer-smallprint a { color: var(--quiet); }
 .footer-smallprint a:hover { color: var(--accent); }
 
+/* ---------- self-service order lookup (footer row, /pricing chrome) ----------
+   components/SiteChrome.tsx renders this row straight after the shared
+   <footer>, painting the footer's own #0e1119 so it reads as one more footer
+   line. The entry opens /api/pay/portal, where a buyer sees their orders and
+   licence key; it needs no session, so it renders on public and signed-in
+   paths alike. */
+.footer-lookup { background: #0e1119; padding-block: 0 26px; }
+.footer-lookup-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.footer-lookup-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); font-size: 0.92rem; text-decoration: underline; text-underline-offset: 3px; }
+.footer-lookup-link:hover { color: var(--accent); }
+.footer-lookup-hint { color: var(--quiet); font-size: 0.85rem; }
+.order-lookup-line { margin: 14px 0 0; color: var(--quiet); font-size: 0.92rem; max-width: var(--measure); }
+
 main { display: block; padding-bottom: 8px; }
 
 /* ---------- home first screen ---------- */
@@ -636,4 +649,9 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .batch-cancel:hover { color: var(--text); }
 .batch-cancel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
+
+/* ---------- purchased state (Pro active) ----------
+   AccountArea's ProBadge inside a tool card: the pill gets its own line
+   under the preset pills (the header's pill carries its inline look). */
+.tool-card .pro-active-line { margin: 0 0 12px; }
 `;

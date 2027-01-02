@@ -35,6 +35,7 @@
 // ever ask for them — never write them.
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
 import { json, randomHex, sha256Hex, errorPage, wantsHtml } from "./util.mjs";
+import { handleAuthApi } from "./auth.mjs";
 import { ensureSchema } from "./schema.mjs";
 
 const PROVIDER = "waffo";
@@ -776,7 +777,11 @@ function confirmingPage(request, url) {
 // browser was given at checkout. The portal lists this browser's orders, shows
 // the licence key again (a lost key is recovered here), lets a buyer with a
 // pending order back into their checkout, and cancels the subscription with
-// the provider — the same place the pricing FAQ and the terms name.
+// the provider — the same place the pricing FAQ and the terms name. A fetch
+// caller (Accept: application/json) gets the same lookup as JSON from
+// GET/POST — orders and licence key resolved from the guest cookie or the
+// Google session, 401 with neither — and the lookup itself writes nothing,
+// charges nothing and never touches the checkout path.
 
 function readBuyerToken(request) {
   const raw = request.headers.get("cookie") || "";
@@ -802,6 +807,14 @@ async function handlePayPortal(request, env) {
   }
   const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test";
   const buyerToken = readBuyerToken(request);
+
+  // The fetch-caller lookup (Accept: application/json): GET/POST answer the
+  // buyer's orders and licence key as JSON — read-only, no checkout, grant
+  // or cancel — with 401 when the request carries neither identity. Browser
+  // navigations keep the pages below, unchanged.
+  if (!wantsHtml(request) && (request.method === "GET" || request.method === "POST")) {
+    return portalLookup(request, env, mode, buyerToken);
+  }
 
   // A signed-out browser navigation (no buyer token and no session) goes to
   // sign-in first and returns to the portal afterwards. A visitor whose
@@ -883,6 +896,128 @@ async function handlePayPortal(request, env) {
 
   if (request.method !== "GET") return errorPage(request, 405, "method_not_allowed");
   return portalPage(request, env, mode, "");
+}
+
+// The JSON lookup behind GET/POST /api/pay/portal for fetch callers (the
+// self-service order finder, the tool pages' licence check): the buyer's
+// own orders and licence key as { orders, licence }, resolved from the
+// guest purchase cookie and/or the Google session — the same identities the
+// HTML portal serves — and 401 when the request carries neither. Read-only:
+// it grants nothing, charges nothing and never touches the checkout path.
+async function portalLookup(request, env, mode, buyerToken) {
+  // Google-session identity: /api/auth/me verifies the signed session cookie
+  // itself (signature and expiry) and returns the plan that account's paid
+  // orders grant, so the portal never re-implements session verification.
+  let sessionEmail = null;
+  let sessionPlan = null;
+  try {
+    const me = await handleAuthApi(request, env, new URL("/api/auth/me", request.url));
+    if (me.status === 200) {
+      const answer = await me.json();
+      if (answer?.signedIn && typeof answer.email === "string" && answer.email) {
+        sessionEmail = answer.email;
+        sessionPlan = typeof answer.plan === "string" && answer.plan ? answer.plan : "free";
+      }
+    }
+  } catch (err) {
+    console.error("pay portal: session lookup failed", String(err));
+  }
+
+  if (!buyerToken && !sessionEmail) {
+    return json(
+      {
+        error: "not_signed_in",
+        message:
+          "No buyer identity on this request. Open the portal in the browser you paid on, or sign in with Google.",
+        sign_in_url: "/api/auth/google/start?returnTo=%2Fapi%2Fpay%2Fportal",
+      },
+      401,
+    );
+  }
+
+  // This environment's orders for either identity, newest first; a buyer who
+  // checked out as a guest and later signed in sees both sets. account_id is
+  // the schema's (migrations/0004) session join, the same one /api/auth/me
+  // reads the account plan from.
+  const rows = [];
+  const seen = new Set();
+  const queries = [];
+  if (buyerToken) {
+    queries.push(
+      env.DB.prepare(
+        `SELECT id, plan, period, amount_usd, currency, status, licence_key,
+           provider_subscription, account_id, created_at, updated_at
+         FROM shipsite_orders WHERE buyer_token = ?1 AND mode = ?2
+         ORDER BY created_at DESC LIMIT 20`,
+      ).bind(buyerToken, mode),
+    );
+  }
+  if (sessionEmail) {
+    queries.push(
+      env.DB.prepare(
+        `SELECT id, plan, period, amount_usd, currency, status, licence_key,
+           provider_subscription, account_id, created_at, updated_at
+         FROM shipsite_orders WHERE account_id = ?1 AND mode = ?2
+         ORDER BY created_at DESC LIMIT 20`,
+      ).bind(sessionEmail, mode),
+    );
+  }
+  for (const query of queries) {
+    try {
+      for (const row of (await query.all()).results ?? []) {
+        if (row && row.id && !seen.has(row.id)) {
+          seen.add(row.id);
+          rows.push(row);
+        }
+      }
+    } catch (err) {
+      console.error("pay portal: order lookup failed", String(err));
+    }
+  }
+  rows.sort((a, b) => String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")));
+
+  const orders = rows.map((row) => {
+    const paid = row.status === "paid" && Boolean(row.licence_key);
+    return {
+      id: row.id,
+      plan: row.plan ?? null,
+      period: row.period ?? null,
+      amount_usd: row.amount_usd ?? null,
+      currency: row.currency ?? null,
+      status: row.status ?? null,
+      paid,
+      licence_key: paid ? row.licence_key : null,
+      subscription: Boolean(row.provider_subscription),
+      created_at: row.created_at ?? null,
+      updated_at: row.updated_at ?? null,
+    };
+  });
+
+  // The licence key-recovery hands back: the newest paid order's key.
+  // Lifetime grants the same Pro entitlements — the pages check "pro".
+  const paidRow = rows.find((row) => row.status === "paid" && row.licence_key);
+  const licence = paidRow
+    ? {
+        licence_key: paidRow.licence_key,
+        plan: paidRow.plan === "pro-lifetime" ? "pro" : (paidRow.plan ?? null),
+        period: paidRow.period ?? null,
+        order_id: paidRow.id,
+        max_devices: 3,
+        active: true,
+      }
+    : null;
+
+  return json(
+    {
+      signedIn: Boolean(sessionEmail),
+      guest: Boolean(buyerToken),
+      email: sessionEmail,
+      plan: sessionPlan ?? (licence ? "pro" : "free"),
+      orders,
+      licence,
+    },
+    200,
+  );
 }
 
 async function portalOrderCard(row, buyerToken) {

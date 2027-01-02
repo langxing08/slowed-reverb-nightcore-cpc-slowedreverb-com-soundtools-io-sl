@@ -13,6 +13,10 @@
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout, data-shipsite-sign-out).
+//   - Purchased state (2026-12): when the account plan (/api/auth/me) or the device's cached licence
+//     (sr_licence) says Pro, a visible "Pro 已激活 / Pro active" pill with a key-recovery link into
+//     /api/pay/portal sits on the header row (the tool panels render the same badge) — never folded
+//     into the closed menu, so a returning buyer sees it without a click. localStorage is only ever a cache.
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
 //     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
 //     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
@@ -26,8 +30,51 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
   | { status: "loading" }
-  | { status: "signed-out"; signInReady: boolean }
-  | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
+  | { status: "signed-out"; signInReady: boolean; licence?: string | null }
+  | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean; licence?: string | null };
+
+// The purchased licence, cached on this device under this key by the payment
+// return (the server side — orders, key recovery — is the Worker's pay portal;
+// lib/paid-recovery.mjs governs the paid-task resume). A cache only: the
+// account plan from /api/auth/me is the other source, and isProActive accepts
+// either, so the badge never depends on localStorage alone.
+const LICENCE_KEY = "sr_licence";
+
+/** The licence key cached on this device (sr_licence), or null. Defensive:
+ *  the stored value may be the plain key or a JSON record ({key, plan, orderId}). */
+function readLicenceKey(): string | null {
+  if (typeof window === "undefined") return null;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(LICENCE_KEY);
+  } catch {
+    return null; // storage blocked (private mode) — the plan source still works
+  }
+  if (!raw) return null;
+  const text = raw.trim();
+  if (!text) return null;
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    if (parsed && typeof parsed === "object") {
+      const record = parsed as Record<string, unknown>;
+      const key = record.key ?? record.licence ?? record.license;
+      return typeof key === "string" && key.trim() ? key.trim() : null;
+    }
+  } catch {
+    // not JSON — the value itself is the key
+  }
+  return text.length <= 200 && !/[\s<>]/.test(text) ? text : null;
+}
+
+/** Purchased/Pro state for the badge: the account plan signals a paid tier
+ *  (/api/auth/me) or a licence key is cached on the device — never from
+ *  localStorage alone. */
+export function isProActive(account: Account): boolean {
+  if (account.status === "signed-in") {
+    return account.subscription || (account.plan !== "" && account.plan !== "free") || Boolean(account.licence);
+  }
+  return account.status === "signed-out" && Boolean(account.licence);
+}
 
 const HINT_COOKIE = "shipsite_session_hint";
 
@@ -63,15 +110,16 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+  const licence = readLicenceKey();
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) { publish({ status: "signed-in", ...signedIn, licence }); return; }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
-  publish({ status: "signed-out", signInReady: await readiness });
+  publish({ status: "signed-out", signInReady: await readiness, licence });
 }
 
 /** The account as last read (loading until the first read ends). */
@@ -89,7 +137,7 @@ export function refreshAccount(): Promise<void> {
 export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
-  publish({ status: "signed-out", signInReady: true });
+  publish({ status: "signed-out", signInReady: true, licence: readLicenceKey() });
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
@@ -103,7 +151,20 @@ export function useAccount(): Account {
     if (current.status === "loading") void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
+    // A licence written after the first read (another tab's storage event, or
+    // the payment return's same-tab "sr-licence" notification): re-read so the
+    // badge appears at once, with the account plan re-confirmed alongside it.
+    const licenceChanged = (event: Event) => {
+      const key = event instanceof StorageEvent ? event.key : LICENCE_KEY;
+      if ((key === LICENCE_KEY || key === null) && current.status !== "loading") void refreshAccount();
+    };
+    window.addEventListener("storage", licenceChanged);
+    window.addEventListener("sr-licence", licenceChanged);
+    return () => {
+      window.removeEventListener("pageshow", restored);
+      window.removeEventListener("storage", licenceChanged);
+      window.removeEventListener("sr-licence", licenceChanged);
+    };
   }, []);
   return account;
 }
@@ -151,11 +212,35 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
+  /* The purchased-state pill (Pro 已激活 / Pro active) with its key-recovery
+     link to /api/pay/portal. It rides on the row itself — never folded into
+     the menu — so a returning buyer sees the purchased state without a click. */
+  badge: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "32px", padding: "3px 10px", border: "1px solid var(--accent, currentColor)", borderRadius: "999px", background: "var(--accent-soft, rgba(232, 163, 76, 0.12))", color: "var(--accent, inherit)", font: "inherit", fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap" },
+  badgeLink: { color: "inherit", font: "inherit", fontSize: "0.8rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" },
 };
 
 /** The name a signed-in visitor is shown by: their name, else their email before the @. */
 export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
+}
+
+/** The badge's shared words (header, phone menu, tool panels). Chrome copy
+ *  only — the pages' approved copy is untouched; both are overridable per use. */
+export const PRO_ACTIVE_LABEL = "Pro 已激活 / Pro active";
+export const PRO_RECOVER_LABEL = "找回授权码 / Recover key";
+
+/** The visible purchased-state badge: "Pro 已激活 / Pro active" plus the
+ *  licence-key recovery link into the billing portal (/api/pay/portal), where
+ *  a buyer with the guest cookie or after Google sign-in sees their orders and
+ *  key. Rendered on the header row by the account area and inside the tool
+ *  panels; the account-plan/licence sources decide via isProActive. */
+export function ProBadge({ portalHref = "/api/pay/portal", label = PRO_ACTIVE_LABEL, recoverLabel = PRO_RECOVER_LABEL, className }: { portalHref?: string; label?: string; recoverLabel?: string; className?: string }) {
+  return (
+    <span className={className} data-shipsite-pro-active="" style={look.badge}>
+      <span>{label}</span>
+      <a href={portalHref} data-shipsite-licence-recover="" style={look.badgeLink}>{recoverLabel}</a>
+    </span>
+  );
 }
 
 function Avatar({ user, compact = false }: { user: AccountUser; compact?: boolean }) {
@@ -198,6 +283,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, po
     // truly unavailable the Worker's /api/auth/google/start says so; the link never lies dormant.
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+        {/* A cached licence (a guest purchase): the badge shows before any
+            sign-in, so the purchased state is visible straight after the
+            payment return — the licence cache, with /api/auth/me as the
+            plan source once they do sign in. */}
+        {account.status === "signed-out" && account.licence ? <ProBadge portalHref={portalHref} /> : null}
         <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
       </div>
     );
@@ -205,6 +295,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, po
 
   const { user, plan, subscription } = account;
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  // Visible on the row, not inside the closed menu: the acceptance's
+  // "visible purchased state", sourced from the plan or the cached licence.
+  const badge = isProActive(account) ? <ProBadge portalHref={portalHref} /> : null;
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
@@ -218,12 +311,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, po
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
+        {badge}
         {items}
       </div>
     );
   }
   return (
     <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+      {/* The pill rides on the header row, outside the menu: visible without
+          a click (the acceptance's "visible purchased state"). */}
+      {badge}
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={{ ...look.trigger, ...look.triggerCompact }}>
         <Avatar user={user} compact />
         <span style={look.name}>{displayName(user)}</span>
