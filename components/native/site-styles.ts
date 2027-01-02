@@ -636,4 +636,9 @@ a[data-shipsite-billing-portal]:hover { color: var(--accent-bright); }
 .batch-cancel:hover { color: var(--text); }
 .batch-cancel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .pro-row { grid-template-columns: minmax(120px, auto) auto 48px; } .batch-entry-btn { width: 100%; } }
+
+/* ---------- purchased state (Pro active) ----------
+   AccountArea's ProBadge inside a tool card: the pill gets its own line
+   under the preset pills (the header's pill carries its inline look). */
+.tool-card .pro-active-line { margin: 0 0 12px; }
 `;

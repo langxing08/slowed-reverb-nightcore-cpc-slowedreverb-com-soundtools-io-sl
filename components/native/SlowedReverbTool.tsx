@@ -55,7 +55,7 @@ const pickedFiles = pickedFilesStore();
 
 import { resumeDel, resumeGet, resumePut, type ResumeSnapshot } from "@/lib/resume-store";
 import { reportEvent } from "@/lib/measure";
-import { refreshAccount, useAccount } from "@/components/AccountArea";
+import { ProBadge, isProActive, refreshAccount, useAccount } from "@/components/AccountArea";
 import { makeZip, type ZipEntry } from "@/lib/audio/zip";
 
 function trackEvent(name: string, props: Record<string, string | number | boolean | undefined>) {
@@ -157,6 +157,10 @@ export default function SlowedReverbTool({
   // visitor (no plan, no paywall — owner decision 2026-12-16). The
   // settings stay settable from the start (P26).
   const account = useAccount();
+  // Purchased state for this panel's badge: the account plan (/api/auth/me)
+  // or the device's cached licence (sr_licence, cache only) — either source
+  // lights it, never localStorage alone.
+  const proActive = isProActive(account);
   // Signed-in state seen inside async callbacks (runExport, the format
   // switch) without re-creating them on every account change.
   const accountStatusRef = useRef(account.status);
@@ -1794,6 +1798,12 @@ export default function SlowedReverbTool({
           </li>
         ) : null}
       </ul>
+
+      {/* Purchased state: a visible Pro pill with the key-recovery link, the
+          moment the account plan or the cached licence says Pro — a returning
+          buyer sees their purchase on every tool page. The badge and its
+          sources live in AccountArea (/api/auth/me plan, sr_licence cache). */}
+      {proActive ? <ProBadge className="pro-active-line" /> : null}
 
       {/* The platform's local file pre-check intercepts file picks and drops,
           then appends its message (and an audio preview) straight into the
