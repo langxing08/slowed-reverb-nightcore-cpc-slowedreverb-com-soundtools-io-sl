@@ -5,7 +5,8 @@
 // export), and renders the plan cards with their checkout links; a plan
 // the Worker cannot charge yet shows "coming soon" (PlanButtons).
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { SiteHeader } from "@/components/site/SiteChrome";
+import { SiteFooter, OrderLookupLink } from "@/components/SiteChrome";
 import { Rich } from "@/components/site/Rich";
 import { PlanButtons } from "@/components/site/PlanButtons";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
@@ -110,6 +111,11 @@ function Section({
           </p>
         ) : null}
         <PlanButtons />
+        {/* Self-service order lookup: the buyer's way back to their orders
+            and licence key; opens the pay portal, no approved copy touched. */}
+        <p className="order-lookup-line">
+          <OrderLookupLink /> — see your orders and licence key.
+        </p>
       </section>
     );
   }
